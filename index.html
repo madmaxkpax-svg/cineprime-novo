@@ -412,6 +412,15 @@ body.cine-tv .resource-link{min-height:48px;font-size:14px}
  #cineMusicPlayer button{width:22px!important;height:21px!important;font-size:9px!important}
 }
 
+
+/* Player integrado ao cabeçalho: fica no topo do layout, sem flutuar sobre a página. */
+.topbar{display:flex!important;flex-wrap:wrap!important;align-items:center!important}
+#cineMusicPlayer{position:relative!important;inset:auto!important;order:-1!important;flex:0 0 100%!important;width:100%!important;max-width:100%!important;min-width:0!important;height:108px!important;margin:0 0 12px!important;transform:none!important}
+@media(max-width:720px){
+ .topbar{flex-direction:column!important;align-items:stretch!important}
+ #cineMusicPlayer{position:relative!important;left:auto!important;right:auto!important;top:auto!important;bottom:auto!important;width:100%!important;max-width:100%!important;flex:0 0 auto!important;height:92px!important;margin:0 0 10px!important}
+}
+
 </style>
 </head>
 <body>
