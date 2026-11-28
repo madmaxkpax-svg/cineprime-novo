@@ -492,6 +492,15 @@ body.cine-tv .resource-link{min-height:48px;font-size:14px}
  #cineMusicPlayer .cine-music-brand h1{font-size:clamp(12px,3vw,19px)!important}
 }
 
+
+/* Correção de interação do cabeçalho: controles acima das camadas visuais. */
+.cinema-intro>.topbar{position:relative!important;z-index:40!important;isolation:isolate!important}
+.topbar-actions{position:relative!important;z-index:50!important;display:flex!important;pointer-events:auto!important}
+.topbar-actions button,.topbar-actions a{position:relative!important;z-index:51!important;pointer-events:auto!important;cursor:pointer!important}
+.searchlight-overlay{pointer-events:none!important}
+#settingsBtn::before{content:none!important}
+#settingsBtn{font-size:21px!important}
+
 </style>
 </head>
 <body>
