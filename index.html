@@ -782,6 +782,16 @@ body.cine-tv .resource-link{min-height:48px;font-size:14px}
  <div class="modalfoot"><button type="button" class="btn" id="cancelVisitorPasswordReset">Cancelar</button><button type="button" class="btn primary" id="saveVisitorPasswordReset">Salvar nova senha</button></div>
 </dialog>
 <div class="toast" id="toast" role="status"></div>
+<dialog id="filmPlacementDialog">
+ <div class="modalhead"><h3>Organizar filme por código</h3><button type="button" class="btn" id="placementCancel" aria-label="Fechar">✕</button></div>
+ <div class="modalbody">
+  <div class="field full"><label>Filme que será posicionado</label><strong id="placementFilmName"></strong><input type="hidden" id="placementFilmId"></div>
+  <div class="field full"><label for="placementReference">Posicionar em relação à peça</label><input id="placementReference" type="text" inputmode="numeric" placeholder="Ex.: JC-052" autocomplete="off"><small class="help">Informe o código da peça que servirá de referência.</small></div>
+  <div class="field full"><label for="placementDirection">Onde deseja colocar?</label><select id="placementDirection"><option value="after">Depois da peça de referência</option><option value="before">Antes da peça de referência</option></select></div>
+  <p class="help" id="placementStatus" aria-live="polite">Informe o código JC da peça que será usada como referência.</p>
+  <div class="formactions"><button type="button" class="btn" id="placementCancelBottom" onclick="document.getElementById('filmPlacementDialog').close()">Cancelar</button><button type="button" class="btn primary" id="placementConfirm">Posicionar filme</button></div>
+ </div>
+</dialog>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
 const SUPABASE_URL='https://ajfqoixqewykognhzgls.supabase.co';
@@ -997,50 +1007,54 @@ function enableFilmDragging(){
  $('grid').querySelectorAll('.film').forEach(card=>{
   card.draggable=false;
   card.classList.toggle('can-reorder',enabled);
-  card.title=enabled?'Segure o puxador ⠿ e solte o filme na posição desejada':'Selecione “Minha ordem personalizada” para mover os cards';
+  card.title=enabled?'Clique no botão ⠿ para posicionar por código':'Selecione “Minha ordem personalizada” para organizar os cards por código';
  });
 }
-let pointerFilmDrag=null;
-$('grid').addEventListener('pointerdown',e=>{
- const handle=e.target.closest('.film-drag-handle');
- if(!handle||isVisitor||$('sort').value!=='custom'||(e.button!==undefined&&e.button!==0))return;
- const card=handle.closest('.film');if(!card)return;
- e.preventDefault();
- pointerFilmDrag={card,pointerId:e.pointerId,moved:false};
- card.classList.add('dragging');
-});
-document.addEventListener('pointermove',e=>{
- if(!pointerFilmDrag||pointerFilmDrag.pointerId!==e.pointerId)return;
- const card=pointerFilmDrag.card;
- const under=document.elementFromPoint(e.clientX,e.clientY);
- const target=under?.closest?.('.film');
- if(!target||target===card||target.parentElement!==card.parentElement)return;
- if(e.cancelable)e.preventDefault();
- const rect=target.getBoundingClientRect();
- const dx=Math.abs(e.clientX-(rect.left+rect.width/2));
- const dy=Math.abs(e.clientY-(rect.top+rect.height/2));
- const after=dx>dy?e.clientX>rect.left+rect.width/2:e.clientY>rect.top+rect.height/2;
- const next=after?target.nextElementSibling:target;
- if(next===card||(!after&&card.nextElementSibling===target)||(after&&target.nextElementSibling===card))return;
- target.parentElement.insertBefore(card,next);
- pointerFilmDrag.moved=true;
-}, {passive:false});
-async function finishFilmPointerDrag(e){
- if(!pointerFilmDrag||pointerFilmDrag.pointerId!==e.pointerId)return;
- const {card,moved}=pointerFilmDrag;pointerFilmDrag=null;
- card.classList.remove('dragging');
- if(!moved)return;
- const visibleOrder=[...$('grid').querySelectorAll('.film')].map(c=>String(c.dataset.filmId));
- const visible=new Set(visibleOrder);
- const previous=customOrder.map(String);
- const hidden=previous.filter(id=>!visible.has(id));
- const already=new Set([...visibleOrder,...hidden]);
- customOrder=[...visibleOrder,...hidden,...films.map(f=>String(f.id)).filter(id=>!already.has(id))];
- const saved=await saveCustomOrder();
- if(saved)render();
+function openFilmPlacementDialog(filmId){
+ if(isVisitor)return;
+ if($('sort').value!=='custom'){$('sort').value='custom';render()}
+ const film=films.find(f=>String(f.id)===String(filmId));
+ if(!film)return;
+ $('placementFilmId').value=String(film.id);
+ $('placementFilmName').textContent='JC-'+numberFor(film)+' · '+film.title;
+ $('placementReference').value='';
+ $('placementDirection').value='after';
+ $('placementStatus').textContent='Informe o código JC da peça que será usada como referência.';
+ $('filmPlacementDialog').showModal();
 }
-document.addEventListener('pointerup',finishFilmPointerDrag);
-document.addEventListener('pointercancel',finishFilmPointerDrag);
+$('grid').addEventListener('click',e=>{
+ const handle=e.target.closest('.film-drag-handle');
+ if(!handle||isVisitor)return;
+ const card=handle.closest('.film');
+ if(card)openFilmPlacementDialog(card.dataset.filmId);
+});
+async function confirmFilmPlacement(){
+ const movingId=String($('placementFilmId').value||'');
+ const raw=$('placementReference').value.trim().toUpperCase().replace(/^JC\\s*[-#]?\\s*/,'');
+ if(!/^\\d{1,4}$/.test(raw)){$('placementStatus').textContent='Digite um código válido, por exemplo JC-052.';return}
+ const referenceCode=raw.padStart(3,'0');
+ rebuildCatalogNumberMap();
+ const reference=films.find(f=>numberFor(f)===referenceCode);
+ const moving=films.find(f=>String(f.id)===movingId);
+ if(!reference){$('placementStatus').textContent='Não encontrei a peça JC-'+referenceCode+'. Confira o código.';return}
+ if(!moving){$('placementStatus').textContent='A peça selecionada não foi encontrada. Atualize a coleção.';return}
+ if(String(reference.id)===movingId){$('placementStatus').textContent='Escolha outra peça como referência.';return}
+ const previous=customOrder.map(String);
+ const known=new Set(previous);
+ const completeOrder=[...previous.filter(id=>films.some(f=>String(f.id)===id)),...films.map(f=>String(f.id)).filter(id=>!known.has(id))].filter((id,index,all)=>all.indexOf(id)===index);
+ const nextOrder=completeOrder.filter(id=>id!==movingId);
+ const referenceIndex=nextOrder.indexOf(String(reference.id));
+ if(referenceIndex<0){$('placementStatus').textContent='Não foi possível localizar a posição da referência.';return}
+ nextOrder.splice(referenceIndex+($('placementDirection').value==='after'?1:0),0,movingId);
+ customOrder=nextOrder;
+ $('filmPlacementDialog').close();
+ render();
+ const saved=await saveCustomOrder();
+ if(saved)render();else{customOrder=previous;render()}
+}
+$('placementConfirm').addEventListener('click',confirmFilmPlacement);
+$('placementReference').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();confirmFilmPlacement()}});
+$('placementCancel').addEventListener('click',()=>$('filmPlacementDialog').close());
 function setAuthView(signedIn){
  $('authScreen').style.display=signedIn?'none':'grid';
  $('appShell').style.display=signedIn?'block':'none';
@@ -1789,7 +1803,7 @@ $('findTrailerForForm').addEventListener('click',async()=>{
  catch(error){$('trailerFormStatus').textContent=error.message||'Não foi possível localizar.'}
  finally{button.disabled=false}
 });
- const filmCard=f=>{const adminBadge=!isVisitor?(f.adminStatus?`<span class="admin-cover-status${f.adminStatus==='maintenance'?' admin-cover-status--maintenance':''}">${f.adminStatus==='counted'?'✓ Contada':'⚠ Manutenção'}</span>`:(sealFilter==='untagged'?`<span class="admin-cover-status admin-cover-status--maintenance" style="background:#8a651c;border-color:#f0ce77">○ SEM ETIQUETA</span>`:'')):'';return `<article class="film" data-film-id="${escAttr(f.id)}" data-genre="${escAttr(f.genre||'')}" style="--led-color:${ledColorForGenre(f.genre)}"><div class="poster"><button type="button" class="film-drag-handle" aria-label="Arrastar filme para reorganizar" title="Arraste para mudar a posição">⠿</button>${f.cover?`<img src="${escAttr(f.cover)}" alt="Capa de ${escAttr(f.title)}" loading="lazy" draggable="false" ondragstart="return false" onerror="this.remove();this.parentElement.insertAdjacentHTML('beforeend','<div class=&quot;placeholder&quot;>✦</div>')">`:`<div class="placeholder">✦</div>`}${adminBadge}<span class="number">JC-${numberFor(f)}</span><span class="format">${esc(f.format)}</span></div><div class="filmcontent"><h4>${esc(f.title)}</h4><div class="year">${f.year||'Ano não informado'}</div><div class="meta">${esc([f.genre,f.saga].filter(Boolean).join(' · ')||'Gênero não informado')}</div>${posterQuote(f)}${f.linkFilmeDigital?`<a class="youtube-watch" href="${escAttr(f.linkFilmeDigital)}" target="_blank" rel="noopener noreferrer">▶ FILME DIGITAL</a>`:''}${f.linkTrailer?`<a class="resource-link resource-trailer" href="${escAttr(f.linkTrailer)}" target="_blank" rel="noopener noreferrer">▶ ASSISTIR TRAILER</a>`:(!isVisitor?`<button type="button" class="resource-link resource-trailer trailer-search-button" onclick="findAndSaveTrailer(${Number(f.id)})">✦ BUSCAR TRAILER OFICIAL</button>`:'')}${f.linkMusica?`<a class="resource-link resource-music" href="${escAttr(f.linkMusica)}" target="_blank" rel="noopener noreferrer">♫ MÚSICA DO FILME</a>`:''}${isVisitor?'':`<div class="filmactions"><button class="btn mini admin-status-button" onclick="openStatusDialog(${Number(f.id)})">Sinal</button><button class="btn mini" onclick="editFilm(${Number(f.id)})">Editar</button><button class="btn mini" onclick="deleteFilm(${Number(f.id)})">Excluir</button></div>`}</div></article>`};
+ const filmCard=f=>{const adminBadge=!isVisitor?(f.adminStatus?`<span class="admin-cover-status${f.adminStatus==='maintenance'?' admin-cover-status--maintenance':''}">${f.adminStatus==='counted'?'✓ Contada':'⚠ Manutenção'}</span>`:(sealFilter==='untagged'?`<span class="admin-cover-status admin-cover-status--maintenance" style="background:#8a651c;border-color:#f0ce77">○ SEM ETIQUETA</span>`:'')):'';return `<article class="film" data-film-id="${escAttr(f.id)}" data-genre="${escAttr(f.genre||'')}" style="--led-color:${ledColorForGenre(f.genre)}"><div class="poster"><button type="button" class="film-drag-handle" aria-label="Organizar filme por código" title="Clique para posicionar por código">⠿</button>${f.cover?`<img src="${escAttr(f.cover)}" alt="Capa de ${escAttr(f.title)}" loading="lazy" draggable="false" ondragstart="return false" onerror="this.remove();this.parentElement.insertAdjacentHTML('beforeend','<div class=&quot;placeholder&quot;>✦</div>')">`:`<div class="placeholder">✦</div>`}${adminBadge}<span class="number">JC-${numberFor(f)}</span><span class="format">${esc(f.format)}</span></div><div class="filmcontent"><h4>${esc(f.title)}</h4><div class="year">${f.year||'Ano não informado'}</div><div class="meta">${esc([f.genre,f.saga].filter(Boolean).join(' · ')||'Gênero não informado')}</div>${posterQuote(f)}${f.linkFilmeDigital?`<a class="youtube-watch" href="${escAttr(f.linkFilmeDigital)}" target="_blank" rel="noopener noreferrer">▶ FILME DIGITAL</a>`:''}${f.linkTrailer?`<a class="resource-link resource-trailer" href="${escAttr(f.linkTrailer)}" target="_blank" rel="noopener noreferrer">▶ ASSISTIR TRAILER</a>`:(!isVisitor?`<button type="button" class="resource-link resource-trailer trailer-search-button" onclick="findAndSaveTrailer(${Number(f.id)})">✦ BUSCAR TRAILER OFICIAL</button>`:'')}${f.linkMusica?`<a class="resource-link resource-music" href="${escAttr(f.linkMusica)}" target="_blank" rel="noopener noreferrer">♫ MÚSICA DO FILME</a>`:''}${isVisitor?'':`<div class="filmactions"><button class="btn mini admin-status-button" onclick="openStatusDialog(${Number(f.id)})">Sinal</button><button class="btn mini" onclick="editFilm(${Number(f.id)})">Editar</button><button class="btn mini" onclick="deleteFilm(${Number(f.id)})">Excluir</button></div>`}</div></article>`};
  const genreIcon=name=>{const n=norm(name);if(n.includes('terror'))return '☠';if(n.includes('acao')||n.includes('ação'))return '⚔';if(n.includes('aventura'))return '⌖';if(n.includes('ficcao')||n.includes('ficção')||n.includes('cient'))return '✦';if(n.includes('drama'))return '◈';if(n.includes('faroeste')||n.includes('western'))return '♜';if(n.includes('suspense')||n.includes('thriller'))return '◉';if(n.includes('comedia')||n.includes('comédia'))return '☻';if(n.includes('anim'))return '✿';if(n.includes('romance'))return '♡';if(n.includes('document'))return '▤';return '✦'};
  const sagaButton=$('sagaGalleryToggle');if(sagaButton){sagaButton.setAttribute('aria-pressed',String(showSagaGallery));sagaButton.textContent=showSagaGallery?'▦ Voltar à coleção':'▦ Sagas e Franquias';sagaButton.classList.toggle('primary',showSagaGallery)}
  if(!arr.length){$('grid').innerHTML=`<div class="empty"><b>${films.length?'Nenhum título encontrado':'Sua coleção começa aqui'}</b>${films.length?'Tente alterar a busca ou os filtros.':'Adicione DVDs, Blu-rays ou filmes digitais para montar seu catálogo.'}<div style="margin-top:15px"><button class="btn primary" onclick="openAdd()">＋ Cadastrar filme</button></div></div>`}
