@@ -501,6 +501,14 @@ body.cine-tv .resource-link{min-height:48px;font-size:14px}
 #settingsBtn::before{content:none!important}
 #settingsBtn{font-size:21px!important}
 
+
+/* Player compacto: rádio integrada e imagem enviada pelo usuário. */
+#cineMusicPlayer .cine-music-avatar{width:70px!important;height:94px!important;flex:0 0 70px!important;object-fit:cover!important;object-position:center!important;border-radius:12px!important}
+#cineMusicPlayer .cine-radio-btn{width:auto!important;min-width:0!important;height:25px!important;padding:0 7px!important;font-size:9px!important;white-space:nowrap!important;border-color:#d6b15e77!important}
+#cineMusicPlayer .cine-radio-btn.is-active{background:#d6b15e!important;color:#17130b!important;border-color:#d6b15e!important;font-weight:800!important}
+#cineRadioAudio{display:none!important}
+@media(max-width:760px){#cineMusicPlayer .cine-music-avatar{width:52px!important;height:72px!important;flex:0 0 52px!important}}
+
 </style>
 </head>
 <body>
@@ -542,7 +550,7 @@ body.cine-tv .resource-link{min-height:48px;font-size:14px}
  <div class="searchlight-overlay__fixture searchlight-overlay__fixture--right"></div>
 </div>
 <header class="topbar">
- <aside id="cineMusicPlayer" aria-label="Player musical CinePrime" hidden><img class="cine-music-avatar" src="data:image/webp;base64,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" alt="John Cusack segurando um rádio boombox"><div class="cine-music-info"><div class="cine-music-film" id="cineMusicFilm">Trilha sonora do filme</div><div class="cine-music-title" id="cineMusicTitle">Nenhuma música cadastrada</div><div class="cine-music-controls"><button type="button" id="cineMusicPrev" aria-label="Música anterior" title="Anterior">◀</button><button type="button" class="cine-music-toggle" id="cineMusicPlay" aria-label="Reproduzir" title="Reproduzir">▶</button><button type="button" id="cineMusicStop" aria-label="Parar música" title="Parar">■</button><button type="button" id="cineMusicNext" aria-label="Próxima música" title="Próxima">▶|</button><button type="button" class="cine-music-manage" id="cineMusicManage" title="Gerenciar playlist" hidden>Editar</button><button type="button" class="cine-music-size" id="cineMusicSmaller" title="Diminuir player" aria-label="Diminuir player">A−</button><button type="button" class="cine-music-size" id="cineMusicLarger" title="Aumentar player" aria-label="Aumentar player">A+</button></div><div class="cine-music-state" id="cineMusicState" role="status">Desligado</div><a class="cine-music-open" id="cineMusicOpen" href="#" target="_blank" rel="noopener noreferrer" hidden>Abrir no YouTube</a></div><div class="cine-music-brand"><div class="brandmark"><img src="./cineprime-favicon-oficial.ico" alt="Logo CinePrime"></div><h1>CINEPRIME</h1></div><div class="cine-music-visual" id="cineMusicVisual"><img id="cineMusicArtwork" class="cine-music-artwork" alt="Imagem do filme selecionado"><div class="cine-music-video" id="cineMusicYoutube"></div></div></aside>
+ <aside id="cineMusicPlayer" aria-label="Player musical CinePrime" hidden><img class="cine-music-avatar" src="data:image/webp;base64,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" alt="Cena de Rocky com o personagem segurando o rádio diante de um carro"><div class="cine-music-info"><div class="cine-music-film" id="cineMusicFilm">Trilha sonora do filme</div><div class="cine-music-title" id="cineMusicTitle">Nenhuma música cadastrada</div><div class="cine-music-controls"><button type="button" id="cineMusicPrev" aria-label="Música anterior" title="Anterior">◀</button><button type="button" class="cine-music-toggle" id="cineMusicPlay" aria-label="Reproduzir" title="Reproduzir">▶</button><button type="button" id="cineMusicStop" aria-label="Parar música" title="Parar">■</button><button type="button" id="cineMusicNext" aria-label="Próxima música" title="Próxima">▶|</button><button type="button" class="cine-music-manage" id="cineMusicManage" title="Gerenciar playlist" hidden>Editar</button><button type="button" class="cine-music-size" id="cineMusicSmaller" title="Diminuir player" aria-label="Diminuir player">A−</button><button type="button" class="cine-music-size" id="cineMusicLarger" title="Aumentar player" aria-label="Aumentar player">A+</button><button type="button" class="cine-radio-btn" id="cineRadioCinema" title="Ouvir trilhas sonoras de cinema">Cinema</button><button type="button" class="cine-radio-btn" id="cineRadio80s" title="Ouvir sucessos dos anos 80">Anos 80</button></div><div class="cine-music-state" id="cineMusicState" role="status">Desligado</div><a class="cine-music-open" id="cineMusicOpen" href="#" target="_blank" rel="noopener noreferrer" hidden>Abrir no YouTube</a></div><div class="cine-music-brand"><div class="brandmark"><img src="./cineprime-favicon-oficial.ico" alt="Logo CinePrime"></div><h1>CINEPRIME</h1></div><div class="cine-music-visual" id="cineMusicVisual"><img id="cineMusicArtwork" class="cine-music-artwork" alt="Imagem do filme selecionado"><div class="cine-music-video" id="cineMusicYoutube"></div></div><audio id="cineRadioAudio" preload="none"></audio></aside>
   
   <div class="topbar-actions"><span id="signedInAs" style="display:none" aria-hidden="true"></span><button class="btn" id="viewModeBtn" type="button" hidden>👁 Ver como visitante</button><button class="btn settings-icon-btn" id="settingsBtn" type="button" aria-label="Configurações" title="Configurações">⚙</button><button class="btn" id="resetVisitorPasswordBtn" type="button" hidden>🔑 Resetar senha visitante</button><button class="btn" id="logoutBtn" type="button">Sair</button><button class="btn" id="importListBtn" type="button">＋ Importar lista</button><button class="btn primary" id="addTop">＋ Adicionar filme</button></div>
 </header>
@@ -1051,6 +1059,61 @@ function setAuthView(signedIn){
  $('resetVisitorPasswordBtn').hidden=!(signedIn&&!!currentUser&&!isVisitor);
 }
 
+
+/* Estações online integradas ao mesmo mini-player. */
+let cineRadioMode='film',cineRadioResolved={};
+const cineRadioAudio=$('cineRadioAudio');
+const cineRadioStations={
+ cinema:{label:'Rádio Cinema · CINEMIX',search:'Cinemix',fallback:''},
+ eighties:{label:'Rádio Anos 80',search:'Radio 80FM',fallback:'https://streams.radiobob.de/bob-80srock/mp3-128/streams.radiobob.de/'}
+};
+async function cineRadioResolve(mode){
+ if(cineRadioResolved[mode])return cineRadioResolved[mode];
+ const station=cineRadioStations[mode];
+ const endpoints=['https://de1.api.radio-browser.info/json/stations/search','https://at1.api.radio-browser.info/json/stations/search','https://nl1.api.radio-browser.info/json/stations/search'];
+ for(const endpoint of endpoints){
+  try{
+   const url=endpoint+'?name='+encodeURIComponent(station.search)+'&hidebroken=true&limit=20&order=clickcount&reverse=true';
+   const response=await fetch(url,{headers:{Accept:'application/json'}});
+   if(!response.ok)continue;
+   const rows=await response.json();
+   const match=(rows||[]).filter(x=>x.url_resolved&&/^https?:\/\//i.test(x.url_resolved)&&Number(x.lastcheckok)!==0)
+    .sort((a,b)=>Number(b.clickcount||0)-Number(a.clickcount||0))[0];
+   if(match){cineRadioResolved[mode]={url:match.url_resolved,name:match.name||station.label};return cineRadioResolved[mode]}
+  }catch(error){console.warn('Diretório de rádios indisponível:',error)}
+ }
+ if(station.fallback){cineRadioResolved[mode]={url:station.fallback,name:'RADIO BOB · 80s Rock'};return cineRadioResolved[mode]}
+ throw new Error('Não foi possível localizar uma transmissão online disponível para esta estação.');
+}
+function cineRadioSetActive(mode){
+ $('cineRadioCinema').classList.toggle('is-active',mode==='cinema');
+ $('cineRadio80s').classList.toggle('is-active',mode==='eighties');
+}
+async function cineRadioTune(mode){
+ const station=cineRadioStations[mode];if(!station)return;
+ cineRadioMode=mode;cineRadioSetActive(mode);
+ $('cineMusicState').textContent='Localizando transmissão online…';
+ $('cineMusicTitle').textContent=station.label;
+ $('cineMusicOpen').hidden=true;
+ try{
+  if(cineMusicPlayer)try{cineMusicPlayer.pauseVideo()}catch{}
+  $('cineMusicPlayer').classList.remove('cine-music-playing');
+  cineRadioAudio.pause();cineRadioAudio.removeAttribute('src');cineRadioAudio.load();
+  const stream=await cineRadioResolve(mode);
+  cineRadioAudio.src=stream.url;
+  await cineRadioAudio.play();
+  $('cineMusicState').textContent='Ao vivo · '+stream.name;
+  $('cineMusicPlay').textContent='Ⅱ';$('cineMusicPlay').setAttribute('aria-label','Pausar rádio');
+ }catch(error){
+  cineRadioMode='film';cineRadioSetActive('');
+  $('cineMusicState').textContent=error.message||'Não foi possível iniciar a rádio.';
+  $('cineMusicPlay').textContent='▶';
+ }
+}
+$('cineRadioCinema').addEventListener('click',()=>cineRadioTune('cinema'));
+$('cineRadio80s').addEventListener('click',()=>cineRadioTune('eighties'));
+cineRadioAudio.addEventListener('error',()=>{$('cineMusicState').textContent='A transmissão desta estação está indisponível no momento.';});
+
 /* Playlist musical por papel de parede — links YouTube cadastrados pelo administrador. */
 let cineMusicTracks=[],cineMusicIndex=0,cineMusicPlayer=null,cineMusicApiPromise=null,cineMusicCurrentKey='';
 // O player permanece no fluxo do cabeçalho cinematográfico, centralizado abaixo da área principal; não sobrepõe os botões de navegação.
@@ -1130,6 +1193,7 @@ function cineMusicLoadApi(){
  return cineMusicApiPromise;
 }
 async function cineMusicPlay(){
+ if(cineRadioMode!=='film'){cineRadioAudio.pause();cineRadioAudio.removeAttribute('src');cineRadioAudio.load();cineRadioMode='film';cineRadioSetActive('')}
  const track=cineMusicTracks[cineMusicIndex];if(!track)return;
  const videoId=cineMusicVideoId(track.youtube_url);
  $('cineMusicState').textContent='Conectando ao YouTube...';$('cineMusicOpen').hidden=false;
@@ -1145,10 +1209,11 @@ async function cineMusicPlay(){
  }catch(error){$('cineMusicState').textContent=error.message+' Use “Abrir no YouTube”.';}
 }
 function cineMusicPauseToggle(){
+ if(cineRadioMode!=='film'){if(cineRadioAudio.paused){cineRadioAudio.play().then(()=>{$('cineMusicPlay').textContent='Ⅱ';$('cineMusicState').textContent='Rádio ao vivo'}).catch(()=>{$('cineMusicState').textContent='Toque novamente para iniciar a rádio.'})}else{cineRadioAudio.pause();$('cineMusicPlay').textContent='▶';$('cineMusicState').textContent='Rádio pausada'}return}
  if(!cineMusicPlayer){cineMusicPlay();return}
  try{const state=cineMusicPlayer.getPlayerState();if(state===YT.PlayerState.PLAYING){cineMusicPlayer.pauseVideo();$('cineMusicState').textContent='Pausado';$('cineMusicPlay').textContent='▶';}else{cineMusicPlayer.playVideo();$('cineMusicState').textContent='Reproduzindo';$('cineMusicPlay').textContent='Ⅱ';}}catch{cineMusicPlay()}
 }
-function cineMusicStop(){if(cineMusicPlayer)try{cineMusicPlayer.stopVideo()}catch{}$('cineMusicPlayer').classList.remove('cine-music-playing');$('cineMusicState').textContent='Parado';$('cineMusicPlay').textContent='▶';cineMusicRenderArtwork();}
+function cineMusicStop(){cineRadioAudio.pause();cineRadioAudio.removeAttribute('src');cineRadioAudio.load();cineRadioMode='film';cineRadioSetActive('');if(cineMusicPlayer)try{cineMusicPlayer.stopVideo()}catch{}$('cineMusicPlayer').classList.remove('cine-music-playing');$('cineMusicState').textContent='Parado';$('cineMusicPlay').textContent='▶';cineMusicRenderArtwork();}
 function cineMusicNext(autoplay=false){if(!cineMusicTracks.length)return;cineMusicIndex=(cineMusicIndex+1)%cineMusicTracks.length;cineMusicRender();if(autoplay||cineMusicPlayer)cineMusicPlay()}
 function cineMusicPrev(){if(!cineMusicTracks.length)return;try{if(cineMusicPlayer&&cineMusicPlayer.getCurrentTime()>4){cineMusicPlayer.seekTo(0,true);return}}catch{}cineMusicIndex=(cineMusicIndex-1+cineMusicTracks.length)%cineMusicTracks.length;cineMusicRender();if(cineMusicPlayer)cineMusicPlay()}
 $('cineMusicPlay').addEventListener('click',cineMusicPauseToggle);
