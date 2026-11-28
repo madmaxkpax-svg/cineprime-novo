@@ -1077,7 +1077,7 @@ async function cineRadioResolve(mode){
    const response=await fetch(url,{headers:{Accept:'application/json'}});
    if(!response.ok)continue;
    const rows=await response.json();
-   const match=(rows||[]).filter(x=>x.url_resolved&&/^https?:\/\//i.test(x.url_resolved)&&Number(x.lastcheckok)!==0)
+   const match=(rows||[]).filter(x=>x.url_resolved&&/^https:\/\//i.test(x.url_resolved)&&Number(x.lastcheckok)!==0)
     .sort((a,b)=>Number(b.clickcount||0)-Number(a.clickcount||0))[0];
    if(match){cineRadioResolved[mode]={url:match.url_resolved,name:match.name||station.label};return cineRadioResolved[mode]}
   }catch(error){console.warn('Diretório de rádios indisponível:',error)}
