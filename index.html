@@ -1030,8 +1030,8 @@ $('grid').addEventListener('click',e=>{
 });
 async function confirmFilmPlacement(){
  const movingId=String($('placementFilmId').value||'');
- const raw=$('placementReference').value.trim().toUpperCase().replace(/^JC\\s*[-#]?\\s*/,'');
- if(!/^\\d{1,4}$/.test(raw)){$('placementStatus').textContent='Digite um código válido, por exemplo JC-052.';return}
+ const raw=$('placementReference').value.trim().toUpperCase().replace(/^JC\s*[-#]?\s*/,'');
+ if(!/^\d{1,4}$/.test(raw)){$('placementStatus').textContent='Digite um código válido, por exemplo JC-052.';return}
  const referenceCode=raw.padStart(3,'0');
  rebuildCatalogNumberMap();
  const reference=films.find(f=>numberFor(f)===referenceCode);
