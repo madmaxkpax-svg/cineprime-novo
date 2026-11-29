@@ -509,6 +509,16 @@ body.cine-tv .resource-link{min-height:48px;font-size:14px}
 #cineRadioAudio{display:none!important}
 @media(max-width:760px){#cineMusicPlayer .cine-music-avatar{width:52px!important;height:72px!important;flex:0 0 52px!important}}
 
+
+/* Histórico de exibições no próprio card do Guia. */
+.guide-history-button{border-color:#b99a5877!important;color:#f2d88f!important}
+.guide-history-entries{display:grid;gap:7px;margin-top:9px}
+.guide-history-entry{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 10px;border:1px solid var(--line);border-radius:9px;background:#101013}
+.guide-history-entry span{font-size:13px}
+.guide-history-dialog .modalbody{grid-template-columns:1fr!important}
+.guide-history-dialog .modalfoot{align-items:center}
+@media(max-width:850px){.guide-history-button{flex-basis:100%}}
+
 </style>
 </head>
 <body>
@@ -792,6 +802,21 @@ body.cine-tv .resource-link{min-height:48px;font-size:14px}
   <div class="formactions"><button type="button" class="btn" id="placementCancelBottom" onclick="document.getElementById('filmPlacementDialog').close()">Cancelar</button><button type="button" class="btn primary" id="placementConfirm">Posicionar filme</button></div>
  </div>
 </dialog>
+
+<dialog id="guideWatchHistoryDialog" class="guide-history-dialog">
+ <div class="modalhead"><h3>📅 Datas em que assisti</h3><button type="button" class="btn" id="guideHistoryClose" aria-label="Fechar">✕</button></div>
+ <form id="guideWatchHistoryForm">
+  <div class="modalbody" style="grid-template-columns:1fr">
+   <input type="hidden" id="guideHistoryCatalogId">
+   <div><strong id="guideHistoryTitle"></strong><p class="help">Registre cada vez que assistir a este título. As datas ficam salvas na sua conta.</p></div>
+   <div class="field"><label for="guideHistoryDate">Data em que assistiu</label><input type="date" id="guideHistoryDate" required></div>
+   <div id="guideHistoryMessage" class="help" role="status" aria-live="polite"></div>
+   <div><strong>Histórico de exibições</strong><div id="guideHistoryEntries" class="guide-history-entries"></div></div>
+  </div>
+  <div class="modalfoot"><span class="help">Você pode registrar várias datas para o mesmo filme.</span><button type="submit" class="btn primary" id="guideHistorySave">Registrar data</button></div>
+ </form>
+</dialog>
+
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
 const SUPABASE_URL='https://ajfqoixqewykognhzgls.supabase.co';
@@ -1453,7 +1478,7 @@ if(searchlightOverlay){
 
 
 /* Guia CinePrime: catálogo compartilhado e classificação privada por usuário. */
-let guideCatalog=[],guideCatalogTotal=0,guideStatuses=new Map(),guideLoaded=false,guideRealtimeChannel=null,guideRefreshTimer=null,guideRefreshBusy=false;
+let guideCatalog=[],guideCatalogTotal=0,guideStatuses=new Map(),guideWatchHistory=new Map(),guideLoaded=false,guideRealtimeChannel=null,guideRefreshTimer=null,guideRefreshBusy=false;
 const guideStatusLabels={quero_assistir:'Quero assistir',assistindo:'Assistindo',ja_assisti:'Já assisti',nao_assisti:'Não assisti',nao_tenho_interesse:'Retirar da minha lista'};
 async function loadGuide(){
  const [{count:exactCount,error:countError}]=await Promise.all([
@@ -1467,10 +1492,15 @@ async function loadGuide(){
   allRows.push(...(data||[]));
  }
  guideCatalog=allRows;guideCatalogTotal=total;guideStatuses=new Map();
+ guideWatchHistory=new Map();
  if(currentUser){
-  const {data:mine,error:statusError}=await db.from('guia_status_usuario').select('*').eq('usuario_id',currentUser.id);
-  if(statusError)throw statusError;
+  const [{data:mine,error:statusError},{data:history,error:historyError}]=await Promise.all([
+   db.from('guia_status_usuario').select('*').eq('usuario_id',currentUser.id),
+   db.from('guia_historico_exibicoes').select('id,catalogo_id,assistido_em').eq('usuario_id',currentUser.id).order('assistido_em',{ascending:false})
+  ]);
+  if(statusError)throw statusError;if(historyError)throw historyError;
   (mine||[]).forEach(row=>guideStatuses.set(Number(row.catalogo_id),row));
+  (history||[]).forEach(row=>{const id=Number(row.catalogo_id);if(!guideWatchHistory.has(id))guideWatchHistory.set(id,[]);guideWatchHistory.get(id).push(row);});
  }
  guideLoaded=true;renderGuide();startGuideLiveUpdates();
 }
@@ -1535,10 +1565,67 @@ function renderGuide(){
   const cover=item.poster_url?'<img class="guide-poster" loading="lazy" src="'+escAttr(item.poster_url)+'" alt="Pôster de '+escAttr(item.titulo)+'">':'<div class="guide-poster guide-poster-empty">✦</div>';
   const progress=item.tipo==='Série'&&active==='assistindo'&&(state?.temporada_atual||state?.episodio_atual)?'<div class="guide-meta">Temporada '+(state.temporada_atual||'—')+' · Episódio '+(state.episodio_atual||'—')+'</div>':'';
   const buttons=['quero_assistir','assistindo','ja_assisti','nao_assisti','nao_tenho_interesse'].map(s=>'<button type="button" class="btn" data-guide-id="'+item.id+'" data-guide-status="'+s+'" aria-pressed="'+(active===s)+'" '+(!currentUser||isVisitor?'disabled':'')+'>'+guideStatusLabels[s]+'</button>').join('');
-  return '<article class="guide-row">'+cover+'<div class="guide-info">'+collectionBadge+'<h3>'+esc(item.titulo)+'</h3><div class="guide-meta">'+esc(item.tipo)+' · '+esc(year)+' · '+esc((item.generos||[]).join(' / ')||'Gênero não informado')+'</div><div class="guide-synopsis">'+esc(item.sinopse||'Sinopse ainda não cadastrada.')+'</div>'+progress+'</div><div class="guide-actions">'+buttons+'</div></article>';
+  const history=guideWatchHistory.get(Number(item.id))||[],lastDate=history[0]?.assistido_em||state?.assistido_em||'';
+  const historyLabel=history.length?history.length+' '+(history.length===1?'exibição registrada':'exibições registradas')+(lastDate?' · última: '+formatGuideDate(lastDate):''):'Registrar data em que assistiu';
+  const historyButton='<button type="button" class="btn guide-history-button" data-guide-history="'+item.id+'" '+(!currentUser||isVisitor?'disabled':'')+' title="Registrar e consultar datas em que assistiu">📅 '+esc(historyLabel)+'</button>';
+  return '<article class="guide-row">'+cover+'<div class="guide-info">'+collectionBadge+'<h3>'+esc(item.titulo)+'</h3><div class="guide-meta">'+esc(item.tipo)+' · '+esc(year)+' · '+esc((item.generos||[]).join(' / ')||'Gênero não informado')+'</div><div class="guide-synopsis">'+esc(item.sinopse||'Sinopse ainda não cadastrada.')+'</div>'+progress+'</div><div class="guide-actions">'+buttons+historyButton+'</div></article>';
  }).join(''):'<div class="guide-empty">Nenhum título encontrado com esses filtros.</div>';
  $('guideList').querySelectorAll('[data-guide-id]').forEach(button=>button.addEventListener('click',()=>updateGuideStatus(Number(button.dataset.guideId),button.dataset.guideStatus)));
+ $('guideList').querySelectorAll('[data-guide-history]').forEach(button=>button.addEventListener('click',()=>openGuideHistory(Number(button.dataset.guideHistory))));
 }
+
+function formatGuideDate(value){
+ if(!value)return 'Data não informada';
+ const [year,month,day]=String(value).slice(0,10).split('-').map(Number);
+ return new Date(year,month-1,day).toLocaleDateString('pt-BR');
+}
+function openGuideHistory(catalogId){
+ if(!currentUser||isVisitor){toast('Entre na sua conta para registrar as datas.');return;}
+ const item=guideCatalog.find(row=>Number(row.id)===Number(catalogId));if(!item)return;
+ $('guideHistoryCatalogId').value=String(catalogId);$('guideHistoryTitle').textContent=item.titulo;
+ const today=new Date(),todayLocal=[today.getFullYear(),String(today.getMonth()+1).padStart(2,'0'),String(today.getDate()).padStart(2,'0')].join('-');
+ $('guideHistoryDate').value=todayLocal;$('guideHistoryDate').max=todayLocal;
+ $('guideHistoryMessage').textContent='Escolha o dia em que assistiu. Você pode registrar mais de uma exibição.';
+ renderGuideHistoryEntries(catalogId);$('guideWatchHistoryDialog').showModal();
+}
+function renderGuideHistoryEntries(catalogId){
+ const entries=guideWatchHistory.get(Number(catalogId))||[];
+ $('guideHistoryEntries').innerHTML=entries.length?entries.map(entry=>'<div class="guide-history-entry"><span>📽 '+formatGuideDate(entry.assistido_em)+'</span><button type="button" class="btn mini" data-guide-history-delete="'+entry.id+'">Remover</button></div>').join(''):'<div class="guide-note">Nenhuma data registrada para este título.</div>';
+ $('guideHistoryEntries').querySelectorAll('[data-guide-history-delete]').forEach(button=>button.addEventListener('click',()=>deleteGuideWatchDate(Number(catalogId),Number(button.dataset.guideHistoryDelete),button)));
+}
+async function saveGuideWatchDate(event){
+ event.preventDefault();if(!currentUser||isVisitor)return;
+ const catalogId=Number($('guideHistoryCatalogId').value),date=$('guideHistoryDate').value;
+ if(!catalogId||!date){$('guideHistoryMessage').textContent='Selecione uma data válida.';return;}
+ if(date>$('guideHistoryDate').max){$('guideHistoryMessage').textContent='A data não pode ser futura.';return;}
+ const button=$('guideHistorySave');button.disabled=true;button.textContent='Salvando...';
+ try{
+  const {data,error}=await db.from('guia_historico_exibicoes').insert({usuario_id:currentUser.id,catalogo_id:catalogId,assistido_em:date}).select('id,catalogo_id,assistido_em').single();
+  if(error){if(error.code==='23505')throw new Error('Essa data já está registrada para este filme.');throw error;}
+  const {data:statusData,error:statusError}=await db.from('guia_status_usuario').upsert({usuario_id:currentUser.id,catalogo_id:catalogId,status:'ja_assisti',assistido_em:date,atualizado_em:new Date().toISOString()},{onConflict:'usuario_id,catalogo_id'}).select().single();
+  if(statusError)console.warn('Data salva, mas a classificação não foi atualizada:',statusError);
+  const list=guideWatchHistory.get(catalogId)||[];list.push(data);list.sort((a,b)=>String(b.assistido_em).localeCompare(String(a.assistido_em)));guideWatchHistory.set(catalogId,list);
+  if(statusData)guideStatuses.set(catalogId,statusData);
+  renderGuideHistoryEntries(catalogId);renderGuide();$('guideHistoryMessage').textContent='Data registrada com sucesso.';toast('Data de exibição salva na nuvem.');
+ }catch(error){$('guideHistoryMessage').textContent='Não foi possível salvar: '+(error.message||'erro desconhecido');}
+ finally{button.disabled=false;button.textContent='Registrar data';}
+}
+async function deleteGuideWatchDate(catalogId,entryId,button){
+ if(!currentUser||isVisitor)return;
+ if(!confirm('Remover esta data do histórico?'))return;
+ button.disabled=true;
+ const {error}=await db.from('guia_historico_exibicoes').delete().eq('id',entryId).eq('usuario_id',currentUser.id);
+ if(error){button.disabled=false;toast('Não foi possível remover: '+error.message);return;}
+ const list=(guideWatchHistory.get(catalogId)||[]).filter(row=>Number(row.id)!==entryId);guideWatchHistory.set(catalogId,list);
+ const latest=list[0]?.assistido_em||null;
+ const {data,error:statusError}=await db.from('guia_status_usuario').update({assistido_em:latest,atualizado_em:new Date().toISOString()}).eq('usuario_id',currentUser.id).eq('catalogo_id',catalogId).select().maybeSingle();
+ if(statusError)console.warn('Histórico removido; não foi possível atualizar a data resumida:',statusError);
+ if(data)guideStatuses.set(catalogId,data);
+ renderGuideHistoryEntries(catalogId);renderGuide();toast('Data removida do histórico.');
+}
+$('guideWatchHistoryForm').addEventListener('submit',saveGuideWatchDate);
+$('guideHistoryClose').addEventListener('click',()=>$('guideWatchHistoryDialog').close());
+
 async function updateGuideStatus(catalogId,status){
  if(!currentUser||isVisitor){toast('Entre na sua conta para classificar os títulos.');return}
  const item=guideCatalog.find(x=>Number(x.id)===catalogId),previous=guideState(catalogId);
