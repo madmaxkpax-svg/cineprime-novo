@@ -97,6 +97,68 @@ small{font-size:9px;margin-top:6px}
 .model-classic{min-height:170px}
 .model-glass{min-height:150px}
 @media(max-width:430px){.radio-cabinet{grid-template-columns:62px minmax(0,1fr) 62px;gap:4px;padding:10px 5px;min-height:138px}.speaker{width:58px;height:58px;border-width:5px}.speaker:after{margin:30% auto}.favorite-slots{grid-template-columns:repeat(3,minmax(0,1fr))}.brand{font-size:9px}.model-picker select{max-width:110px}}
+
+/* Redesign compacto: mini-aparelho físico em prata escovada */
+body{padding:0!important;background:transparent!important}
+main{width:100%;max-width:430px;margin:0 auto;padding:8px 10px 9px;border-radius:15px;opacity:.78;background:linear-gradient(155deg,#d9dde1 0%,#7d858e 12%,#303943 28%,#171d24 72%,#9da5ad 100%);border:1px solid #e4e8eb;box-shadow:inset 0 1px 2px #fff9,inset 0 -5px 10px #000b,0 7px 20px #0009}
+main:hover,main:focus-within{opacity:1;background:linear-gradient(155deg,#e4e7e9,#89939d 14%,#303943 32%,#171d24 72%,#b2bac1)}
+.brand{padding:0 3px 5px;color:#f2f5f7;font-size:9px;letter-spacing:.16em;text-shadow:0 1px 3px #000}
+.brand span{font-size:14px}
+.model-picker{font-size:9px;color:#f5f7f8}
+.model-picker select{min-width:118px;max-width:140px;padding:5px 7px;border-color:#cbd4dc;background:#252d36;color:#fff}
+.radio-cabinet{grid-template-columns:76px minmax(0,1fr) 76px;gap:8px;min-height:116px;margin:2px 0 7px;padding:9px 9px;border:2px solid #d4d9de;border-radius:10px;background:linear-gradient(160deg,#f0f2f3 0%,#aeb6bd 12%,#56616b 30%,#252e37 75%,#9da7af 100%);box-shadow:inset 0 2px 3px #fff9,inset 0 -5px 9px #0009,0 4px 8px #0008;overflow:hidden}
+.radio-cabinet:before{content:"";position:absolute;inset:4px;border:1px solid #ffffff30;border-radius:7px;pointer-events:none}
+.speaker{position:relative;width:68px;height:68px;border:5px solid #c0c7cd;background:radial-gradient(circle,#101820 0 15%,#77838d 17% 20%,#101820 22% 39%,#aab2b9 41% 45%,#202831 47% 62%,#d6dce0 64% 68%,#171e25 70%);box-shadow:0 0 0 2px #151b22,inset 0 0 9px #000,0 0 7px var(--beat-glow,#20baff)}
+.speaker:after{content:"";position:absolute;inset:35%;margin:0;border-radius:50%;background:radial-gradient(circle at 35% 30%,#c6d0d8,#28323b 72%);border:1px solid #e0e5e9;box-shadow:inset 0 1px 4px #000}
+.speaker-led{position:absolute;inset:-7px;border-radius:50%;border:2px solid var(--beat-glow,#29bfff);opacity:var(--beat-level,.22);box-shadow:0 0 8px var(--beat-glow,#29bfff),inset 0 0 5px var(--beat-glow,#29bfff);pointer-events:none}
+.radio-center{position:relative;padding:7px 7px 6px;border:1px solid #c3d0da;border-radius:5px;background:linear-gradient(180deg,#09131c,#172633 52%,#050a10);box-shadow:inset 0 0 13px #000}
+.radio-center:before{content:"DIGITAL STEREO";display:block;color:#a9b9c6;font-size:7px;letter-spacing:.22em;margin-bottom:3px}
+.eq{height:19px;gap:3px;margin-bottom:3px}
+.eq i{width:5px;height:var(--h,5px);background:var(--eq,#38c9ff);box-shadow:0 0 6px var(--eq,#38c9ff);border-radius:2px}
+#stationName{font-size:9px}
+#track{font-size:12px;margin:4px 0 1px}
+#film{font-size:7px}
+#status{font-size:8px;margin-top:4px}
+.library-label{margin:6px 0 4px;font-size:8px;color:#eef3f7}
+.controls{gap:4px;margin-top:5px}
+button,select{padding:6px 7px;font-size:9px;border-color:#aab6c0;background:linear-gradient(#414c57,#202831);color:#f5f7f8}
+button.primary{background:linear-gradient(#f5d76b,#bd8a22);border-color:#ffe28b;color:#1b1b1b}
+.controls select{min-width:0}
+.favorites{margin-top:6px;padding:6px;border-color:#aab7c2;background:#111923dd}
+.favorites-head strong{font-size:9px;color:#e5c46a}
+.favorites-head span{font-size:8px}
+.favorite-slots{grid-template-columns:repeat(6,minmax(0,1fr));gap:3px;margin-top:5px}
+.favorite-slot .slot-play{font-size:8px;padding:5px 2px}
+.favorite-slot .slot-remove{padding:3px}
+#saveFavorite{padding:5px 7px}
+small{font-size:8px;margin-top:5px;color:#d2d9df}
+.model-novik{--eq:#22c8ff;--beat-glow:#13bfff;border-color:#b9c7d2;background:linear-gradient(145deg,#e3e7eb,#87939e 17%,#202b36 42%,#0d141d 75%,#aeb8c1)}
+.model-novik .speaker{border-color:#182b3b;box-shadow:0 0 0 2px #050a10,inset 0 0 9px #000,0 0 8px #00bfff}
+.model-toshiba{--eq:#ffd16a;--beat-glow:#ffb83d;border-color:#e3d1a8;background:linear-gradient(145deg,#e4e0d5,#9b927e 18%,#3d3a33 42%,#171713 76%,#b6a98d)}
+.model-toshiba .speaker{border-color:#4c4538;background:radial-gradient(circle,#111 0 35%,#b69a65 37% 42%,#111 44% 59%,#e0c58b 61% 65%,#252117 67%)}
+.model-toshiba .radio-center:before{content:"TOSHIBA · STEREO"}
+.model-classic{--eq:#f4c36b;--beat-glow:#f6c46c;border-color:#d7c7a6;background:linear-gradient(145deg,#e8dfcc,#9a8b70 20%,#3d3429 48%,#17130f 75%,#c2ad86)}
+.model-classic .speaker{border-color:#786344;background:radial-gradient(circle,#14110d 0 34%,#bda274 36% 43%,#15110c 45% 60%,#d4bd8e 62% 66%,#292115 68%)}
+.model-classic .radio-center:before{content:"VINTAGE · FM / AM"}
+.model-glass{--eq:#8eeaff;--beat-glow:#80e8ff;border-color:#a8d7e6;background:linear-gradient(145deg,#b9d5dfaa,#344c5a 32%,#14232e 76%,#9cc5d2)}
+.model-glass .radio-center{background:linear-gradient(180deg,#0a1822dd,#1a3a4bdd)}
+.model-glass .speaker{opacity:.88}
+.model-neon{--eq:#ff5fc8;--beat-glow:#ff39c6;border-color:#d48bc4;background:linear-gradient(135deg,#39213d,#111522 48%,#262044);box-shadow:inset 0 0 16px #e73bc455,0 0 13px #e73bc455}
+.model-neon .speaker{border-color:#39203e}
+.model-neon .radio-center:before{content:"CYBER · NEON SOUND"}
+.model-boombox{--eq:#68ffb4;--beat-glow:#62ffb0;border-color:#c6d0d3;background:linear-gradient(145deg,#d6dedb,#68777a 20%,#1d292c 52%,#111719 80%,#a7b8b5)}
+.model-boombox .speaker{border-color:#202d2d;background:radial-gradient(circle,#101616 0 33%,#b6c4c0 35% 42%,#101616 44% 59%,#55d7a0 61% 65%,#202d2d 67%)}
+.model-boombox .radio-center:before{content:"BOOMBOX · COLOR SOUND"}
+/* Animação de segurança quando a estação não libera análise de áudio por CORS */
+.radio-cabinet.is-playing:not(.has-analysis) .speaker-led{animation:ledPulse .48s ease-in-out infinite alternate}
+.radio-cabinet.is-playing:not(.has-analysis) .eq i{animation:eqPulse .55s ease-in-out infinite alternate}
+.radio-cabinet.is-playing:not(.has-analysis) .eq i:nth-child(2n){animation-delay:.12s}
+.radio-cabinet.is-playing:not(.has-analysis) .eq i:nth-child(3n){animation-delay:.24s}
+@keyframes ledPulse{from{opacity:.25;transform:scale(.98)}to{opacity:.95;transform:scale(1.06)}}
+@keyframes eqPulse{from{height:4px}to{height:var(--max-h,16px)}}
+@media(max-width:390px){main{padding:7px}.radio-cabinet{grid-template-columns:58px minmax(0,1fr) 58px;min-height:102px;gap:4px;padding:7px 5px}.speaker{width:52px;height:52px;border-width:4px}.favorite-slots{grid-template-columns:repeat(3,minmax(0,1fr))}.model-picker select{min-width:102px}}
+@media(prefers-reduced-motion:reduce){.radio-cabinet.is-playing .speaker-led,.radio-cabinet.is-playing .eq i{animation:none!important}}
+
 </style>
 </head>
 <body>
@@ -104,15 +166,17 @@ small{font-size:9px;margin-top:6px}
  <div class="brand"><span>▣</span> CINEPRIME · RÁDIO
   <label class="model-picker">MODELO
    <select id="radioModel" aria-label="Escolha o modelo do rádio">
-    <option value="model-novik">Novik LED</option>
-    <option value="model-toshiba">Toshiba Retrô</option>
-    <option value="model-classic">Rádio Vintage</option>
+    <option value="model-novik">Novik Prata LED</option>
+    <option value="model-toshiba">Toshiba Retrô Prata</option>
+    <option value="model-classic">Vintage Cromado</option>
     <option value="model-glass">CinePrime Glass</option>
+    <option value="model-neon">Cyber Neon</option>
+    <option value="model-boombox">Boombox Color</option>
    </select>
   </label>
  </div>
  <section id="radioCabinet" class="radio-cabinet model-novik" aria-label="Aparelho de rádio">
-  <div class="speaker" aria-hidden="true"></div>
+  <div class="speaker" aria-hidden="true"><span class="speaker-led"></span></div>
   <div class="radio-center">
    <div class="eq" aria-hidden="true"><i style="--h:6px"></i><i style="--h:13px"></i><i style="--h:9px"></i><i style="--h:15px"></i><i style="--h:8px"></i><i style="--h:12px"></i><i style="--h:6px"></i><i style="--h:11px"></i><i style="--h:15px"></i><i style="--h:8px"></i><i style="--h:12px"></i></div>
    <h1>Player independente</h1>
@@ -121,7 +185,7 @@ small{font-size:9px;margin-top:6px}
    <div id="film">Aguardando faixa</div>
    <div id="status" role="status">Pronto para reproduzir</div>
   </div>
-  <div class="speaker" aria-hidden="true"></div>
+  <div class="speaker" aria-hidden="true"><span class="speaker-led"></span></div>
  </section>
  <div class="library-label">Biblioteca de estações</div>
  <div class="controls">
@@ -239,11 +303,53 @@ small{font-size:9px;margin-top:6px}
   if(station.url){audio.src=station.url;if(value==='cinema')startMetadata();if(autoplay)play();else $('status').textContent='Estação selecionada. Pressione Reproduzir.';}
   else {$('status').textContent='Esta emissora ainda não oferece um endereço direto de áudio validado para o player integrado. Toque em “Abrir rádio” para ouvir a transmissão na página da emissora.';}
  }
+
+ // Visualizador de espectro: acompanha as frequências reais quando a origem permite CORS.
+ let audioContext=null, analyser=null, sourceNode=null, visualFrame=0, visualData=null;
+ const bars=[...cabinet.querySelectorAll('.eq i')];
+ function startVisualizer(){
+  cabinet.classList.add('is-playing');
+  try{
+   const AudioCtx=window.AudioContext||window.webkitAudioContext;
+   if(!AudioCtx)return;
+   if(!audioContext){
+    audioContext=new AudioCtx();analyser=audioContext.createAnalyser();analyser.fftSize=256;analyser.smoothingTimeConstant=.78;
+    sourceNode=audioContext.createMediaElementSource(audio);sourceNode.connect(analyser);analyser.connect(audioContext.destination);
+    visualData=new Uint8Array(analyser.frequencyBinCount);
+   }
+   if(audioContext.state==='suspended')audioContext.resume();
+   cabinet.classList.add('has-analysis');
+   const draw=()=>{
+    if(audio.paused){cabinet.classList.remove('is-playing');return}
+    analyser.getByteFrequencyData(visualData);
+    let energy=0;
+    bars.forEach((bar,i)=>{
+     const bin=Math.min(visualData.length-1,2+i*2),value=visualData[bin]/255;
+     const height=3+value*17;bar.style.height=height+'px';energy+=value;
+    });
+    const level=Math.min(1,energy/bars.length*2.3);
+    cabinet.style.setProperty('--beat-level',String(.18+level*.82));
+    cabinet.style.setProperty('--beat-glow',level>.58?'#ff4b7d':(level>.3?'#28d7ff':'#65aaff'));
+    visualFrame=requestAnimationFrame(draw);
+   };
+   cancelAnimationFrame(visualFrame);draw();
+  }catch(err){
+   cabinet.classList.remove('has-analysis');
+   // Mantém o visualizador animado sem interferir no áudio se o servidor bloquear CORS.
+   console.info('Análise de espectro indisponível para esta estação; usando animação visual.',err);
+  }
+ }
+ function stopVisualizer(){
+  cabinet.classList.remove('is-playing','has-analysis');
+  cancelAnimationFrame(visualFrame);cabinet.style.setProperty('--beat-level','.18');
+  bars.forEach((bar,i)=>bar.style.height=(5+(i%4)*3)+'px');
+ }
+
  async function play(){
-  try{await audio.play();$('status').textContent='Ao vivo · reprodução em segundo plano disponível';$('play').textContent='Ⅱ Pausar';}
+  try{await audio.play();startVisualizer();$('status').textContent='Ao vivo · reprodução em segundo plano disponível';$('play').textContent='Ⅱ Pausar';}
   catch(e){$('status').textContent='O navegador bloqueou o início automático. Pressione Reproduzir.';$('play').textContent='▶ Reproduzir';}
  }
- function stop(){audio.pause();audio.removeAttribute('src');audio.load();if(timer){clearInterval(timer);timer=null} $('status').textContent='Rádio parada';$('play').textContent='▶ Reproduzir';}
+ function stop(){stopVisualizer();audio.pause();audio.removeAttribute('src');audio.load();if(timer){clearInterval(timer);timer=null} $('status').textContent='Rádio parada';$('play').textContent='▶ Reproduzir';}
  function parseTrack(data){
   const seen=new Set();
   function visit(v,d=0){
@@ -286,8 +392,8 @@ small{font-size:9px;margin-top:6px}
  $('stop').addEventListener('click',stop);
  $('station').addEventListener('change',e=>setStation(e.target.value,false));
  $('visit').addEventListener('click',()=>openStationWebsite($('station').value));
- audio.addEventListener('play',()=>{if('mediaSession'in navigator)try{navigator.mediaSession.playbackState='playing'}catch{}});
- audio.addEventListener('pause',()=>{if('mediaSession'in navigator)try{navigator.mediaSession.playbackState='paused'}catch{}});
+ audio.addEventListener('play',()=>{startVisualizer();if('mediaSession'in navigator)try{navigator.mediaSession.playbackState='playing'}catch{}});
+ audio.addEventListener('pause',()=>{stopVisualizer();if('mediaSession'in navigator)try{navigator.mediaSession.playbackState='paused'}catch{}});
  if('mediaSession'in navigator){
   try{
    navigator.mediaSession.setActionHandler('play',play);
