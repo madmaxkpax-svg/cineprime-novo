@@ -46,6 +46,18 @@ audio{display:none}
 .model-glass{--glow:#5ca9d9;--eq:#7ecbff;border-color:#65829b;background:linear-gradient(135deg,#25313b99,#101820bb);backdrop-filter:blur(18px)}
 .model-glass .speaker{width:54px;height:54px;border-width:3px;opacity:.7}
 @media(max-width:390px){body{padding:5px}.radio-cabinet{grid-template-columns:48px minmax(0,1fr) 48px;gap:5px;padding:8px 5px}.speaker{width:45px;height:45px;border-width:4px}.speaker:after{width:18px;height:18px;margin:9px auto}.model-picker{gap:3px}.model-picker select{min-width:94px}}
+
+.favorites{margin-top:10px;padding:9px;border:1px solid #d6b15e55;border-radius:10px;background:#080a0dcc}
+.favorites-head{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.favorites-head strong{font-size:10px;color:var(--gold);letter-spacing:.1em;text-transform:uppercase}
+.favorites-head span{font-size:9px;color:var(--muted)}
+.favorite-slots{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-top:7px}
+.favorite-slot{display:flex;align-items:center;gap:4px;min-width:0;padding:0;border:1px dashed #9b895f88;background:#17191f;border-radius:8px;overflow:hidden}
+.favorite-slot .slot-play{flex:1;min-width:0;border:0;background:transparent;text-align:left;padding:7px 6px;font-size:10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.favorite-slot .slot-remove{border:0;border-left:1px solid #ffffff18;border-radius:0;padding:6px;color:#d7aaa0;background:transparent}
+.favorite-slot.empty .slot-play{color:#89857d;font-weight:400}
+#saveFavorite{padding:7px 9px;font-size:10px}
+@media(max-width:390px){.favorite-slots{grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style>
 </head>
 <body>
@@ -76,16 +88,37 @@ audio{display:none}
  <div class="controls">
   <select id="station" aria-label="Escolha uma estação">
    <optgroup label="Cinema e trilhas sonoras"><option value="cinema">1.FM · Movie Soundtracks Hits</option></optgroup>
-   <optgroup label="Românticas e love songs"><option value="lovetimes">LOVETIMES · Romantic Music Hits</option><option value="continental">Rádio Continental FM · Porto Alegre</option></optgroup>
-   <optgroup label="Clássicos e flashbacks"><option value="saudade">Saudade FM 99,7 · Santos</option><option value="eighties">Rádio Anos 80 · Rock</option><option value="80hits">80 Hits Brasil</option></optgroup>
+   <optgroup label="Românticas e love songs">
+    <option value="lovetimes">LOVETIMES · Romantic Music Hits</option>
+    <option value="lovenight">Love Night · Porto Alegre</option>
+    <option value="continental">Rádio Continental FM · Porto Alegre</option>
+    <option value="soflashback">Rádio Só Flashback · Love Songs</option>
+   </optgroup>
+   <optgroup label="Clássicos, retrô e flashbacks">
+    <option value="kgbclassic">KGB Classic · Anos 70, 80 e 90</option>
+    <option value="saudade">Saudade FM 99,7 · Santos</option>
+    <option value="eighties">Rádio Anos 80 · Rock</option>
+    <option value="80hits">80 Hits Brasil</option>
+   </optgroup>
+   <optgroup label="Gaúchas e tradicionalistas">
+    <option value="terragaucha">Terra Gaúcha · Nativista</option>
+    <option value="campeira">Rádio Campeira FM · Caxias do Sul</option>
+    <option value="picuma">Rádio Picumã FM · Lagoa Vermelha</option>
+    <option value="sanguegaucho">Web Sangue Gaúcho · Livramento</option>
+   </optgroup>
    <optgroup label="Pagode e samba"><option value="fmodia">FM O Dia · Samba e Pagode</option></optgroup>
    <optgroup label="Sertanejo antigo"><option value="buteco">Rádio Buteco Sertanejo · Anos 80 e 90</option><option value="sertaneja106">Sertaneja 106.7</option></optgroup>
    <optgroup label="Rádio local"><option value="antena1poa">Antena 1 · Porto Alegre</option></optgroup>
   </select>
   <button class="primary" id="play">▶ Reproduzir</button>
   <button id="stop">■ Parar</button>
-  <button id="visit" type="button">↗ Site da rádio</button>
+  <button id="visit" type="button">↗ Abrir rádio</button>
  </div>
+ <section class="favorites" aria-label="Estações favoritas">
+  <div class="favorites-head"><strong>★ Minhas 6 estações</strong><span id="favoriteCount">0/6 salvas</span></div>
+  <div id="favoriteSlots" class="favorite-slots"></div>
+  <div class="controls"><button id="saveFavorite">＋ Salvar estação atual</button></div>
+ </section>
  <small>Esta janela é independente da página principal. Você pode deixá-la aberta enquanto usa outras abas. O navegador pode não mantê-la sempre acima de todas as janelas.</small>
  <audio id="audio" preload="none"></audio>
 </main>
@@ -107,7 +140,14 @@ audio{display:none}
   fmodia:{name:'FM O Dia · Samba e Pagode',url:'https://wz7.servidoresbrasil.com:8274/stream'},
   buteco:{name:'Rádio Buteco Sertanejo · Anos 80 e 90',url:'https://stream.zeno.fm/6kumndewqbruv'},
   sertaneja106:{name:'Sertaneja 106.7',url:'https://sc4s.cdn.upx.com:8067/stream'},
-  continental:{name:'Rádio Continental FM · Porto Alegre',url:'',website:'https://radiocontinental.com.br/player/'}
+  continental:{name:'Rádio Continental FM · Porto Alegre',url:'',website:'https://radiocontinental.com.br/player/'},
+  kgbclassic:{name:'KGB Classic · Anos 70, 80 e 90',url:'',website:'https://radiokgb.com.br/'},
+  lovenight:{name:'Love Night · Porto Alegre',url:'',website:'https://lovenight.orplay.com.br/'},
+  soflashback:{name:'Rádio Só Flashback · Love Songs',url:'',website:'https://www.soflashback.net/'},
+  terragaucha:{name:'Terra Gaúcha · Nativista',url:'',website:'https://amoradios.com.br/radio/terra-gaucha-santa-cruz-do-sul'},
+  campeira:{name:'Rádio Campeira FM · Caxias do Sul',url:'',website:'https://amoradios.com.br/radio/radio-campeira-fm-caxias-do-sul'},
+  picuma:{name:'Rádio Picumã FM · Lagoa Vermelha',url:'',website:'https://amoradios.com.br/radio/radio-picuma-fm-lagoa-vermelha'},
+  sanguegaucho:{name:'Web Sangue Gaúcho · Livramento',url:'',website:'https://amoradios.com.br/radio/radio-web-sangue-gaucho-sant-ana-do-livramento'}
  };
  const films={
   'take my breath away':'Top Gun','danger zone':'Top Gun','top gun anthem':'Top Gun',
@@ -121,18 +161,44 @@ audio{display:none}
   'i will always love you':'O Guarda-Costas'
  };
  let timer=null,lastKey='';
+ const FAVORITES_KEY='cineprime-radio-favorites-v1';
+ let favorites=(()=>{try{const v=JSON.parse(localStorage.getItem(FAVORITES_KEY)||'[]');return Array.isArray(v)?v.slice(0,6):[]}catch(e){return []}})();
+ function saveFavorites(){try{localStorage.setItem(FAVORITES_KEY,JSON.stringify(favorites))}catch(e){$('status').textContent='Não foi possível gravar favoritos neste navegador.'}}
+ function renderFavorites(){
+  const host=$('favoriteSlots');host.innerHTML='';
+  for(let i=0;i<6;i++){
+   const id=favorites[i],station=id&&stations[id],slot=document.createElement('div');
+   slot.className='favorite-slot'+(station?'':' empty');
+   const playBtn=document.createElement('button');playBtn.type='button';playBtn.className='slot-play';
+   playBtn.textContent=station?station.name:'＋ Espaço '+(i+1);playBtn.title=station?station.name:'Espaço livre';
+   playBtn.addEventListener('click',()=>{if(station){setStation(id,false);if(stations[id].url)play();else openStationWebsite(id)}});
+   slot.appendChild(playBtn);
+   if(station){const remove=document.createElement('button');remove.type='button';remove.className='slot-remove';remove.textContent='×';remove.title='Remover favorito';remove.setAttribute('aria-label','Remover '+station.name+' dos favoritos');remove.addEventListener('click',()=>{favorites.splice(i,1);saveFavorites();renderFavorites()});slot.appendChild(remove)}
+   host.appendChild(slot);
+  }
+  $('favoriteCount').textContent=favorites.length+'/6 salvas';
+ }
+ function openStationWebsite(id){const st=stations[id];if(st&&st.website)window.open(st.website,'_blank','noopener');}
+ $('saveFavorite').addEventListener('click',()=>{
+  const id=$('station').value;
+  if(favorites.includes(id)){$('status').textContent='Esta estação já está nos favoritos.';return}
+  if(favorites.length>=6){$('status').textContent='Os 6 espaços estão ocupados. Remova um favorito para salvar outro.';return}
+  favorites.push(id);saveFavorites();renderFavorites();$('status').textContent='Estação salva nos favoritos.';
+ });
+ renderFavorites();
+
  function setStation(value,autoplay){
   const station=stations[value]||stations.cinema;
   $('station').value=value in stations?value:'cinema';
   $('stationName').textContent=station.name;
   $('track').textContent=station.name;
-  $('film').textContent=value==='cinema'?'TRILHAS SONORAS DE CINEMA':(value==='saudade'?'FLASHBACK · SUCESSOS DOS ANOS 70, 80, 90 E 2000':(value==='continental'?'PROGRAMAÇÃO AO VIVO · LOVE SONGS EM HORÁRIOS ESPECÍFICOS':'ESTAÇÃO DE RÁDIO ONLINE'));
+  $('film').textContent=value==='cinema'?'TRILHAS SONORAS DE CINEMA':(['saudade','eighties','80hits','kgbclassic'].includes(value)?'CLÁSSICOS · FLASHBACK E SUCESSOS DE OUTRAS DÉCADAS':(['terragaucha','campeira','picuma','sanguegaucho'].includes(value)?'MÚSICA GAÚCHA · NATIVISTA E TRADICIONALISTA':(['lovetimes','lovenight','soflashback','continental'].includes(value)?'LOVE SONGS · ROMÂNTICAS E FLASHBACK':'ESTAÇÃO DE RÁDIO ONLINE')));
   $('visit').style.display=station.website?'inline-block':'none';
   if(timer){clearInterval(timer);timer=null}
   lastKey='';
   audio.pause();audio.removeAttribute('src');audio.load();
   if(station.url){audio.src=station.url;if(value==='cinema')startMetadata();if(autoplay)play();else $('status').textContent='Estação selecionada. Pressione Reproduzir.';}
-  else {$('status').textContent='A Continental foi identificada, mas o site oficial não expõe um endereço direto de áudio compatível. Use “Site da rádio” para ouvir a transmissão oficial.';}
+  else {$('status').textContent='Esta emissora ainda não oferece um endereço direto de áudio validado para o player integrado. Toque em “Abrir rádio” para ouvir a transmissão na página da emissora.';}
  }
  async function play(){
   try{await audio.play();$('status').textContent='Ao vivo · reprodução em segundo plano disponível';$('play').textContent='Ⅱ Pausar';}
@@ -180,7 +246,7 @@ audio{display:none}
  $('play').addEventListener('click',()=>{if(audio.paused)play();else{audio.pause();$('status').textContent='Pausado';$('play').textContent='▶ Reproduzir'}});
  $('stop').addEventListener('click',stop);
  $('station').addEventListener('change',e=>setStation(e.target.value,false));
- $('visit').addEventListener('click',()=>{const s=stations[$('station').value];if(s&&s.website)window.open(s.website,'_blank','noopener');});
+ $('visit').addEventListener('click',()=>openStationWebsite($('station').value));
  audio.addEventListener('play',()=>{if('mediaSession'in navigator)try{navigator.mediaSession.playbackState='playing'}catch{}});
  audio.addEventListener('pause',()=>{if('mediaSession'in navigator)try{navigator.mediaSession.playbackState='paused'}catch{}});
  if('mediaSession'in navigator){
