@@ -305,7 +305,7 @@ small{font-size:8px;margin-top:5px;color:#d2d9df}
  }
 
  // Visualizador de espectro: acompanha as frequências reais quando a origem permite CORS.
- let audioContext=null, analyser=null, sourceNode=null, visualFrame=0, visualData=null;
+ let audioContext=null, analyser=null, sourceNode=null, visualFrame=0, visualData=null, silentFrames=0;
  const bars=[...cabinet.querySelectorAll('.eq i')];
  function startVisualizer(){
   cabinet.classList.add('is-playing');
@@ -322,11 +322,12 @@ small{font-size:8px;margin-top:5px;color:#d2d9df}
    const draw=()=>{
     if(audio.paused){cabinet.classList.remove('is-playing');return}
     analyser.getByteFrequencyData(visualData);
-    let energy=0;
+    let energy=0,peak=0;
     bars.forEach((bar,i)=>{
      const bin=Math.min(visualData.length-1,2+i*2),value=visualData[bin]/255;
-     const height=3+value*17;bar.style.height=height+'px';energy+=value;
+     const height=3+value*17;bar.style.height=height+'px';energy+=value;peak=Math.max(peak,value);
     });
+    if(peak<.008){silentFrames++;if(silentFrames>45){cabinet.classList.remove('has-analysis');cancelAnimationFrame(visualFrame);return}}else silentFrames=0;
     const level=Math.min(1,energy/bars.length*2.3);
     cabinet.style.setProperty('--beat-level',String(.18+level*.82));
     cabinet.style.setProperty('--beat-glow',level>.58?'#ff4b7d':(level>.3?'#28d7ff':'#65aaff'));
