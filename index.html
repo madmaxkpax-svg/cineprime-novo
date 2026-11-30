@@ -1159,7 +1159,7 @@ $('cineRadioCinema').addEventListener('click',()=>cineRadioTune('cinema'));
 $('cineRadio80s').addEventListener('click',()=>cineRadioTune('eighties'));
 $('cineRadioPopout').addEventListener('click',()=>{
  const station=cineRadioMode==='eighties'?'eighties':'cinema';
- const popup=window.open('./radio-player.html?station='+station+'&autoplay=1','cineprimeRadioPlayer','popup=yes,width=390,height=300,resizable=yes,scrollbars=no');
+ const popup=window.open('./radio-player.html?station='+station+'&autoplay=1','cineprimeRadioPlayer','popup=yes,width=430,height=390,resizable=yes,scrollbars=yes');
  if(!popup){$('cineMusicState').textContent='O navegador bloqueou a janela. Permita pop-ups para o CinePrime e tente novamente.';return;}
  try{popup.focus()}catch{}
  if(cineRadioMode!=='film'){cineRadioStopMetadataPolling();cineRadioAudio.pause();cineRadioAudio.removeAttribute('src');cineRadioAudio.load();cineRadioMode='film';cineRadioSetActive('');}
