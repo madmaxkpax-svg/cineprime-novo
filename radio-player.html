@@ -239,7 +239,7 @@ small{font-size:8px;margin-top:5px;color:#d2d9df}
   antena1poa:{name:'Antena 1 · Porto Alegre',url:'https://antenaone.crossradio.com.br/stream/1'},
   lovetimes:{name:'LOVETIMES · Romantic Music Hits',url:'https://c15.radioboss.fm:8152/stream'},
   '80hits':{name:'80 Hits Brasil',url:'https://stm5.painelcast.com:7662/stream'},
-  saudade:{name:'Saudade FM 99,7 · Santos',url:'https://23243.live.streamtheworld.com/SAUDADE_FMAAC.aac',website:'https://radio.saudadefm.com.br'},
+  saudade:{name:'Saudade FM 99,7 · Santos',url:'https://playerservices.streamtheworld.com/api/livestream-redirect/SAUDADE_FMAAC.aac',website:'https://www.saudadefm.com.br/'},
   fmodia:{name:'FM O Dia · Samba e Pagode',url:'https://wz7.servidoresbrasil.com:8274/stream'},
   buteco:{name:'Rádio Buteco Sertanejo · Anos 80 e 90',url:'https://stream.zeno.fm/6kumndewqbruv'},
   sertaneja106:{name:'Sertaneja 106.7',url:'https://sc4s.cdn.upx.com:8067/stream'},
@@ -304,48 +304,28 @@ small{font-size:8px;margin-top:5px;color:#d2d9df}
   else {$('status').textContent='Esta emissora ainda não oferece um endereço direto de áudio validado para o player integrado. Toque em “Abrir rádio” para ouvir a transmissão na página da emissora.';}
  }
 
- // Visualizador de espectro: acompanha as frequências reais quando a origem permite CORS.
- let audioContext=null, analyser=null, sourceNode=null, visualFrame=0, visualData=null, silentFrames=0;
+ // Luzes rítmicas do aparelho. Não interceptamos o áudio com Web Audio:
+ // streams externos sem CORS podem ficar mudos quando ligados a MediaElementSource.
+ let lightTimer=null,lightStep=0;
  const bars=[...cabinet.querySelectorAll('.eq i')];
  function startVisualizer(){
   cabinet.classList.add('is-playing');
-  try{
-   const AudioCtx=window.AudioContext||window.webkitAudioContext;
-   if(!AudioCtx)return;
-   if(!audioContext){
-    audioContext=new AudioCtx();analyser=audioContext.createAnalyser();analyser.fftSize=256;analyser.smoothingTimeConstant=.78;
-    sourceNode=audioContext.createMediaElementSource(audio);sourceNode.connect(analyser);analyser.connect(audioContext.destination);
-    visualData=new Uint8Array(analyser.frequencyBinCount);
-   }
-   if(audioContext.state==='suspended')audioContext.resume();
-   cabinet.classList.add('has-analysis');
-   const draw=()=>{
-    if(audio.paused){cabinet.classList.remove('is-playing');return}
-    analyser.getByteFrequencyData(visualData);
-    let energy=0,peak=0;
-    bars.forEach((bar,i)=>{
-     const bin=Math.min(visualData.length-1,2+i*2),value=visualData[bin]/255;
-     const height=3+value*17;bar.style.height=height+'px';energy+=value;peak=Math.max(peak,value);
-    });
-    if(peak<.008){silentFrames++;if(silentFrames>45){cabinet.classList.remove('has-analysis');cancelAnimationFrame(visualFrame);return}}else silentFrames=0;
-    const level=Math.min(1,energy/bars.length*2.3);
-    cabinet.style.setProperty('--beat-level',String(.18+level*.82));
-    cabinet.style.setProperty('--beat-glow',level>.58?'#ff4b7d':(level>.3?'#28d7ff':'#65aaff'));
-    visualFrame=requestAnimationFrame(draw);
-   };
-   cancelAnimationFrame(visualFrame);draw();
-  }catch(err){
-   cabinet.classList.remove('has-analysis');
-   // Mantém o visualizador animado sem interferir no áudio se o servidor bloquear CORS.
-   console.info('Análise de espectro indisponível para esta estação; usando animação visual.',err);
-  }
+  if(lightTimer)clearInterval(lightTimer);
+  lightTimer=setInterval(()=>{
+   lightStep++;
+   const pulse=Array.from({length:bars.length},(_,i)=>3+Math.round(4+Math.abs(Math.sin((lightStep+i*1.7)*.72))*13));
+   bars.forEach((bar,i)=>bar.style.height=pulse[i]+'px');
+   const level=.35+.55*Math.abs(Math.sin(lightStep*.62));
+   cabinet.style.setProperty('--beat-level',String(level));
+   cabinet.style.setProperty('--beat-glow',lightStep%7<2?'#ffb84a':(lightStep%4<2?'#25d5ff':'#72a8ff'));
+  },125);
  }
  function stopVisualizer(){
   cabinet.classList.remove('is-playing','has-analysis');
-  cancelAnimationFrame(visualFrame);cabinet.style.setProperty('--beat-level','.18');
+  if(lightTimer){clearInterval(lightTimer);lightTimer=null}
+  cabinet.style.setProperty('--beat-level','.18');
   bars.forEach((bar,i)=>bar.style.height=(5+(i%4)*3)+'px');
  }
-
  async function play(){
   try{await audio.play();startVisualizer();$('status').textContent='Ao vivo · reprodução em segundo plano disponível';$('play').textContent='Ⅱ Pausar';}
   catch(e){$('status').textContent='O navegador bloqueou o início automático. Pressione Reproduzir.';$('play').textContent='▶ Reproduzir';}
