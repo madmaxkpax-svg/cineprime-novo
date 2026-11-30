@@ -1170,9 +1170,13 @@ function cineRadioFindTrack(data){
  function visit(value,depth=0){
   if(depth>6||value==null)return null;
   if(typeof value==='string'){
-   const s=value.replace(/<[^>]*>/g,' ').replace(/\\s+/g,' ').trim();
-   const m=s.match(/^(.{2,100}?)\\s+[–—-]\\s+(.{2,160})$/);
-   return m?{artist:m[1].trim(),title:m[2].trim()}:null;
+   const lines=value.replace(/<[^>]*>/g,'\n').split(/\r?\n/).map(x=>x.replace(/\s+/g,' ').trim()).filter(Boolean);
+   for(const line of lines){
+    const cleaned=line.replace(/^[^|]*\|\s*/,'');
+    const m=cleaned.match(/^(.{2,100}?)\s+[–—-]\s+(.{2,160})$/);
+    if(m&&!/^(1fm30|ao vivo|live)$/i.test(m[1].trim()))return {artist:m[1].trim(),title:m[2].trim()};
+   }
+   return null;
   }
   if(typeof value!=='object'||seen.has(value))return null;seen.add(value);
   if(Array.isArray(value)){for(const item of value){const found=visit(item,depth+1);if(found)return found;}return null;}
@@ -1189,8 +1193,8 @@ function cineRadioFindTrack(data){
 }
 function cineRadioFilmFromTrack(title,artist){
  const source=(title+' '+artist).trim();
- const inParens=source.match(/\\(([^()]{2,90})\\)/);
- if(inParens)return inParens[1].replace(/\\s*\\/.*$/,'').trim();
+ const inParens=source.match(/\(([^()]{2,90})\)/);
+ if(inParens)return inParens[1].replace(/\s*\/.*$/,'').trim();
  const key=title.toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();
  const known={
   'take my breath away':'Top Gun','danger zone':'Top Gun','top gun anthem':'Top Gun',
