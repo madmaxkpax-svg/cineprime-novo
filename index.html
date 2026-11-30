@@ -1103,13 +1103,13 @@ function setAuthView(signedIn){
 let cineRadioMode='film',cineRadioResolved={};
 const cineRadioAudio=$('cineRadioAudio');
 const cineRadioStations={
- cinema:{label:'Rádio Cinema · CINEMIX',stream:'https://kathy.torontocast.com:1825/stream',fallback:''},
+ cinema:{label:'1.FM · Movie Soundtracks Hits',stream:'https://strm112.1.fm/moviesoundtracks_mobile_mp3',fallback:''},
  eighties:{label:'Rádio Anos 80',search:'Radio 80FM',fallback:'https://streams.radiobob.de/bob-80srock/mp3-128/streams.radiobob.de/'}
 };
 async function cineRadioResolve(mode){
  if(cineRadioResolved[mode])return cineRadioResolved[mode];
  const station=cineRadioStations[mode];
- if(station.stream){cineRadioResolved[mode]={url:station.stream,name:'CINEMIX · trilhas sonoras de cinema'};return cineRadioResolved[mode]}
+ if(station.stream){cineRadioResolved[mode]={url:station.stream,name:'1.FM · Movie Soundtracks Hits'};return cineRadioResolved[mode]}
  const endpoints=['https://de1.api.radio-browser.info/json/stations/search','https://at1.api.radio-browser.info/json/stations/search','https://nl1.api.radio-browser.info/json/stations/search'];
  for(const endpoint of endpoints){
   try{
