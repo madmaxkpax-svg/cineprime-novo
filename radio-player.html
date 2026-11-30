@@ -19,7 +19,7 @@ h1{font-size:17px;margin:12px 0 4px}
 .controls{display:flex;flex-wrap:wrap;gap:7px;margin-top:12px}
 button,select{border:1px solid #d6b15e88;background:#22232a;color:#f5f0e7;border-radius:8px;padding:9px 11px;font-weight:700;cursor:pointer}
 button.primary{background:var(--gold);color:#17130b}
-select{flex:1;min-width:145px}
+select{flex:1;min-width:145px}#visit{display:none}.library-label{font-size:10px;color:var(--gold);letter-spacing:.12em;text-transform:uppercase;margin:14px 0 5px}
 button:focus-visible,select:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
 small{display:block;color:#a7a39b;line-height:1.4;margin-top:12px}
 audio{display:none}
@@ -33,13 +33,19 @@ audio{display:none}
  <div id="track" aria-live="polite">Rádio Cinema</div>
  <div id="film">Aguardando faixa</div>
  <div id="status" role="status">Pronto para reproduzir</div>
+ <div class="library-label">Biblioteca de estações</div>
  <div class="controls">
-  <select id="station" aria-label="Estação">
-   <option value="cinema">1.FM · Movie Soundtracks Hits</option>
-   <option value="eighties">Rádio Anos 80</option>
+  <select id="station" aria-label="Escolha uma estação">
+   <optgroup label="Cinema e trilhas sonoras"><option value="cinema">1.FM · Movie Soundtracks Hits</option></optgroup>
+   <optgroup label="Românticas e love songs"><option value="lovetimes">LOVETIMES · Romantic Music Hits</option><option value="continental">Rádio Continental FM · Porto Alegre</option></optgroup>
+   <optgroup label="Clássicos anos 80 e 90"><option value="eighties">Rádio Anos 80 · Rock</option><option value="80hits">80 Hits Brasil</option></optgroup>
+   <optgroup label="Pagode e samba"><option value="fmodia">FM O Dia · Samba e Pagode</option></optgroup>
+   <optgroup label="Sertanejo antigo"><option value="buteco">Rádio Buteco Sertanejo · Anos 80 e 90</option><option value="sertaneja106">Sertaneja 106.7</option></optgroup>
+   <optgroup label="Rádio local"><option value="antena1poa">Antena 1 · Porto Alegre</option></optgroup>
   </select>
   <button class="primary" id="play">▶ Reproduzir</button>
   <button id="stop">■ Parar</button>
+  <button id="visit" type="button">↗ Site da rádio</button>
  </div>
  <small>Esta janela é independente da página principal. Você pode deixá-la aberta enquanto usa outras abas. O navegador pode não mantê-la sempre acima de todas as janelas.</small>
  <audio id="audio" preload="none"></audio>
@@ -49,7 +55,14 @@ audio{display:none}
  const $=id=>document.getElementById(id),audio=$('audio');
  const stations={
   cinema:{name:'1.FM · Movie Soundtracks Hits',url:'https://strm112.1.fm/moviesoundtracks_mobile_mp3'},
-  eighties:{name:'Rádio Anos 80',url:'https://streams.radiobob.de/bob-80srock/mp3-128/streams.radiobob.de/'}
+  eighties:{name:'Rádio Anos 80 · Rock',url:'https://streams.radiobob.de/bob-80srock/mp3-128/streams.radiobob.de/'},
+  antena1poa:{name:'Antena 1 · Porto Alegre',url:'https://antenaone.crossradio.com.br/stream/1'},
+  lovetimes:{name:'LOVETIMES · Romantic Music Hits',url:'https://c15.radioboss.fm:8152/stream'},
+  '80hits':{name:'80 Hits Brasil',url:'https://stm5.painelcast.com:7662/stream'},
+  fmodia:{name:'FM O Dia · Samba e Pagode',url:'https://wz7.servidoresbrasil.com:8274/stream'},
+  buteco:{name:'Rádio Buteco Sertanejo · Anos 80 e 90',url:'https://stream.zeno.fm/6kumndewqbruv'},
+  sertaneja106:{name:'Sertaneja 106.7',url:'https://sc4s.cdn.upx.com:8067/stream'},
+  continental:{name:'Rádio Continental FM · Porto Alegre',url:'',website:'https://radiocontinental.com.br/player/'}
  };
  const films={
   'take my breath away':'Top Gun','danger zone':'Top Gun','top gun anthem':'Top Gun',
@@ -68,13 +81,13 @@ audio{display:none}
   $('station').value=value in stations?value:'cinema';
   $('stationName').textContent=station.name;
   $('track').textContent=station.name;
-  $('film').textContent=value==='cinema'?'TRILHAS SONORAS DE CINEMA':'CLÁSSICOS DOS ANOS 80';
+  $('film').textContent=value==='cinema'?'TRILHAS SONORAS DE CINEMA':(value==='continental'?'PROGRAMAÇÃO AO VIVO · LOVE SONGS EM HORÁRIOS ESPECÍFICOS':'ESTAÇÃO DE RÁDIO ONLINE');
+  $('visit').style.display=station.website?'inline-block':'none';
   if(timer){clearInterval(timer);timer=null}
   lastKey='';
   audio.pause();audio.removeAttribute('src');audio.load();
-  audio.src=station.url;
-  if(value==='cinema')startMetadata();
-  if(autoplay)play();
+  if(station.url){audio.src=station.url;if(value==='cinema')startMetadata();if(autoplay)play();else $('status').textContent='Estação selecionada. Pressione Reproduzir.';}
+  else {$('status').textContent='A Continental foi identificada, mas o site oficial não expõe um endereço direto de áudio compatível. Use “Site da rádio” para ouvir a transmissão oficial.';}
  }
  async function play(){
   try{await audio.play();$('status').textContent='Ao vivo · reprodução em segundo plano disponível';$('play').textContent='Ⅱ Pausar';}
@@ -122,6 +135,7 @@ audio{display:none}
  $('play').addEventListener('click',()=>{if(audio.paused)play();else{audio.pause();$('status').textContent='Pausado';$('play').textContent='▶ Reproduzir'}});
  $('stop').addEventListener('click',stop);
  $('station').addEventListener('change',e=>setStation(e.target.value,false));
+ $('visit').addEventListener('click',()=>{const s=stations[$('station').value];if(s&&s.website)window.open(s.website,'_blank','noopener');});
  audio.addEventListener('play',()=>{if('mediaSession'in navigator)try{navigator.mediaSession.playbackState='playing'}catch{}});
  audio.addEventListener('pause',()=>{if('mediaSession'in navigator)try{navigator.mediaSession.playbackState='paused'}catch{}});
  if('mediaSession'in navigator){
