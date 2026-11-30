@@ -58,6 +58,45 @@ audio{display:none}
 .favorite-slot.empty .slot-play{color:#89857d;font-weight:400}
 #saveFavorite{padding:7px 9px;font-size:10px}
 @media(max-width:390px){.favorite-slots{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* Acabamento de aparelho físico: gabinete, alto-falantes e painel frontal */
+body{padding:0;min-height:100%;background:transparent}
+main{width:100%;max-width:none;margin:0;border-radius:18px;padding:10px 12px 12px;opacity:.84;background:linear-gradient(145deg,#353941,#171a20 38%,#090b0f 72%,#272b32);border:1px solid #87909a;box-shadow:inset 0 2px 2px #ffffff30,inset 0 -5px 12px #000b,0 12px 28px #0009}
+main:hover,main:focus-within{opacity:1}
+.brand{padding:0 3px 6px;color:#e7c36e;text-shadow:0 1px 4px #000}
+.radio-cabinet{grid-template-columns:minmax(82px,1fr) minmax(150px,1.5fr) minmax(82px,1fr);gap:10px;min-height:164px;margin:4px 0 9px;padding:13px 12px;border-radius:12px;border:2px solid #69717b;background:linear-gradient(160deg,#4b515a 0%,#252a32 22%,#101319 70%,#3c424b 100%);box-shadow:inset 0 2px 3px #ffffff35,inset 0 -8px 14px #000b,0 6px 12px #0008}
+.speaker{width:clamp(72px,18vw,108px);height:clamp(72px,18vw,108px);justify-self:center;border:7px solid #111820;background:radial-gradient(circle,#090c11 0 19%,#46515d 20% 24%,#080b10 26% 39%,#24303c 41% 46%,#090c11 48% 61%,#52606d 63% 67%,#151a21 69%);box-shadow:0 0 0 2px #090b0e,inset 0 0 12px #000,0 0 9px var(--glow,#138cff)}
+.speaker:after{width:32%;height:32%;margin:34% auto;border-radius:50%;background:radial-gradient(circle at 35% 30%,#78838d,#171c22 68%);border:2px solid #69727c;box-shadow:inset 0 2px 5px #000}
+.radio-center{padding:9px 8px;border:1px solid #9b8a64;border-radius:6px;background:linear-gradient(180deg,#090c11,#171b20 52%,#080a0d);box-shadow:inset 0 0 16px #000}
+.eq{height:18px}
+#stationName{font-size:10px}
+#track{font-size:13px}
+#film{font-size:8px}
+#status{font-size:9px}
+.library-label{margin-top:8px}
+.controls{gap:5px}
+.controls select{min-width:0}
+button,select{padding:8px 7px;font-size:10px}
+.favorites{padding:7px;margin-top:8px}
+.favorite-slots{grid-template-columns:repeat(6,minmax(0,1fr));gap:4px}
+.favorite-slot{min-width:0}
+.favorite-slot .slot-play{font-size:9px;padding:6px 3px;text-align:center}
+.favorite-slot .slot-remove{padding:4px}
+#saveFavorite{padding:6px 8px}
+small{font-size:9px;margin-top:6px}
+.model-toshiba{border-color:#9a7950;background:linear-gradient(180deg,#38332b,#151513 48%,#4a4134);box-shadow:inset 0 2px 3px #ffffff35,inset 0 -8px 14px #000b,0 6px 12px #0008}
+.model-toshiba:before{content:"";position:absolute;left:24%;right:24%;top:5px;height:9px;border:2px solid #71644e;border-bottom:0;border-radius:8px 8px 0 0;opacity:.85}
+.model-toshiba .speaker{width:clamp(70px,16vw,96px);height:clamp(70px,16vw,96px);border-color:#27231c;background:radial-gradient(circle,#111 0 36%,#796849 38% 42%,#111 44% 59%,#b09a70 61% 65%,#171612 67%);box-shadow:0 0 0 2px #0a0907,inset 0 0 9px #000}
+.model-toshiba .radio-center{border-radius:3px;border-color:#a58b5b;background:linear-gradient(180deg,#27241e,#11120f)}
+.model-toshiba .eq i{background:#e3b75c}
+.model-toshiba .radio-center:after{content:"TOSHIBA  •  STEREO";display:block;color:#d5c29b;font-size:8px;letter-spacing:.22em;margin-top:5px}
+.model-novik{min-height:178px;border:2px solid #68717b;border-radius:17px;background:linear-gradient(145deg,#454b53,#171c23 35%,#080b10 72%,#343b43)}
+.model-novik .speaker{width:clamp(76px,19vw,112px);height:clamp(76px,19vw,112px);border:8px solid #17232e;box-shadow:0 0 0 2px #070a0e,inset 0 0 10px #000,0 0 12px #00aaff}
+.model-novik .radio-center{border:1px solid #1a9bd5}
+.model-novik .radio-center:after{content:"NOVIK  •  POWER SOUND";display:block;color:#4bcaff;font-size:8px;font-weight:900;letter-spacing:.2em;margin-top:5px}
+.model-classic{min-height:170px}
+.model-glass{min-height:150px}
+@media(max-width:430px){.radio-cabinet{grid-template-columns:62px minmax(0,1fr) 62px;gap:4px;padding:10px 5px;min-height:138px}.speaker{width:58px;height:58px;border-width:5px}.speaker:after{margin:30% auto}.favorite-slots{grid-template-columns:repeat(3,minmax(0,1fr))}.brand{font-size:9px}.model-picker select{max-width:110px}}
 </style>
 </head>
 <body>
