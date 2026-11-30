@@ -520,18 +520,6 @@ body.cine-tv .resource-link{min-height:48px;font-size:14px}
 @media(max-width:850px){.guide-history-button{flex-basis:100%}}
 
 
-/* Rádio físico flutuante: sobre a página, sem abrir outra aba/janela */
-#cineprimeRadioDock{position:fixed;z-index:10050;right:22px;bottom:22px;width:min(520px,calc(100vw - 24px));height:490px;display:none;flex-direction:column;border:1px solid #b89b5b;border-radius:15px;overflow:hidden;background:linear-gradient(145deg,#303640,#090b10);box-shadow:0 18px 55px #000c;opacity:.88;transition:opacity .22s,box-shadow .22s}
-#cineprimeRadioDock:hover,#cineprimeRadioDock:focus-within{opacity:1;box-shadow:0 22px 65px #000e}
-#cineprimeRadioDock.is-open{display:flex}
-#cineprimeRadioDock .dock-head{height:34px;flex:0 0 34px;display:flex;align-items:center;gap:8px;padding:0 10px;background:linear-gradient(90deg,#3b414a,#171b21);border-bottom:1px solid #ffffff20;color:#f2d17d;font-size:10px;font-weight:900;letter-spacing:.14em;cursor:move;user-select:none;touch-action:none}
-#cineprimeRadioDock .dock-head span{flex:1}
-#cineprimeRadioDock .dock-head button{width:23px;height:22px;padding:0;border:1px solid #ffffff30;border-radius:5px;background:#0d1016;color:#f6e4bd;font-size:13px;line-height:1}
-#cineprimeRadioDock iframe{width:100%;height:calc(100% - 34px);border:0;background:transparent}
-#cineprimeRadioLauncher{position:fixed;right:22px;bottom:22px;z-index:10049;border:1px solid #d6b15e;background:linear-gradient(145deg,#333941,#101318);color:#f3d78f;border-radius:999px;padding:11px 16px;font-size:12px;font-weight:850;letter-spacing:.04em;box-shadow:0 8px 24px #0009;cursor:pointer}
-#cineprimeRadioLauncher:hover{filter:brightness(1.15)}
-#cineprimeRadioDock.is-open~#cineprimeRadioLauncher{display:none}
-@media(max-width:560px){#cineprimeRadioDock{right:8px;bottom:8px;width:calc(100vw - 16px);height:min(490px,76vh)}#cineprimeRadioLauncher{right:12px;bottom:12px}}
 </style>
 </head>
 <body>
@@ -1170,7 +1158,13 @@ async function cineRadioTune(mode){
 }
 $('cineRadioCinema').addEventListener('click',()=>cineRadioTune('cinema'));
 $('cineRadio80s').addEventListener('click',()=>cineRadioTune('eighties'));
-$('cineRadioPopout').addEventListener('click',()=>{window.openRadioDock?.();});
+$('cineRadioPopout').addEventListener('click',()=>{
+ const mode=cineRadioMode==='eighties'?'eighties':'cinema';
+ const popup=window.open('./radio-player.html?station='+mode+'&autoplay=1','cineprimeRadioPlayer','popup=yes,width=560,height=500,resizable=yes,scrollbars=yes');
+ if(!popup){$('cineMusicState').textContent='O navegador bloqueou a janela. Permita pop-ups para o CinePrime e tente novamente.';return;}
+ try{popup.focus()}catch{}
+ $('cineMusicState').textContent='Rádio aberta em janela independente.';
+});
 cineRadioAudio.addEventListener('error',()=>{$('cineMusicState').textContent='A transmissão desta estação está indisponível no momento.';});
 
 /* Metadados da 1.FM: consulta a faixa atual sem interferir no áudio. */
@@ -2390,45 +2384,5 @@ $('importBtn').onclick=()=>{if(isVisitor)return;$('importFile').click()};$('impo
 (async()=>{try{await refreshSession()}catch(e){$('authMessage').textContent='Falha ao iniciar conexão com o Supabase. Verifique a configuração do projeto.';console.error(e)}})();
 </script>
 
-<div id="cineprimeRadioDock" aria-label="CinePrime Rádio flutuante">
- <div class="dock-head" id="cineprimeRadioDockHandle"><span>▣ CINEPRIME · RÁDIO</span><button type="button" id="cineprimeRadioMin" title="Minimizar">—</button><button type="button" id="cineprimeRadioClose" title="Fechar rádio">×</button></div>
- <iframe id="cineprimeRadioFrame" title="Aparelho CinePrime Rádio" src="./radio-player.html?station=cinema" allow="autoplay"></iframe>
-</div>
-<button id="cineprimeRadioLauncher" type="button" aria-label="Abrir CinePrime Rádio">♫ Abrir Rádio</button>
-<script>
-(()=> {
- const dock=document.getElementById('cineprimeRadioDock');
- const launcher=document.getElementById('cineprimeRadioLauncher');
- const handle=document.getElementById('cineprimeRadioDockHandle');
- const min=document.getElementById('cineprimeRadioMin');
- const close=document.getElementById('cineprimeRadioClose');
- if(!dock||!launcher||!handle)return;
- const saved=(()=>{try{return JSON.parse(localStorage.getItem('cineprime-radio-dock-position')||'null')}catch(e){return null}})();
- if(saved&&Number.isFinite(saved.left)&&Number.isFinite(saved.top)){dock.style.left=saved.left+'px';dock.style.top=saved.top+'px';dock.style.right='auto';dock.style.bottom='auto'}
- window.openRadioDock=()=>{dock.classList.add('is-open');launcher.style.display='none';};
- const hide=()=>{dock.classList.remove('is-open');launcher.style.display='block';};
- launcher.addEventListener('click',window.openRadioDock);
- min.addEventListener('click',hide);
- close.addEventListener('click',hide);
- let drag=null;
- handle.addEventListener('pointerdown',e=>{
-  if(e.target.closest('button'))return;
-  const rect=dock.getBoundingClientRect();
-  drag={x:e.clientX,y:e.clientY,left:rect.left,top:rect.top};
-  handle.setPointerCapture(e.pointerId);
-  e.preventDefault();
- });
- handle.addEventListener('pointermove',e=>{
-  if(!drag)return;
-  const left=Math.max(0,Math.min(window.innerWidth-dock.offsetWidth,drag.left+e.clientX-drag.x));
-  const top=Math.max(0,Math.min(window.innerHeight-70,drag.top+e.clientY-drag.y));
-  dock.style.left=left+'px';dock.style.top=top+'px';dock.style.right='auto';dock.style.bottom='auto';
- });
- const endDrag=()=>{if(!drag)return;drag=null;try{localStorage.setItem('cineprime-radio-dock-position',JSON.stringify({left:dock.getBoundingClientRect().left,top:dock.getBoundingClientRect().top}))}catch(e){}};
- handle.addEventListener('pointerup',endDrag);
- handle.addEventListener('pointercancel',endDrag);
- window.addEventListener('resize',()=>{if(!dock.classList.contains('is-open'))return;const r=dock.getBoundingClientRect();if(r.right>innerWidth)dock.style.left=Math.max(0,innerWidth-dock.offsetWidth)+'px';if(r.bottom>innerHeight)dock.style.top=Math.max(0,innerHeight-dock.offsetHeight)+'px';});
-})();
-</script>
 </body></html>
 
