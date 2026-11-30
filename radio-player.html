@@ -7,32 +7,71 @@
 <style>
 :root{color-scheme:dark;--gold:#d6b15e;--panel:#111318;--muted:#b9b5ad}
 *{box-sizing:border-box}
-body{margin:0;min-height:100vh;background:radial-gradient(ellipse at top,#28231a,#090a0d 72%);color:#f5f0e7;font:14px Arial,sans-serif;padding:14px}
-main{max-width:520px;margin:auto;border:1px solid #d6b15e77;border-radius:15px;background:#101115ee;padding:15px;box-shadow:0 10px 28px #0008}
-.brand{display:flex;align-items:center;gap:9px;color:var(--gold);font-size:11px;letter-spacing:.2em;font-weight:800}
-.brand span{font-size:20px}
-h1{font-size:17px;margin:12px 0 4px}
-#stationName{color:var(--muted);font-size:12px}
-#track{font-size:16px;font-weight:700;line-height:1.35;margin:18px 0 5px;min-height:42px;overflow-wrap:anywhere}
-#film{color:var(--gold);font-size:11px;letter-spacing:.08em;text-transform:uppercase;min-height:16px}
-#status{font-size:11px;color:var(--muted);margin:12px 0}
-.controls{display:flex;flex-wrap:wrap;gap:7px;margin-top:12px}
-button,select{border:1px solid #d6b15e88;background:#22232a;color:#f5f0e7;border-radius:8px;padding:9px 11px;font-weight:700;cursor:pointer}
+body{margin:0;min-height:100vh;background:transparent;color:#f5f0e7;font:13px Arial,sans-serif;padding:9px;transition:background .25s}
+main{position:relative;max-width:470px;margin:auto;border:1px solid #d6b15e66;border-radius:16px;background:rgba(16,17,21,.78);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);padding:12px;box-shadow:0 10px 28px #0007;opacity:.76;transition:opacity .25s,background .25s,border-color .25s,box-shadow .25s}
+main:hover,main:focus-within{opacity:1;background:rgba(16,17,21,.96);box-shadow:0 14px 34px #000a}
+.brand{display:flex;align-items:center;gap:8px;color:var(--gold);font-size:10px;letter-spacing:.18em;font-weight:800}
+.brand span{font-size:18px}
+.model-picker{margin-left:auto;display:flex;align-items:center;gap:6px;letter-spacing:0;color:#bdb9b1;font-size:10px}
+.model-picker select{min-width:112px;max-width:145px;padding:6px 8px;font-size:11px}
+.radio-cabinet{position:relative;display:grid;grid-template-columns:68px minmax(0,1fr) 68px;gap:8px;align-items:center;margin:10px 0 8px;padding:10px 9px;border:1px solid #59616d;border-radius:14px;background:linear-gradient(145deg,#30343b,#11141a 52%,#292d34);box-shadow:inset 0 1px 2px #ffffff22,0 5px 14px #0008;overflow:hidden}
+.speaker{width:62px;height:62px;border-radius:50%;border:5px solid #242a33;background:radial-gradient(circle,#0b0e13 0 35%,#27313c 37% 42%,#07090c 44% 57%,#3b4652 59% 64%,#101319 66%);box-shadow:0 0 0 2px #080a0d,inset 0 0 9px #000,0 0 10px var(--glow,#138cff)}
+.speaker:after{content:"";display:block;width:24px;height:24px;margin:14px auto;border-radius:50%;background:radial-gradient(circle,#65717d,#15191e 70%);border:2px solid #65717d}
+.radio-center{min-width:0;text-align:center;border:1px solid #ffffff20;border-radius:9px;background:rgba(3,6,11,.68);padding:7px 9px;box-shadow:inset 0 0 14px #0009}
+.eq{height:15px;display:flex;justify-content:center;align-items:end;gap:3px;margin-bottom:5px}
+.eq i{display:block;width:4px;height:var(--h,8px);border-radius:2px;background:var(--eq,#23aaff);box-shadow:0 0 5px currentColor}
+h1{font-size:14px;margin:3px 0}
+#stationName{color:var(--muted);font-size:11px;overflow-wrap:anywhere}
+#track{font-size:14px;font-weight:700;line-height:1.3;margin:6px 0 2px;min-height:18px;overflow-wrap:anywhere}
+#film{color:var(--gold);font-size:9px;letter-spacing:.07em;text-transform:uppercase;min-height:12px}
+#status{font-size:10px;color:var(--muted);margin:6px 0 0}
+.library-label{font-size:9px;color:var(--gold);letter-spacing:.12em;text-transform:uppercase;margin:10px 0 5px}
+.controls{display:flex;flex-wrap:wrap;gap:6px;margin-top:7px}
+button,select{border:1px solid #d6b15e77;background:#22232a;color:#f5f0e7;border-radius:8px;padding:8px 9px;font-weight:700;font-size:11px;cursor:pointer}
 button.primary{background:var(--gold);color:#17130b}
-select{flex:1;min-width:145px}#visit{display:none}.library-label{font-size:10px;color:var(--gold);letter-spacing:.12em;text-transform:uppercase;margin:14px 0 5px}
+.controls select{flex:1;min-width:145px}
+#visit{display:none}
 button:focus-visible,select:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
-small{display:block;color:#a7a39b;line-height:1.4;margin-top:12px}
+small{display:block;color:#a7a39b;line-height:1.35;margin-top:8px;font-size:10px}
 audio{display:none}
+.model-toshiba{--glow:#d29b3c;--eq:#d6b15e;border-color:#a27c45;background:linear-gradient(180deg,#28251f,#111318 58%,#393027)}
+.model-toshiba .speaker{border-color:#4a4032;background:radial-gradient(circle,#171717 0 37%,#756044 39% 42%,#111 44% 58%,#9a8059 60% 64%,#171717 66%);box-shadow:0 0 0 2px #0a0907,inset 0 0 9px #000,0 0 8px #b78a42}
+.model-toshiba .radio-center{border-color:#a88754;background:linear-gradient(180deg,#171713,#29251d)}
+.model-toshiba .eq i{background:#d5a84d}
+.model-novik{--glow:#08aaff;--eq:#1ebaff;border-color:#3d5368;background:linear-gradient(145deg,#3b4149,#111722 48%,#252b33)}
+.model-novik .speaker{border-color:#26323e}
+.model-novik .radio-center{border-color:#2c9be0}
+.model-classic{--glow:#b5a17c;--eq:#d6b15e;border-color:#746b5c;background:linear-gradient(145deg,#4a463d,#171715 55%,#39352d)}
+.model-classic .speaker{border-color:#514b40;background:radial-gradient(circle,#191919 0 38%,#8d8067 40% 43%,#111 45% 60%,#b1a084 62% 65%,#171717 67%);box-shadow:0 0 0 2px #111,inset 0 0 9px #000}
+.model-glass{--glow:#5ca9d9;--eq:#7ecbff;border-color:#65829b;background:linear-gradient(135deg,#25313b99,#101820bb);backdrop-filter:blur(18px)}
+.model-glass .speaker{width:54px;height:54px;border-width:3px;opacity:.7}
+@media(max-width:390px){body{padding:5px}.radio-cabinet{grid-template-columns:48px minmax(0,1fr) 48px;gap:5px;padding:8px 5px}.speaker{width:45px;height:45px;border-width:4px}.speaker:after{width:18px;height:18px;margin:9px auto}.model-picker{gap:3px}.model-picker select{min-width:94px}}
 </style>
 </head>
 <body>
 <main>
- <div class="brand"><span>▣</span> CINEPRIME · RÁDIO</div>
- <h1>Player independente</h1>
- <div id="stationName">Escolha a estação e pressione reproduzir.</div>
- <div id="track" aria-live="polite">Rádio Cinema</div>
- <div id="film">Aguardando faixa</div>
- <div id="status" role="status">Pronto para reproduzir</div>
+ <div class="brand"><span>▣</span> CINEPRIME · RÁDIO
+  <label class="model-picker">MODELO
+   <select id="radioModel" aria-label="Escolha o modelo do rádio">
+    <option value="model-novik">Novik LED</option>
+    <option value="model-toshiba">Toshiba Retrô</option>
+    <option value="model-classic">Rádio Vintage</option>
+    <option value="model-glass">CinePrime Glass</option>
+   </select>
+  </label>
+ </div>
+ <section id="radioCabinet" class="radio-cabinet model-novik" aria-label="Aparelho de rádio">
+  <div class="speaker" aria-hidden="true"></div>
+  <div class="radio-center">
+   <div class="eq" aria-hidden="true"><i style="--h:6px"></i><i style="--h:13px"></i><i style="--h:9px"></i><i style="--h:15px"></i><i style="--h:8px"></i><i style="--h:12px"></i><i style="--h:6px"></i><i style="--h:11px"></i><i style="--h:15px"></i><i style="--h:8px"></i><i style="--h:12px"></i></div>
+   <h1>Player independente</h1>
+   <div id="stationName">Escolha a estação e pressione reproduzir.</div>
+   <div id="track" aria-live="polite">Rádio Cinema</div>
+   <div id="film">Aguardando faixa</div>
+   <div id="status" role="status">Pronto para reproduzir</div>
+  </div>
+  <div class="speaker" aria-hidden="true"></div>
+ </section>
  <div class="library-label">Biblioteca de estações</div>
  <div class="controls">
   <select id="station" aria-label="Escolha uma estação">
@@ -53,6 +92,11 @@ audio{display:none}
 <script>
 (()=>{
  const $=id=>document.getElementById(id),audio=$('audio');
+ const modelSelect=$('radioModel'),cabinet=$('radioCabinet');
+ const savedModel=(()=>{try{return sessionStorage.getItem('cineprime-radio-model')}catch(e){return null}})();
+ if(savedModel&&[...modelSelect.options].some(o=>o.value===savedModel))cabinet.className='radio-cabinet '+savedModel,modelSelect.value=savedModel;
+ modelSelect.addEventListener('change',()=>{cabinet.className='radio-cabinet '+modelSelect.value;try{sessionStorage.setItem('cineprime-radio-model',modelSelect.value)}catch(e){}});
+
  const stations={
   cinema:{name:'1.FM · Movie Soundtracks Hits',url:'https://strm112.1.fm/moviesoundtracks_mobile_mp3'},
   eighties:{name:'Rádio Anos 80 · Rock',url:'https://streams.radiobob.de/bob-80srock/mp3-128/streams.radiobob.de/'},
