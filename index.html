@@ -280,7 +280,7 @@ body.cine-tv .youtube-watch{min-height:48px;font-size:14px;}
 .trailer-player-head h3{margin:3px 0 0;font:600 clamp(17px,3vw,23px) Cinzel,Georgia,serif}
 .trailer-kicker{font-size:10px;letter-spacing:.2em;color:#d6b15e;font-weight:800}
 .trailer-player-screen{width:100%;aspect-ratio:16/9;background:#000}
-.trailer-player-screen iframe{display:block;width:100%;height:100%;border:0}
+.trailer-player-screen iframe{display:block;width:100%;height:100%;min-height:220px;border:0;position:relative;z-index:1;pointer-events:auto}.trailer-player-screen{position:relative;isolation:isolate;pointer-events:auto}
 .trailer-player-foot{padding:10px 16px;color:#aaa6a0;font-size:11px;text-align:center}.trailer-player-foot a{color:#f5d27b;text-decoration:underline;margin-left:5px}
 .trailer-search-button{border-color:#8f7135!important;color:#f5d27b!important}
 @media(max-width:560px){.trailer-player-head{padding:10px 12px}.trailer-player-foot{font-size:10px}}
@@ -1888,38 +1888,38 @@ function loadYouTubePlayerApi(){
  return trailerPlayerApiPromise;
 }
 async function openTrailerPlayer(id){
- const film=films.find(f=>Number(f.id)===Number(id));if(!film?.linkTrailer)return;
- const videoId=youtubeVideoId(film.linkTrailer);
- if(!videoId){$('trailerPlayerTitle').textContent=film.title;$('trailerPlayerStatus').textContent='Este link não é um endereço reconhecido do YouTube.';$('trailerExternalLink').href=film.linkTrailer;$('trailerPlayerDialog').showModal();return}
+ const film=films.find(f=>Number(f.id)===Number(id));
+ const dialog=$('trailerPlayerDialog'),frame=$('trailerPlayerFrame'),status=$('trailerPlayerStatus'),external=$('trailerExternalLink');
+ if(!film){console.warn('CinePrime: filme não localizado para abrir trailer',id);return}
+ const raw=String(film.linkTrailer||film.youtubeUrl||'').trim();
+ if(!raw){
+  $('trailerPlayerTitle').textContent=film.title||'Trailer';
+  status.textContent='Este filme ainda não tem um link de trailer cadastrado.';
+  external.href='https://www.youtube.com/results?search_query='+encodeURIComponent((film.title||'')+' trailer oficial');
+  external.textContent='▶ Buscar trailer no YouTube';
+  frame.src='about:blank';
+  if(!dialog.open)dialog.showModal();
+  return;
+ }
+ const videoId=youtubeVideoId(raw);
  $('trailerPlayerDialog').setAttribute('aria-label','Reprodutor de trailer');
- $('trailerExternalLink').textContent='▶ Abrir no YouTube';
- $('trailerPlayerFrame').title='Trailer: '+film.title;
- $('trailerPlayerTitle').textContent=film.title+' · '+(film.year||'');
- $('trailerPlayerStatus').textContent='Carregando trailer...';
- $('trailerExternalLink').href='https://www.youtube.com/watch?v='+encodeURIComponent(videoId);
+ $('trailerPlayerTitle').textContent=(film.title||'Trailer')+' · '+(film.year||'');
+ external.href=videoId?'https://www.youtube.com/watch?v='+encodeURIComponent(videoId):raw;
+ external.textContent=videoId?'▶ Abrir no YouTube':'▶ Abrir link original';
+ frame.title='Trailer: '+(film.title||'filme');
+ status.textContent=videoId?'Conectando ao YouTube… Se a reprodução automática for bloqueada, pressione Reproduzir.':'Link externo: use “Abrir link original” se não carregar aqui.';
  if(trailerPlayerFallbackTimer)clearTimeout(trailerPlayerFallbackTimer);
  if(trailerPlayerInstance){try{trailerPlayerInstance.destroy()}catch(e){}trailerPlayerInstance=null}
- $('trailerPlayerFrame').src='about:blank';
- $('trailerPlayerDialog').showModal();
- try{
-  const YT=await loadYouTubePlayerApi();
-  if(!$('trailerPlayerDialog').open)return;
-  trailerPlayerInstance=new YT.Player('trailerPlayerFrame',{
-   videoId,
-   playerVars:{autoplay:1,rel:0,playsinline:1,origin:location.origin},
-   events:{
-    onReady:event=>{event.target.playVideo();$('trailerPlayerStatus').textContent='Trailer carregado.'},
-    onStateChange:event=>{if(event.data===1)$('trailerPlayerStatus').textContent='Reproduzindo trailer.'},
-    onError:event=>{
-     const blocked=[101,150,153].includes(event.data);
-     $('trailerPlayerStatus').textContent=blocked?'Este vídeo não permite reprodução dentro de outros sites. Clique em “Abrir no YouTube”.':'O YouTube não conseguiu reproduzir este vídeo. Tente abrir diretamente no YouTube.';
-    }
-   }
-  });
- }catch(error){
-  console.warn('Player oficial do YouTube indisponível:',error);
-  $('trailerPlayerStatus').textContent='Não foi possível carregar o player incorporado. Use “Abrir no YouTube”.';
-  $('trailerPlayerFrame').src='https://www.youtube.com/embed/'+encodeURIComponent(videoId)+'?autoplay=1&rel=0&playsinline=1';
+ frame.src='about:blank';
+ if(!dialog.open)dialog.showModal();
+ // Atribui o iframe diretamente: evita depender da API JavaScript do YouTube,
+ // que pode falhar em navegadores restritos ou quando o player é aberto em modal.
+ if(videoId){
+  const params=new URLSearchParams({autoplay:'1',mute:'1',controls:'1',rel:'0',playsinline:'1',enablejsapi:'1',origin:location.origin});
+  frame.src='https://www.youtube-nocookie.com/embed/'+encodeURIComponent(videoId)+'?'+params.toString();
+  frame.onload=()=>{if(dialog.open)status.textContent='Player carregado. Se não iniciar sozinho, pressione Reproduzir na tela.'};
+ }else{
+  frame.src=raw;
  }
 }
 function openDigitalPlayer(id){
