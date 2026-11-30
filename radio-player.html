@@ -386,7 +386,7 @@ small{font-size:8px;margin-top:5px;color:#d2d9df}
   bars.forEach((bar,i)=>bar.style.height=(5+(i%4)*3)+'px');
  }
  async function play(){
-  try{await audio.play();startVisualizer();$('status').textContent='Ao vivo · reprodução em segundo plano disponível';$('play').textContent='Ⅱ Pausar';}
+  try{await audio.play();$('status').textContent='Ao vivo · reprodução em segundo plano disponível';$('play').textContent='Ⅱ Pausar';}
   catch(e){$('status').textContent='O navegador bloqueou o início automático. Pressione Reproduzir.';$('play').textContent='▶ Reproduzir';}
  }
  function stop(){stopVisualizer();audio.pause();audio.removeAttribute('src');audio.load();if(timer){clearInterval(timer);timer=null} $('status').textContent='Rádio parada';$('play').textContent='▶ Reproduzir';}
