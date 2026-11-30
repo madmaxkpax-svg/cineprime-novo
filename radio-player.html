@@ -38,7 +38,7 @@ audio{display:none}
   <select id="station" aria-label="Escolha uma estação">
    <optgroup label="Cinema e trilhas sonoras"><option value="cinema">1.FM · Movie Soundtracks Hits</option></optgroup>
    <optgroup label="Românticas e love songs"><option value="lovetimes">LOVETIMES · Romantic Music Hits</option><option value="continental">Rádio Continental FM · Porto Alegre</option></optgroup>
-   <optgroup label="Clássicos anos 80 e 90"><option value="eighties">Rádio Anos 80 · Rock</option><option value="80hits">80 Hits Brasil</option></optgroup>
+   <optgroup label="Clássicos e flashbacks"><option value="saudade">Saudade FM 99,7 · Santos</option><option value="eighties">Rádio Anos 80 · Rock</option><option value="80hits">80 Hits Brasil</option></optgroup>
    <optgroup label="Pagode e samba"><option value="fmodia">FM O Dia · Samba e Pagode</option></optgroup>
    <optgroup label="Sertanejo antigo"><option value="buteco">Rádio Buteco Sertanejo · Anos 80 e 90</option><option value="sertaneja106">Sertaneja 106.7</option></optgroup>
    <optgroup label="Rádio local"><option value="antena1poa">Antena 1 · Porto Alegre</option></optgroup>
@@ -59,6 +59,7 @@ audio{display:none}
   antena1poa:{name:'Antena 1 · Porto Alegre',url:'https://antenaone.crossradio.com.br/stream/1'},
   lovetimes:{name:'LOVETIMES · Romantic Music Hits',url:'https://c15.radioboss.fm:8152/stream'},
   '80hits':{name:'80 Hits Brasil',url:'https://stm5.painelcast.com:7662/stream'},
+  saudade:{name:'Saudade FM 99,7 · Santos',url:'https://23243.live.streamtheworld.com/SAUDADE_FMAAC.aac',website:'https://radio.saudadefm.com.br'},
   fmodia:{name:'FM O Dia · Samba e Pagode',url:'https://wz7.servidoresbrasil.com:8274/stream'},
   buteco:{name:'Rádio Buteco Sertanejo · Anos 80 e 90',url:'https://stream.zeno.fm/6kumndewqbruv'},
   sertaneja106:{name:'Sertaneja 106.7',url:'https://sc4s.cdn.upx.com:8067/stream'},
@@ -81,7 +82,7 @@ audio{display:none}
   $('station').value=value in stations?value:'cinema';
   $('stationName').textContent=station.name;
   $('track').textContent=station.name;
-  $('film').textContent=value==='cinema'?'TRILHAS SONORAS DE CINEMA':(value==='continental'?'PROGRAMAÇÃO AO VIVO · LOVE SONGS EM HORÁRIOS ESPECÍFICOS':'ESTAÇÃO DE RÁDIO ONLINE');
+  $('film').textContent=value==='cinema'?'TRILHAS SONORAS DE CINEMA':(value==='saudade'?'FLASHBACK · SUCESSOS DOS ANOS 70, 80, 90 E 2000':(value==='continental'?'PROGRAMAÇÃO AO VIVO · LOVE SONGS EM HORÁRIOS ESPECÍFICOS':'ESTAÇÃO DE RÁDIO ONLINE'));
   $('visit').style.display=station.website?'inline-block':'none';
   if(timer){clearInterval(timer);timer=null}
   lastKey='';
