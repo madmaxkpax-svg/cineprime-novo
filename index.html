@@ -520,6 +520,11 @@ body.cine-tv .resource-link{min-height:48px;font-size:14px}
 @media(max-width:850px){.guide-history-button{flex-basis:100%}}
 
 
+/* TV móvel CinePrime: janela reposicionável sem alterar a mini TV musical fixa. */
+.trailer-player-dialog{position:fixed;margin:0;left:50%;top:50%;transform:translate(-50%,-50%);max-height:calc(100vh - 24px);}
+.trailer-player-head{cursor:move;touch-action:none;user-select:none;}
+.trailer-player-head button{cursor:pointer;touch-action:manipulation;}
+@media(max-width:560px){.trailer-player-dialog{width:calc(100vw - 16px);max-width:none;left:8px;top:50%;transform:translateY(-50%);}}
 </style>
 </head>
 <body>
@@ -1886,6 +1891,9 @@ async function openTrailerPlayer(id){
  const film=films.find(f=>Number(f.id)===Number(id));if(!film?.linkTrailer)return;
  const videoId=youtubeVideoId(film.linkTrailer);
  if(!videoId){$('trailerPlayerTitle').textContent=film.title;$('trailerPlayerStatus').textContent='Este link não é um endereço reconhecido do YouTube.';$('trailerExternalLink').href=film.linkTrailer;$('trailerPlayerDialog').showModal();return}
+ $('trailerPlayerDialog').setAttribute('aria-label','Reprodutor de trailer');
+ $('trailerExternalLink').textContent='▶ Abrir no YouTube';
+ $('trailerPlayerFrame').title='Trailer: '+film.title;
  $('trailerPlayerTitle').textContent=film.title+' · '+(film.year||'');
  $('trailerPlayerStatus').textContent='Carregando trailer...';
  $('trailerExternalLink').href='https://www.youtube.com/watch?v='+encodeURIComponent(videoId);
@@ -1914,7 +1922,43 @@ async function openTrailerPlayer(id){
   $('trailerPlayerFrame').src='https://www.youtube.com/embed/'+encodeURIComponent(videoId)+'?autoplay=1&rel=0&playsinline=1';
  }
 }
+function openDigitalPlayer(id){
+ const film=films.find(f=>Number(f.id)===Number(id));if(!film)return;
+ const raw=String(film.linkFilmeDigital||film.youtubeUrl||'').trim();if(!raw)return;
+ const videoId=youtubeVideoId(raw);
+ const frame=$('trailerPlayerFrame');
+ if(trailerPlayerInstance){try{trailerPlayerInstance.destroy()}catch(e){}trailerPlayerInstance=null}
+ $('trailerPlayerTitle').textContent=film.title+' · FILME DIGITAL';
+ $('trailerPlayerStatus').textContent='Abrindo filme digital…';
+ $('trailerExternalLink').href=raw;
+ $('trailerExternalLink').textContent='▶ Abrir link original';
+ frame.src=videoId?'https://www.youtube.com/embed/'+encodeURIComponent(videoId)+'?autoplay=1&rel=0&playsinline=1':raw;
+ frame.title='Filme digital: '+film.title;
+ $('trailerPlayerDialog').setAttribute('aria-label','Reprodutor de filme digital');
+ $('trailerPlayerDialog').showModal();
+ $('trailerPlayerStatus').textContent='Se o serviço não permitir reprodução incorporada, use “Abrir link original”.';
+}
 function closeTrailerPlayer(){if(trailerPlayerFallbackTimer)clearTimeout(trailerPlayerFallbackTimer);if(trailerPlayerInstance){try{trailerPlayerInstance.destroy()}catch(e){}trailerPlayerInstance=null}$('trailerPlayerFrame').src='about:blank';if($('trailerPlayerDialog').open)$('trailerPlayerDialog').close()}
+// Permite mover a TV pela barra superior, preservando o redimensionamento responsivo.
+(function enableMovableCineTv(){
+ const dialog=$('trailerPlayerDialog'),head=dialog?.querySelector('.trailer-player-head');if(!dialog||!head)return;
+ let dragging=false,startX=0,startY=0,left=0,top=0;
+ head.addEventListener('pointerdown',e=>{
+  if(e.target.closest('button')||e.button!==0)return;
+  const r=dialog.getBoundingClientRect();dragging=true;startX=e.clientX;startY=e.clientY;left=r.left;top=r.top;
+  dialog.style.left=left+'px';dialog.style.top=top+'px';dialog.style.transform='none';
+  head.setPointerCapture?.(e.pointerId);e.preventDefault();
+ });
+ head.addEventListener('pointermove',e=>{
+  if(!dragging)return;
+  const w=dialog.offsetWidth,h=dialog.offsetHeight;
+  dialog.style.left=Math.max(4,Math.min(window.innerWidth-w-4,left+e.clientX-startX))+'px';
+  dialog.style.top=Math.max(4,Math.min(window.innerHeight-h-4,top+e.clientY-startY))+'px';
+ });
+ const stop=()=>{dragging=false};
+ head.addEventListener('pointerup',stop);head.addEventListener('pointercancel',stop);
+ dialog.addEventListener('close',()=>{dragging=false;dialog.style.left='';dialog.style.top='';dialog.style.transform=''});
+})();
 $('closeTrailerPlayer').addEventListener('click',closeTrailerPlayer);
 $('trailerPlayerDialog').addEventListener('click',e=>{if(e.target===$('trailerPlayerDialog'))closeTrailerPlayer()});
 $('trailerPlayerDialog').addEventListener('close',()=>{if(trailerPlayerInstance){try{trailerPlayerInstance.destroy()}catch(e){}trailerPlayerInstance=null}$('trailerPlayerFrame').src='about:blank'});
@@ -2001,7 +2045,7 @@ $('findTrailerForForm').addEventListener('click',async()=>{
  catch(error){$('trailerFormStatus').textContent=error.message||'Não foi possível localizar.'}
  finally{button.disabled=false}
 });
- const filmCard=f=>{const adminBadge=!isVisitor?(f.adminStatus?`<span class="admin-cover-status${f.adminStatus==='maintenance'?' admin-cover-status--maintenance':''}">${f.adminStatus==='counted'?'✓ Contada':'⚠ Manutenção'}</span>`:(sealFilter==='untagged'?`<span class="admin-cover-status admin-cover-status--maintenance" style="background:#8a651c;border-color:#f0ce77">○ SEM ETIQUETA</span>`:'')):'';return `<article class="film" data-film-id="${escAttr(f.id)}" data-genre="${escAttr(f.genre||'')}" style="--led-color:${ledColorForGenre(f.genre)}"><div class="poster"><button type="button" class="film-drag-handle" aria-label="Organizar filme por código" title="Clique para posicionar por código">⠿</button>${f.cover?`<img src="${escAttr(f.cover)}" alt="Capa de ${escAttr(f.title)}" loading="lazy" draggable="false" ondragstart="return false" onerror="this.remove();this.parentElement.insertAdjacentHTML('beforeend','<div class=&quot;placeholder&quot;>✦</div>')">`:`<div class="placeholder">✦</div>`}${adminBadge}<span class="number">JC-${numberFor(f)}</span><span class="format">${esc(f.format)}</span></div><div class="filmcontent"><h4>${esc(f.title)}</h4><div class="year">${f.year||'Ano não informado'}</div><div class="meta">${esc([f.genre,f.saga].filter(Boolean).join(' · ')||'Gênero não informado')}</div>${posterQuote(f)}${f.linkFilmeDigital?`<a class="youtube-watch" href="${escAttr(f.linkFilmeDigital)}" target="_blank" rel="noopener noreferrer">▶ FILME DIGITAL</a>`:''}${f.linkTrailer?`<a class="resource-link resource-trailer" href="${escAttr(f.linkTrailer)}" target="_blank" rel="noopener noreferrer">▶ ASSISTIR TRAILER</a>`:(!isVisitor?`<button type="button" class="resource-link resource-trailer trailer-search-button" onclick="findAndSaveTrailer(${Number(f.id)})">✦ BUSCAR TRAILER OFICIAL</button>`:'')}${f.linkMusica?`<a class="resource-link resource-music" href="${escAttr(f.linkMusica)}" target="_blank" rel="noopener noreferrer">♫ MÚSICA DO FILME</a>`:''}${isVisitor?'':`<div class="filmactions"><button class="btn mini admin-status-button" onclick="openStatusDialog(${Number(f.id)})">Sinal</button><button class="btn mini" onclick="editFilm(${Number(f.id)})">Editar</button><button class="btn mini" onclick="deleteFilm(${Number(f.id)})">Excluir</button></div>`}</div></article>`};
+ const filmCard=f=>{const adminBadge=!isVisitor?(f.adminStatus?`<span class="admin-cover-status${f.adminStatus==='maintenance'?' admin-cover-status--maintenance':''}">${f.adminStatus==='counted'?'✓ Contada':'⚠ Manutenção'}</span>`:(sealFilter==='untagged'?`<span class="admin-cover-status admin-cover-status--maintenance" style="background:#8a651c;border-color:#f0ce77">○ SEM ETIQUETA</span>`:'')):'';return `<article class="film" data-film-id="${escAttr(f.id)}" data-genre="${escAttr(f.genre||'')}" style="--led-color:${ledColorForGenre(f.genre)}"><div class="poster"><button type="button" class="film-drag-handle" aria-label="Organizar filme por código" title="Clique para posicionar por código">⠿</button>${f.cover?`<img src="${escAttr(f.cover)}" alt="Capa de ${escAttr(f.title)}" loading="lazy" draggable="false" ondragstart="return false" onerror="this.remove();this.parentElement.insertAdjacentHTML('beforeend','<div class=&quot;placeholder&quot;>✦</div>')">`:`<div class="placeholder">✦</div>`}${adminBadge}<span class="number">JC-${numberFor(f)}</span><span class="format">${esc(f.format)}</span></div><div class="filmcontent"><h4>${esc(f.title)}</h4><div class="year">${f.year||'Ano não informado'}</div><div class="meta">${esc([f.genre,f.saga].filter(Boolean).join(' · ')||'Gênero não informado')}</div>${posterQuote(f)}${f.linkFilmeDigital?`<button type="button" class="youtube-watch" onclick="openDigitalPlayer(${Number(f.id)})">▶ FILME DIGITAL</button>`:''}${f.linkTrailer?`<button type="button" class="resource-link resource-trailer" onclick="openTrailerPlayer(${Number(f.id)})">▶ ASSISTIR TRAILER</button>`:(!isVisitor?`<button type="button" class="resource-link resource-trailer trailer-search-button" onclick="findAndSaveTrailer(${Number(f.id)})">✦ BUSCAR TRAILER OFICIAL</button>`:'')}${f.linkMusica?`<a class="resource-link resource-music" href="${escAttr(f.linkMusica)}" target="_blank" rel="noopener noreferrer">♫ MÚSICA DO FILME</a>`:''}${isVisitor?'':`<div class="filmactions"><button class="btn mini admin-status-button" onclick="openStatusDialog(${Number(f.id)})">Sinal</button><button class="btn mini" onclick="editFilm(${Number(f.id)})">Editar</button><button class="btn mini" onclick="deleteFilm(${Number(f.id)})">Excluir</button></div>`}</div></article>`};
  const genreIcon=name=>{const n=norm(name);if(n.includes('terror'))return '☠';if(n.includes('acao')||n.includes('ação'))return '⚔';if(n.includes('aventura'))return '⌖';if(n.includes('ficcao')||n.includes('ficção')||n.includes('cient'))return '✦';if(n.includes('drama'))return '◈';if(n.includes('faroeste')||n.includes('western'))return '♜';if(n.includes('suspense')||n.includes('thriller'))return '◉';if(n.includes('comedia')||n.includes('comédia'))return '☻';if(n.includes('anim'))return '✿';if(n.includes('romance'))return '♡';if(n.includes('document'))return '▤';return '✦'};
  const sagaButton=$('sagaGalleryToggle');if(sagaButton){sagaButton.setAttribute('aria-pressed',String(showSagaGallery));sagaButton.textContent=showSagaGallery?'▦ Voltar à coleção':'▦ Sagas e Franquias';sagaButton.classList.toggle('primary',showSagaGallery)}
  if(!arr.length){$('grid').innerHTML=`<div class="empty"><b>${films.length?'Nenhum título encontrado':'Sua coleção começa aqui'}</b>${films.length?'Tente alterar a busca ou os filtros.':'Adicione DVDs, Blu-rays ou filmes digitais para montar seu catálogo.'}<div style="margin-top:15px"><button class="btn primary" onclick="openAdd()">＋ Cadastrar filme</button></div></div>`}
