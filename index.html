@@ -1248,6 +1248,7 @@ async function cineRadioRefreshMetadata(mode){
  }
 }
 function cineRadioStartMetadataPolling(mode){
+ if(mode!=='cinema')return;
  cineRadioRefreshMetadata(mode);
  cineRadioMetadataTimer=setInterval(()=>cineRadioRefreshMetadata(mode),30000);
 }
