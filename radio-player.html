@@ -330,8 +330,25 @@ small{font-size:8px;margin-top:5px;color:#d2d9df}
   bars.forEach((bar,i)=>bar.style.height=(5+(i%4)*3)+'px');
  }
  async function play(){
-  try{await audio.play();$('status').textContent='Ao vivo · reprodução em segundo plano disponível';$('play').textContent='Ⅱ Pausar';}
-  catch(e){$('status').textContent='O navegador bloqueou o início automático. Pressione Reproduzir.';$('play').textContent='▶ Reproduzir';}
+  const id=$('station').value,station=stations[id];
+  if(!station||!station.url){
+   stopVisualizer();
+   $('status').textContent='Esta estação não tem stream direto validado. Use “Abrir rádio” para ouvir no site da emissora.';
+   $('play').textContent='▶ Reproduzir';
+   if(station&&station.website)$('visit').style.display='inline-block';
+   return;
+  }
+  try{
+   if(!audio.src)audio.src=station.url;
+   await audio.play();
+   $('status').textContent='Ao vivo · '+station.name;
+   $('play').textContent='Ⅱ Pausar';
+  }catch(e){
+   stopVisualizer();
+   $('status').textContent='Falha ao iniciar esta transmissão. Tente outra estação ou abra o site da emissora.';
+   $('play').textContent='▶ Reproduzir';
+   console.warn('Falha no stream da estação',id,e);
+  }
  }
  function stop(){stopVisualizer();audio.pause();audio.removeAttribute('src');audio.load();if(timer){clearInterval(timer);timer=null} $('status').textContent='Rádio parada';$('play').textContent='▶ Reproduzir';}
  function parseTrack(data){
@@ -377,6 +394,7 @@ small{font-size:8px;margin-top:5px;color:#d2d9df}
  $('station').addEventListener('change',e=>setStation(e.target.value,false));
  $('visit').addEventListener('click',()=>openStationWebsite($('station').value));
  audio.addEventListener('play',()=>{startVisualizer();if('mediaSession'in navigator)try{navigator.mediaSession.playbackState='playing'}catch{}});
+ audio.addEventListener('error',()=>{stopVisualizer();$('status').textContent='Transmissão indisponível ou endereço de áudio inválido. Escolha outra estação.';$('play').textContent='▶ Reproduzir'});
  audio.addEventListener('pause',()=>{stopVisualizer();if('mediaSession'in navigator)try{navigator.mediaSession.playbackState='paused'}catch{}});
  if('mediaSession'in navigator){
   try{
