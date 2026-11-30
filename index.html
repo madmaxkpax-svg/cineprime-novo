@@ -1160,7 +1160,7 @@ $('cineRadioCinema').addEventListener('click',()=>cineRadioTune('cinema'));
 $('cineRadio80s').addEventListener('click',()=>cineRadioTune('eighties'));
 $('cineRadioPopout').addEventListener('click',()=>{
  const mode=cineRadioMode==='eighties'?'eighties':'cinema';
- const popup=window.open('./radio-player.html?station='+mode+'&autoplay=1','cineprimeRadioPlayer','popup=yes,width=560,height=500,resizable=yes,scrollbars=yes');
+ const popup=window.open('./radio-player.html?station='+mode+'&autoplay=1','cineprimeRadioPlayer','popup=yes,width=440,height=330,resizable=yes,scrollbars=yes');
  if(!popup){$('cineMusicState').textContent='O navegador bloqueou a janela. Permita pop-ups para o CinePrime e tente novamente.';return;}
  try{popup.focus()}catch{}
  $('cineMusicState').textContent='Rádio aberta em janela independente.';
