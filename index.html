@@ -2426,6 +2426,11 @@ if(autoMetadataBtn){
 $('exportBtn').onclick=()=>{if(isVisitor)return;const blob=new Blob([JSON.stringify({app:'CinePrime',version:2,films},null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='cineprime-backup.json';a.click();URL.revokeObjectURL(a.href);toast('Backup exportado.')};
 $('importBtn').onclick=()=>{if(isVisitor)return;$('importFile').click()};$('importFile').onchange=async e=>{if(isVisitor)return;const file=e.target.files[0];if(!file)return;try{const data=JSON.parse(await file.text()),incoming=Array.isArray(data)?data:data.films;if(!Array.isArray(incoming))throw Error();let added=0;for(const f of incoming){if(!f.title)continue;const exists=films.some(x=>norm(x.title)===norm(f.title)&&String(x.year||'')===String(f.year||'')&&x.format===f.format);if(exists)continue;const {error}=await db.from('filmes').insert(filmToRow(f));if(error)throw error;added++}await loadFilms();toast('Importação concluída: '+added+' filme(s) novo(s).')}catch(err){alert('Não foi possível importar: '+(err.message||'selecione um backup JSON válido.'))}e.target.value=''};
 (async()=>{try{await refreshSession()}catch(e){$('authMessage').textContent='Falha ao iniciar conexão com o Supabase. Verifique a configuração do projeto.';console.error(e)}})();
+// Expõe os comandos usados pelos botões gerados dinamicamente no catálogo.
+// Isso evita que o clique dependa da resolução implícita de handlers inline.
+window.openTrailerPlayer = openTrailerPlayer;
+window.openDigitalPlayer = openDigitalPlayer;
+
 </script>
 
 </body></html>
