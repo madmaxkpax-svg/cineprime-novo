@@ -35,12 +35,14 @@ body.player-neon .ibest-player{background:#091827;color:#e9f8ff;border-color:var
 body.player-silver .ibest-head{background:linear-gradient(90deg,#394754,#82919d,#4b5a66)}
 
 .episode-progress{margin-top:9px;display:grid;gap:4px;max-width:520px}.episode-progress-track{height:5px;border-radius:8px;background:#233647;overflow:hidden}.episode-progress-fill{height:100%;background:var(--accent);border-radius:8px;box-shadow:0 0 8px color-mix(in srgb,var(--accent) 55%,transparent)}
+.stat-action{font:inherit;color:inherit;text-align:left;cursor:pointer;transition:border-color .18s,background .18s}.stat-action:hover,.stat-action:focus-visible{border-color:var(--accent);background:#102b3a;outline:none}.stat-action span{color:var(--accent);margin-left:4px}
+.episode.resume-highlight{outline:2px solid var(--accent);box-shadow:0 0 20px color-mix(in srgb,var(--accent) 35%,transparent)}
 </style>
 </head>
 <body>
 <div class="wrap">
 <header class="top"><div class="brand">CINEPRIME<strong>PODCASTS</strong></div><div class="actions"><button id="back">← Voltar ao CinePrime</button><button id="refresh">⟳ Carregar novos episódios</button><button id="settingsBtn">⚙ Aparência</button></div></header>
-<section class="hero"><h1>Seu arquivo de cinema em áudio</h1><p>RapaduraCast e Cinecast em uma biblioteca pessoal. Continue de onde parou, marque os episódios ouvidos, dê notas e monte seu ranking.</p><div class="stats"><div class="stat"><b id="countAll">0</b> episódios</div><div class="stat"><b id="countDone">0</b> ouvidos</div><div class="stat"><b id="countListen">0</b> em andamento</div><div class="stat"><b id="countTop">0</b> no Top</div></div></section>
+<section class="hero"><h1>Seu arquivo de cinema em áudio</h1><p>RapaduraCast e Cinecast em uma biblioteca pessoal. Continue de onde parou, marque os episódios ouvidos, dê notas e monte seu ranking.</p><div class="stats"><div class="stat"><b id="countAll">0</b> episódios</div><div class="stat"><b id="countDone">0</b> ouvidos</div><button type="button" class="stat stat-action" id="openInProgress" title="Abrir episódio em andamento"><b id="countListen">0</b> em andamento <span aria-hidden="true">↗</span></button><div class="stat"><b id="countTop">0</b> no Top</div></div></section>
 <div class="toolbar"><input id="search" placeholder="Buscar episódio, filme ou tema…"><select id="statusFilter"><option value="all">Todos os estados</option><option value="nao_ouvido">Não ouvidos</option><option value="ouvindo">Estou ouvindo</option><option value="ouvido">Já ouvi</option><option value="favorito">Favoritos</option><option value="top">Meu Top (nota 8+)</option></select><select id="sort"><option value="recent">Mais recentes</option><option value="old">Mais antigos</option><option value="rank">Melhor avaliados</option><option value="title">Título A–Z</option></select></div>
 <nav class="tabs"><button class="active" data-podcast="all">Todos</button><button data-podcast="rapaduracast"><img class="podcast-logo" src="https://i.scdn.co/image/ab6765630000ba8a87069e2c43232e374fde56aa" alt=""> RapaduraCast</button><button data-podcast="cinecast"><img class="podcast-logo" src="./assets/cinecast-logo.svg" alt=""> Cinecast</button></nav>
 <div class="layout"><section><div id="episodes" class="episodes"><div class="empty">Carregando a biblioteca de podcasts…</div></div></section>
@@ -174,6 +176,17 @@ $('audio').addEventListener('ended',()=>{if(current)saveEpisode(current,{status:
 
 document.querySelectorAll('[data-podcast]').forEach(b=>b.onclick=()=>{podcastFilter=b.dataset.podcast;document.querySelectorAll('[data-podcast]').forEach(x=>x.classList.toggle('active',x===b));render()});
 ['search','statusFilter','sort'].forEach(id=>$(id).addEventListener(id==='search'?'input':'change',render));
+$('openInProgress').onclick=()=>{
+ const pending=episodes.filter(e=>(saved.get(e.id)?.status==='ouvindo')&&Number(saved.get(e.id)?.position_seconds||0)>0)
+  .sort((a,b)=>new Date(saved.get(b.id)?.updated_at||0)-new Date(saved.get(a.id)?.updated_at||0));
+ if(!pending.length){$('statusFilter').value='ouvindo';render();$('episodes').scrollIntoView({behavior:'smooth',block:'start'});return}
+ const target=pending[0];
+ podcastFilter='all';document.querySelectorAll('[data-podcast]').forEach(x=>x.classList.toggle('active',x.dataset.podcast==='all'));
+ $('search').value='';$('statusFilter').value='all';$('sort').value='recent';render();
+ const card=document.querySelector('.episode[data-episode-id="'+CSS.escape(target.id)+'"]');
+ if(card){card.scrollIntoView({behavior:'smooth',block:'center'});card.classList.add('resume-highlight');setTimeout(()=>card.classList.remove('resume-highlight'),2200)}
+ else playEpisode(target);
+};
 $('refresh').onclick=refreshFeeds;$('back').onclick=()=>location.href='./index.html';$('settingsBtn').onclick=()=>$('appearance').hidden=!$('appearance').hidden;
 $('togglePlayback').onclick=async()=>{const a=$('audio');if(!a.src){$('playProgress').textContent='Escolha um episódio primeiro.';return}if(a.paused){try{await a.play()}catch(e){$('playProgress').textContent='Não foi possível iniciar o áudio.'}}else a.pause()};
 $('prevEpisode').onclick=()=>skipEpisode(-1);$('nextEpisode').onclick=()=>skipEpisode(1);
