@@ -549,7 +549,12 @@ body.cine-tv .resource-link{min-height:48px;font-size:14px}
 
 /* TV portátil sobre o catálogo; mini TV musical preservada. */
 .trailer-player-head button{cursor:pointer;touch-action:manipulation}
-.trailer-player-dialog[open]{display:block}
+.trailer-player-dialog[open],.trailer-player-dialog.tv-interface-active{display:block!important;visibility:visible!important;opacity:1!important;position:fixed!important;inset:auto!important;left:50%!important;top:50%!important;right:auto!important;bottom:auto!important;transform:translate(-50%,-50%)!important;width:min(570px,calc(100vw - 24px))!important;max-width:570px!important;max-height:calc(100vh - 24px)!important;margin:0!important;padding:0!important;overflow:visible!important;z-index:2147483000!important;pointer-events:auto!important}
+.trailer-player-dialog[open]>.trailer-tv-shell,.trailer-player-dialog.tv-interface-active>.trailer-tv-shell{display:block!important;visibility:visible!important;opacity:1!important}
+.trailer-player-dialog[open] .trailer-tv-body,.trailer-player-dialog.tv-interface-active .trailer-tv-body{display:grid!important}
+.trailer-player-dialog[open] .trailer-player-head,.trailer-player-dialog.tv-interface-active .trailer-player-head{display:flex!important}
+.trailer-player-dialog[open] .trailer-player-foot,.trailer-player-dialog.tv-interface-active .trailer-player-foot{display:flex!important}
+@media(max-width:560px){.trailer-player-dialog[open],.trailer-player-dialog.tv-interface-active{left:8px!important;top:50%!important;transform:translateY(-50%)!important;width:calc(100vw - 16px)!important;max-width:none!important}}
 </style>
 </head>
 <body>
@@ -1933,7 +1938,7 @@ async function openTrailerPlayer(id){
   external.href='https://www.youtube.com/results?search_query='+encodeURIComponent((film.title||'')+' trailer oficial');
   external.textContent='▶ Buscar trailer no YouTube';
   frame.src='about:blank';
-  if(!dialog.open)dialog.show();
+  if(!dialog.open)dialog.show();dialog.classList.add('tv-interface-active');dialog.style.display='block';dialog.style.visibility='visible';dialog.style.opacity='1';dialog.style.zIndex='2147483000';
   return;
  }
  const videoId=youtubeVideoId(raw);
@@ -1972,7 +1977,7 @@ function openDigitalPlayer(id){
  frame.src=videoId?'https://www.youtube.com/embed/'+encodeURIComponent(videoId)+'?autoplay=1&rel=0&playsinline=1':raw;
  frame.title='Filme digital: '+film.title;
  $('trailerPlayerDialog').setAttribute('aria-label','Reprodutor de filme digital');
- $('trailerPlayerDialog').show();
+ $('trailerPlayerDialog').show();$('trailerPlayerDialog').classList.add('tv-interface-active');$('trailerPlayerDialog').style.display='block';$('trailerPlayerDialog').style.visibility='visible';$('trailerPlayerDialog').style.opacity='1';$('trailerPlayerDialog').style.zIndex='2147483000';
  $('trailerPlayerStatus').textContent='Se o serviço não permitir reprodução incorporada, use “Abrir link original”.';
 }
 // Cliques dos controles de mídia tratados por delegação: funciona mesmo após re-renderização dos cards.
@@ -1988,7 +1993,7 @@ $('grid').addEventListener('click',event=>{
  else if(action==='play-digital')openDigitalPlayer(id);
  else if(action==='find-trailer')findAndSaveTrailer(id);
 });
-function closeTrailerPlayer(){if(trailerPlayerFallbackTimer)clearTimeout(trailerPlayerFallbackTimer);if(trailerPlayerInstance){try{trailerPlayerInstance.destroy()}catch(e){}trailerPlayerInstance=null}$('trailerPlayerFrame').src='about:blank';$('trailerPlayerDialog').classList.remove('tv-minimized','tv-maximized');if($('trailerPlayerDialog').open)$('trailerPlayerDialog').close()}
+function closeTrailerPlayer(){if(trailerPlayerFallbackTimer)clearTimeout(trailerPlayerFallbackTimer);if(trailerPlayerInstance){try{trailerPlayerInstance.destroy()}catch(e){}trailerPlayerInstance=null}$('trailerPlayerFrame').src='about:blank';$('trailerPlayerDialog').classList.remove('tv-minimized','tv-maximized','tv-interface-active');$('trailerPlayerDialog').style.display='';$('trailerPlayerDialog').style.visibility='';$('trailerPlayerDialog').style.opacity='';$('trailerPlayerDialog').style.zIndex='';if($('trailerPlayerDialog').open)$('trailerPlayerDialog').close()}
 let trailerTvVolume=70,trailerTvIsPlaying=true;
 function sendTrailerTvCommand(func,args=[]){try{$('trailerPlayerFrame').contentWindow?.postMessage(JSON.stringify({event:'command',func,args}),'https://www.youtube.com')}catch(e){console.warn('Controle da TV indisponível',e)}}
 function setTrailerTvVolume(delta){trailerTvVolume=Math.max(0,Math.min(100,trailerTvVolume+delta));sendTrailerTvCommand('setVolume',[trailerTvVolume]);if(trailerTvVolume===0)sendTrailerTvCommand('mute');else sendTrailerTvCommand('unMute');$('trailerPlayerStatus').textContent='Volume da TV: '+trailerTvVolume+'%'}
@@ -2020,7 +2025,7 @@ $('trailerPlayPause').addEventListener('click',()=>{trailerTvIsPlaying=!trailerT
 })();
 $('closeTrailerPlayer').addEventListener('click',closeTrailerPlayer);
 $('trailerPlayerDialog').addEventListener('click',e=>{if(e.target===$('trailerPlayerDialog'))closeTrailerPlayer()});
-$('trailerPlayerDialog').addEventListener('close',()=>{if(trailerPlayerInstance){try{trailerPlayerInstance.destroy()}catch(e){}trailerPlayerInstance=null}$('trailerPlayerFrame').src='about:blank';$('trailerPlayerDialog').classList.remove('tv-minimized','tv-maximized');$('minimizeTrailerPlayer').textContent='−'});
+$('trailerPlayerDialog').addEventListener('close',()=>{if(trailerPlayerInstance){try{trailerPlayerInstance.destroy()}catch(e){}trailerPlayerInstance=null}$('trailerPlayerFrame').src='about:blank';$('trailerPlayerDialog').classList.remove('tv-minimized','tv-maximized','tv-interface-active');$('trailerPlayerDialog').style.display='';$('trailerPlayerDialog').style.visibility='';$('trailerPlayerDialog').style.opacity='';$('trailerPlayerDialog').style.zIndex='';$('minimizeTrailerPlayer').textContent='−'});
 async function requestOfficialTrailer(film){
  const key=getTmdbKey();if(!key)throw new Error('Informe primeiro sua credencial TMDB nas configurações de busca de capas.');
  const search=await tmdbSearchMovies(film.title,key);
