@@ -206,10 +206,6 @@ small{font-size:8px;margin-top:5px;color:#d2d9df}
     <option value="80hits">80 Hits Brasil</option>
    </optgroup>
    <optgroup label="Gaúchas e tradicionalistas">
-    <option value="terragaucha">Terra Gaúcha · Nativista</option>
-    <option value="campeira">Rádio Campeira FM · Caxias do Sul</option>
-    <option value="picuma">Rádio Picumã FM · Lagoa Vermelha</option>
-    <option value="sanguegaucho">Web Sangue Gaúcho · Livramento</option>
    </optgroup>
    <optgroup label="Pagode e samba"><option value="fmodia">FM O Dia · Samba e Pagode</option></optgroup>
    <optgroup label="Sertanejo antigo"><option value="buteco">Rádio Buteco Sertanejo · Anos 80 e 90</option><option value="sertaneja106">Sertaneja 106.7</option></optgroup>
@@ -250,10 +246,6 @@ small{font-size:8px;margin-top:5px;color:#d2d9df}
   kgbclassic:{name:'KGB Classic · Anos 70, 80 e 90',url:'',website:'https://radiokgb.com.br/'},
   lovenight:{name:'Love Night · Porto Alegre',url:'',website:'https://lovenight.orplay.com.br/'},
   soflashback:{name:'Rádio Só Flashback · Love Songs',url:'',website:'https://www.soflashback.net/'},
-  terragaucha:{name:'Terra Gaúcha · Nativista',url:'',website:'https://amoradios.com.br/radio/terra-gaucha-santa-cruz-do-sul'},
-  campeira:{name:'Rádio Campeira FM · Caxias do Sul',url:'',website:'https://amoradios.com.br/radio/radio-campeira-fm-caxias-do-sul'},
-  picuma:{name:'Rádio Picumã FM · Lagoa Vermelha',url:'',website:'https://amoradios.com.br/radio/radio-picuma-fm-lagoa-vermelha'},
-  sanguegaucho:{name:'Web Sangue Gaúcho · Livramento',url:'',website:'https://amoradios.com.br/radio/radio-web-sangue-gaucho-sant-ana-do-livramento'}
  };
  const films={
   'take my breath away':'Top Gun','danger zone':'Top Gun','top gun anthem':'Top Gun',
@@ -298,7 +290,7 @@ small{font-size:8px;margin-top:5px;color:#d2d9df}
   $('station').value=value in stations?value:'cinema';
   $('stationName').textContent=station.name;
   $('track').textContent=station.name;
-  $('film').textContent=value==='cinema'?'TRILHAS SONORAS DE CINEMA':(['saudade','eighties','80hits','kgbclassic'].includes(value)?'CLÁSSICOS · FLASHBACK E SUCESSOS DE OUTRAS DÉCADAS':(['terragaucha','campeira','picuma','sanguegaucho'].includes(value)?'MÚSICA GAÚCHA · NATIVISTA E TRADICIONALISTA':(['lovetimes','lovenight','soflashback','continental'].includes(value)?'LOVE SONGS · ROMÂNTICAS E FLASHBACK':'ESTAÇÃO DE RÁDIO ONLINE')));
+  $('film').textContent=value==='cinema'?'TRILHAS SONORAS DE CINEMA':(['saudade','eighties','80hits','kgbclassic'].includes(value)?'CLÁSSICOS · FLASHBACK E SUCESSOS DE OUTRAS DÉCADAS':(['lovetimes','lovenight','soflashback','continental'].includes(value)?'LOVE SONGS · ROMÂNTICAS E FLASHBACK':'ESTAÇÃO DE RÁDIO ONLINE')));
   $('visit').style.display=station.website?'inline-block':'none';
   if(timer){clearInterval(timer);timer=null}
   lastKey='';
