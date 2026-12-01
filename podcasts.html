@@ -38,6 +38,7 @@ body.player-silver .ibest-head{background:linear-gradient(90deg,#394754,#82919d,
 .episode.resume-highlight{outline:2px solid var(--accent);box-shadow:0 0 20px color-mix(in srgb,var(--accent) 35%,transparent)}
 .stat-action{font:inherit;color:inherit;text-align:left;cursor:pointer;transition:border-color .18s,background .18s,transform .18s}.stat-action:hover,.stat-action:focus-visible{border-color:var(--accent);background:#102b3a;outline:none;transform:translateY(-1px)}.stat-action span{color:var(--accent);margin-left:4px}
 .cp-acervo-mark{display:inline-flex;align-items:center;gap:5px;flex:none;color:#ffe0a0;background:linear-gradient(110deg,#26040a,#50101b);border:1px solid #a86a31;border-radius:7px;padding:3px 7px;margin:3px 0 6px;box-shadow:inset 0 0 10px #d62b3925}.cp-seal-icon{width:22px;height:26px;filter:drop-shadow(0 1px 2px #0008)}.cp-acervo-mark strong{display:block;font:800 9px/1.1 Georgia,serif;letter-spacing:.13em}.cp-acervo-mark small{display:block;font:700 6px/1.2 Arial,sans-serif;letter-spacing:.15em;color:#f3c66e}.cp-acervo-mark{display:inline-flex;vertical-align:middle;align-items:center;gap:4px;margin:0 0 0 8px;padding:3px 6px 3px 3px;border:1px solid #d8a74d;border-radius:7px;background:linear-gradient(135deg,#39040b,#780b1c 65%,#31040a);color:#ffe6a4;font:900 8px/1 Arial,sans-serif;letter-spacing:.08em;text-shadow:0 1px 2px #000;box-shadow:0 2px 8px #0007}.cp-acervo-mark .cp-seal-icon{width:19px;height:23px;display:block;filter:drop-shadow(0 1px 1px #0008)}.cp-acervo-mark small{display:block;font-size:6px;letter-spacing:.06em}
+.load-more-episodes{display:block;width:100%;margin:14px 0;padding:12px;border:1px solid var(--accent);border-radius:10px;background:#102332;color:#eaf8ff;font-weight:700;cursor:pointer}.load-more-episodes:hover{filter:brightness(1.15)}
 </style>
 </head>
 <body>
@@ -67,7 +68,7 @@ const SUPABASE_URL='https://ajfqoixqewykognhzgls.supabase.co';
 const SUPABASE_KEY='sb_publishable_ouAeLEXS702j-jK8GMGMNg_58w1-DFo';
 const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
 const $=id=>document.getElementById(id);
-let user=null,episodes=[],saved=new Map(),podcastFilter='all',current=null,saveTimer=null;
+let user=null,episodes=[],saved=new Map(),podcastFilter='all',current=null,saveTimer=null,visibleEpisodeLimit=80,searchTimer=null;
 let ownedFilms=[];
 const normalizeFilmText=value=>String(value||'').normalize('NFD').replace(/[\\u0300-\\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim().replace(/\\s+/g,' ');
 async function loadOwnedFilms(){
@@ -101,7 +102,7 @@ async function refreshFeeds(){
   const merged=[...(data.rapaduracast||[]),...(data.cinecast||[])];
   if(!merged.length)throw Error([data.errors?.rapaduracast,data.errors?.cinecast].filter(Boolean).join(' · ')||'As fontes não retornaram episódios.');
   const map=new Map(episodes.map(e=>[e.id,e]));
-  for(const e of merged){e.id=safeId(e.podcast,e);map.set(e.id,e)}
+  for(const e of merged){e.id=safeId(e.podcast,e);e._searchText=(String(e.title||'')+' '+String(e.description||'')).normalize('NFD').replace(/[\\u0300-\\u036f]/g,'').toLocaleLowerCase('pt-BR');map.set(e.id,e)}
   episodes=[...map.values()];
   await loadOwnedFilms();
   render();
@@ -146,12 +147,14 @@ function renderStats(){
  });
 }
 function render(){
- const term=$('search').value.toLowerCase(),st=$('statusFilter').value,sort=$('sort').value;
- let list=episodes.filter(e=>(podcastFilter==='all'||e.podcast===podcastFilter)&&(!term||(e.title+' '+e.description).toLowerCase().includes(term)));
+ const term=$('search').value.normalize('NFD').replace(/[\\u0300-\\u036f]/g,'').toLocaleLowerCase('pt-BR').trim(),st=$('statusFilter').value,sort=$('sort').value;
+ let list=episodes.filter(e=>(podcastFilter==='all'||e.podcast===podcastFilter)&&(!term||(e._searchText||((e.title+' '+e.description).toLocaleLowerCase('pt-BR'))).includes(term)));
  list=list.filter(e=>{const s=saved.get(e.id);if(st==='all')return true;if(st==='top')return (s?.rating||0)>=8;return (s?.status||'nao_ouvido')===st});
  list.sort((a,b)=>sort==='title'?a.title.localeCompare(b.title):sort==='rank'?(saved.get(b.id)?.rating||0)-(saved.get(a.id)?.rating||0):sort==='old'?(new Date(a.date||0)-new Date(b.date||0)):(new Date(b.date||0)-new Date(a.date||0)));
- $('episodes').innerHTML=list.length?'':'<div class="empty">Nenhum episódio corresponde a esse filtro.</div>';
- for(const e of list){
+ const totalMatches=list.length;const visible=list.slice(0,visibleEpisodeLimit);
+ $('episodes').innerHTML=totalMatches?'':'<div class="empty">Nenhum episódio corresponde a esse filtro.</div>';
+ const fragment=document.createDocumentFragment();
+ for(const e of visible){
   const s=saved.get(e.id)||{},duration=Number(s.duration_seconds||e.duration||0),position=Number(s.position_seconds||0),pct=duration>0?Math.min(100,Math.round(position/duration*100)):0;
   const card=document.createElement('article');card.className='episode';card.dataset.episodeId=e.id;
   const info=document.createElement('div'),h=document.createElement('h3');h.textContent=e.title;
@@ -166,8 +169,10 @@ function render(){
   const actions=document.createElement('div');actions.className='episode-actions';const play=document.createElement('button');play.className='play';play.textContent=position>0&&s.status!=='ouvido'?'▶ Continuar':'▶ Ouvir';play.onclick=()=>playEpisode(e);
   const status=document.createElement('select');[['nao_ouvido','Não ouvi'],['ouvindo','Ouvindo'],['ouvido','Ouvido'],['favorito','Favorito']].forEach(([v,l])=>{const o=document.createElement('option');o.value=v;o.textContent=l;status.append(o)});status.value=s.status||'nao_ouvido';status.onchange=()=>saveEpisode(e,{status:status.value,...(status.value==='ouvido'?{position_seconds:duration||position}: {})});
   const rating=document.createElement('select');const blank=document.createElement('option');blank.value='';blank.textContent='☆ Nota';rating.append(blank);for(let n=10;n>=1;n--){const o=document.createElement('option');o.value=n;o.textContent='★ '+n+'/10';rating.append(o)}rating.value=s.rating||'';rating.onchange=()=>saveEpisode(e,{rating:rating.value?Number(rating.value):null});
-  actions.append(play,status,rating);card.append(info,actions);$('episodes').append(card);
+  actions.append(play,status,rating);card.append(info,actions);fragment.append(card);
  }
+ $('episodes').append(fragment);
+ if(totalMatches>visible.length){const more=document.createElement('button');more.type='button';more.className='load-more-episodes';more.textContent='Carregar mais episódios ('+(totalMatches-visible.length)+' restantes)';more.onclick=()=>{visibleEpisodeLimit+=80;render()};$('episodes').append(more)}
  renderStats();
 }
 async function persistProgress(e=current){
@@ -200,7 +205,8 @@ window.addEventListener('pagehide',()=>{void persistProgress(current)});
 $('audio').addEventListener('ended',()=>{if(current)saveEpisode(current,{status:'ouvido',position_seconds:0});$('playProgress').textContent='Episódio concluído';$('playerStatus').textContent='● FINALIZADO';$('togglePlayback').textContent='▶'});
 
 document.querySelectorAll('[data-podcast]').forEach(b=>b.onclick=()=>{podcastFilter=b.dataset.podcast;document.querySelectorAll('[data-podcast]').forEach(x=>x.classList.toggle('active',x===b));render()});
-['search','statusFilter','sort'].forEach(id=>$(id).addEventListener(id==='search'?'input':'change',render));
+$('search').addEventListener('input',()=>{clearTimeout(searchTimer);visibleEpisodeLimit=80;searchTimer=setTimeout(render,160)});
+['statusFilter','sort'].forEach(id=>$(id).addEventListener('change',()=>{visibleEpisodeLimit=80;render()}));
 function openStatFilter(filter){
  podcastFilter='all';
  document.querySelectorAll('[data-podcast]').forEach(x=>x.classList.toggle('active',x.dataset.podcast==='all'));
