@@ -42,61 +42,25 @@ const SUPABASE_KEY='sb_publishable_ouAeLEXS702j-jK8GMGMNg_58w1-DFo';
 const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
 const $=id=>document.getElementById(id);
 let user=null,episodes=[],saved=new Map(),podcastFilter='all',current=null,saveTimer=null;
-const feeds={rapaduracast:'https://anchor.fm/s/f064cfa8/podcast/rss',cinecast:'https://fourble.co.uk/cinecast-261124-7.rss'};
-async function fetchRemoteText(url){
- const proxies=[
-  'https://api.allorigins.win/raw?url='+encodeURIComponent(url),
-  'https://api.codetabs.com/v1/proxy?quest='+encodeURIComponent(url)
- ];
- let last;
- for(const proxy of proxies){
-  try{const res=await fetch(proxy,{cache:'no-store'});if(!res.ok)throw Error('HTTP '+res.status);const txt=await res.text();if(txt&&txt.length>100)return txt;throw Error('Resposta vazia')}catch(e){last=e}
- }
- throw last||Error('Não foi possível consultar a fonte');
-}
-function parseRss(xml,podcast){
- const doc=new DOMParser().parseFromString(xml,'application/xml');
- if(doc.querySelector('parsererror'))throw Error('O feed RSS retornou XML inválido');
- return [...doc.querySelectorAll('item')].map(item=>{
-  const title=item.querySelector('title')?.textContent?.trim()||'Episódio sem título';
-  const enclosure=item.querySelector('enclosure');
-  const media=item.getElementsByTagName('media:content')[0]||item.getElementsByTagName('content')[0];
-  const candidates=[enclosure?.getAttribute('url'),media?.getAttribute('url'),item.querySelector('link')?.textContent?.trim()].filter(Boolean);
-  const audio=candidates.find(x=>/^https:\/\//i.test(x)&&/\.(mp3|m4a|aac|ogg)(\?|$)/i.test(x));
-  return {podcast,title,description:item.querySelector('description')?.textContent||'',date:item.querySelector('pubDate')?.textContent||'',audio,link:item.querySelector('link')?.textContent?.trim()||audio,guid:item.querySelector('guid')?.textContent||audio||title,duration:0};
- }).filter(x=>x.audio);
-}
-async function getRapadura(){
- const xml=await fetchRemoteText(feeds.rapaduracast);
- const rows=parseRss(xml,'rapaduracast');
- if(!rows.length)throw Error('Feed RapaduraCast acessível, mas sem endereços de áudio reconhecidos.');
- return rows;
-}
-async function getCinecast(){
- const html=await fetchRemoteText('https://fourble.co.uk/podcast/cinecast');
- const doc=new DOMParser().parseFromString(html,'text/html');
- const rows=[];
- for(const a of doc.querySelectorAll('a[href*="archive.org/download/"]')){
-  const audio=a.href;
-  const title=(a.textContent||'').trim();
-  if(!title||!/^https:\/\//i.test(audio)||! /\.(mp3|m4a|ogg)(\?|$)/i.test(audio))continue;
-  rows.push({podcast:'cinecast',title,description:'Arquivo histórico Cinecast · Fourble / Internet Archive',date:'',audio,link:'https://fourble.co.uk/podcast/cinecast',guid:audio,duration:0});
- }
- if(!rows.length){
-  const xml=await fetchRemoteText(feeds.cinecast);
-  const rssRows=parseRss(xml,'cinecast');
-  if(rssRows.length) return rssRows;
-  throw Error('A página Fourble não retornou os links dos episódios.');
- }
- return rows;
-}
+const FEEDS_ENDPOINT=SUPABASE_URL+'/functions/v1/cineprime-podcast-feeds';
 async function refreshFeeds(){
- $('refresh').disabled=true;$('refresh').textContent='⟳ Atualizando…';$('episodes').innerHTML='<div class="empty">Consultando os feeds dos dois podcasts…</div>';
- const results=await Promise.allSettled([getRapadura(),getCinecast()]);
- const merged=results.flatMap(x=>x.status==='fulfilled'?x.value:[]);
- if(!merged.length){$('episodes').innerHTML='<div class="empty">Não foi possível carregar os feeds agora. Tente novamente mais tarde.<br>'+results.filter(x=>x.status==='rejected').map(x=>x.reason.message).join(' · ')+'</div>';$('refresh').disabled=false;$('refresh').textContent='⟳ Carregar novos episódios';return}
- const map=new Map(episodes.map(e=>[e.id,e]));for(const e of merged){e.id=safeId(e.podcast,e);map.set(e.id,e)}
- episodes=[...map.values()];render();$('refresh').disabled=false;$('refresh').textContent='⟳ Carregar novos episódios';
+ $('refresh').disabled=true;$('refresh').textContent='⟳ Atualizando…';$('episodes').innerHTML='<div class="empty">Consultando a biblioteca de episódios…</div>';
+ try{
+  const response=await fetch(FEEDS_ENDPOINT,{method:'GET',headers:{apikey:SUPABASE_KEY,Accept:'application/json'},cache:'no-store'});
+  if(!response.ok)throw Error('Servidor de podcasts respondeu HTTP '+response.status);
+  const data=await response.json();
+  const merged=[...(data.rapaduracast||[]),...(data.cinecast||[])];
+  if(!merged.length)throw Error([data.errors?.rapaduracast,data.errors?.cinecast].filter(Boolean).join(' · ')||'As fontes não retornaram episódios.');
+  const map=new Map(episodes.map(e=>[e.id,e]));
+  for(const e of merged){e.id=safeId(e.podcast,e);map.set(e.id,e)}
+  episodes=[...map.values()];
+  render();
+  const problems=Object.entries(data.errors||{}).filter(([,v])=>v).map(([k,v])=>(k==='rapaduracast'?'RapaduraCast':'Cinecast')+': '+v);
+  if(problems.length)$('playProgress').textContent='Aviso de atualização: '+problems.join(' · ');
+ }catch(err){
+  console.error('Falha ao carregar podcasts:',err);
+  $('episodes').innerHTML='<div class="empty">Não foi possível carregar os episódios.<br>'+String(err.message||err)+'</div>';
+ }finally{$('refresh').disabled=false;$('refresh').textContent='⟳ Carregar novos episódios'}
 }
 async function loadSaved(){
  const {data,error}=await db.from('cineprime_podcast_library').select('*').eq('user_id',user.id);
