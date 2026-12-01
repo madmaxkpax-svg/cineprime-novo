@@ -283,6 +283,33 @@ body.cine-tv .youtube-watch{min-height:48px;font-size:14px;}
 .trailer-player-screen iframe{display:block;width:100%;height:100%;min-height:220px;border:0;position:relative;z-index:1;pointer-events:auto}.trailer-player-screen{position:relative;isolation:isolate;pointer-events:auto}
 .trailer-player-foot{padding:10px 16px;color:#aaa6a0;font-size:11px;text-align:center}.trailer-player-foot a{color:#f5d27b;text-decoration:underline;margin-left:5px}
 .trailer-search-button{border-color:#8f7135!important;color:#f5d27b!important}
+/* TV portátil retrô de 5 polegadas: flutua sobre o catálogo sem bloquear a navegação. */
+.trailer-player-dialog{width:min(570px,calc(100vw - 24px));max-width:570px;max-height:calc(100vh - 24px);margin:0;padding:0;border:0;background:transparent;color:#f7f0e2;overflow:visible;position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);z-index:1000}
+.trailer-player-dialog::backdrop{background:transparent}
+.trailer-tv-shell{padding:13px;border:2px solid #80643a;border-radius:24px;background:linear-gradient(145deg,#37312a,#171615 48%,#29231d);box-shadow:0 16px 50px #000b,inset 0 1px 2px #ffffff30,inset 0 -4px 8px #0009}
+.trailer-player-head{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:4px 5px 12px;cursor:move;touch-action:none;user-select:none}
+.trailer-player-head h3{margin:3px 0 0;font:600 clamp(14px,2.3vw,19px) Cinzel,Georgia,serif;max-width:350px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.trailer-kicker{font-size:9px;letter-spacing:.2em;color:#d6b15e;font-weight:900}
+.trailer-tv-window-actions{display:flex;gap:5px;flex-shrink:0}
+.trailer-tv-head-btn{width:31px;height:30px;border:1px solid #76654b;border-radius:8px;background:linear-gradient(#383633,#171717);color:#f8e4b4;font-size:18px;cursor:pointer}
+.trailer-tv-head-btn.close{color:#ffb0a7;border-color:#89514b}
+.trailer-tv-body{display:grid;grid-template-columns:minmax(0,1fr) 66px;gap:10px;align-items:stretch;padding:10px;border:1px solid #786344;border-radius:16px;background:linear-gradient(135deg,#090909,#1b1916);box-shadow:inset 0 0 0 3px #000,inset 0 2px 9px #000}
+.trailer-player-screen{width:100%;aspect-ratio:16/9;background:#000;border:4px solid #050505;border-radius:9px;overflow:hidden;box-shadow:0 0 0 1px #a18a62,0 0 16px #000}
+.trailer-player-screen iframe{display:block;width:100%;height:100%;min-height:0;border:0;position:relative;z-index:1;pointer-events:auto}
+.trailer-tv-controls{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;padding:4px 2px}
+.trailer-tv-speaker{display:grid;grid-template-columns:repeat(4,3px);gap:4px;margin:0 0 3px}.trailer-tv-speaker i{width:3px;height:3px;border-radius:50%;background:#8e8068}
+.trailer-tv-control-label{font-size:7px;letter-spacing:.13em;color:#d2bd91;font-weight:900}
+.trailer-tv-round-btn{width:31px;height:31px;border-radius:50%;border:1px solid #8b7654;background:radial-gradient(circle at 35% 25%,#51483b,#171512 72%);color:#f8e4b4;font-size:16px;cursor:pointer;box-shadow:0 2px 4px #000}
+.trailer-tv-round-btn:active,.trailer-tv-head-btn:active{transform:translateY(1px);filter:brightness(1.3)}
+.trailer-tv-round-btn.play{color:#b8f0cf;border-color:#527c62}.trailer-tv-led{width:6px;height:6px;border-radius:50%;background:#53d48a;box-shadow:0 0 8px #53d48a}
+.trailer-player-foot{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:9px 5px 1px;color:#aaa6a0;font-size:10px;text-align:left}
+.trailer-player-foot span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.trailer-player-foot a{color:#f5d27b;text-decoration:underline;white-space:nowrap}
+.trailer-player-dialog.tv-minimized{width:270px}.trailer-player-dialog.tv-minimized .trailer-tv-body,.trailer-player-dialog.tv-minimized .trailer-player-foot{display:none}
+.trailer-player-dialog.tv-minimized .trailer-tv-shell{padding:7px;border-radius:14px}.trailer-player-dialog.tv-minimized .trailer-player-head{padding:2px}
+.trailer-player-dialog.tv-maximized{width:min(1000px,calc(100vw - 24px));max-width:1000px}.trailer-player-dialog.tv-maximized .trailer-tv-body{grid-template-columns:minmax(0,1fr) 76px;gap:14px;padding:14px}
+.trailer-player-dialog.tv-maximized .trailer-tv-controls{gap:10px}.trailer-player-dialog.tv-maximized .trailer-tv-round-btn{width:36px;height:36px}
+@media(max-width:560px){.trailer-player-dialog{width:calc(100vw - 16px);max-width:none;left:8px;top:50%;transform:translateY(-50%)}.trailer-tv-shell{padding:8px;border-radius:17px}.trailer-tv-body{grid-template-columns:minmax(0,1fr) 50px;gap:6px;padding:7px}.trailer-tv-controls{gap:5px}.trailer-tv-round-btn{width:27px;height:27px}.trailer-player-foot{font-size:9px}.trailer-player-dialog.tv-minimized{width:220px}}
+
 @media(max-width:560px){.trailer-player-head{padding:10px 12px}.trailer-player-foot{font-size:10px}}
 
 .resource-music{border-color:#4e8d78;background:#142b25;color:#d8fff0}
@@ -520,11 +547,9 @@ body.cine-tv .resource-link{min-height:48px;font-size:14px}
 @media(max-width:850px){.guide-history-button{flex-basis:100%}}
 
 
-/* TV móvel CinePrime: janela reposicionável sem alterar a mini TV musical fixa. */
-.trailer-player-dialog{position:fixed;margin:0;left:50%;top:50%;transform:translate(-50%,-50%);max-height:calc(100vh - 24px);}
-.trailer-player-head{cursor:move;touch-action:none;user-select:none;}
-.trailer-player-head button{cursor:pointer;touch-action:manipulation;}
-@media(max-width:560px){.trailer-player-dialog{width:calc(100vw - 16px);max-width:none;left:8px;top:50%;transform:translateY(-50%);}}
+/* TV portátil sobre o catálogo; mini TV musical preservada. */
+.trailer-player-head button{cursor:pointer;touch-action:manipulation}
+.trailer-player-dialog[open]{display:block}
 </style>
 </head>
 <body>
@@ -783,10 +808,16 @@ body.cine-tv .resource-link{min-height:48px;font-size:14px}
  </div>
  <div class="modalfoot"><button type="button" class="btn" id="closeCarouselManagerBottom">Fechar</button></div>
 </dialog>
-<dialog id="trailerPlayerDialog" class="trailer-player-dialog" aria-label="Reprodutor de trailer">
- <div class="trailer-player-head"><div><span class="trailer-kicker">CINEPRIME APRESENTA</span><h3 id="trailerPlayerTitle">Trailer do filme</h3></div><button type="button" class="btn" id="closeTrailerPlayer" aria-label="Fechar trailer">✕</button></div>
- <div class="trailer-player-screen"><iframe id="trailerPlayerFrame" title="Trailer do filme" src="about:blank" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>
- <div class="trailer-player-foot"><span id="trailerPlayerStatus" role="status">Se o vídeo não iniciar aqui, use a opção ao lado.</span> · <a id="trailerExternalLink" href="#" target="_blank" rel="noopener noreferrer">▶ Abrir no YouTube</a></div>
+<dialog id="trailerPlayerDialog" class="trailer-player-dialog" aria-label="TV portátil CinePrime">
+ <div class="trailer-tv-shell">
+  <div class="trailer-player-head"><div class="trailer-tv-brand"><span class="trailer-kicker">CINEPRIME · TV PORTÁTIL</span><h3 id="trailerPlayerTitle">Trailer do filme</h3></div>
+   <div class="trailer-tv-window-actions"><button type="button" class="trailer-tv-head-btn" id="minimizeTrailerPlayer" aria-label="Minimizar TV" title="Minimizar">−</button><button type="button" class="trailer-tv-head-btn" id="maximizeTrailerPlayer" aria-label="Ampliar TV" title="Ampliar">⛶</button><button type="button" class="trailer-tv-head-btn close" id="closeTrailerPlayer" aria-label="Fechar TV" title="Desligar">⏻</button></div>
+  </div>
+  <div class="trailer-tv-body"><div class="trailer-player-screen"><iframe id="trailerPlayerFrame" title="Trailer do filme" src="about:blank" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>
+   <aside class="trailer-tv-controls" aria-label="Controles da TV"><div class="trailer-tv-speaker" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><span class="trailer-tv-control-label">VOLUME</span><button type="button" class="trailer-tv-round-btn" id="trailerVolumeUp" aria-label="Aumentar volume">＋</button><button type="button" class="trailer-tv-round-btn" id="trailerVolumeDown" aria-label="Diminuir volume">−</button><span class="trailer-tv-control-label">PLAYER</span><button type="button" class="trailer-tv-round-btn play" id="trailerPlayPause" aria-label="Reproduzir">▶</button><span class="trailer-tv-led"></span></aside>
+  </div>
+  <div class="trailer-player-foot"><span id="trailerPlayerStatus" role="status">Preparando transmissão…</span><a id="trailerExternalLink" href="#" target="_blank" rel="noopener noreferrer">▶ Abrir no YouTube</a></div>
+ </div>
 </dialog>
 <dialog id="visitorPasswordDialog" style="width:min(420px,94vw)">
  <div class="modalhead"><h3 style="margin:0">Redefinir senha do visitante</h3><button type="button" class="btn" id="closeVisitorPasswordDialog" aria-label="Fechar">✕</button></div>
@@ -1902,7 +1933,7 @@ async function openTrailerPlayer(id){
   external.href='https://www.youtube.com/results?search_query='+encodeURIComponent((film.title||'')+' trailer oficial');
   external.textContent='▶ Buscar trailer no YouTube';
   frame.src='about:blank';
-  if(!dialog.open)dialog.showModal();
+  if(!dialog.open)dialog.show();
   return;
  }
  const videoId=youtubeVideoId(raw);
@@ -1915,7 +1946,7 @@ async function openTrailerPlayer(id){
  if(trailerPlayerFallbackTimer)clearTimeout(trailerPlayerFallbackTimer);
  if(trailerPlayerInstance){try{trailerPlayerInstance.destroy()}catch(e){}trailerPlayerInstance=null}
  frame.src='about:blank';
- if(!dialog.open)dialog.showModal();
+ if(!dialog.open)dialog.show();
  // Atribui o iframe diretamente: evita depender da API JavaScript do YouTube,
  // que pode falhar em navegadores restritos ou quando o player é aberto em modal.
  if(videoId){
@@ -1941,7 +1972,7 @@ function openDigitalPlayer(id){
  frame.src=videoId?'https://www.youtube.com/embed/'+encodeURIComponent(videoId)+'?autoplay=1&rel=0&playsinline=1':raw;
  frame.title='Filme digital: '+film.title;
  $('trailerPlayerDialog').setAttribute('aria-label','Reprodutor de filme digital');
- $('trailerPlayerDialog').showModal();
+ $('trailerPlayerDialog').show();
  $('trailerPlayerStatus').textContent='Se o serviço não permitir reprodução incorporada, use “Abrir link original”.';
 }
 // Cliques dos controles de mídia tratados por delegação: funciona mesmo após re-renderização dos cards.
@@ -1957,7 +1988,16 @@ $('grid').addEventListener('click',event=>{
  else if(action==='play-digital')openDigitalPlayer(id);
  else if(action==='find-trailer')findAndSaveTrailer(id);
 });
-function closeTrailerPlayer(){if(trailerPlayerFallbackTimer)clearTimeout(trailerPlayerFallbackTimer);if(trailerPlayerInstance){try{trailerPlayerInstance.destroy()}catch(e){}trailerPlayerInstance=null}$('trailerPlayerFrame').src='about:blank';if($('trailerPlayerDialog').open)$('trailerPlayerDialog').close()}
+function closeTrailerPlayer(){if(trailerPlayerFallbackTimer)clearTimeout(trailerPlayerFallbackTimer);if(trailerPlayerInstance){try{trailerPlayerInstance.destroy()}catch(e){}trailerPlayerInstance=null}$('trailerPlayerFrame').src='about:blank';$('trailerPlayerDialog').classList.remove('tv-minimized','tv-maximized');if($('trailerPlayerDialog').open)$('trailerPlayerDialog').close()}
+let trailerTvVolume=70;
+function sendTrailerTvCommand(func,args=[]){try{$('trailerPlayerFrame').contentWindow?.postMessage(JSON.stringify({event:'command',func,args}),'https://www.youtube.com')}catch(e){console.warn('Controle da TV indisponível',e)}}
+function setTrailerTvVolume(delta){trailerTvVolume=Math.max(0,Math.min(100,trailerTvVolume+delta));sendTrailerTvCommand('setVolume',[trailerTvVolume]);if(trailerTvVolume===0)sendTrailerTvCommand('mute');else sendTrailerTvCommand('unMute');$('trailerPlayerStatus').textContent='Volume da TV: '+trailerTvVolume+'%'}
+$('minimizeTrailerPlayer').addEventListener('click',()=>{const d=$('trailerPlayerDialog');d.classList.toggle('tv-minimized');d.classList.remove('tv-maximized');$('minimizeTrailerPlayer').textContent=d.classList.contains('tv-minimized')?'▢':'−';$('minimizeTrailerPlayer').title=d.classList.contains('tv-minimized')?'Restaurar TV':'Minimizar'});
+$('maximizeTrailerPlayer').addEventListener('click',()=>{const d=$('trailerPlayerDialog');d.classList.toggle('tv-maximized');d.classList.remove('tv-minimized');$('minimizeTrailerPlayer').textContent='−';$('minimizeTrailerPlayer').title='Minimizar'});
+$('trailerVolumeUp').addEventListener('click',()=>setTrailerTvVolume(10));
+$('trailerVolumeDown').addEventListener('click',()=>setTrailerTvVolume(-10));
+$('trailerPlayPause').addEventListener('click',()=>{sendTrailerTvCommand('playVideo');$('trailerPlayerStatus').textContent='Comando de reprodução enviado ao vídeo'});
+
 // Permite mover a TV pela barra superior, preservando o redimensionamento responsivo.
 (function enableMovableCineTv(){
  const dialog=$('trailerPlayerDialog'),head=dialog?.querySelector('.trailer-player-head');if(!dialog||!head)return;
@@ -1980,7 +2020,7 @@ function closeTrailerPlayer(){if(trailerPlayerFallbackTimer)clearTimeout(trailer
 })();
 $('closeTrailerPlayer').addEventListener('click',closeTrailerPlayer);
 $('trailerPlayerDialog').addEventListener('click',e=>{if(e.target===$('trailerPlayerDialog'))closeTrailerPlayer()});
-$('trailerPlayerDialog').addEventListener('close',()=>{if(trailerPlayerInstance){try{trailerPlayerInstance.destroy()}catch(e){}trailerPlayerInstance=null}$('trailerPlayerFrame').src='about:blank'});
+$('trailerPlayerDialog').addEventListener('close',()=>{if(trailerPlayerInstance){try{trailerPlayerInstance.destroy()}catch(e){}trailerPlayerInstance=null}$('trailerPlayerFrame').src='about:blank';$('trailerPlayerDialog').classList.remove('tv-minimized','tv-maximized');$('minimizeTrailerPlayer').textContent='−'});
 async function requestOfficialTrailer(film){
  const key=getTmdbKey();if(!key)throw new Error('Informe primeiro sua credencial TMDB nas configurações de busca de capas.');
  const search=await tmdbSearchMovies(film.title,key);
