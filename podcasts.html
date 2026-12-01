@@ -101,6 +101,12 @@ async function loadSaved(){
  if(settings){$('accent').value=settings.accent_color||'#26d9ff';$('wallpaper').value=settings.wallpaper_url||'';$('playerSkin').value=settings.player_skin||'ibest';applyAppearance(settings)}
 }
 function applyAppearance(s){document.documentElement.style.setProperty('--accent',s.accent_color||'#26d9ff');document.documentElement.style.setProperty('--wallpaper',s.wallpaper_url?'url("'+s.wallpaper_url.replace(/["\\]/g,'')+'")':'none');document.body.classList.remove('player-neon','player-silver');if(s.player_skin==='neon')document.body.classList.add('player-neon');if(s.player_skin==='silver')document.body.classList.add('player-silver')}
+function previewAppearance(){
+ applyAppearance({accent_color:$('accent').value,wallpaper_url:$('wallpaper').value.trim(),player_skin:$('playerSkin').value});
+}
+$('playerSkin').addEventListener('change',previewAppearance);
+$('accent').addEventListener('input',previewAppearance);
+$('wallpaper').addEventListener('change',previewAppearance);
 async function saveEpisode(e,patch){
  const old=saved.get(e.id)||{user_id:user.id,episode_id:e.id,podcast:e.podcast,title:e.title,audio_url:e.audio,episode_url:e.link,status:'nao_ouvido',rating:null,position_seconds:0,duration_seconds:e.duration||0};
  const row={...old,...patch,user_id:user.id,episode_id:e.id,podcast:e.podcast,title:e.title,audio_url:e.audio,episode_url:e.link,updated_at:new Date().toISOString()};
@@ -270,7 +276,7 @@ $('volumeBar').oninput=()=>{$('audio').volume=Number($('volumeBar').value)};$('a
 $('audio').addEventListener('play',()=>{$('togglePlayback').textContent='Ⅱ';$('playerStatus').textContent='● TOCANDO'});
 $('audio').addEventListener('pause',()=>{$('togglePlayback').textContent='▶';if(current&&$('audio').currentTime>0)$('playerStatus').textContent='● PAUSADO'});
 
-$('saveAppearance').onclick=async()=>{const s={user_id:user.id,accent_color:$('accent').value,wallpaper_url:$('wallpaper').value.trim(),player_skin:$('playerSkin').value,updated_at:new Date().toISOString()};const {error}=await db.from('cineprime_podcast_settings').upsert(s,{onConflict:'user_id'});if(error){alert('Não foi possível salvar: '+error.message);return}applyAppearance(s);$('appearance').hidden=true};
+$('saveAppearance').onclick=async()=>{const s={user_id:user.id,accent_color:$('accent').value,wallpaper_url:$('wallpaper').value.trim(),player_skin:$('playerSkin').value,updated_at:new Date().toISOString()};const btn=$('saveAppearance');btn.disabled=true;btn.textContent='Salvando…';const {error}=await db.from('cineprime_podcast_settings').upsert(s,{onConflict:'user_id'});btn.disabled=false;btn.textContent='Salvar aparência';if(error){console.error(error);alert('Não foi possível salvar a aparência: '+error.message);return}applyAppearance(s);alert('Aparência do CinePrimeCast salva na sua conta!')};
 (async()=>{try{const {data,error}=await db.auth.getSession();if(error)throw error;user=data.session?.user;if(!user){document.body.innerHTML='<div class="wrap"><section class="hero"><h1>Acesso particular</h1><p>Entre primeiro no CinePrime e depois abra a área de Podcasts.</p><button onclick="location.href=\'./index.html\'">Ir para o login do CinePrime</button></section></div>';return}await loadSaved();await refreshFeeds()}catch(e){console.error(e);$('episodes').innerHTML='<div class="empty">Erro ao iniciar a biblioteca: '+e.message+'</div>'}})();
 </script>
 </body></html>
