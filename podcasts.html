@@ -69,6 +69,7 @@ const SUPABASE_KEY='sb_publishable_ouAeLEXS702j-jK8GMGMNg_58w1-DFo';
 const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
 const $=id=>document.getElementById(id);
 let user=null,episodes=[],saved=new Map(),podcastFilter='all',current=null,saveTimer=null,visibleEpisodeLimit=80,searchTimer=null;
+const normalizeSearchText=value=>String(value||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLocaleLowerCase('pt-BR').replace(/[^a-z0-9]+/g,' ').trim();
 let ownedFilms=[];
 const normalizeFilmText=value=>String(value||'').normalize('NFD').replace(/[\\u0300-\\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim().replace(/\\s+/g,' ');
 async function loadOwnedFilms(){
@@ -102,7 +103,7 @@ async function refreshFeeds(){
   const merged=[...(data.rapaduracast||[]),...(data.cinecast||[])];
   if(!merged.length)throw Error([data.errors?.rapaduracast,data.errors?.cinecast].filter(Boolean).join(' · ')||'As fontes não retornaram episódios.');
   const map=new Map(episodes.map(e=>[e.id,e]));
-  for(const e of merged){e.id=safeId(e.podcast,e);e._searchText=(String(e.title||'')+' '+String(e.description||'')).normalize('NFD').replace(/[\\u0300-\\u036f]/g,'').toLocaleLowerCase('pt-BR');map.set(e.id,e)}
+  for(const e of merged){e.id=safeId(e.podcast,e);e._searchText=normalizeSearchText((String(e.title||'')+' '+String(e.description||'')).replace(/<[^>]*>/g,' ').replace(/&nbsp;|&#160;/gi,' '));map.set(e.id,e)}
   episodes=[...map.values()];
   await loadOwnedFilms();
   render();
@@ -147,7 +148,7 @@ function renderStats(){
  });
 }
 function render(){
- const term=$('search').value.normalize('NFD').replace(/[\\u0300-\\u036f]/g,'').toLocaleLowerCase('pt-BR').trim(),st=$('statusFilter').value,sort=$('sort').value;
+ const term=normalizeSearchText($('search').value),st=$('statusFilter').value,sort=$('sort').value;
  let list=episodes.filter(e=>(podcastFilter==='all'||e.podcast===podcastFilter)&&(!term||(e._searchText||((e.title+' '+e.description).toLocaleLowerCase('pt-BR'))).includes(term)));
  list=list.filter(e=>{const s=saved.get(e.id);if(st==='all')return true;if(st==='top')return (s?.rating||0)>=8;return (s?.status||'nao_ouvido')===st});
  list.sort((a,b)=>sort==='title'?a.title.localeCompare(b.title):sort==='rank'?(saved.get(b.id)?.rating||0)-(saved.get(a.id)?.rating||0):sort==='old'?(new Date(a.date||0)-new Date(b.date||0)):(new Date(b.date||0)-new Date(a.date||0)));
