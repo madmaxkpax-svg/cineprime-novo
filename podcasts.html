@@ -212,6 +212,21 @@ $('pipButton').onclick=async()=>{
   const pipStyle=doc.createElement('style');
   pipStyle.textContent='html,body{width:100%;height:100%;min-height:0!important;margin:0!important;padding:0!important;overflow:hidden!important;background:transparent!important}body{display:flex!important;align-items:center!important;justify-content:center!important}.ibest-player{width:100%!important;max-width:none!important;margin:0!important;border-radius:14px!important;box-shadow:0 4px 18px #0008!important;opacity:.10!important;transition:opacity .22s ease,filter .22s ease;filter:saturate(.55)}.ibest-player:hover,.ibest-player:focus-within{opacity:1!important;filter:saturate(1)}.ibest-display{min-height:76px!important;margin:8px!important;padding:10px!important}.ibest-buttons{padding-bottom:8px!important}.ibest-seek{padding-bottom:6px!important}.ibest-volume{padding-bottom:8px!important}.ibest-foot{padding:6px 10px!important}@media(prefers-reduced-motion:reduce){.ibest-player{transition:none}}';
   doc.head.append(pipStyle);
+  const miniStyle=doc.createElement('style');
+  miniStyle.textContent='.pip-minimize{border:1px solid #8bdff0!important;border-radius:50%!important;width:25px!important;height:25px!important;padding:0!important;background:#073b70!important;color:white!important;font-size:16px!important;line-height:1!important;cursor:pointer!important}.ibest-player.pip-compact .ibest-display,.ibest-player.pip-compact .ibest-buttons,.ibest-player.pip-compact .ibest-seek,.ibest-player.pip-compact .ibest-volume,.ibest-player.pip-compact .ibest-foot{display:none!important}.ibest-player.pip-compact .ibest-head{border-radius:12px!important;padding:7px 10px!important}.ibest-player.pip-compact{border-radius:12px!important}';
+  doc.head.append(miniStyle);
+  const miniBtn=doc.createElement('button');
+  miniBtn.type='button';miniBtn.className='pip-minimize';miniBtn.textContent='−';miniBtn.title='Minimizar player';miniBtn.setAttribute('aria-label','Minimizar player');
+  const head=player.querySelector('.ibest-head');
+  head.append(miniBtn);
+  let compact=false;
+  miniBtn.addEventListener('click',()=>{
+   compact=!compact;player.classList.toggle('pip-compact',compact);
+   miniBtn.textContent=compact?'＋':'−';
+   miniBtn.title=compact?'Expandir player':'Minimizar player';
+   miniBtn.setAttribute('aria-label',miniBtn.title);
+   try{pipWindow.resizeTo(390,compact?92:390)}catch(_){}
+  });
   doc.body.append(player);
   $('pipButton').textContent='↩ Voltar à página';
   $('playProgress').textContent='Player destacado. Você pode navegar em outras abas.';
