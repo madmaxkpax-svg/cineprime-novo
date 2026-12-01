@@ -155,7 +155,7 @@ function render(){
   const s=saved.get(e.id)||{},duration=Number(s.duration_seconds||e.duration||0),position=Number(s.position_seconds||0),pct=duration>0?Math.min(100,Math.round(position/duration*100)):0;
   const card=document.createElement('article');card.className='episode';card.dataset.episodeId=e.id;
   const info=document.createElement('div'),h=document.createElement('h3');h.textContent=e.title;
-  const ownedFilm=findOwnedFilmForEpisode(e);if(ownedFilm)h.insertAdjacentHTML('afterend',acervoStampMarkup(ownedFilm));if(s.status&&s.status!=='nao_ouvido'||position>0||s.rating){}
+  const ownedFilm=findOwnedFilmForEpisode(e);if(ownedFilm)h.insertAdjacentHTML('beforeend',acervoStampMarkup(ownedFilm));
   const meta=document.createElement('div');meta.className='meta';meta.textContent=(e.podcast==='rapaduracast'?'RAPADURACAST':'CINECAST')+(e.date?' · '+new Date(e.date).toLocaleDateString('pt-BR'):' · ARQUIVO');
   const desc=document.createElement('div');desc.className='meta';desc.textContent=(e.description||'').replace(/<[^>]*>/g,' ').replace(/\s+/g,' ').slice(0,180);
   info.append(h,meta,desc);
