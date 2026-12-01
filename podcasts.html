@@ -20,6 +20,18 @@ a{color:var(--accent)}.wrap{max-width:1320px;margin:auto;padding:22px}.top{displ
 .podcast-logo{width:27px;height:27px;object-fit:contain;border-radius:6px;vertical-align:middle;margin-right:5px;background:#fff}.tabs button{display:inline-flex;align-items:center;gap:4px}.empty{padding:25px;text-align:center;border:1px dashed var(--line);border-radius:14px;color:var(--muted)}
 footer{padding:26px 0;text-align:center;color:var(--muted);font-size:11px}
 @media(max-width:850px){.layout{grid-template-columns:1fr}.side{position:static;grid-row:1}.episode{grid-template-columns:1fr}.episode-actions{justify-content:flex-start}}
+
+.ibest-player{overflow:hidden;border:1px solid color-mix(in srgb,var(--accent) 60%,#8297a5);border-radius:12px;background:linear-gradient(#f5f8fa,#c5d2da);color:#18374c;box-shadow:0 5px 18px #0005}
+.ibest-head{display:flex;justify-content:space-between;align-items:center;padding:9px 12px;background:linear-gradient(100deg,#073b70,#0785ac,#54b4c0);color:white}
+.ibest-logo{font-size:23px;font-weight:900;font-style:italic;letter-spacing:-2px}.ibest-logo span{color:#b9f4ff}.ibest-head small{font-size:9px}
+.ibest-display{margin:10px;padding:12px;background:linear-gradient(140deg,#fff,#dcebf1);border:2px inset #a8bac5;min-height:92px}.ibest-display>small{font-size:9px;letter-spacing:2px;color:#17738c;font-weight:bold}
+.ibest-display .now-title{font-size:14px;color:#15384e;margin-top:6px;overflow-wrap:anywhere}.ibest-display .now-sub{font-size:10px;color:#607584;margin-top:4px}
+.ibest-buttons{display:flex;justify-content:center;align-items:center;gap:10px;padding:0 10px 10px}.ibest-buttons button{width:36px;height:36px;padding:0;border-radius:50%;background:linear-gradient(#fff,#c0d0d9);border:1px solid #7693a3;color:#16435d;font-weight:bold}.ibest-buttons .ibest-play{width:46px;height:46px;background:linear-gradient(#40d2ec,#0876a4);color:white;font-size:18px}
+.ibest-seek{display:grid;grid-template-columns:36px 1fr 36px;gap:6px;align-items:center;padding:0 12px 8px;font-size:9px;color:#34566a}.ibest-seek input,.ibest-volume input{width:100%;accent-color:var(--accent)}
+.ibest-volume{display:flex;gap:9px;align-items:center;padding:0 12px 10px;font-size:9px;color:#34566a}.ibest-foot{padding:7px 10px;background:#b8cbd5;border-top:1px solid #91a9b7;font-size:10px;color:#294d60}
+body.player-neon .ibest-player{background:#091827;color:#e9f8ff;border-color:var(--accent)}body.player-neon .ibest-head{background:linear-gradient(90deg,#10243b,var(--accent))}body.player-neon .ibest-display{background:#071321;border-color:#2d5066}body.player-neon .ibest-display .now-title{color:#fff}body.player-neon .ibest-display .now-sub,body.player-neon .ibest-seek,body.player-neon .ibest-volume{color:#b7d0df}body.player-neon .ibest-buttons button{background:#142b40;color:white;border-color:#456176}body.player-neon .ibest-buttons .ibest-play{background:var(--accent);color:#06131c}body.player-neon .ibest-foot{background:#10243a;color:#c4d9e5}
+body.player-silver .ibest-head{background:linear-gradient(90deg,#394754,#82919d,#4b5a66)}
+
 </style>
 </head>
 <body>
@@ -30,9 +42,17 @@ footer{padding:26px 0;text-align:center;color:var(--muted);font-size:11px}
 <nav class="tabs"><button class="active" data-podcast="all">Todos</button><button data-podcast="rapaduracast"><img class="podcast-logo" src="https://i.scdn.co/image/ab6765630000ba8a87069e2c43232e374fde56aa" alt=""> RapaduraCast</button><button data-podcast="cinecast"><img class="podcast-logo" src="./assets/cinecast-logo.svg" alt=""> Cinecast</button></nav>
 <div class="layout"><section><div id="episodes" class="episodes"><div class="empty">Carregando a biblioteca de podcasts…</div></div></section>
 <aside class="side">
-<section class="panel"><h2>TOCANDO AGORA</h2><div class="now-title" id="nowTitle">Escolha um episódio</div><div class="now-sub" id="nowSub">O progresso será salvo na sua conta.</div><audio id="audio" controls preload="none"></audio><div class="progress" id="playProgress">Nenhum episódio em reprodução</div></section>
+<section class="panel"><h2>PLAYER DE PODCAST</h2>
+<div class="ibest-player">
+ <div class="ibest-head"><span class="ibest-logo">i<span>best</span></span><small id="playerStatus">● CONECTADO</small></div>
+ <div class="ibest-display"><small>PORTAL DE ÁUDIO CINEPRIME</small><div id="nowTitle" class="now-title">Escolha um episódio</div><div id="nowSub" class="now-sub">O progresso será salvo na sua conta.</div></div>
+ <div class="ibest-buttons"><button id="prevEpisode" title="Anterior">|◀</button><button id="togglePlayback" class="ibest-play" title="Reproduzir ou pausar">▶</button><button id="nextEpisode" title="Próximo">▶|</button></div>
+ <div class="ibest-seek"><span id="elapsed">00:00</span><input id="seekBar" type="range" min="0" max="1000" value="0"><span id="totalTime">00:00</span></div>
+ <div class="ibest-volume"><span>VOLUME</span><input id="volumeBar" type="range" min="0" max="1" step=".01" value=".85"></div>
+ <div id="playProgress" class="ibest-foot">Nenhum episódio em reprodução</div>
+</div><audio id="audio" preload="metadata" hidden></audio></section>
 <section class="panel"><h2>CONTROLE DA COLEÇÃO</h2><div class="meta">Os estados, notas e progresso são salvos na nuvem da sua conta CinePrime.</div></section>
-<section class="panel settings" id="appearance" hidden><h2>APARÊNCIA NEON</h2><label>Cor principal</label><div class="row"><input type="color" id="accent" value="#26d9ff"><span class="meta">Ajusta os brilhos e detalhes</span></div><label>Papel de parede (URL de imagem)</label><input id="wallpaper" placeholder="https://…/imagem.jpg"><button id="saveAppearance">Salvar aparência</button><div class="meta">Use uma imagem hospedada em endereço público HTTPS. A página não baixa nem armazena a imagem.</div></section>
+<section class="panel settings" id="appearance" hidden><h2>PERSONALIZAR PLAYER</h2><label>Estilo do player</label><select id="playerSkin"><option value="ibest">iBest clássico</option><option value="neon">CinePrime Neon</option><option value="silver">Prata metálico</option></select><label>Cor principal</label><div class="row"><input type="color" id="accent" value="#26d9ff"><span class="meta">Cor dos detalhes e brilhos</span></div><label>Papel de parede (URL de imagem)</label><input id="wallpaper" placeholder="https://…/imagem.jpg"><button id="saveAppearance">Salvar aparência</button><div class="meta">Preferências salvas na sua conta.</div></section>
 </aside></div>
 <footer>Biblioteca particular · O áudio é reproduzido a partir dos servidores de origem.</footer>
 </div>
@@ -73,9 +93,9 @@ async function loadSaved(){
  const {data,error}=await db.from('cineprime_podcast_library').select('*').eq('user_id',user.id);
  if(error)throw error;saved=new Map((data||[]).map(x=>[x.episode_id,x]));
  const {data:settings}=await db.from('cineprime_podcast_settings').select('*').eq('user_id',user.id).maybeSingle();
- if(settings){$('accent').value=settings.accent_color||'#26d9ff';$('wallpaper').value=settings.wallpaper_url||'';applyAppearance(settings)}
+ if(settings){$('accent').value=settings.accent_color||'#26d9ff';$('wallpaper').value=settings.wallpaper_url||'';$('playerSkin').value=settings.player_skin||'ibest';applyAppearance(settings)}
 }
-function applyAppearance(s){document.documentElement.style.setProperty('--accent',s.accent_color||'#26d9ff');document.documentElement.style.setProperty('--wallpaper',s.wallpaper_url?'url("'+s.wallpaper_url.replace(/["\\]/g,'')+'")':'none')}
+function applyAppearance(s){document.documentElement.style.setProperty('--accent',s.accent_color||'#26d9ff');document.documentElement.style.setProperty('--wallpaper',s.wallpaper_url?'url("'+s.wallpaper_url.replace(/["\\]/g,'')+'")':'none');document.body.classList.remove('player-neon','player-silver');if(s.player_skin==='neon')document.body.classList.add('player-neon');if(s.player_skin==='silver')document.body.classList.add('player-silver')}
 async function saveEpisode(e,patch){
  const old=saved.get(e.id)||{user_id:user.id,episode_id:e.id,podcast:e.podcast,title:e.title,audio_url:e.audio,episode_url:e.link,status:'nao_ouvido',rating:null,position_seconds:0,duration_seconds:e.duration||0};
  const row={...old,...patch,user_id:user.id,episode_id:e.id,podcast:e.podcast,title:e.title,audio_url:e.audio,episode_url:e.link,updated_at:new Date().toISOString()};
@@ -110,17 +130,28 @@ function render(){
  renderStats();
 }
 async function playEpisode(e){
- current=e;$('audio').src=e.audio;$('nowTitle').textContent=e.title;$('nowSub').textContent=e.podcast==='rapaduracast'?'RapaduraCast':'Cinecast';$('playProgress').textContent='Carregando áudio…';
- const s=saved.get(e.id);if(s?.position_seconds)$('audio').currentTime=s.position_seconds;
- try{await $('audio').play();await saveEpisode(e,{status:'ouvindo'});$('playProgress').textContent='Reprodução em andamento';}catch(err){$('playProgress').textContent='O navegador não iniciou o áudio. Pressione Play no controle.'}
+ current=e;$('audio').src=e.audio;$('nowTitle').textContent=e.title;$('nowSub').textContent=e.podcast==='rapaduracast'?'RapaduraCast':'Cinecast';$('playProgress').textContent='Carregando áudio…';$('playerStatus').textContent='● CONECTANDO';
+ const resume=saved.get(e.id)?.position_seconds||0;
+ const restore=()=>{if(resume>0&&Number.isFinite($('audio').duration))$('audio').currentTime=Math.min(resume,$('audio').duration-1);$('audio').removeEventListener('loadedmetadata',restore)};
+ $('audio').addEventListener('loadedmetadata',restore);
+ try{await $('audio').play();await saveEpisode(e,{status:'ouvindo'});$('playProgress').textContent='Reprodução em andamento';}catch(err){$('playProgress').textContent='Pressione ▶ para iniciar o áudio.'}
 }
-$('audio').addEventListener('timeupdate',()=>{if(!current)return;$('playProgress').textContent='Posição: '+Math.floor($('audio').currentTime/60)+' min';if(!saveTimer){saveTimer=setTimeout(()=>{saveTimer=null;if(current)saveEpisode(current,{status:'ouvindo',position_seconds:Math.floor($('audio').currentTime),duration_seconds:Math.floor($('audio').duration||0)})},12000)}});
-$('audio').addEventListener('ended',()=>{if(current)saveEpisode(current,{status:'ouvido',position_seconds:0});$('playProgress').textContent='Episódio concluído'});
+function playerTime(n){if(!Number.isFinite(n)||n<0)return '00:00';return String(Math.floor(n/60)).padStart(2,'0')+':'+String(Math.floor(n%60)).padStart(2,'0')}
+function skipEpisode(step){if(!current||!episodes.length)return;const i=episodes.findIndex(e=>e.id===current.id);playEpisode(episodes[(i+step+episodes.length)%episodes.length])}
+$('audio').addEventListener('timeupdate',()=>{if(!current)return;const a=$('audio');$('playProgress').textContent='Posição: '+playerTime(a.currentTime);$('elapsed').textContent=playerTime(a.currentTime);$('totalTime').textContent=playerTime(a.duration);if(Number.isFinite(a.duration)&&a.duration>0&&!$('seekBar').matches(':active'))$('seekBar').value=Math.round(a.currentTime/a.duration*1000);if(!saveTimer){saveTimer=setTimeout(()=>{saveTimer=null;if(current)saveEpisode(current,{status:'ouvindo',position_seconds:Math.floor(a.currentTime),duration_seconds:Math.floor(a.duration||0)})},12000)}});
+$('audio').addEventListener('ended',()=>{if(current)saveEpisode(current,{status:'ouvido',position_seconds:0});$('playProgress').textContent='Episódio concluído';$('playerStatus').textContent='● FINALIZADO';$('togglePlayback').textContent='▶'});
 $('audio').addEventListener('pause',()=>{if(current&&$('audio').currentTime>0)saveEpisode(current,{status:'ouvindo',position_seconds:Math.floor($('audio').currentTime),duration_seconds:Math.floor($('audio').duration||0)})});
 document.querySelectorAll('[data-podcast]').forEach(b=>b.onclick=()=>{podcastFilter=b.dataset.podcast;document.querySelectorAll('[data-podcast]').forEach(x=>x.classList.toggle('active',x===b));render()});
 ['search','statusFilter','sort'].forEach(id=>$(id).addEventListener(id==='search'?'input':'change',render));
 $('refresh').onclick=refreshFeeds;$('back').onclick=()=>location.href='./index.html';$('settingsBtn').onclick=()=>$('appearance').hidden=!$('appearance').hidden;
-$('saveAppearance').onclick=async()=>{const s={user_id:user.id,accent_color:$('accent').value,wallpaper_url:$('wallpaper').value.trim(),updated_at:new Date().toISOString()};const {error}=await db.from('cineprime_podcast_settings').upsert(s,{onConflict:'user_id'});if(error){alert('Não foi possível salvar: '+error.message);return}applyAppearance(s);$('appearance').hidden=true};
+$('togglePlayback').onclick=async()=>{const a=$('audio');if(!a.src){$('playProgress').textContent='Escolha um episódio primeiro.';return}if(a.paused){try{await a.play()}catch(e){$('playProgress').textContent='Não foi possível iniciar o áudio.'}}else a.pause()};
+$('prevEpisode').onclick=()=>skipEpisode(-1);$('nextEpisode').onclick=()=>skipEpisode(1);
+$('seekBar').oninput=()=>{const a=$('audio');if(Number.isFinite(a.duration)&&a.duration>0)a.currentTime=Number($('seekBar').value)/1000*a.duration};
+$('volumeBar').oninput=()=>{$('audio').volume=Number($('volumeBar').value)};$('audio').volume=.85;
+$('audio').addEventListener('play',()=>{$('togglePlayback').textContent='Ⅱ';$('playerStatus').textContent='● TOCANDO'});
+$('audio').addEventListener('pause',()=>{$('togglePlayback').textContent='▶';if(current&&$('audio').currentTime>0)$('playerStatus').textContent='● PAUSADO'});
+
+$('saveAppearance').onclick=async()=>{const s={user_id:user.id,accent_color:$('accent').value,wallpaper_url:$('wallpaper').value.trim(),player_skin:$('playerSkin').value,updated_at:new Date().toISOString()};const {error}=await db.from('cineprime_podcast_settings').upsert(s,{onConflict:'user_id'});if(error){alert('Não foi possível salvar: '+error.message);return}applyAppearance(s);$('appearance').hidden=true};
 (async()=>{try{const {data,error}=await db.auth.getSession();if(error)throw error;user=data.session?.user;if(!user){document.body.innerHTML='<div class="wrap"><section class="hero"><h1>Acesso particular</h1><p>Entre primeiro no CinePrime e depois abra a área de Podcasts.</p><button onclick="location.href=\'./index.html\'">Ir para o login do CinePrime</button></section></div>';return}await loadSaved();await refreshFeeds()}catch(e){console.error(e);$('episodes').innerHTML='<div class="empty">Erro ao iniciar a biblioteca: '+e.message+'</div>'}})();
 </script>
 </body></html>
