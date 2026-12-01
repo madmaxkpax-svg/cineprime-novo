@@ -43,22 +43,51 @@ const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
 const $=id=>document.getElementById(id);
 let user=null,episodes=[],saved=new Map(),podcastFilter='all',current=null,saveTimer=null;
 const feeds={rapaduracast:'https://anchor.fm/s/f064cfa8/podcast/rss',cinecast:'https://fourble.co.uk/cinecast-261124-7.rss'};
-function safeId(p,e){return p+':'+(e.guid||e.link||e.audio||e.title).toString().trim().toLowerCase().replace(/[^a-z0-9]+/g,'-').slice(0,180)}
-function duration(v){if(!v)return 0;if(typeof v==='number')return v;const a=String(v).split(':').map(Number);return a.reduce((n,x)=>n*60+x,0)}
+async function fetchRemoteText(url){
+ const proxies=[
+  'https://api.allorigins.win/raw?url='+encodeURIComponent(url),
+  'https://api.codetabs.com/v1/proxy?quest='+encodeURIComponent(url)
+ ];
+ let last;
+ for(const proxy of proxies){
+  try{const res=await fetch(proxy,{cache:'no-store'});if(!res.ok)throw Error('HTTP '+res.status);const txt=await res.text();if(txt&&txt.length>100)return txt;throw Error('Resposta vazia')}catch(e){last=e}
+ }
+ throw last||Error('Não foi possível consultar a fonte');
+}
+function parseRss(xml,podcast){
+ const doc=new DOMParser().parseFromString(xml,'application/xml');
+ if(doc.querySelector('parsererror'))throw Error('O feed RSS retornou XML inválido');
+ return [...doc.querySelectorAll('item')].map(item=>{
+  const title=item.querySelector('title')?.textContent?.trim()||'Episódio sem título';
+  const enclosure=item.querySelector('enclosure');
+  const media=item.getElementsByTagName('media:content')[0]||item.getElementsByTagName('content')[0];
+  const candidates=[enclosure?.getAttribute('url'),media?.getAttribute('url'),item.querySelector('link')?.textContent?.trim()].filter(Boolean);
+  const audio=candidates.find(x=>/^https:\/\//i.test(x)&&/\.(mp3|m4a|aac|ogg)(\?|$)/i.test(x));
+  return {podcast,title,description:item.querySelector('description')?.textContent||'',date:item.querySelector('pubDate')?.textContent||'',audio,link:item.querySelector('link')?.textContent?.trim()||audio,guid:item.querySelector('guid')?.textContent||audio||title,duration:0};
+ }).filter(x=>x.audio);
+}
 async function getRapadura(){
- const url='https://api.rss2json.com/v1/api.json?rss_url='+encodeURIComponent(feeds.rapaduracast);
- const res=await fetch(url);if(!res.ok)throw Error('Feed RapaduraCast indisponível');const data=await res.json();
- if(data.status!=='ok')throw Error(data.message||'Não foi possível ler o feed RapaduraCast');
- return (data.items||[]).map(x=>({podcast:'rapaduracast',title:x.title||'Episódio sem título',description:x.description||'',date:x.pubDate||'',audio:x.enclosure?.link||x.enclosure?.url||x.link,link:x.link,guid:x.guid||x.link,duration:duration(x.enclosure?.length),image:x.thumbnail||x.enclosure?.thumbnail||''})).filter(x=>x.audio&&/^https:\/\//i.test(x.audio));
+ const xml=await fetchRemoteText(feeds.rapaduracast);
+ const rows=parseRss(xml,'rapaduracast');
+ if(!rows.length)throw Error('Feed RapaduraCast acessível, mas sem endereços de áudio reconhecidos.');
+ return rows;
 }
 async function getCinecast(){
- const url='https://api.allorigins.win/raw?url='+encodeURIComponent('https://fourble.co.uk/podcast/cinecast');
- const res=await fetch(url);if(!res.ok)throw Error('Arquivo Fourble indisponível');const html=await res.text();const doc=new DOMParser().parseFromString(html,'text/html');const rows=[];
+ const html=await fetchRemoteText('https://fourble.co.uk/podcast/cinecast');
+ const doc=new DOMParser().parseFromString(html,'text/html');
+ const rows=[];
  for(const a of doc.querySelectorAll('a[href*="archive.org/download/"]')){
-  const audio=a.href;const title=(a.textContent||'').trim();if(!title||!audio.match(/\.(mp3|m4a|ogg)(\?|$)/i))continue;
+  const audio=a.href;
+  const title=(a.textContent||'').trim();
+  if(!title||!/^https:\/\//i.test(audio)||! /\.(mp3|m4a|ogg)(\?|$)/i.test(audio))continue;
   rows.push({podcast:'cinecast',title,description:'Arquivo histórico Cinecast · Fourble / Internet Archive',date:'',audio,link:'https://fourble.co.uk/podcast/cinecast',guid:audio,duration:0});
  }
- if(!rows.length)throw Error('O Fourble não disponibilizou a lista completa neste momento.');
+ if(!rows.length){
+  const xml=await fetchRemoteText(feeds.cinecast);
+  const rssRows=parseRss(xml,'cinecast');
+  if(rssRows.length) return rssRows;
+  throw Error('A página Fourble não retornou os links dos episódios.');
+ }
  return rows;
 }
 async function refreshFeeds(){
