@@ -1864,8 +1864,12 @@ function render(){
  $('resultCount').textContent=arr.length+' '+(arr.length===1?'título':'títulos');$('listTitle').textContent=activeFormat==='Todos'?'Minha coleção':'Minha coleção · '+activeFormat;
  const posterQuote=f=>{const text=String(f.notes||'').replace(/\s+/g,' ').trim();return text?`<div class="poster-quote" aria-label="${escAttr(text)}" style="--poster-quote-duration:${Math.max(16,Math.min(52,Math.ceil(text.length*.22)))}s;--poster-quote-color:${escAttr(visualSettings.quoteColor||'#fff')};--poster-quote-font:${escAttr(visualSettings.quoteFont||DEFAULT_SETTINGS.quoteFont)}"><div class="poster-quote__track"><span class="poster-quote__item">${esc(text)}</span><span class="poster-quote__item" aria-hidden="true">${esc(text)}</span></div></div>`:''};
 function youtubeVideoId(url){
+ const value=String(url||'').trim();
+ // Recupera links do YouTube mesmo quando vierem concatenados ou com prefixo duplicado.
+ const embedded=value.match(/(?:https?:\/\/)?(?:www\.)?(?:youtube\.com\/(?:watch\?v=|embed\/|shorts\/|live\/)|youtu\.be\/)([A-Za-z0-9_-]{6,})/i);
+ if(embedded)return embedded[1];
  try{
-  const u=new URL(url),host=u.hostname.toLowerCase().replace(/^www\./,'');
+  const u=new URL(value),host=u.hostname.toLowerCase().replace(/^www\./,'');
   if(host==='youtu.be')return u.pathname.split('/').filter(Boolean)[0]||'';
   if(['youtube.com','m.youtube.com','music.youtube.com','youtube-nocookie.com'].includes(host)){
    if(u.pathname==='/watch')return u.searchParams.get('v')||'';
