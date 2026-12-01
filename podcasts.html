@@ -213,12 +213,22 @@ $('pipButton').onclick=async()=>{
   pipStyle.textContent='html,body{width:100%;height:100%;min-height:0!important;margin:0!important;padding:0!important;overflow:hidden!important;background:transparent!important}body{display:flex!important;align-items:center!important;justify-content:center!important}.ibest-player{width:100%!important;max-width:none!important;margin:0!important;border-radius:14px!important;box-shadow:0 4px 18px #0008!important;opacity:.10!important;transition:opacity .22s ease,filter .22s ease;filter:saturate(.55)}.ibest-player:hover,.ibest-player:focus-within{opacity:1!important;filter:saturate(1)}.ibest-display{min-height:76px!important;margin:8px!important;padding:10px!important}.ibest-buttons{padding-bottom:8px!important}.ibest-seek{padding-bottom:6px!important}.ibest-volume{padding-bottom:8px!important}.ibest-foot{padding:6px 10px!important}@media(prefers-reduced-motion:reduce){.ibest-player{transition:none}}';
   doc.head.append(pipStyle);
   const miniStyle=doc.createElement('style');
-  miniStyle.textContent='.pip-minimize{border:1px solid #8bdff0!important;border-radius:50%!important;width:25px!important;height:25px!important;padding:0!important;background:#073b70!important;color:white!important;font-size:16px!important;line-height:1!important;cursor:pointer!important}.ibest-player.pip-compact .ibest-display,.ibest-player.pip-compact .ibest-buttons,.ibest-player.pip-compact .ibest-seek,.ibest-player.pip-compact .ibest-volume,.ibest-player.pip-compact .ibest-foot{display:none!important}.ibest-player.pip-compact .ibest-head{border-radius:12px!important;padding:7px 10px!important}.ibest-player.pip-compact{border-radius:12px!important}';
+  miniStyle.textContent='.pip-minimize{border:1px solid #8bdff0!important;border-radius:50%!important;width:25px!important;height:25px!important;padding:0!important;background:#073b70!important;color:white!important;font-size:16px!important;line-height:1!important;cursor:pointer!important}.pip-minimize:hover{background:#087fa3!important}.ibest-player.pip-compact .ibest-display,.ibest-player.pip-compact .ibest-buttons,.ibest-player.pip-compact .ibest-seek,.ibest-player.pip-compact .ibest-volume,.ibest-player.pip-compact .ibest-foot{display:none!important}.ibest-player.pip-compact .ibest-head{border-radius:12px!important;padding:7px 10px!important}.ibest-player.pip-compact{border-radius:12px!important}';
   doc.head.append(miniStyle);
   const miniBtn=doc.createElement('button');
   miniBtn.type='button';miniBtn.className='pip-minimize';miniBtn.textContent='−';miniBtn.title='Minimizar player';miniBtn.setAttribute('aria-label','Minimizar player');
   const head=player.querySelector('.ibest-head');
-  head.append(miniBtn);
+  const miniControls=doc.createElement('div');
+  miniControls.style.cssText='display:flex;align-items:center;gap:6px;margin-left:auto';
+  const miniPlay=doc.createElement('button');
+  miniPlay.type='button';miniPlay.id='pipMiniPlayback';miniPlay.className='pip-minimize';miniPlay.textContent='Ⅱ';miniPlay.title='Pausar';miniPlay.setAttribute('aria-label','Pausar');
+  miniPlay.addEventListener('click',()=>{const audio=document.getElementById('audio');if(audio.paused)audio.play().catch(()=>{});else audio.pause()});
+  const syncMiniPlay=()=>{miniPlay.textContent=document.getElementById('audio').paused?'▶':'Ⅱ';miniPlay.title=document.getElementById('audio').paused?'Reproduzir':'Pausar';miniPlay.setAttribute('aria-label',miniPlay.title)};
+  document.getElementById('audio').addEventListener('play',syncMiniPlay);
+  document.getElementById('audio').addEventListener('pause',syncMiniPlay);
+  miniControls.append(miniPlay,miniBtn);
+  head.append(miniControls);
+  syncMiniPlay();
   let compact=false;
   miniBtn.addEventListener('click',()=>{
    compact=!compact;player.classList.toggle('pip-compact',compact);
