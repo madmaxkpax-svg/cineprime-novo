@@ -127,14 +127,14 @@ function render(){
  $('episodes').innerHTML=list.length?'':'<div class="empty">Nenhum episódio corresponde a esse filtro.</div>';
  for(const e of list){
   const s=saved.get(e.id)||{},duration=Number(s.duration_seconds||e.duration||0),position=Number(s.position_seconds||0),pct=duration>0?Math.min(100,Math.round(position/duration*100)):0;
-  const card=document.createElement('article');card.className='episode';
+  const card=document.createElement('article');card.className='episode';card.dataset.episodeId=e.id;
   const info=document.createElement('div'),h=document.createElement('h3');h.textContent=e.title;
   const meta=document.createElement('div');meta.className='meta';meta.textContent=(e.podcast==='rapaduracast'?'RAPADURACAST':'CINECAST')+(e.date?' · '+new Date(e.date).toLocaleDateString('pt-BR'):' · ARQUIVO');
   const desc=document.createElement('div');desc.className='meta';desc.textContent=(e.description||'').replace(/<[^>]*>/g,' ').replace(/\s+/g,' ').slice(0,180);
   info.append(h,meta,desc);
   const progress=document.createElement('div');progress.className='episode-progress';
   const bar=document.createElement('div');bar.className='episode-progress-track';const fill=document.createElement('div');fill.className='episode-progress-fill';fill.style.width=pct+'%';bar.append(fill);
-  const label=document.createElement('div');label.className='meta';label.textContent=s.status==='ouvido'?'✓ Ouvido até o fim':position>0?'Você ouviu '+playerTime(position)+' de '+(duration?playerTime(duration):'duração desconhecida')+' · '+pct+'%':'Ainda não iniciado';
+  const label=document.createElement('div');label.className='meta episode-progress-label';label.textContent=s.status==='ouvido'?'✓ Ouvido até o fim':position>0?'Você ouviu '+playerTime(position)+' de '+(duration?playerTime(duration):'duração desconhecida')+' · '+pct+'%':'Ainda não iniciado';
   progress.append(bar,label);info.append(progress);
   const actions=document.createElement('div');actions.className='episode-actions';const play=document.createElement('button');play.className='play';play.textContent=position>0&&s.status!=='ouvido'?'▶ Continuar':'▶ Ouvir';play.onclick=()=>playEpisode(e);
   const status=document.createElement('select');[['nao_ouvido','Não ouvi'],['ouvindo','Ouvindo'],['ouvido','Ouvido'],['favorito','Favorito']].forEach(([v,l])=>{const o=document.createElement('option');o.value=v;o.textContent=l;status.append(o)});status.value=s.status||'nao_ouvido';status.onchange=()=>saveEpisode(e,{status:status.value,...(status.value==='ouvido'?{position_seconds:duration||position}: {})});
@@ -149,6 +149,9 @@ async function persistProgress(e=current){
  if(position<=0)return;
  const completed=duration>0&&position/duration>=0.95;
  await saveEpisode(e,{status:completed?'ouvido':'ouvindo',position_seconds:completed?duration:position,duration_seconds:duration});
+ const card=[...document.querySelectorAll('.episode[data-episode-id]')].find(x=>x.dataset.episodeId===e.id);
+ if(card){const fill=card.querySelector('.episode-progress-fill'),label=card.querySelector('.episode-progress-label');if(fill)fill.style.width=(duration?Math.min(100,Math.round(position/duration*100)):0)+'%';if(label)label.textContent=completed?'✓ Ouvido até o fim':'Você ouviu '+playerTime(position)+' de '+(duration?playerTime(duration):'duração desconhecida')+' · '+(duration?Math.min(100,Math.round(position/duration*100)):0)+'%';const play=card.querySelector('button.play');if(play)play.textContent=completed?'▶ Ouvir novamente':'▶ Continuar'}
+
 }
 async function playEpisode(e){
  if(current&&current.id!==e.id)await persistProgress(current);
