@@ -196,7 +196,6 @@ small{font-size:8px;margin-top:5px;color:#d2d9df}
    <optgroup label="Românticas e love songs">
     <option value="lovetimes">LOVETIMES · Romantic Music Hits</option>
     <option value="lovenight">Love Night · Porto Alegre</option>
-    <option value="continental">Continental FM 98.3 · Porto Alegre</option>
     <option value="soflashback">Rádio Só Flashback · Love Songs</option>
    </optgroup>
    <optgroup label="Clássicos, retrô e flashbacks">
@@ -242,7 +241,6 @@ small{font-size:8px;margin-top:5px;color:#d2d9df}
   fmodia:{name:'FM O Dia · Samba e Pagode',url:'https://wz7.servidoresbrasil.com:8274/stream'},
   buteco:{name:'Rádio Buteco Sertanejo · Anos 80 e 90',url:'https://stream.zeno.fm/6kumndewqbruv'},
   sertaneja106:{name:'Sertaneja 106.7',url:'https://sc4s.cdn.upx.com:8067/stream'},
-  continental:{name:'Rádio Continental 98.3 FM · Porto Alegre',url:'http://cast4.audiostream.com.br:8650/mp3',website:'https://radiocontinental.com.br/'},
   kgbclassic:{name:'KGB Classic · Anos 70, 80 e 90',url:'',website:'https://radiokgb.com.br/'},
   lovenight:{name:'Love Night · Porto Alegre',url:'',website:'https://lovenight.orplay.com.br/'},
   soflashback:{name:'Rádio Só Flashback · Love Songs',url:'',website:'https://www.soflashback.net/'},
@@ -290,7 +288,7 @@ small{font-size:8px;margin-top:5px;color:#d2d9df}
   $('station').value=value in stations?value:'cinema';
   $('stationName').textContent=station.name;
   $('track').textContent=station.name;
-  $('film').textContent=value==='cinema'?'TRILHAS SONORAS DE CINEMA':(['saudade','eighties','80hits','kgbclassic'].includes(value)?'CLÁSSICOS · FLASHBACK E SUCESSOS DE OUTRAS DÉCADAS':(['lovetimes','lovenight','soflashback','continental'].includes(value)?'LOVE SONGS · ROMÂNTICAS E FLASHBACK':'ESTAÇÃO DE RÁDIO ONLINE')));
+  $('film').textContent=value==='cinema'?'TRILHAS SONORAS DE CINEMA':(['saudade','eighties','80hits','kgbclassic'].includes(value)?'CLÁSSICOS · FLASHBACK E SUCESSOS DE OUTRAS DÉCADAS':(['lovetimes','lovenight','soflashback'].includes(value)?'LOVE SONGS · ROMÂNTICAS E FLASHBACK':'ESTAÇÃO DE RÁDIO ONLINE')));
   $('visit').style.display=station.website?'inline-block':'none';
   if(timer){clearInterval(timer);timer=null}
   lastKey='';
