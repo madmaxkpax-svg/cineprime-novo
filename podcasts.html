@@ -185,7 +185,7 @@ $('pipButton').onclick=async()=>{
  }
  try{
   const player=$('playerFloatRoot');
-  pipWindow=await window.documentPictureInPicture.requestWindow({width:360,height:310,preferInitialWindowPlacement:true});
+  pipWindow=await window.documentPictureInPicture.requestWindow({width:390,height:390,preferInitialWindowPlacement:true});
   const doc=pipWindow.document;
   doc.title='CinePrime · iBest Player';
   doc.documentElement.style.colorScheme='dark';
@@ -196,6 +196,9 @@ $('pipButton').onclick=async()=>{
   const theme=doc.createElement('style');
   theme.textContent=':root{--accent:'+getComputedStyle(document.documentElement).getPropertyValue('--accent').trim()+'}';
   doc.head.append(theme);
+  const pipStyle=doc.createElement('style');
+  pipStyle.textContent='html,body{width:100%;height:100%;min-height:0!important;margin:0!important;padding:0!important;overflow:hidden!important;background:#070a12!important}body{display:flex!important;align-items:center!important;justify-content:center!important}.ibest-player{width:100%!important;max-width:none!important;margin:0!important;border-radius:14px!important;box-shadow:0 4px 18px #0008!important}.ibest-display{min-height:76px!important;margin:8px!important;padding:10px!important}.ibest-buttons{padding-bottom:8px!important}.ibest-seek{padding-bottom:6px!important}.ibest-volume{padding-bottom:8px!important}.ibest-foot{padding:6px 10px!important}';
+  doc.head.append(pipStyle);
   doc.body.append(player);
   $('pipButton').textContent='↩ Voltar à página';
   $('playProgress').textContent='Player destacado. Você pode navegar em outras abas.';
