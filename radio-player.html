@@ -246,7 +246,7 @@ small{font-size:8px;margin-top:5px;color:#d2d9df}
   fmodia:{name:'FM O Dia · Samba e Pagode',url:'https://wz7.servidoresbrasil.com:8274/stream'},
   buteco:{name:'Rádio Buteco Sertanejo · Anos 80 e 90',url:'https://stream.zeno.fm/6kumndewqbruv'},
   sertaneja106:{name:'Sertaneja 106.7',url:'https://sc4s.cdn.upx.com:8067/stream'},
-  continental:{name:'Rádio Continental FM · Porto Alegre',url:'',website:'https://radiocontinental.com.br/player/'},
+  continental:{name:'Rádio Continental 98.3 FM · Porto Alegre',url:'',search:'Continental FM',website:'https://radiocontinental.com.br/'},
   kgbclassic:{name:'KGB Classic · Anos 70, 80 e 90',url:'',website:'https://radiokgb.com.br/'},
   lovenight:{name:'Love Night · Porto Alegre',url:'',website:'https://lovenight.orplay.com.br/'},
   soflashback:{name:'Rádio Só Flashback · Love Songs',url:'',website:'https://www.soflashback.net/'},
@@ -304,7 +304,7 @@ small{font-size:8px;margin-top:5px;color:#d2d9df}
   lastKey='';
   audio.pause();audio.removeAttribute('src');audio.load();
   if(station.url){audio.src=station.url;if(value==='cinema')startMetadata();if(autoplay)play();else $('status').textContent='Estação selecionada. Pressione Reproduzir.';}
-  else {$('status').textContent='Esta emissora ainda não oferece um endereço direto de áudio validado para o player integrado. Toque em “Abrir rádio” para ouvir a transmissão na página da emissora.';}
+  else {$('status').textContent=station.search?'Sinal ao vivo será localizado ao pressionar Reproduzir.':'Esta emissora abre pelo site oficial.';}
  }
 
  // Efeitos luminosos independentes. O áudio da rádio toca diretamente
@@ -329,26 +329,47 @@ small{font-size:8px;margin-top:5px;color:#d2d9df}
   cabinet.style.setProperty('--beat-level','.18');
   bars.forEach((bar,i)=>bar.style.height=(5+(i%4)*3)+'px');
  }
+ async function resolveRadioBrowserStation(station){
+  const endpoints=['https://de1.api.radio-browser.info/json/stations/search','https://at1.api.radio-browser.info/json/stations/search','https://nl1.api.radio-browser.info/json/stations/search'];
+  for(const endpoint of endpoints){
+   try{
+    const url=endpoint+'?name='+encodeURIComponent(station.search||station.name)+'&countrycode=BR&limit=30&hidebroken=true&order=clickcount&reverse=true';
+    const response=await fetch(url,{headers:{'Accept':'application/json'}});
+    if(!response.ok)continue;
+    const list=await response.json();
+    const match=list.filter(x=>x.url_resolved&&/^https?:/i.test(x.url_resolved)&&(!x.codec||/mp3|aac|mpeg/i.test(x.codec)))
+     .sort((a,b)=>((/porto alegre|continental/i.test(b.name)?2:0)+(b.lastcheckok===1?1:0))-((/porto alegre|continental/i.test(a.name)?2:0)+(a.lastcheckok===1?1:0)))[0];
+    if(match)return match.url_resolved;
+   }catch(e){console.warn('Diretório de rádios indisponível:',e)}
+  }
+  return '';
+ }
  async function play(){
   const id=$('station').value,station=stations[id];
-  if(!station||!station.url){
-   stopVisualizer();
-   $('status').textContent='Esta estação não tem stream direto validado. Use “Abrir rádio” para ouvir no site da emissora.';
-   $('play').textContent='▶ Reproduzir';
-   if(station&&station.website)$('visit').style.display='inline-block';
-   return;
-  }
+  if(!station){$('status').textContent='Selecione uma estação.';return}
+  $('play').disabled=true;
+  $('status').textContent='Conectando à '+station.name+'…';
   try{
-   if(!audio.src)audio.src=station.url;
+   let stream=station.url;
+   if(!stream&&station.search){stream=await resolveRadioBrowserStation(station);if(stream)station.url=stream}
+   if(!stream){
+    stopVisualizer();
+    $('status').textContent='Não foi possível localizar um sinal direto agora. Você pode ouvir pelo site oficial.';
+    $('play').textContent='▶ Reproduzir';
+    if(station.website)$('visit').style.display='inline-block';
+    return;
+   }
+   if(audio.src!==stream){audio.pause();audio.src=stream;audio.load()}
    await audio.play();
    $('status').textContent='Ao vivo · '+station.name;
    $('play').textContent='Ⅱ Pausar';
+   startVisualizer();
   }catch(e){
    stopVisualizer();
-   $('status').textContent='Falha ao iniciar esta transmissão. Tente outra estação ou abra o site da emissora.';
+   $('status').textContent='A transmissão não iniciou. Tente novamente ou abra o site oficial.';
    $('play').textContent='▶ Reproduzir';
    console.warn('Falha no stream da estação',id,e);
-  }
+  }finally{$('play').disabled=false}
  }
  function stop(){stopVisualizer();audio.pause();audio.removeAttribute('src');audio.load();if(timer){clearInterval(timer);timer=null} $('status').textContent='Rádio parada';$('play').textContent='▶ Reproduzir';}
  function parseTrack(data){
