@@ -42,6 +42,13 @@ const SUPABASE_KEY='sb_publishable_ouAeLEXS702j-jK8GMGMNg_58w1-DFo';
 const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
 const $=id=>document.getElementById(id);
 let user=null,episodes=[],saved=new Map(),podcastFilter='all',current=null,saveTimer=null;
+function safeId(podcast,e){
+ const source=String(e.guid||e.audio||e.link||e.title||'episode');
+ let hash=2166136261;
+ for(let i=0;i<source.length;i++){hash^=source.charCodeAt(i);hash=Math.imul(hash,16777619)}
+ const slug=source.normalize('NFKD').replace(/[\\u0300-\\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(-48)||'episode';
+ return String(podcast||'podcast')+'-'+slug+'-'+(hash>>>0).toString(36);
+}
 const FEEDS_ENDPOINT=SUPABASE_URL+'/functions/v1/cineprime-podcast-feeds';
 async function refreshFeeds(){
  $('refresh').disabled=true;$('refresh').textContent='⟳ Atualizando…';$('episodes').innerHTML='<div class="empty">Consultando a biblioteca de episódios…</div>';
