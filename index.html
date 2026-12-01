@@ -1989,14 +1989,14 @@ $('grid').addEventListener('click',event=>{
  else if(action==='find-trailer')findAndSaveTrailer(id);
 });
 function closeTrailerPlayer(){if(trailerPlayerFallbackTimer)clearTimeout(trailerPlayerFallbackTimer);if(trailerPlayerInstance){try{trailerPlayerInstance.destroy()}catch(e){}trailerPlayerInstance=null}$('trailerPlayerFrame').src='about:blank';$('trailerPlayerDialog').classList.remove('tv-minimized','tv-maximized');if($('trailerPlayerDialog').open)$('trailerPlayerDialog').close()}
-let trailerTvVolume=70;
+let trailerTvVolume=70,trailerTvIsPlaying=true;
 function sendTrailerTvCommand(func,args=[]){try{$('trailerPlayerFrame').contentWindow?.postMessage(JSON.stringify({event:'command',func,args}),'https://www.youtube.com')}catch(e){console.warn('Controle da TV indisponível',e)}}
 function setTrailerTvVolume(delta){trailerTvVolume=Math.max(0,Math.min(100,trailerTvVolume+delta));sendTrailerTvCommand('setVolume',[trailerTvVolume]);if(trailerTvVolume===0)sendTrailerTvCommand('mute');else sendTrailerTvCommand('unMute');$('trailerPlayerStatus').textContent='Volume da TV: '+trailerTvVolume+'%'}
 $('minimizeTrailerPlayer').addEventListener('click',()=>{const d=$('trailerPlayerDialog');d.classList.toggle('tv-minimized');d.classList.remove('tv-maximized');$('minimizeTrailerPlayer').textContent=d.classList.contains('tv-minimized')?'▢':'−';$('minimizeTrailerPlayer').title=d.classList.contains('tv-minimized')?'Restaurar TV':'Minimizar'});
 $('maximizeTrailerPlayer').addEventListener('click',()=>{const d=$('trailerPlayerDialog');d.classList.toggle('tv-maximized');d.classList.remove('tv-minimized');$('minimizeTrailerPlayer').textContent='−';$('minimizeTrailerPlayer').title='Minimizar'});
 $('trailerVolumeUp').addEventListener('click',()=>setTrailerTvVolume(10));
 $('trailerVolumeDown').addEventListener('click',()=>setTrailerTvVolume(-10));
-$('trailerPlayPause').addEventListener('click',()=>{sendTrailerTvCommand('playVideo');$('trailerPlayerStatus').textContent='Comando de reprodução enviado ao vídeo'});
+$('trailerPlayPause').addEventListener('click',()=>{trailerTvIsPlaying=!trailerTvIsPlaying;sendTrailerTvCommand(trailerTvIsPlaying?'playVideo':'pauseVideo');$('trailerPlayPause').textContent=trailerTvIsPlaying?'Ⅱ':'▶';$('trailerPlayPause').setAttribute('aria-label',trailerTvIsPlaying?'Pausar vídeo':'Reproduzir vídeo');$('trailerPlayerStatus').textContent=trailerTvIsPlaying?'Reprodução solicitada':'Vídeo pausado'});
 
 // Permite mover a TV pela barra superior, preservando o redimensionamento responsivo.
 (function enableMovableCineTv(){
