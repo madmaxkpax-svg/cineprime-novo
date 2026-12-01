@@ -17,7 +17,7 @@ a{color:var(--accent)}.wrap{max-width:1320px;margin:auto;padding:22px}.top{displ
 .toolbar{display:flex;gap:9px;align-items:center;flex-wrap:wrap;margin:18px 0}.toolbar input,.toolbar select,.settings input{background:#0a1320;color:var(--text);border:1px solid var(--line);border-radius:9px;padding:10px;min-width:0}.toolbar input{flex:1;min-width:190px}
 .tabs{display:flex;gap:8px;flex-wrap:wrap}.tabs button.active{background:color-mix(in srgb,var(--accent) 22%,#101827);border-color:var(--accent);box-shadow:0 0 14px color-mix(in srgb,var(--accent) 25%,transparent)}
 .layout{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:16px;align-items:start}.episodes{display:grid;gap:9px}.episode{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;padding:14px;border:1px solid var(--line);border-radius:14px;background:linear-gradient(120deg,#101a29f2,#0a111cf2);min-width:0}.episode h3{font-size:14px;margin:0 0 5px;overflow-wrap:anywhere}.meta{font-size:11px;color:var(--muted)}.episode-actions{display:flex;gap:6px;align-items:center;flex-wrap:wrap;justify-content:flex-end}.episode-actions select{background:#0a1320;color:var(--text);border:1px solid var(--line);border-radius:8px;padding:7px;max-width:132px}.play{border-color:var(--accent);color:var(--accent);min-width:75px}.side{position:sticky;top:12px;display:grid;gap:12px}.panel{padding:15px;border:1px solid var(--line);border-radius:16px;background:#0d1725ed;box-shadow:0 8px 28px #0005}.panel h2{font-size:14px;margin:0 0 10px;color:var(--accent);letter-spacing:.08em}.now-title{font-weight:800;overflow-wrap:anywhere}.now-sub{font-size:11px;color:var(--muted);margin:4px 0 10px}audio{width:100%;height:38px}.progress{font-size:11px;color:var(--muted);margin-top:7px}.settings{display:grid;gap:8px}.settings label{font-size:11px;color:var(--muted)}.settings input{width:100%}.settings .row{display:flex;gap:8px;align-items:center}.settings input[type=color]{height:40px;padding:3px;width:58px}
-.empty{padding:25px;text-align:center;border:1px dashed var(--line);border-radius:14px;color:var(--muted)}
+.podcast-logo{width:27px;height:27px;object-fit:contain;border-radius:6px;vertical-align:middle;margin-right:5px;background:#fff}.tabs button{display:inline-flex;align-items:center;gap:4px}.empty{padding:25px;text-align:center;border:1px dashed var(--line);border-radius:14px;color:var(--muted)}
 footer{padding:26px 0;text-align:center;color:var(--muted);font-size:11px}
 @media(max-width:850px){.layout{grid-template-columns:1fr}.side{position:static;grid-row:1}.episode{grid-template-columns:1fr}.episode-actions{justify-content:flex-start}}
 </style>
@@ -27,7 +27,7 @@ footer{padding:26px 0;text-align:center;color:var(--muted);font-size:11px}
 <header class="top"><div class="brand">CINEPRIME<strong>PODCASTS</strong></div><div class="actions"><button id="back">← Voltar ao CinePrime</button><button id="refresh">⟳ Carregar novos episódios</button><button id="settingsBtn">⚙ Aparência</button></div></header>
 <section class="hero"><h1>Seu arquivo de cinema em áudio</h1><p>RapaduraCast e Cinecast em uma biblioteca pessoal. Continue de onde parou, marque os episódios ouvidos, dê notas e monte seu ranking.</p><div class="stats"><div class="stat"><b id="countAll">0</b> episódios</div><div class="stat"><b id="countDone">0</b> ouvidos</div><div class="stat"><b id="countListen">0</b> em andamento</div><div class="stat"><b id="countTop">0</b> no Top</div></div></section>
 <div class="toolbar"><input id="search" placeholder="Buscar episódio, filme ou tema…"><select id="statusFilter"><option value="all">Todos os estados</option><option value="nao_ouvido">Não ouvidos</option><option value="ouvindo">Estou ouvindo</option><option value="ouvido">Já ouvi</option><option value="favorito">Favoritos</option><option value="top">Meu Top (nota 8+)</option></select><select id="sort"><option value="recent">Mais recentes</option><option value="old">Mais antigos</option><option value="rank">Melhor avaliados</option><option value="title">Título A–Z</option></select></div>
-<nav class="tabs"><button class="active" data-podcast="all">Todos</button><button data-podcast="rapaduracast">🍬 RapaduraCast</button><button data-podcast="cinecast">🎞 Cinecast</button></nav>
+<nav class="tabs"><button class="active" data-podcast="all">Todos</button><button data-podcast="rapaduracast"><img class="podcast-logo" src="https://i.scdn.co/image/ab6765630000ba8a87069e2c43232e374fde56aa" alt=""> RapaduraCast</button><button data-podcast="cinecast"><img class="podcast-logo" src="./assets/cinecast-logo.svg" alt=""> Cinecast</button></nav>
 <div class="layout"><section><div id="episodes" class="episodes"><div class="empty">Carregando a biblioteca de podcasts…</div></div></section>
 <aside class="side">
 <section class="panel"><h2>TOCANDO AGORA</h2><div class="now-title" id="nowTitle">Escolha um episódio</div><div class="now-sub" id="nowSub">O progresso será salvo na sua conta.</div><audio id="audio" controls preload="none"></audio><div class="progress" id="playProgress">Nenhum episódio em reprodução</div></section>
@@ -91,8 +91,9 @@ function renderStats(){
  const totals={all:episodes.length,rapaduracast:episodes.filter(e=>e.podcast==='rapaduracast').length,cinecast:episodes.filter(e=>e.podcast==='cinecast').length};
  document.querySelectorAll('.tabs [data-podcast]').forEach(btn=>{
   const key=btn.dataset.podcast;
-  const label=key==='all'?'Todos':key==='rapaduracast'?'🍬 RapaduraCast':'🎞 Cinecast';
-  btn.textContent=label+' ('+totals[key]+')';
+  const label=key==='all'?'Todos':key==='rapaduracast'?'RapaduraCast':'Cinecast';
+  const logo=key==='rapaduracast'?'<img class="podcast-logo" src="https://i.scdn.co/image/ab6765630000ba8a87069e2c43232e374fde56aa" alt="">':key==='cinecast'?'<img class="podcast-logo" src="./assets/cinecast-logo.svg" alt="">':'';
+  btn.innerHTML=logo+label+' ('+totals[key]+')';
  });
 }
 function render(){
