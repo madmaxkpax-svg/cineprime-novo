@@ -196,7 +196,7 @@ small{font-size:8px;margin-top:5px;color:#d2d9df}
    <optgroup label="Românticas e love songs">
     <option value="lovetimes">LOVETIMES · Romantic Music Hits</option>
     <option value="lovenight">Love Night · Porto Alegre</option>
-    <option value="continental">Rádio Continental FM · Porto Alegre</option>
+    <option value="continental">Continental FM 98.3 · Porto Alegre</option>
     <option value="soflashback">Rádio Só Flashback · Love Songs</option>
    </optgroup>
    <optgroup label="Clássicos, retrô e flashbacks">
@@ -424,7 +424,7 @@ small{font-size:8px;margin-top:5px;color:#d2d9df}
    navigator.mediaSession.setActionHandler('stop',stop);
   }catch{}
  }
- const params=new URLSearchParams(location.search),initial=params.get('station')==='eighties'?'eighties':'cinema';
+ const params=new URLSearchParams(location.search),requestedStation=params.get('station'),initial=requestedStation&&stations[requestedStation]?requestedStation:'cinema';
  setStation(initial,false);
  if(params.get('autoplay')==='1')play();
 })();
