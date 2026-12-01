@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 210">
+<defs><linearGradient id="o" x2="0" y2="1"><stop stop-color="#ffd35b"/><stop offset="1" stop-color="#f07819"/></linearGradient><linearGradient id="b" x2="0" y2="1"><stop stop-color="#ef3030"/><stop offset="1" stop-color="#9d1010"/></linearGradient></defs>
+<rect width="420" height="210" rx="18" fill="#fff"/>
+<g transform="translate(118 8)"><path d="M16 62h106l-15 85H30z" fill="url(#b)" stroke="#8f1010" stroke-width="3"/><path d="M34 62h16l-5 83H29zM71 62h16l-4 84H67zM105 62h12l-12 84h-9z" fill="#fff"/><path d="M14 61q-9-12 3-22l10 7q-3-20 12-25l10 12q6-23 24-18l4 19q14-16 27-5l-1 18q17-6 24 8l-8 14z" fill="#f6d18a" stroke="#bd8c42" stroke-width="2"/><g transform="translate(98 15)"><rect x="0" y="18" width="32" height="73" rx="15" fill="#c7cbd0" stroke="#171b20" stroke-width="4"/><path d="M5 30h22M5 39h22M5 48h22M5 57h22M5 66h22" stroke="#303943" stroke-width="3"/><path d="M16 91v20m-12 5h24" stroke="#222" stroke-width="5" fill="none" stroke-linecap="round"/></g></g>
+<text x="210" y="184" font-family="Arial Black,Arial,sans-serif" font-size="57" font-weight="900" text-anchor="middle" letter-spacing="-3" fill="url(#o)" stroke="#111" stroke-width="4" paint-order="stroke">CINECAST</text>
+</svg>
