@@ -312,6 +312,55 @@ body.cine-tv .youtube-watch{min-height:48px;font-size:14px;}
 
 @media(max-width:560px){.trailer-player-head{padding:10px 12px}.trailer-player-foot{font-size:10px}}
 
+/* CinePrime · televisor Precision CRT realista */
+.trailer-player-dialog{width:min(760px,calc(100vw - 20px));max-width:760px;max-height:94vh}
+.trailer-tv-shell{position:relative;padding:14px 14px 12px;border:1px solid #b7b5ad;border-radius:13px;background:linear-gradient(145deg,#a4a39d 0%,#686a68 13%,#393b3a 48%,#777873 83%,#353735 100%);box-shadow:0 22px 55px #000c,inset 0 2px 3px #fff9,inset 0 -7px 12px #0009,0 0 0 2px #252625;overflow:visible}
+.trailer-tv-shell:before{content:"";position:absolute;left:29%;top:-19px;width:42%;height:20px;border-radius:7px 7px 0 0;background:linear-gradient(90deg,#383a39,#777a76 40%,#333 100%);border:1px solid #aaa9a2;border-bottom:0;z-index:0}
+.trailer-tv-shell:after{content:"";position:absolute;left:7%;right:7%;bottom:-9px;height:10px;border-radius:0 0 9px 9px;background:linear-gradient(#393b39,#151615);box-shadow:0 8px 12px #0009;z-index:-1}
+.trailer-player-head{position:relative;z-index:3;padding:1px 4px 10px;cursor:move}
+.trailer-player-head h3{font-family:Georgia,serif;color:#f2eee3;text-shadow:0 1px 2px #000;letter-spacing:.02em}
+.trailer-kicker{color:#e3d4b1}
+.trailer-tv-body{position:relative;display:grid;grid-template-columns:minmax(0,1fr) 150px;gap:12px;align-items:stretch;padding:12px;border:1px solid #c2c0b7;border-radius:8px;background:linear-gradient(145deg,#4c4e4b,#252725 45%,#555752);box-shadow:inset 0 0 0 2px #242625,inset 0 3px 7px #000c,0 2px 4px #0008}
+.trailer-tv-body:before{content:"";position:absolute;left:0;right:0;top:-17px;height:13px;background:repeating-linear-gradient(90deg,#777a76 0 2px,#343635 2px 5px);opacity:.55}
+.trailer-player-screen{position:relative;width:100%;aspect-ratio:4/3;align-self:center;border:8px solid #242625;border-radius:13% / 10%;overflow:hidden;background:radial-gradient(ellipse at 35% 25%,#25292a,#050606 70%);box-shadow:0 0 0 2px #9b9c94,0 0 0 5px #353735,inset 0 0 25px #000,0 8px 16px #0009}
+.trailer-player-screen:after{content:"";position:absolute;inset:0;z-index:2;pointer-events:none;border-radius:inherit;background:linear-gradient(133deg,#ffffff18 0%,transparent 22%,transparent 78%,#ffffff08 100%),repeating-linear-gradient(0deg,#fff0 0 3px,#fff1 4px);box-shadow:inset 0 0 22px #0008}
+.trailer-player-screen iframe{display:block;width:100%;height:100%;min-height:0;border:0;position:relative;z-index:1;pointer-events:auto}
+.trailer-tv-controls{position:relative;display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;gap:7px;padding:8px 7px;border:1px solid #898b85;border-radius:4px;background:linear-gradient(110deg,#292b2a,#111312 55%,#363836);box-shadow:inset 0 0 0 2px #111,inset 0 1px 4px #000}
+.trailer-tv-tuner{height:84px;padding:7px 6px 5px;border:2px solid #858780;border-radius:3px;background:linear-gradient(145deg,#111718,#242827);color:#e0e0d9;text-align:center;box-shadow:inset 0 0 8px #000}
+.trailer-tv-tuner-head{display:flex;justify-content:space-around;font:700 10px Arial,sans-serif;letter-spacing:.12em}
+.trailer-tv-tuner-scale{position:relative;height:37px;margin:4px 1px;background:repeating-linear-gradient(0deg,transparent 0 5px,#d5d5ce 5px 6px,transparent 6px 9px);border-top:1px solid #777;border-bottom:1px solid #777}
+.trailer-tv-tuner-scale:after{content:"";position:absolute;left:54%;top:0;bottom:0;width:2px;background:#e8e5d8;box-shadow:0 0 3px #fff}
+.trailer-tv-tuner small{font:9px Arial,sans-serif;letter-spacing:.08em;color:#d7d2c4}
+.trailer-tv-wheel{height:17px;margin:0 3px;border:2px solid #a5a69e;border-radius:3px;background:repeating-linear-gradient(90deg,#171918 0 5px,#b1b2aa 6px 8px,#292b29 9px 13px);box-shadow:inset 0 1px 3px #000}
+.trailer-tv-slider{height:17px;position:relative;border:1px solid #101211;border-radius:2px;background:linear-gradient(#101211,#050606);box-shadow:inset 0 1px 4px #000}
+.trailer-tv-slider:before{content:"";position:absolute;left:47%;top:-3px;width:24px;height:19px;border:1px solid #b5b4aa;border-radius:2px;background:linear-gradient(90deg,#777970,#d0cfc4 45%,#696b65);box-shadow:0 1px 2px #000}
+.trailer-tv-slider-label{display:flex;justify-content:space-between;margin-top:-5px;color:#d6d5cc;font:700 7px Arial,sans-serif;letter-spacing:.1em}
+.trailer-tv-speaker{display:grid;grid-template-columns:repeat(8,3px);justify-content:center;gap:3px;margin:1px 0}
+.trailer-tv-speaker i{width:3px;height:3px;border-radius:50%;background:#8c8d85;box-shadow:0 0 1px #000}
+.trailer-tv-control-label{font-size:8px;letter-spacing:.15em;color:#ddd7c9;font-weight:900;text-align:center}
+.trailer-tv-actions{display:flex;justify-content:center;gap:7px}
+.trailer-tv-round-btn{width:29px;height:29px;border-radius:4px;border:1px solid #a09e91;background:linear-gradient(145deg,#77786f,#282a28 70%);color:#f4e9cf;font-size:15px;cursor:pointer;box-shadow:0 2px 3px #000,inset 0 1px 1px #fff5}
+.trailer-tv-round-btn:active,.trailer-tv-head-btn:active{transform:translateY(1px);filter:brightness(1.3)}
+.trailer-tv-round-btn.play{color:#b8f0cf;border-color:#527c62}.trailer-tv-led{width:8px;height:8px;align-self:center;border-radius:2px;background:#52d17e;box-shadow:0 0 9px #53d48a}
+.trailer-player-foot{padding:9px 5px 1px;color:#e0ddd5;font-size:10px;text-shadow:0 1px 2px #000}
+.trailer-player-foot a{color:#ffe0a1}
+.trailer-player-dialog.tv-minimized{width:270px}
+.trailer-player-dialog.tv-minimized .trailer-tv-body,.trailer-player-dialog.tv-minimized .trailer-player-foot{display:none}
+.trailer-player-dialog.tv-minimized .trailer-tv-shell{padding:7px}
+.trailer-player-dialog.tv-maximized{width:min(1100px,calc(100vw - 20px));max-width:1100px}
+.trailer-player-dialog.tv-maximized .trailer-tv-body{grid-template-columns:minmax(0,1fr) 170px}
+@media(max-width:560px){
+ .trailer-player-dialog{width:calc(100vw - 12px);max-width:none;left:6px;top:50%;transform:translateY(-50%)}
+ .trailer-tv-shell{padding:9px 8px 8px;border-radius:9px}
+ .trailer-tv-body{grid-template-columns:minmax(0,1fr) 112px;gap:6px;padding:7px}
+ .trailer-tv-controls{padding:5px 4px;gap:5px}
+ .trailer-tv-tuner{height:72px;padding:5px 3px}
+ .trailer-tv-tuner-scale{height:29px}
+ .trailer-tv-round-btn{width:25px;height:25px}
+ .trailer-player-head h3{max-width:180px}
+ .trailer-player-dialog.tv-minimized{width:220px}
+}
+
 .resource-music{border-color:#4e8d78;background:#142b25;color:#d8fff0}
 body.cine-tv .resource-link{min-height:48px;font-size:14px}
 
@@ -819,7 +868,15 @@ body.cine-tv .resource-link{min-height:48px;font-size:14px}
    <div class="trailer-tv-window-actions"><button type="button" class="trailer-tv-head-btn" id="minimizeTrailerPlayer" aria-label="Minimizar TV" title="Minimizar">−</button><button type="button" class="trailer-tv-head-btn" id="maximizeTrailerPlayer" aria-label="Ampliar TV" title="Ampliar">⛶</button><button type="button" class="trailer-tv-head-btn close" id="closeTrailerPlayer" aria-label="Fechar TV" title="Desligar">⏻</button></div>
   </div>
   <div class="trailer-tv-body"><div class="trailer-player-screen"><iframe id="trailerPlayerFrame" title="Trailer do filme" src="about:blank" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>
-   <aside class="trailer-tv-controls" aria-label="Controles da TV"><div class="trailer-tv-speaker" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><span class="trailer-tv-control-label">VOLUME</span><button type="button" class="trailer-tv-round-btn" id="trailerVolumeUp" aria-label="Aumentar volume">＋</button><button type="button" class="trailer-tv-round-btn" id="trailerVolumeDown" aria-label="Diminuir volume">−</button><span class="trailer-tv-control-label">PLAYER</span><button type="button" class="trailer-tv-round-btn play" id="trailerPlayPause" aria-label="Reproduzir">▶</button><span class="trailer-tv-led"></span></aside>
+   <aside class="trailer-tv-controls" aria-label="Painel de controles do televisor Precision">
+    <div class="trailer-tv-tuner"><div class="trailer-tv-tuner-head"><span>VHF</span><span>UHF</span></div><div class="trailer-tv-tuner-scale"></div><small>2–6　7–13　14–83</small></div>
+    <div class="trailer-tv-wheel" aria-hidden="true"></div>
+    <div class="trailer-tv-slider" aria-hidden="true"></div><div class="trailer-tv-slider-label"><span>MIN</span><span>VOLUME</span><span>MAX</span></div>
+    <div class="trailer-tv-slider" aria-hidden="true"></div><div class="trailer-tv-slider-label"><span>MIN</span><span>BRIGHT</span><span>MAX</span></div>
+    <div class="trailer-tv-slider" aria-hidden="true"></div><div class="trailer-tv-slider-label"><span>MIN</span><span>CONTRAST</span><span>MAX</span></div>
+    <div class="trailer-tv-speaker" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    <span class="trailer-tv-control-label">PLAYER</span><div class="trailer-tv-actions"><button type="button" class="trailer-tv-round-btn" id="trailerVolumeUp" aria-label="Aumentar volume">＋</button><button type="button" class="trailer-tv-round-btn" id="trailerVolumeDown" aria-label="Diminuir volume">−</button><button type="button" class="trailer-tv-round-btn play" id="trailerPlayPause" aria-label="Reproduzir">▶</button></div><span class="trailer-tv-led" aria-label="TV ligada"></span>
+   </aside>
   </div>
   <div class="trailer-player-foot"><span id="trailerPlayerStatus" role="status">Preparando transmissão…</span><a id="trailerExternalLink" href="#" target="_blank" rel="noopener noreferrer">▶ Abrir no YouTube</a></div>
  </div>
