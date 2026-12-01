@@ -82,7 +82,19 @@ async function saveEpisode(e,patch){
  const {error}=await db.from('cineprime_podcast_library').upsert(row,{onConflict:'user_id,episode_id'});if(error){console.error(error);$('playProgress').textContent='Falha ao salvar na nuvem: '+error.message;return}
  saved.set(e.id,row);renderStats();
 }
-function renderStats(){const vals=[...saved.values()];$('countAll').textContent=episodes.length;$('countDone').textContent=vals.filter(x=>x.status==='ouvido').length;$('countListen').textContent=vals.filter(x=>x.status==='ouvindo').length;$('countTop').textContent=vals.filter(x=>(x.rating||0)>=8).length}
+function renderStats(){
+ const vals=[...saved.values()];
+ $('countAll').textContent=episodes.length;
+ $('countDone').textContent=vals.filter(x=>x.status==='ouvido').length;
+ $('countListen').textContent=vals.filter(x=>x.status==='ouvindo').length;
+ $('countTop').textContent=vals.filter(x=>(x.rating||0)>=8).length;
+ const totals={all:episodes.length,rapaduracast:episodes.filter(e=>e.podcast==='rapaduracast').length,cinecast:episodes.filter(e=>e.podcast==='cinecast').length};
+ document.querySelectorAll('.tabs [data-podcast]').forEach(btn=>{
+  const key=btn.dataset.podcast;
+  const label=key==='all'?'Todos':key==='rapaduracast'?'🍬 RapaduraCast':'🎞 Cinecast';
+  btn.textContent=label+' ('+totals[key]+')';
+ });
+}
 function render(){
  const term=$('search').value.toLowerCase(),st=$('statusFilter').value,sort=$('sort').value;
  let list=episodes.filter(e=>(podcastFilter==='all'||e.podcast===podcastFilter)&&(!term||(e.title+' '+e.description).toLowerCase().includes(term)));
