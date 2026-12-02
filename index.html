@@ -1278,21 +1278,22 @@ let cineRadioTuneToken=0;
 function cineRadioStopAudio(){
  cineRadioTuneToken++;
  cineRadioStopMetadataPolling();
- try{cineRadioAudio.pause();cineRadioAudio.removeAttribute('src');cineRadioAudio.load()}catch{}
+ try{cineRadioAudio.pause();cineRadioAudio.removeAttribute('src');cineRadioAudio.load()}catch(error){console.debug('Falha ao encerrar áudio da rádio:',error)}
  cineRadioMode='film';cineRadioSetActive('');
  $('cineMusicPlay').textContent='▶';$('cineMusicPlay').setAttribute('aria-label','Reproduzir');
 }
 async function cineRadioTune(mode){
  const station=cineRadioStations[mode];if(!station)return;
  const token=++cineRadioTuneToken;
+ cineMusicRequestToken++;
  cineRadioStopMetadataPolling();
  cineRadioMode=mode;cineRadioSetActive(mode);
  $('cineMusicState').textContent='Localizando transmissão online…';
  $('cineMusicTitle').textContent=station.label;
  $('cineMusicFilm').textContent='RÁDIO AO VIVO · AGUARDANDO FAIXA';
- $('cineMusicOpen').hidden=true;$('cineMusicPlay').textContent='…';
+ $('cineMusicOpen').hidden=true;$('cineMusicPlay').disabled=false;$('cineMusicPlay').textContent='…';
  try{
-  if(cineMusicPlayer)try{cineMusicPlayer.pauseVideo()}catch{}
+  if(cineMusicPlayer)try{cineMusicPlayer.stopVideo()}catch(error){console.debug('YouTube já estava parado:',error)}
   $('cineMusicPlayer').classList.remove('cine-music-playing');
   cineRadioAudio.pause();cineRadioAudio.removeAttribute('src');cineRadioAudio.load();
   const stream=await cineRadioResolve(mode);
@@ -1300,15 +1301,16 @@ async function cineRadioTune(mode){
   cineRadioAudio.src=stream.url;cineRadioAudio.load();
   await cineRadioAudio.play();
   if(token!==cineRadioTuneToken||cineRadioMode!==mode){cineRadioAudio.pause();return;}
-  $('cineMusicState').textContent='Ao vivo · '+stream.name+' · pode continuar em outra aba';
+  $('cineMusicState').textContent='Ao vivo · '+stream.name;
   $('cineMusicPlay').textContent='Ⅱ';$('cineMusicPlay').setAttribute('aria-label','Pausar rádio');
   cineRadioSetMediaSession(station.label,stream.name,'');cineRadioStartMetadataPolling(mode);
  }catch(error){
   if(token!==cineRadioTuneToken)return;
   cineRadioMode='film';cineRadioSetActive('');
-  cineRadioAudio.pause();cineRadioAudio.removeAttribute('src');cineRadioAudio.load();
+  try{cineRadioAudio.pause();cineRadioAudio.removeAttribute('src');cineRadioAudio.load()}catch{}
   $('cineMusicState').textContent=error.message||'Não foi possível iniciar a rádio.';
-  $('cineMusicPlay').textContent='▶';cineRadioSetMediaSession('CinePrime','Rádio parada','');
+  $('cineMusicPlay').textContent='▶';$('cineMusicPlay').setAttribute('aria-label','Reproduzir');
+  cineRadioSetMediaSession('CinePrime','Rádio parada','');
  }
 }
 $('cineRadioCinema').addEventListener('click',()=>cineRadioTune('cinema'));
@@ -1504,22 +1506,33 @@ function cineMusicLoadApi(){
 }
 let cineMusicRequestToken=0;
 async function cineMusicPlay(){
+ const track=cineMusicTracks[cineMusicIndex];if(!track)return;
  const requestToken=++cineMusicRequestToken;
  if(cineRadioMode!=='film')cineRadioStopAudio();
- const track=cineMusicTracks[cineMusicIndex];if(!track)return;
+ cineRadioTuneToken++;
+ cineRadioStopMetadataPolling();
+ try{if(cineMusicPlayer) cineMusicPlayer.stopVideo()}catch{}
  const videoId=cineMusicVideoId(track.youtube_url);
+ if(!videoId){$('cineMusicState').textContent='Link do YouTube inválido para esta faixa.';return;}
  $('cineMusicState').textContent='Conectando ao YouTube...';$('cineMusicOpen').hidden=false;
  try{
   await cineMusicLoadApi();
-  if(requestToken!==cineMusicRequestToken)return;
+  if(requestToken!==cineMusicRequestToken||cineRadioMode!=='film')return;
   if(!cineMusicPlayer){
-   const playerElement=$('cineMusicPlayer');playerElement.classList.add('cine-music-playing');cineMusicPlayer=new YT.Player('cineMusicYoutube',{height:'146',width:'260',videoId:videoId,playerVars:{autoplay:1,controls:1,playsinline:1,rel:0,iv_load_policy:3,enablejsapi:1,origin:location.origin},events:{
-    onReady:event=>{playerElement.classList.add('cine-music-playing');event.target.playVideo();$('cineMusicState').textContent='Solicitando reprodução…';$('cineMusicPlay').textContent='Ⅱ';},
-    onStateChange:event=>{if(event.data===YT.PlayerState.PLAYING){playerElement.classList.add('cine-music-playing');$('cineMusicState').textContent='Reproduzindo · '+cineMusicTracks[cineMusicIndex]?.track_title;$('cineMusicPlay').textContent='Ⅱ';}else if(event.data===YT.PlayerState.PAUSED){playerElement.classList.remove('cine-music-playing');$('cineMusicState').textContent='Pausado';$('cineMusicPlay').textContent='▶';}else if(event.data===YT.PlayerState.ENDED){playerElement.classList.remove('cine-music-playing');cineMusicNext(true)}},
-    onError:event=>{playerElement.classList.remove('cine-music-playing');$('cineMusicState').textContent='O YouTube bloqueou a reprodução incorporada (erro '+event.data+'). Use “Abrir no YouTube”.';$('cineMusicOpen').hidden=false;}
+   const playerElement=$('cineMusicPlayer');
+   cineMusicPlayer=new YT.Player('cineMusicYoutube',{height:'146',width:'260',videoId:videoId,playerVars:{autoplay:1,controls:1,playsinline:1,rel:0,iv_load_policy:3,enablejsapi:1,origin:location.origin},events:{
+    onReady:event=>{if(requestToken!==cineMusicRequestToken)return;playerElement.classList.add('cine-music-playing');event.target.playVideo();$('cineMusicState').textContent='Solicitando reprodução…';$('cineMusicPlay').textContent='Ⅱ';},
+    onStateChange:event=>{if(requestToken!==cineMusicRequestToken)return;if(event.data===YT.PlayerState.PLAYING){playerElement.classList.add('cine-music-playing');$('cineMusicState').textContent='Reproduzindo · '+cineMusicTracks[cineMusicIndex]?.track_title;$('cineMusicPlay').textContent='Ⅱ';}else if(event.data===YT.PlayerState.PAUSED){playerElement.classList.remove('cine-music-playing');$('cineMusicState').textContent='Pausado';$('cineMusicPlay').textContent='▶';}else if(event.data===YT.PlayerState.ENDED){playerElement.classList.remove('cine-music-playing');cineMusicNext(true)}},
+    onError:event=>{if(requestToken!==cineMusicRequestToken)return;playerElement.classList.remove('cine-music-playing');$('cineMusicState').textContent='O YouTube bloqueou a reprodução incorporada (erro '+event.data+'). Use “Abrir no YouTube”.';$('cineMusicOpen').hidden=false;}
    }});
-  }else{ $('cineMusicPlayer').classList.add('cine-music-playing');cineMusicPlayer.loadVideoById(videoId);$('cineMusicState').textContent='Carregando vídeo…';$('cineMusicPlay').textContent='Ⅱ';}
- }catch(error){$('cineMusicState').textContent=error.message+' Use “Abrir no YouTube”.';}
+  }else{
+   $('cineMusicPlayer').classList.add('cine-music-playing');
+   cineMusicPlayer.loadVideoById(videoId);
+   $('cineMusicState').textContent='Carregando vídeo…';$('cineMusicPlay').textContent='Ⅱ';
+  }
+ }catch(error){
+  if(requestToken===cineMusicRequestToken)$('cineMusicState').textContent=error.message+' Use “Abrir no YouTube”.';
+ }
 }
 function cineMusicPauseToggle(){
  if(cineRadioMode!=='film'){
@@ -1538,11 +1551,14 @@ function cineMusicPauseToggle(){
  try{const state=cineMusicPlayer.getPlayerState();if(state===YT.PlayerState.PLAYING){cineMusicPlayer.pauseVideo();$('cineMusicState').textContent='Pausado';$('cineMusicPlay').textContent='▶';}else{cineMusicPlayer.playVideo();$('cineMusicState').textContent='Reproduzindo';$('cineMusicPlay').textContent='Ⅱ';}}catch{cineMusicPlay()}
 }
 function cineMusicStop(){
- cineMusicRequestToken++;cineRadioStopAudio();
+ cineMusicRequestToken++;cineRadioTuneToken++;cineRadioStopAudio();
+ cineRadioStopMetadataPolling();
  if('mediaSession' in navigator)try{navigator.mediaSession.playbackState='none'}catch{}
  if(cineMusicPlayer)try{cineMusicPlayer.stopVideo()}catch{}
- $('cineMusicPlayer').classList.remove('cine-music-playing');$('cineMusicState').textContent='Parado';
- $('cineMusicPlay').textContent='▶';$('cineMusicPlay').setAttribute('aria-label','Reproduzir');cineMusicRenderArtwork();
+ $('cineMusicPlayer').classList.remove('cine-music-playing');
+ $('cineMusicState').textContent='Parado';$('cineMusicPlay').disabled=!cineMusicTracks[cineMusicIndex];
+ $('cineMusicPlay').textContent='▶';$('cineMusicPlay').setAttribute('aria-label','Reproduzir');
+ cineRadioSetActive('');cineMusicRenderArtwork();
 }
 function cineMusicNext(autoplay=false){if(!cineMusicTracks.length)return;cineMusicIndex=(cineMusicIndex+1)%cineMusicTracks.length;cineMusicRender();if(autoplay||cineMusicPlayer)cineMusicPlay()}
 function cineMusicPrev(){if(!cineMusicTracks.length)return;try{if(cineMusicPlayer&&cineMusicPlayer.getCurrentTime()>4){cineMusicPlayer.seekTo(0,true);return}}catch{}cineMusicIndex=(cineMusicIndex-1+cineMusicTracks.length)%cineMusicTracks.length;cineMusicRender();if(cineMusicPlayer)cineMusicPlay()}
