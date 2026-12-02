@@ -667,7 +667,7 @@ body.cine-tv .resource-link{min-height:48px;font-size:14px}
 </div><!-- /.cinema-intro -->
 <nav class="cine-global-nav" aria-label="Navegação principal do CinePrime">
 <a href="./index.html" data-page="home" aria-current="page"><span class="cine-nav-mark">CP</span> Minha coleção</a>
-<a href="./index.html#guia" data-page="guide" ><span class="cine-nav-mark">GUIA</span> Guia de filmes</a>
+<a href="./index.html#guideView" data-page="guide" ><span class="cine-nav-mark">GUIA</span> Guia de filmes</a>
 <a href="./podcasts.html" data-page="podcasts" ><span class="cine-nav-mark">♫</span> Podcasts</a>
 <a href="./tv24.html" data-page="mtv" ><span class="cine-nav-mark">MTV</span> MTV</a>
 </nav>
@@ -2657,5 +2657,12 @@ window.openDigitalPlayer = openDigitalPlayer;
 
 </script>
 
+<script>
+// Abre diretamente a seção Guia quando a navegação global a solicita.
+if (location.hash === "#guideView") {
+  const guideButton = document.getElementById("guideTab");
+  if (guideButton) guideButton.click();
+}
+</script>
 </body></html>
 
