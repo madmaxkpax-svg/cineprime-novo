@@ -1541,7 +1541,7 @@ async function refreshSession(){
  if(currentUser){
   try{await loadVisualSettings();await loadFilms();await loadGuide();await loadCarouselImages();await cineMusicLoadPlaylist()}
   catch(e){console.error(e);toast('Não foi possível carregar os filmes: '+(e.message||'verifique as políticas de acesso.'))} }
-});
+}
 function setupPasswordEye(inputId,buttonId){
  const input=$(inputId),button=$(buttonId);
  button.addEventListener('click',()=>{
