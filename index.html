@@ -1640,11 +1640,13 @@ async function loadStartupModules(){
  const failed=[];
  results.forEach((result,index)=>{
   if(result.status==='rejected'){
-   console.error('Falha ao carregar '+jobs[index][0]+':',result.reason);
-   failed.push(jobs[index][0]);
+   const reason=result.reason;
+   const detail=reason?.message||String(reason||'erro sem detalhe');
+   console.error('Falha ao carregar '+jobs[index][0]+':',reason);
+   failed.push(jobs[index][0]+' ('+detail+')');
   }
  });
- if(failed.length)toast('Algumas áreas não carregaram: '+failed.join(', ')+'. As demais continuam disponíveis.');
+ if(failed.length)toast('Falha no carregamento: '+failed.join(' | '));
 }
 async function refreshSession(){
  const {data,error}=await db.auth.getSession();if(error)throw error;
