@@ -1317,6 +1317,7 @@ async function cineRadioTune(mode){
  cineRadioMode=mode;cineRadioSetActive(mode);
  $('cineMusicState').textContent='Localizando transmissão online…';
  $('cineMusicTitle').textContent=station.label;
+ cineRadioBroadcast();
  $('cineMusicFilm').textContent='RÁDIO AO VIVO · AGUARDANDO FAIXA';
  $('cineMusicOpen').hidden=true;$('cineMusicPlay').disabled=false;$('cineMusicPlay').textContent='…';
  try{
