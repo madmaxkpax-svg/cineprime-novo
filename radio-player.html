@@ -161,11 +161,21 @@ small{font-size:8px;margin-top:5px;color:#d2d9df}
 @media(max-width:390px){main{padding:7px}.radio-cabinet{grid-template-columns:58px minmax(0,1fr) 58px;min-height:102px;gap:4px;padding:7px 5px}.speaker{width:52px;height:52px;border-width:4px}.favorite-slots{grid-template-columns:repeat(3,minmax(0,1fr))}.model-picker select{min-width:102px}}
 @media(prefers-reduced-motion:reduce){.radio-cabinet.is-playing .speaker-led,.radio-cabinet.is-playing .eq i{animation:none!important}}
 
+
+/* Modo fixo e discreto do segundo player */
+#pinPlayer{margin-left:auto;white-space:nowrap;border-color:#f0d477;background:linear-gradient(#f4d77a,#b88a2c);color:#17130b}
+.brand .model-picker{margin-left:0}
+main.is-pinned{opacity:.28}
+main.is-pinned:hover,main.is-pinned:focus-within{opacity:1}
+main.is-pinned #pinPlayer{opacity:1}
+@media(prefers-reduced-motion:reduce){main{transition:none}}
+
 </style>
 </head>
 <body>
 <main>
  <div class="brand"><span>▣</span> CINEPRIME · RÁDIO
+  <button id="pinPlayer" type="button" aria-pressed="false" title="Ativa o modo fixo discreto">📌 Fixar</button>
   <label class="model-picker">MODELO
    <select id="radioModel" aria-label="Escolha o modelo do rádio">
     <option value="model-novik">Novik Prata LED</option>
@@ -233,7 +243,11 @@ small{font-size:8px;margin-top:5px;color:#d2d9df}
  soflashback:'Rádio Só Flashback · Love Songs'
  };
  const websites={radio102:'https://1023fm.clicrbs.com.br/',saudade:'https://www.saudadefm.com.br/',kgbclassic:'https://radiokgb.com.br/',lovenight:'https://lovenight.orplay.com.br/',soflashback:'https://www.soflashback.net/'};
- const select=$('station'),cabinet=$('radioCabinet'),model=$('radioModel');
+ const select=$('station'),cabinet=$('radioCabinet'),model=$('radioModel'),pinButton=$('pinPlayer'),panel=document.querySelector('main');
+ let pinned=false;try{pinned=localStorage.getItem('cineprime-radio-pinned-v1')==='1'}catch{}
+ function applyPinned(){panel.classList.toggle('is-pinned',pinned);pinButton.textContent=pinned?'📌 Fixado':'📌 Fixar';pinButton.setAttribute('aria-pressed',String(pinned));pinButton.title=pinned?'Player em modo discreto: opaco ao passar o mouse':'Ativar modo fixo discreto'}
+ pinButton.addEventListener('click',()=>{pinned=!pinned;try{localStorage.setItem('cineprime-radio-pinned-v1',pinned?'1':'0')}catch{}applyPinned()});
+ applyPinned();
  try{const v=sessionStorage.getItem('cineprime-radio-model');if(v&&[...model.options].some(o=>o.value===v)){model.value=v;cabinet.className='radio-cabinet '+v}}catch{}
  model.addEventListener('change',()=>{cabinet.className='radio-cabinet '+model.value;try{sessionStorage.setItem('cineprime-radio-model',model.value)}catch{}});
  let mode='cinema',playing=false;
