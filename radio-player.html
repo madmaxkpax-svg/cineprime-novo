@@ -440,17 +440,38 @@ small{font-size:8px;margin-top:5px;color:#d2d9df}
   };
   refresh();timer=setInterval(refresh,30000);
  }
- $('play').addEventListener('click',()=>{if(audio.paused)play();else{audio.pause();$('status').textContent='Pausado';$('play').textContent='▶ Reproduzir'}});
+ function pauseByUser(){
+  manualStop=true;
+  reconnectGeneration++;
+  clearReconnect();
+  reconnectAttempts=0;
+  audio.pause();
+  stopVisualizer();
+  $('status').textContent='Reprodução pausada';
+  $('play').textContent='▶ Reproduzir';
+ }
+ $('play').addEventListener('click',()=>{if(audio.paused)play();else pauseByUser()});
  $('stop').addEventListener('click',stop);
- $('station').addEventListener('change',e=>setStation(e.target.value,false));
+ $('station').addEventListener('change',e=>{
+  const selected=e.target.value;
+  stop();
+  setStation(selected,false);
+ });
  $('visit').addEventListener('click',()=>openStationWebsite($('station').value));
  audio.addEventListener('play',()=>{clearReconnect();if('mediaSession'in navigator)try{navigator.mediaSession.playbackState='playing'}catch{}});
  audio.addEventListener('playing',()=>{clearReconnect();reconnectAttempts=0;$('status').textContent='Ao vivo · '+($('stationName').textContent||'Rádio online');$('play').textContent='Ⅱ Pausar';startVisualizer()});
- audio.addEventListener('waiting',()=>{if(!manualStop&&audio.src){if(!reconnectTimer){reconnectTimer=setTimeout(()=>{reconnectTimer=null;scheduleReconnect('A rádio está demorando para carregar')},10000)}}});
+ audio.addEventListener('waiting',()=>{
+  if(!manualStop&&audio.src&&!audio.paused&&!reconnectTimer){
+   reconnectTimer=setTimeout(()=>{
+    reconnectTimer=null;
+    if(!manualStop&&!audio.paused)scheduleReconnect('A rádio está demorando para carregar');
+   },10000);
+  }
+ });
  audio.addEventListener('stalled',()=>{if(!manualStop)scheduleReconnect('A transmissão parou de enviar dados')});
  audio.addEventListener('ended',()=>{if(!manualStop)scheduleReconnect('A transmissão foi encerrada')});
  audio.addEventListener('error',()=>{if(!manualStop){stopVisualizer();scheduleReconnect('Transmissão indisponível ou endereço de áudio inválido')}});
- audio.addEventListener('pause',()=>{if(manualStop||!audio.src){stopVisualizer();if('mediaSession'in navigator)try{navigator.mediaSession.playbackState='paused'}catch{}}});
+ audio.addEventListener('pause',()=>{clearReconnect();stopVisualizer();if('mediaSession'in navigator)try{navigator.mediaSession.playbackState='paused'}catch{}});
  if('mediaSession'in navigator){
   try{
    navigator.mediaSession.setActionHandler('play',play);
