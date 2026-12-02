@@ -918,7 +918,7 @@ body.cine-tv .resource-link{min-height:48px;font-size:14px}
  </form>
 </dialog>
 
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" onerror="this.onerror=null;this.src='https://unpkg.com/@supabase/supabase-js@2'"></script>
 <script>
 const SUPABASE_URL='https://ajfqoixqewykognhzgls.supabase.co';
 const SUPABASE_PUBLISHABLE_KEY='sb_publishable_ouAeLEXS702j-jK8GMGMNg_58w1-DFo';
@@ -1511,8 +1511,15 @@ $('loginForm').addEventListener('submit',async e=>{
 $('resetPassword').addEventListener('click',async()=>{
  const email=$('loginEmail').value.trim();
  if(!email){$('authMessage').textContent='Informe seu e-mail para receber o link de redefinição.';return}
- const {error}=await db.auth.resetPasswordForEmail(email,{redirectTo:location.origin+location.pathname});
- $('authMessage').textContent=error?'Não foi possível solicitar a redefinição: '+error.message:'Se esse e-mail estiver cadastrado, você receberá um link para criar uma nova senha.';
+ const button=$('resetPassword');button.disabled=true;$('authMessage').textContent='Solicitando redefinição de senha...';
+ try{
+  const {error}=await db.auth.resetPasswordForEmail(email,{redirectTo:location.origin+location.pathname});
+  if(error)throw error;
+  $('authMessage').textContent='Solicitação enviada. Verifique sua caixa de entrada e também o spam.';
+ }catch(err){
+  console.error('CinePrime password reset:',err);
+  $('authMessage').textContent='Falha ao solicitar redefinição: '+(err?.message||err?.name||'erro de conexão com o serviço de autenticação.');
+ }finally{button.disabled=false}
 });
 $('saveNewPassword').addEventListener('click',async()=>{
  const password=$('newPassword').value;
