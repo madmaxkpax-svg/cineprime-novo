@@ -2362,11 +2362,47 @@ function renderFilmstrip(){
 }
 async function loadCarouselImages(){
  const key=carouselKey(visualSettings.carouselFilmTitle||'');
- if(!key){carouselImages=[];renderFilmstrip();return}
- const {data,error}=await db.from('cineprime_carousel_images').select('id,owner_id,wallpaper_key,film_title,storage_path,source_url,position,created_at').eq('wallpaper_key',key).order('position',{ascending:true}).order('created_at',{ascending:true});
- if(error){console.warn('Não foi possível carregar as imagens do carrossel:',error.message);carouselImages=[];renderFilmstrip();return}
- carouselImages=(data||[]).map(item=>({...item,publicUrl:carouselPublicUrl(item.storage_path)}));
- renderFilmstrip();cineMusicRenderArtwork();
+ if(!currentUser){carouselImages=[];renderFilmstrip();return}
+ // Busca sempre dentro da conta autenticada. Se a chave salva da aparência mudou,
+ // recupera a coleção de imagens mais recente do próprio usuário em vez de deixar a faixa vazia.
+ const columns='id,owner_id,wallpaper_key,film_title,storage_path,source_url,position,created_at';
+ let {data,error}=await db.from('cineprime_carousel_images').select(columns)
+  .eq('owner_id',currentUser.id).eq('wallpaper_key',key)
+  .order('position',{ascending:true}).order('created_at',{ascending:true});
+ if(error){
+  console.warn('Falha ao consultar a chave atual do carrossel:',error.message);
+  const fallback=await db.from('cineprime_carousel_images').select(columns)
+   .eq('owner_id',currentUser.id).order('created_at',{ascending:false}).limit(20);
+  data=fallback.data;error=fallback.error;
+ }
+ if(!error&&!data?.length){
+  const fallback=await db.from('cineprime_carousel_images').select(columns)
+   .eq('owner_id',currentUser.id).order('created_at',{ascending:false}).limit(20);
+  if(fallback.error)error=fallback.error;
+  else if(fallback.data?.length){
+   const newestKey=fallback.data[0].wallpaper_key;
+   data=fallback.data.filter(item=>item.wallpaper_key===newestKey).sort((a,b)=>Number(a.position||0)-Number(b.position||0));
+   console.info('Carrossel recuperado pela coleção mais recente da conta:',newestKey);
+  }
+ }
+ if(error){
+  console.error('Não foi possível carregar as imagens do carrossel:',error.message);
+  carouselImages=[];renderFilmstrip();return;
+ }
+ carouselImages=(data||[]).map(item=>({...item,publicUrl:carouselPublicUrl(item.storage_path)||item.source_url||''}));
+ renderFilmstrip();
+ // Se o arquivo do Storage não estiver público, usa a URL original salva como alternativa.
+ trackCarouselImageFallbacks();
+ cineMusicRenderArtwork();
+}
+function trackCarouselImageFallbacks(){
+ const track=$('cineprimeFilmstripTrack');if(!track)return;
+ track.querySelectorAll('img').forEach((img,index)=>{
+  img.addEventListener('error',()=>{
+   const item=carouselImages[index%Math.max(1,carouselImages.length)];
+   if(item?.source_url&&img.src!==item.source_url)img.src=item.source_url;
+  },{once:true});
+ });
 }
 function openCarouselManager(){
  if(!currentUser||isVisitor){toast('Entre como administrador para gerenciar as imagens.');return}
