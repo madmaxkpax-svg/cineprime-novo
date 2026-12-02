@@ -1200,7 +1200,7 @@ $('grid').addEventListener('click',e=>{
 });
 async function confirmFilmPlacement(){
  const movingId=String($('placementFilmId').value||'');
- const raw=$('placementReference').value.trim().toUpperCase().replace(/^(?:CP|JC\s*[-#]?\s*/,'');
+ const raw=$('placementReference').value.trim().toUpperCase().replace(/^(?:CP|JC)\s*[-#]?\s*/,'');
  if(!/^\d{1,4}$/.test(raw)){$('placementStatus').textContent='Digite um código válido, por exemplo CP-052.';return}
  const referenceCode=raw.padStart(3,'0');
  rebuildCatalogNumberMap();
