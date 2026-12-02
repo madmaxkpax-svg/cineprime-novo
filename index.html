@@ -936,7 +936,7 @@ $('loginForm').addEventListener('submit',async e=>{
  try{
   const {data,error}=await db.auth.signInWithPassword({email:$('loginEmail').value.trim(),password:$('loginPassword').value});
   if(error)throw error;currentUser=data.user;isVisitor=false;setAuthView(true);
-  $('authMessage').textContent='';await loadVisualSettings();await loadFilms();await loadGuide();await loadCarouselImages();await cineMusicLoadPlaylist();
+  $('authMessage').textContent='';await loadVisualSettings();await loadStartupModules();
   // Após autenticar, respeita a página solicitada pela navegação global.
   if(location.hash==='#guideView')showGuideSection('guide');else showGuideSection('collection');
   toast('Login realizado.');
@@ -1627,11 +1627,23 @@ $('cineMusicManageFromSettings').addEventListener('click',()=>{cineMusicOpenMana
 $('cineMusicManagerClose').addEventListener('click',()=>$('cineMusicManagerDialog').close());
 $('cineMusicAdd').addEventListener('click',cineMusicAddTrack);
 
+async function loadStartupModules(){
+ const jobs=[['catálogo',loadFilms],['Guia de Filmes',loadGuide],['carrossel de imagens',loadCarouselImages],['playlist musical',cineMusicLoadPlaylist]];
+ const results=await Promise.allSettled(jobs.map(([,load])=>load()));
+ const failed=[];
+ results.forEach((result,index)=>{
+  if(result.status==='rejected'){
+   console.error('Falha ao carregar '+jobs[index][0]+':',result.reason);
+   failed.push(jobs[index][0]);
+  }
+ });
+ if(failed.length)toast('Algumas áreas não carregaram: '+failed.join(', ')+'. As demais continuam disponíveis.');
+}
 async function refreshSession(){
  const {data,error}=await db.auth.getSession();if(error)throw error;
  currentUser=data.session?.user||null;isVisitor=false;if(!passwordRecoveryMode)setAuthView(!!currentUser);
  if(currentUser){
-  try{await loadVisualSettings();await loadFilms();await loadGuide();await loadCarouselImages();await cineMusicLoadPlaylist();
+  try{await loadVisualSettings();await loadStartupModules();
    if(location.hash==='#guideView')showGuideSection('guide');else showGuideSection('collection');
   }
   catch(e){console.error(e);toast('Não foi possível carregar os filmes: '+(e.message||'verifique as políticas de acesso.'))} }
