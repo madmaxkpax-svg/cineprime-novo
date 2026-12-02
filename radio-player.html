@@ -290,6 +290,7 @@ small{font-size:8px;margin-top:5px;color:#d2d9df}
   $('track').textContent=station.name;
   $('film').textContent=value==='cinema'?'TRILHAS SONORAS DE CINEMA':(['saudade','eighties','80hits','kgbclassic'].includes(value)?'CLÁSSICOS · FLASHBACK E SUCESSOS DE OUTRAS DÉCADAS':(['lovetimes','lovenight','soflashback'].includes(value)?'LOVE SONGS · ROMÂNTICAS E FLASHBACK':'ESTAÇÃO DE RÁDIO ONLINE')));
   $('visit').style.display=station.website?'inline-block':'none';
+  manualStop=true;reconnectGeneration++;clearReconnect();reconnectAttempts=0;
   if(timer){clearInterval(timer);timer=null}
   lastKey='';
   audio.pause();audio.removeAttribute('src');audio.load();
@@ -334,9 +335,43 @@ small{font-size:8px;margin-top:5px;color:#d2d9df}
   }
   return '';
  }
+ let reconnectTimer=null,reconnectAttempts=0,manualStop=false,reconnectGeneration=0;
+ function clearReconnect(){
+  if(reconnectTimer){clearTimeout(reconnectTimer);reconnectTimer=null;}
+ }
+ function scheduleReconnect(reason){
+  if(manualStop||!audio.src||reconnectTimer)return;
+  if(reconnectAttempts>=8){
+   $('status').textContent='A transmissão continua instável. Tente novamente ou escolha outra estação.';
+   $('play').textContent='▶ Reproduzir';
+   stopVisualizer();
+   return;
+  }
+  const delay=Math.min(1500*Math.pow(2,reconnectAttempts),30000);
+  reconnectAttempts++;
+  $('status').textContent=(reason||'Sinal interrompido')+' · reconectando em '+Math.ceil(delay/1000)+'s (tentativa '+reconnectAttempts+'/8)…';
+  reconnectTimer=setTimeout(async()=>{
+   reconnectTimer=null;
+   if(manualStop||!audio.src)return;
+   const generation=reconnectGeneration;
+   try{
+    audio.load();
+    await audio.play();
+    if(generation===reconnectGeneration){
+     $('status').textContent='Sinal restabelecido · '+($('stationName').textContent||'Rádio online');
+     $('play').textContent='Ⅱ Pausar';
+     startVisualizer();
+    }
+   }catch(error){
+    if(generation===reconnectGeneration)scheduleReconnect('Não foi possível restabelecer o sinal');
+   }
+  },delay);
+ }
  async function play(){
   const id=$('station').value,station=stations[id];
   if(!station){$('status').textContent='Selecione uma estação.';return}
+  manualStop=false;
+  clearReconnect();
   $('play').disabled=true;
   $('status').textContent='Conectando à '+station.name+'…';
   try{
@@ -349,19 +384,24 @@ small{font-size:8px;margin-top:5px;color:#d2d9df}
     if(station.website)$('visit').style.display='inline-block';
     return;
    }
-   if(audio.src!==stream){audio.pause();audio.src=stream;audio.load()}
+   if(audio.src!==stream){
+    audio.pause();audio.src=stream;audio.preload='auto';audio.load();
+    reconnectGeneration++;reconnectAttempts=0;
+   }
    await audio.play();
+   clearReconnect();reconnectAttempts=0;
    $('status').textContent='Ao vivo · '+station.name;
    $('play').textContent='Ⅱ Pausar';
    startVisualizer();
   }catch(e){
    stopVisualizer();
-   $('status').textContent='A transmissão não iniciou. Tente novamente ou abra o site oficial.';
    $('play').textContent='▶ Reproduzir';
    console.warn('Falha no stream da estação',id,e);
+   scheduleReconnect('Falha ao iniciar a transmissão');
+   if(!reconnectTimer)$('status').textContent='A transmissão não iniciou. Tente novamente ou abra o site oficial.';
   }finally{$('play').disabled=false}
  }
- function stop(){stopVisualizer();audio.pause();audio.removeAttribute('src');audio.load();if(timer){clearInterval(timer);timer=null} $('status').textContent='Rádio parada';$('play').textContent='▶ Reproduzir';}
+ function stop(){manualStop=true;reconnectGeneration++;clearReconnect();reconnectAttempts=0;stopVisualizer();audio.pause();audio.removeAttribute('src');audio.load();if(timer){clearInterval(timer);timer=null} $('status').textContent='Rádio parada';$('play').textContent='▶ Reproduzir';}
  function parseTrack(data){
   const seen=new Set();
   function visit(v,d=0){
@@ -404,9 +444,13 @@ small{font-size:8px;margin-top:5px;color:#d2d9df}
  $('stop').addEventListener('click',stop);
  $('station').addEventListener('change',e=>setStation(e.target.value,false));
  $('visit').addEventListener('click',()=>openStationWebsite($('station').value));
- audio.addEventListener('play',()=>{startVisualizer();if('mediaSession'in navigator)try{navigator.mediaSession.playbackState='playing'}catch{}});
- audio.addEventListener('error',()=>{stopVisualizer();$('status').textContent='Transmissão indisponível ou endereço de áudio inválido. Escolha outra estação.';$('play').textContent='▶ Reproduzir'});
- audio.addEventListener('pause',()=>{stopVisualizer();if('mediaSession'in navigator)try{navigator.mediaSession.playbackState='paused'}catch{}});
+ audio.addEventListener('play',()=>{clearReconnect();if('mediaSession'in navigator)try{navigator.mediaSession.playbackState='playing'}catch{}});
+ audio.addEventListener('playing',()=>{clearReconnect();reconnectAttempts=0;$('status').textContent='Ao vivo · '+($('stationName').textContent||'Rádio online');$('play').textContent='Ⅱ Pausar';startVisualizer()});
+ audio.addEventListener('waiting',()=>{if(!manualStop&&audio.src){if(!reconnectTimer){reconnectTimer=setTimeout(()=>{reconnectTimer=null;scheduleReconnect('A rádio está demorando para carregar')},10000)}}});
+ audio.addEventListener('stalled',()=>{if(!manualStop)scheduleReconnect('A transmissão parou de enviar dados')});
+ audio.addEventListener('ended',()=>{if(!manualStop)scheduleReconnect('A transmissão foi encerrada')});
+ audio.addEventListener('error',()=>{if(!manualStop){stopVisualizer();scheduleReconnect('Transmissão indisponível ou endereço de áudio inválido')}});
+ audio.addEventListener('pause',()=>{if(manualStop||!audio.src){stopVisualizer();if('mediaSession'in navigator)try{navigator.mediaSession.playbackState='paused'}catch{}}});
  if('mediaSession'in navigator){
   try{
    navigator.mediaSession.setActionHandler('play',play);
