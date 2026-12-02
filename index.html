@@ -1472,7 +1472,7 @@ function cineMusicVideoId(url){try{const u=new URL(url);if(u.hostname==='youtu.b
 function cineMusicCurrentFilm(){return String(visualSettings.carouselFilmTitle||'').trim()}
 function cineMusicRenderArtwork(){
  const image=$('cineMusicArtwork');if(!image)return;
- const chosen=carouselImages.find(item=>item.source_url)?.source_url||carouselImages.find(item=>item.publicUrl)?.publicUrl||String(visualSettings.wallpaperUrl||'').trim();
+ const chosen=carouselImages.find(item=>item.publicUrl)?.publicUrl||carouselImages.find(item=>item.source_url)?.source_url||String(visualSettings.wallpaperUrl||'').trim();
  if(chosen){image.src=chosen;image.alt='Imagem temática de '+(cineMusicCurrentFilm()||'filme selecionado');image.hidden=false;}
  else{image.removeAttribute('src');image.alt='Imagem temática não cadastrada';image.hidden=true;}
 }
@@ -1496,7 +1496,7 @@ async function cineMusicLoadPlaylist(){
  cineMusicCurrentKey=rawKey;cineMusicTracks=[];cineMusicIndex=0;
  if(!title){cineMusicRender();return}
  const columns='id,film_title,track_title,youtube_url,position';
- let {data,error}=await db.from('cineprime_music_tracks').select(columns)
+ let {data,error}=await db.from('cineprime_music_tracks').select(columns+',created_at')
   .eq('wallpaper_key',rawKey).order('position',{ascending:true}).order('created_at',{ascending:true});
  if(!error&&!data?.length&&key!==rawKey){
   const fallback=await db.from('cineprime_music_tracks').select(columns)
@@ -2358,7 +2358,7 @@ function saveTmdbKey(value){const key=(value||'').trim();if(key)localStorage.set
 
 const CAROUSEL_BUCKET='cineprime-carousel';
 let carouselImages=[],carouselManagerFilmKey='';
-function carouselKey(title){return String(title||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,100)}
+function carouselKey(title){return String(title||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')}
 function carouselPublicUrl(path){return db.storage.from(CAROUSEL_BUCKET).getPublicUrl(path).data.publicUrl}
 function renderFilmstrip(){
  const wrap=$('cineprimeFilmstrip'),track=$('cineprimeFilmstripTrack');
