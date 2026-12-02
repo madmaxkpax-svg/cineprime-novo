@@ -606,6 +606,14 @@ body.cine-tv .resource-link{min-height:48px;font-size:14px}
 @media(max-width:560px){.trailer-player-dialog[open],.trailer-player-dialog.tv-interface-active{left:8px!important;top:50%!important;transform:translateY(-50%)!important;width:calc(100vw - 16px)!important;max-width:none!important}}
 .guide-collection-badge{display:flex;align-items:center;gap:8px;background:linear-gradient(110deg,#26040a,#50101b);border:1px solid #a86a31;border-radius:9px;padding:5px 9px;width:max-content;max-width:100%;color:#f6d48b;box-shadow:inset 0 0 12px #d62b3925}.cp-acervo-mark{display:inline-flex;align-items:center;gap:5px;flex:none;color:#ffe0a0}.cp-seal-icon{width:28px;height:34px;filter:drop-shadow(0 1px 2px #0008)}.cp-acervo-mark strong{display:block;font:800 10px/1.1 Georgia,serif;letter-spacing:.13em}.cp-acervo-mark small{display:block;font:700 7px/1.2 Arial,sans-serif;letter-spacing:.15em;color:#f3c66e}.cp-collection-copy{font-size:9px;letter-spacing:.08em;font-weight:800}.cp-collection-copy small{display:block;margin-top:3px;font-size:10px;letter-spacing:0;font-weight:500;color:#e6cda0}.film-acervo-stamp{position:absolute;z-index:4;top:9px;right:8px;display:flex;align-items:center;gap:3px;padding:3px 5px 3px 3px;border:1px solid #d8a74d;border-radius:7px;background:linear-gradient(135deg,#39040b,#780b1c 65%,#31040a);color:#ffe6a4;font:900 8px/1 Arial,sans-serif;letter-spacing:.08em;text-shadow:0 1px 2px #000;box-shadow:0 2px 8px #0009}.film-acervo-stamp svg{width:20px;height:24px;display:block;filter:drop-shadow(0 1px 1px #0008)}
 </style>
+
+/* Navegação global CinePrime — presente em todas as páginas */
+.cine-global-nav{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:13px 0 18px;margin:0 0 12px;border-bottom:1px solid #ffffff18}
+.cine-global-nav a{display:inline-flex;align-items:center;gap:9px;min-height:46px;padding:6px 14px 6px 7px;border:1px solid #b99a5855;border-radius:999px;background:linear-gradient(145deg,#1b1b20,#101013);color:#f4f0e8;text-decoration:none;font-size:12px;font-weight:800;letter-spacing:.03em;transition:transform .16s,border-color .16s,box-shadow .16s}
+.cine-global-nav a:hover,.cine-global-nav a[aria-current=page]{border-color:#e2bd68;box-shadow:0 0 16px #d6b15e30;transform:translateY(-1px);color:#f5d98f}
+.cine-global-nav .cine-nav-mark{width:32px;height:32px;flex:0 0 32px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 35% 28%,#f5d56f,#d27b1b 62%,#8f3e12);border:1px solid #ffe08b;color:#17110b;font-size:9px;font-weight:1000;letter-spacing:-.08em;text-shadow:0 1px #fff6;box-shadow:0 0 12px #e69a2b55}
+.cine-global-nav a[data-page=mtv] .cine-nav-mark{font-size:11px;transform:rotate(-7deg);border-radius:44% 56% 50% 48%}
+@media(max-width:560px){.cine-global-nav{gap:7px}.cine-global-nav a{font-size:11px;padding-right:10px;min-height:42px}.cine-global-nav .cine-nav-mark{width:28px;height:28px;flex-basis:28px}}
 </head>
 <body>
 <section id="authScreen" style="min-height:100vh;display:grid;place-items:center;padding:24px;background:radial-gradient(ellipse at top,#28231a 0,#0b0b0d 55%);">
@@ -657,11 +665,11 @@ body.cine-tv .resource-link{min-height:48px;font-size:14px}
  <div class="cine-filmstrip-window"><div id="cineprimeFilmstripTrack" class="cine-filmstrip-track"></div></div>
 </div>
 </div><!-- /.cinema-intro -->
-<nav class="tabs cine-main-tabs" aria-label="Seções do CinePrime">
- <button class="tab active" id="collectionTab" type="button">Minha coleção</button>
- <button class="tab" id="guideTab" type="button">🎬 Guia de filmes e séries</button>
- <a class="tab" href="./podcasts.html" style="text-decoration:none;display:inline-flex;align-items:center">🎧 Podcasts</a>
- <a class="tab" href="./tv24.html" style="text-decoration:none;display:inline-flex;align-items:center">📺 CinePrime TV 24h</a>
+<nav class="cine-global-nav" aria-label="Navegação principal do CinePrime">
+<a href="./index.html" data-page="home" aria-current="page"><span class="cine-nav-mark">CP</span> Minha coleção</a>
+<a href="./index.html#guia" data-page="guide" ><span class="cine-nav-mark">GUIA</span> Guia de filmes</a>
+<a href="./podcasts.html" data-page="podcasts" ><span class="cine-nav-mark">♫</span> Podcasts</a>
+<a href="./tv24.html" data-page="mtv" ><span class="cine-nav-mark">MTV</span> MTV</a>
 </nav>
 <div id="collectionView">
 <div class="toolbar">
