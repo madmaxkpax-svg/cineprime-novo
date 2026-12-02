@@ -608,13 +608,7 @@ body.cine-tv .resource-link{min-height:48px;font-size:14px}
 </style>
 
 <style>
-/* Navegação global CinePrime — presente em todas as páginas */
-.cine-global-nav{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:13px 0 18px;margin:0 0 12px;border-bottom:1px solid #ffffff18}
-.cine-global-nav a{display:inline-flex;align-items:center;gap:9px;min-height:46px;padding:6px 14px 6px 7px;border:1px solid #b99a5855;border-radius:999px;background:linear-gradient(145deg,#1b1b20,#101013);color:#f4f0e8;text-decoration:none;font-size:12px;font-weight:800;letter-spacing:.03em;transition:transform .16s,border-color .16s,box-shadow .16s}
-.cine-global-nav a:hover,.cine-global-nav a[aria-current=page]{border-color:#e2bd68;box-shadow:0 0 16px #d6b15e30;transform:translateY(-1px);color:#f5d98f}
-.cine-global-nav .cine-nav-mark{width:32px;height:32px;flex:0 0 32px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 35% 28%,#f5d56f,#d27b1b 62%,#8f3e12);border:1px solid #ffe08b;color:#17110b;font-size:9px;font-weight:1000;letter-spacing:-.08em;text-shadow:0 1px #fff6;box-shadow:0 0 12px #e69a2b55}
-.cine-global-nav a[data-page=mtv] .cine-nav-mark{font-size:11px;transform:rotate(-7deg);border-radius:44% 56% 50% 48%}
-@media(max-width:560px){.cine-global-nav{gap:7px}.cine-global-nav a{font-size:11px;padding-right:10px;min-height:42px}.cine-global-nav .cine-nav-mark{width:28px;height:28px;flex-basis:28px}}
+
 </style>
 </head>
 <body>
@@ -667,11 +661,11 @@ body.cine-tv .resource-link{min-height:48px;font-size:14px}
  <div class="cine-filmstrip-window"><div id="cineprimeFilmstripTrack" class="cine-filmstrip-track"></div></div>
 </div>
 </div><!-- /.cinema-intro -->
-<nav class="cine-global-nav" aria-label="Navegação principal do CinePrime">
-<a href="./index.html" data-page="home" aria-current="page"><span class="cine-nav-mark">CP</span> Minha coleção</a>
-<a href="./index.html#guideView" data-page="guide" ><span class="cine-nav-mark">GUIA</span> Guia de filmes</a>
-<a href="./podcasts.html" data-page="podcasts" ><span class="cine-nav-mark">♫</span> Podcasts</a>
-<a href="./tv24.html" data-page="mtv" ><span class="cine-nav-mark">MTV</span> MTV</a>
+<nav aria-label="Navegação principal do CinePrime" style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:13px 0 18px;margin:0 0 12px;border-bottom:1px solid #ffffff18">
+<a href="./index.html" style="display:inline-flex;align-items:center;gap:9px;min-height:46px;padding:6px 14px 6px 7px;border:1px solid #b99a5855;border-radius:999px;background:linear-gradient(145deg,#1b1b20,#101013);color:#f4f0e8;text-decoration:none;font-size:12px;font-weight:800;letter-spacing:.03em"><span style="width:32px;height:32px;flex:0 0 32px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 35% 28%,#f5d56f,#d27b1b 62%,#8f3e12);border:1px solid #ffe08b;color:#17110b;font-size:9px;font-weight:1000">CP</span> Minha coleção</a>
+<a href="./index.html#guideView" style="display:inline-flex;align-items:center;gap:9px;min-height:46px;padding:6px 14px 6px 7px;border:1px solid #b99a5855;border-radius:999px;background:linear-gradient(145deg,#1b1b20,#101013);color:#f4f0e8;text-decoration:none;font-size:12px;font-weight:800;letter-spacing:.03em"><span style="width:32px;height:32px;flex:0 0 32px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 35% 28%,#f5d56f,#d27b1b 62%,#8f3e12);border:1px solid #ffe08b;color:#17110b;font-size:9px;font-weight:1000">GUIA</span> Guia de filmes</a>
+<a href="./podcasts.html" style="display:inline-flex;align-items:center;gap:9px;min-height:46px;padding:6px 14px 6px 7px;border:1px solid #b99a5855;border-radius:999px;background:linear-gradient(145deg,#1b1b20,#101013);color:#f4f0e8;text-decoration:none;font-size:12px;font-weight:800;letter-spacing:.03em"><span style="width:32px;height:32px;flex:0 0 32px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 35% 28%,#f5d56f,#d27b1b 62%,#8f3e12);border:1px solid #ffe08b;color:#17110b;font-size:15px;font-weight:1000">♫</span> Podcasts</a>
+<a href="./tv24.html" style="display:inline-flex;align-items:center;gap:9px;min-height:46px;padding:6px 14px 6px 7px;border:1px solid #b99a5855;border-radius:999px;background:linear-gradient(145deg,#1b1b20,#101013);color:#f4f0e8;text-decoration:none;font-size:12px;font-weight:800;letter-spacing:.03em"><span style="width:32px;height:32px;flex:0 0 32px;border-radius:44% 56% 50% 48%;display:grid;place-items:center;background:radial-gradient(circle at 35% 28%,#f5d56f,#d27b1b 62%,#8f3e12);border:1px solid #ffe08b;color:#17110b;font-size:10px;font-weight:1000">MTV</span> MTV</a>
 </nav>
 <div id="collectionView">
 <div class="toolbar">
