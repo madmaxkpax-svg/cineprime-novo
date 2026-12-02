@@ -1280,7 +1280,8 @@ if(cineRadioChannel)cineRadioChannel.addEventListener('message',e=>{
 async function cineRadioResolve(mode){
  if(cineRadioResolved[mode])return cineRadioResolved[mode];
  const station=cineRadioStations[mode];
- if(station.stream){cineRadioResolved[mode]={url:station.stream,name:'1.FM · Movie Soundtracks Hits'};return cineRadioResolved[mode]}
+ if(station.stream){cineRadioResolved[mode]={url:station.stream,name:station.label};return cineRadioResolved[mode]}
+ if(station.website){cineRadioResolved[mode]={url:'',name:station.label};return cineRadioResolved[mode]}
  const endpoints=['https://de1.api.radio-browser.info/json/stations/search','https://at1.api.radio-browser.info/json/stations/search','https://nl1.api.radio-browser.info/json/stations/search'];
  for(const endpoint of endpoints){
   try{
