@@ -1272,7 +1272,7 @@ if(cineRadioChannel)cineRadioChannel.addEventListener('message',e=>{
  const msg=e.data||{};
  if(msg.type==='state-request'){cineRadioBroadcast();return;}
  if(msg.type==='select'){if(cineRadioStations[msg.mode])cineRadioTune(msg.mode);return;}
- if(msg.type==='play'){if(cineRadioMode==='film'||cineRadioAudio.paused){if(cineRadioMode==='film')cineMusicPauseToggle();else cineMusicPauseToggle()}return;}
+ if(msg.type==='play'){if(cineRadioMode==='film')cineRadioTune('cinema');else if(cineRadioAudio.paused)cineMusicPauseToggle();return;}
  if(msg.type==='pause'){if(cineRadioMode!=='film'&&!cineRadioAudio.paused)cineMusicPauseToggle();else if(cineRadioMode==='film'&&cineMusicPlayer)try{cineMusicPlayer.pauseVideo()}catch{}return;}
  if(msg.type==='stop'){cineMusicStop();return;}
  if(msg.type==='open-station'){const st=cineRadioStations[msg.mode];if(st?.website)window.open(st.website,'_blank','noopener');}
