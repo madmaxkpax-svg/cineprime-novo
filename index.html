@@ -929,6 +929,9 @@ body.cine-tv .resource-link{min-height:48px;font-size:14px}
 const SUPABASE_URL='https://ajfqoixqewykognhzgls.supabase.co';
 const SUPABASE_PUBLISHABLE_KEY='sb_publishable_ouAeLEXS702j-jK8GMGMNg_58w1-DFo';
 const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY);
+// Estado do carrossel inicializado antes de qualquer callback de autenticação ou renderização.
+var CAROUSEL_BUCKET='cineprime-carousel';
+var carouselImages=[],carouselManagerFilmKey='';
 let films=[],activeFormat='Todos',editId=null,currentUser=null,customOrder=[],isVisitor=false,bulkCandidates=[],passwordRecoveryMode=false,showSagaGallery=false;
 const $=id=>document.getElementById(id);
 $('loginForm').addEventListener('submit',async e=>{
@@ -2358,8 +2361,7 @@ const TMDB_KEY_STORAGE='cineprimeTmdbApiKey';
 function getTmdbKey(){const stored=(localStorage.getItem(TMDB_KEY_STORAGE)||'').trim();if(stored)return stored;const field=$('tmdbKey');const entered=(field?.value||'').trim();if(entered){localStorage.setItem(TMDB_KEY_STORAGE,entered);return entered}return ''}
 function saveTmdbKey(value){const key=(value||'').trim();if(key)localStorage.setItem(TMDB_KEY_STORAGE,key);return key}
 
-const CAROUSEL_BUCKET='cineprime-carousel';
-let carouselImages=[],carouselManagerFilmKey='';
+function carouselKey(title){return String(title||'').normalize('NFD').replace(/[\\u0300-\\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,100)}
 function carouselKey(title){return String(title||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,100)}
 function carouselPublicUrl(path){return db.storage.from(CAROUSEL_BUCKET).getPublicUrl(path).data.publicUrl}
 function renderFilmstrip(){
