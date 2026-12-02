@@ -31,7 +31,6 @@ footer{border-top:1px solid var(--line);margin-top:32px;padding-top:14px;color:v
     <button class="btn" type="button" data-mode="2000s" data-label="MTV 2000s">MTV 2000s</button>
     <button class="btn" type="button" data-mode="120minutes" data-label="120 Minutes">120 Minutes</button>
     <button class="btn" type="button" data-mode="unplugged" data-label="MTV Unplugged">MTV Unplugged</button>
-    <button class="btn" type="button" data-mode="mtvbrasil" data-label="MTV Brasil 1990–2005">MTV Brasil 1990–2005</button>
     <button class="btn" type="button" data-mode="luau" data-label="Luau MTV">Luau MTV · episódio completo</button>
   </div>
   <div class="mtv-frame-wrap"><iframe id="mtvFrame" class="mtv-frame" title="MTV Clips e especiais musicais" src="https://wantmymtv.org/player.html?channel=80s" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>
@@ -46,24 +45,10 @@ footer{border-top:1px solid var(--line);margin-top:32px;padding-top:14px;color:v
 <footer>CinePrime TV 24 Horas · Primeira versão do layout e catálogo de programação.</footer>
 </main>
 <script>
-const programs=[
- {"title":"Tom e Jerry","type":"Desenho","group":"Clássicos animados"},
- {"title":"Pee-wee's Playhouse 24h","type":"Série","group":"TV clássica 24 horas"}
-];
-let selectedIndex=-1;
-const videoSources={"Tom e Jerry":{id:"yCN7JEfDFtM",source:"WB Kids Brasil · canal oficial",note:"Vídeo já existente, mantido sem alterações."},"Pee-wee's Playhouse 24h":{id:"ErtENeDTgo8",source:"Shout! Studios · transmissão oficial 24/7",note:"Live oficial licenciada; disponibilidade e incorporação podem variar por região."}};
-const $=id=>document.getElementById(id);
-const groupSelect=$('groupFilter');
-[...new Set(programs.map(p=>p.group))].forEach(g=>{const o=document.createElement('option');o.value=g;o.textContent=g;groupSelect.appendChild(o)});
-function choose(index){if(!programs.length)return;selectedIndex=(index+programs.length)%programs.length;const p=programs[selectedIndex],source=videoSources[p.title];$('screenTitle').textContent=p.title;$('screenMessage').textContent=source?'Carregando vídeo oficial dentro do CinePrime…':'Ainda não há episódio gratuito, legal e autorizado para incorporação validado para este título.';$('screenContent').hidden=!!source;$('videoPlayer').hidden=!source;$('videoPlayer').src=source?'https://www.youtube-nocookie.com/embed/'+source.id+'?autoplay=1&rel=0&modestbranding=1':'';$('currentTitle').textContent=p.title;$('currentMeta').textContent=p.type+' · '+p.group;$('screenCategory').textContent=p.type.toUpperCase()+' · '+p.group.toUpperCase();$('channelNumber').textContent=String(selectedIndex+1).padStart(3,'0');$('streamStatus').textContent=source?'Vídeo oficial incorporado':'Sem fonte validada';$('streamDetail').textContent=source?source.source+' — '+source.note:'Este título permanece no catálogo, mas não será transmitido até encontrarmos uma fonte autorizada para reprodução incorporada.';$('programGrid').querySelectorAll('.program').forEach(b=>b.classList.toggle('active',Number(b.dataset.index)===selectedIndex))}
-function render(){const q=$('search').value.trim().toLocaleLowerCase('pt-BR'),type=$('typeFilter').value,group=groupSelect.value;const filtered=programs.map((p,i)=>({...p,index:i})).filter(p=>(!q||p.title.toLocaleLowerCase('pt-BR').includes(q))&&(type==='Todos'||p.type===type)&&(!group||p.group===group));$('programGrid').innerHTML=filtered.length?filtered.map(p=>'<button type="button" class="program '+(p.index===selectedIndex?'active':'')+'" data-index="'+p.index+'"><span class="type">'+p.type+'</span><strong>'+p.title.replace(/&/g,'&amp;').replace(/</g,'&lt;')+'</strong><small>'+p.group+'</small></button>').join(''):'<div class="empty">Nenhum título encontrado.</div>';$('visibleCount').textContent=filtered.length+' títulos';$('programGrid').querySelectorAll('[data-index]').forEach(b=>b.addEventListener('click',()=>choose(Number(b.dataset.index))))}
-$('search').addEventListener('input',render);$('typeFilter').addEventListener('change',render);groupSelect.addEventListener('change',render);$('prevBtn').addEventListener('click',()=>choose(selectedIndex<0?programs.length-1:selectedIndex-1));$('nextBtn').addEventListener('click',()=>choose(selectedIndex<0?0:selectedIndex+1));$('videoPlayer').addEventListener('error',()=>{$('streamStatus').textContent='Falha ao carregar';$('streamDetail').textContent='O YouTube pode bloquear a incorporação deste vídeo ou ele pode não estar disponível nesta região.'});render();
 const mtvFrame=document.getElementById('mtvFrame');
 function setMtvMode(mode,label){
   if(mode==='luau'){
     mtvFrame.src='https://www.youtube-nocookie.com/embed/oPVxqABuPpU?autoplay=1&rel=0&modestbranding=1';
-  } else if(mode==='mtvbrasil'){
-    mtvFrame.src='https://wantmymtv.org/channels/mtvbrasil/';
   } else {
     mtvFrame.src='https://wantmymtv.org/player.html?channel='+encodeURIComponent(mode);
   }
