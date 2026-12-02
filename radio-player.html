@@ -225,7 +225,8 @@ small{font-size:8px;margin-top:5px;color:#d2d9df}
  </main>
 <script>
 (()=>{
- const $=id=>document.getElementById(id);
+ let uiDocument=document;
+ const $=id=>uiDocument.getElementById(id);
  let channel=null;try{channel=new BroadcastChannel('cineprime-radio-sync-v1')}catch{}
  const stations={
  cinema:'1.FM · Movie Soundtracks Hits',eighties:'Rádio Anos 80 · Rock',antena1poa:'Antena 1 · Porto Alegre',
@@ -251,10 +252,12 @@ small{font-size:8px;margin-top:5px;color:#d2d9df}
    document.querySelectorAll('style,link[rel="stylesheet"]').forEach(node=>pipDoc.head.appendChild(node.cloneNode(true)));
    pipDoc.body.style.cssText='margin:0;padding:8px;background:transparent;color:#f5f0e7;font:13px Arial,sans-serif;';
    pipDoc.body.appendChild(playerPanel);
+   uiDocument=pipDoc;
    pipButton.textContent='↩ Voltar';
    pipButton.title='Retornar o player à janela do navegador';
    pipWindow.addEventListener('pagehide',()=>{
     if(playerPanel.isConnected && playerPanel.ownerDocument===pipDoc) document.body.appendChild(playerPanel);
+    uiDocument=document;
     pipWindow=null;
     pipButton.textContent='⧉ Picture-in-Picture';
     pipButton.title='Abrir o player em janela flutuante';
