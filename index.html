@@ -936,7 +936,10 @@ $('loginForm').addEventListener('submit',async e=>{
  try{
   const {data,error}=await db.auth.signInWithPassword({email:$('loginEmail').value.trim(),password:$('loginPassword').value});
   if(error)throw error;currentUser=data.user;isVisitor=false;setAuthView(true);
-  $('authMessage').textContent='';await loadVisualSettings();await loadFilms();await loadGuide();await loadCarouselImages();await cineMusicLoadPlaylist();toast('Login realizado.');
+  $('authMessage').textContent='';await loadVisualSettings();await loadFilms();await loadGuide();await loadCarouselImages();await cineMusicLoadPlaylist();
+  // Após autenticar, respeita a página solicitada pela navegação global.
+  if(location.hash==='#guideView')showGuideSection('guide');else showGuideSection('collection');
+  toast('Login realizado.');
  }catch(err){$('authMessage').textContent='Não foi possível entrar. Confira o e-mail e a senha. '+(err.message||'');}
  finally{$('loginButton').disabled=false}
 });
@@ -1628,7 +1631,9 @@ async function refreshSession(){
  const {data,error}=await db.auth.getSession();if(error)throw error;
  currentUser=data.session?.user||null;isVisitor=false;if(!passwordRecoveryMode)setAuthView(!!currentUser);
  if(currentUser){
-  try{await loadVisualSettings();await loadFilms();await loadGuide();await loadCarouselImages();await cineMusicLoadPlaylist()}
+  try{await loadVisualSettings();await loadFilms();await loadGuide();await loadCarouselImages();await cineMusicLoadPlaylist();
+   if(location.hash==='#guideView')showGuideSection('guide');else showGuideSection('collection');
+  }
   catch(e){console.error(e);toast('Não foi possível carregar os filmes: '+(e.message||'verifique as políticas de acesso.'))} }
 }
 function setupPasswordEye(inputId,buttonId){
@@ -2653,12 +2658,5 @@ window.openDigitalPlayer = openDigitalPlayer;
 
 </script>
 
-<script>
-// Abre diretamente a seção Guia quando a navegação global a solicita.
-if (location.hash === "#guideView") {
-  const guideButton = document.getElementById("guideTab");
-  if (guideButton) guideButton.click();
-}
-</script>
 </body></html>
 
