@@ -1517,6 +1517,7 @@ async function cineRadioTune(mode){
   cineRadioSetMediaSession(station.label,stream.name,'');cineRadioStartMetadataPolling(mode);cineRadioBroadcast();
  }catch(error){
   if(token!==cineRadioTuneToken)return;
+  cineRadioStopSpectrum();cineRadioAnalysisMode='idle';
   cineRadioMode='film';cineRadioSetActive('');
   try{cineRadioAudio.pause();cineRadioAudio.removeAttribute('src');cineRadioAudio.load()}catch{}
   $('cineMusicState').textContent=error.message||'Não foi possível iniciar a rádio.';
@@ -1534,7 +1535,6 @@ $('cineRadioPopout').addEventListener('click',()=>{
  $('cineMusicState').textContent='Player destacado · controles sincronizados com a página principal.';cineRadioBroadcast();
 });
 cineRadioAttachAudioEvents(cineRadioAudio);
-cineRadioAudio.addEventListener('error',cineRadioBroadcast);
 
 /* Metadados da 1.FM: consulta a faixa atual sem interferir no áudio. */
 let cineRadioMetadataTimer=null,cineRadioMetadataKey='';
