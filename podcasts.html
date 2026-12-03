@@ -313,6 +313,38 @@ $('audio').addEventListener('play',()=>{$('togglePlayback').textContent='Ⅱ';$(
 $('audio').addEventListener('pause',()=>{$('togglePlayback').textContent='▶';if(current&&$('audio').currentTime>0)$('playerStatus').textContent='● PAUSADO'});
 
 $('saveAppearance').onclick=async()=>{const s={user_id:user.id,accent_color:$('accent').value,wallpaper_url:$('wallpaper').value.trim(),player_skin:$('playerSkin').value,updated_at:new Date().toISOString()};const btn=$('saveAppearance');btn.disabled=true;btn.textContent='Salvando…';const {error}=await db.from('cineprime_podcast_settings').upsert(s,{onConflict:'user_id'});btn.disabled=false;btn.textContent='Salvar aparência';if(error){console.error(error);alert('Não foi possível salvar a aparência: '+error.message);return}applyAppearance(s);alert('Aparência do CinePrimeCast salva na sua conta!')};
-(async()=>{try{const {data,error}=await db.auth.getSession();if(error)throw error;user=data.session?.user;if(!user){document.body.innerHTML='<div class="wrap"><section class="hero"><h1>Acesso particular</h1><p>Entre primeiro no CinePrime e depois abra a área de Podcasts.</p><button onclick="location.href=\'./index.html\'">Ir para o login do CinePrime</button></section></div>';return}await loadSaved();await refreshFeeds()}catch(e){console.error(e);$('episodes').innerHTML='<div class="empty">Erro ao iniciar a biblioteca: '+e.message+'</div>'}})();
+async function getCinePrimeAdminSession(){
+ const storageKey='sb-ajfqoixqewykognhzgls-auth-token';
+ let lastError=null;
+ for(let attempt=0;attempt<5;attempt++){
+  try{
+   let {data,error}=await db.auth.getSession();
+   if(error)lastError=error;
+   if(data?.session?.user)return data.session;
+   // Recupera a sessão compartilhada do login principal, caso a navegação ocorra antes da persistência terminar.
+   const raw=window.localStorage.getItem(storageKey);
+   if(raw){
+    const saved=JSON.parse(raw);
+    if(saved?.access_token&&saved?.refresh_token){
+     const restored=await db.auth.setSession({access_token:saved.access_token,refresh_token:saved.refresh_token});
+     if(!restored.error&&restored.data?.session?.user)return restored.data.session;
+     if(restored.error)lastError=restored.error;
+    }
+   }
+  }catch(err){lastError=err}
+  await new Promise(resolve=>setTimeout(resolve,350));
+ }
+ if(lastError)console.warn('Sessão administrativa não recuperada:',lastError);
+ return null;
+}
+(async()=>{try{
+ const session=await getCinePrimeAdminSession();
+ user=session?.user||null;
+ if(!user){
+  document.body.innerHTML='<div class="wrap"><section class="hero"><h1>Sessão do CinePrime não localizada</h1><p>Volte à coleção, entre como administrador e abra Podcasts novamente. Sua senha não é solicitada nesta página.</p><button onclick="location.href=\'./index.html\'">Voltar ao CinePrime</button></section></div>';
+  return;
+ }
+ await loadSaved();await refreshFeeds();
+}catch(e){console.error(e);$('episodes').innerHTML='<div class="empty">Erro ao iniciar a biblioteca: '+e.message+'</div>'}})();
 </script>
 </body></html>
