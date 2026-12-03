@@ -329,6 +329,39 @@ main{width:100%;max-width:660px;margin:0 auto;padding:12px 16px 15px}
  .cp-top-indicators i{width:7px}
 }
 @media(prefers-reduced-motion:reduce){.radio-cabinet.is-playing .cp-top-indicators i,.radio-cabinet.is-playing .speaker-led{animation:none!important}}
+
+/* Equalizador LED real: 9 bandas, 10 segmentos por barra. Sem animação fictícia. */
+.cp-center-middle{grid-template-columns:minmax(0,1.22fr) minmax(68px,.78fr)}
+.cp-equalizer-panel{min-width:0;display:flex;flex-direction:column;align-items:stretch;justify-content:center;gap:3px;padding:6px 4px 5px;background:linear-gradient(180deg,#090e11,#222a2b 48%,#080d0f);border-color:#87918c}
+.cp-equalizer-title{font-size:6px;letter-spacing:.06em;color:#e5dfc9;text-shadow:0 0 5px #fff4}
+.cp-eq-led-bars{display:flex;align-items:stretch;justify-content:center;gap:2px;width:100%;height:66px;padding:3px 2px;border-bottom:1px solid #81908a;background:linear-gradient(180deg,#050809,#131a1b);box-shadow:inset 0 0 8px #000}
+.cp-eq-led-column{display:flex;flex:1 1 0;flex-direction:column-reverse;align-items:stretch;justify-content:flex-start;gap:2px;min-width:0;max-width:7px}
+.cp-eq-led{display:block;flex:1 1 0;min-height:3px;border-radius:1px;background:#26302f;opacity:.42;box-shadow:none;transition:background-color .08s,box-shadow .08s,opacity .08s}
+.cp-eq-led-column .cp-eq-led:nth-child(1).is-lit{background:#16d9ff;opacity:1;box-shadow:0 0 5px #16d9ff,0 0 9px #16d9ff99}
+.cp-eq-led-column .cp-eq-led:nth-child(2).is-lit{background:#258fff;opacity:1;box-shadow:0 0 5px #258fff,0 0 9px #258fff99}
+.cp-eq-led-column .cp-eq-led:nth-child(3).is-lit{background:#635cff;opacity:1;box-shadow:0 0 5px #635cff,0 0 9px #635cff99}
+.cp-eq-led-column .cp-eq-led:nth-child(4).is-lit{background:#a84fff;opacity:1;box-shadow:0 0 5px #a84fff,0 0 9px #a84fff99}
+.cp-eq-led-column .cp-eq-led:nth-child(5).is-lit{background:#e34bd3;opacity:1;box-shadow:0 0 5px #e34bd3,0 0 9px #e34bd399}
+.cp-eq-led-column .cp-eq-led:nth-child(6).is-lit{background:#38dfa0;opacity:1;box-shadow:0 0 5px #38dfa0,0 0 9px #38dfa099}
+.cp-eq-led-column .cp-eq-led:nth-child(7).is-lit{background:#9be34c;opacity:1;box-shadow:0 0 5px #9be34c,0 0 9px #9be34c99}
+.cp-eq-led-column .cp-eq-led:nth-child(8).is-lit{background:#f0df42;opacity:1;box-shadow:0 0 5px #f0df42,0 0 9px #f0df4299}
+.cp-eq-led-column .cp-eq-led:nth-child(9).is-lit{background:#ffad36;opacity:1;box-shadow:0 0 5px #ffad36,0 0 9px #ffad3699}
+.cp-eq-led-column .cp-eq-led:nth-child(10).is-lit{background:#ff4b4b;opacity:1;box-shadow:0 0 5px #ff4b4b,0 0 9px #ff4b4b99}
+.cp-eq-state{min-height:7px;text-align:center;color:#c0b99e;font:700 4.5px Arial,sans-serif;letter-spacing:.045em;white-space:nowrap}
+.cp-eq-state[data-state="live"]{color:#83f5a1;text-shadow:0 0 6px #35e979}
+.cp-eq-state[data-state="blocked"]{color:#ffc56d;text-shadow:0 0 5px #ff9a39}
+.cp-eq-state[data-state="idle"]{color:#b9b19a}
+.cp-eq-state[data-state="checking"]{color:#ffe18b}
+.cp-radio-display .eq i{animation:none!important}
+@media(max-width:390px){
+ .cp-center-middle{grid-template-columns:minmax(0,1.22fr) minmax(66px,.78fr)!important}
+ .cp-equalizer-panel{display:flex!important;padding:5px 3px 4px}
+ .cp-eq-led-bars{height:54px;gap:1px;padding:2px 1px}
+ .cp-eq-led-column{gap:1px}
+ .cp-eq-led{min-height:2px}
+ .cp-eq-state{font-size:4px}
+}
+
 </style>
 </head>
 <body>
@@ -373,10 +406,11 @@ main{width:100%;max-width:660px;margin:0 auto;padding:12px 16px 15px}
       <div id="film">CINEPRIME · STEREO</div>
       <div id="status" role="status">Pronto para reproduzir</div>
      </div>
-     <div class="cp-equalizer-panel" aria-hidden="true">
-      <div class="cp-equalizer-title">GRAPHIC EQUALIZER</div>
-      <div class="cp-eq-faders"><i style="--f:28%"></i><i style="--f:58%"></i><i style="--f:42%"></i><i style="--f:78%"></i><i style="--f:50%"></i></div>
+     <div class="cp-equalizer-panel" role="group" aria-label="Equalizador LED sincronizado com o áudio">
+      <div class="cp-equalizer-title">LED SPECTRUM</div>
+      <div class="cp-eq-led-bars" id="cpEqLedBars" aria-hidden="true"></div>
       <div class="cp-eq-labels"><span>LOW</span><span>MID</span><span>HIGH</span></div>
+      <div class="cp-eq-state" id="cpEqAnalysisState" data-state="idle" role="status">AGUARDANDO ÁUDIO</div>
      </div>
     </div>
     <div class="cp-physical-controls">
@@ -449,6 +483,30 @@ main{width:100%;max-width:660px;margin:0 auto;padding:12px 16px 15px}
  };
  const websites={radio102:'https://1023fm.clicrbs.com.br/',saudade:'https://www.saudadefm.com.br/',kgbclassic:'https://radiokgb.com.br/',lovenight:'https://lovenight.orplay.com.br/',soflashback:'https://www.soflashback.net/'};
  const select=$('station'),cabinet=$('radioCabinet'),model=$('radioModel'),pipButton=$('pipButton'),playerPanel=document.querySelector('main');
+
+ const eqHost=$('cpEqLedBars'),eqColumns=[];
+ if(eqHost){
+  for(let band=0;band<9;band++){
+   const column=document.createElement('div');column.className='cp-eq-led-column';
+   const leds=[];
+   for(let segment=0;segment<10;segment++){const led=document.createElement('i');led.className='cp-eq-led';column.appendChild(led);leds.push(led)}
+   eqHost.appendChild(column);eqColumns.push(leds);
+  }
+ }
+ function updateEqualizer(values,analysis='idle'){
+  const live=analysis==='live'&&Array.isArray(values);
+  eqColumns.forEach((leds,band)=>{
+   const level=live?Math.max(0,Math.min(1,Number(values[band])||0)):0;
+   const lit=Math.round(level*leds.length);
+   leds.forEach((led,index)=>led.classList.toggle('is-lit',index<lit));
+  });
+  const state=$('cpEqAnalysisState');
+  if(state){
+   state.dataset.state=analysis||'idle';
+   state.textContent=analysis==='live'?'SINAL REAL · AO VIVO':analysis==='blocked'?'CORS · ANÁLISE INDISPONÍVEL':analysis==='checking'?'VERIFICANDO SINAL':'AGUARDANDO ÁUDIO';
+  }
+ }
+ updateEqualizer(null,'idle');
  let pipWindow=null;
  pipButton.addEventListener('click',async()=>{
   if(pipWindow&&!pipWindow.closed){pipWindow.close();return}
@@ -500,7 +558,7 @@ main{width:100%;max-width:660px;margin:0 auto;padding:12px 16px 15px}
  function sync(s){
   if(!s)return;
   if(s.mode&&s.mode!=='film'&&stations[s.mode]){mode=s.mode;select.value=mode;updateStationReadout()}
-  playing=!!s.playing;visual(playing);
+  playing=!!s.playing;visual(playing);updateEqualizer(null,s.analysis||'idle');
   const currentStatus=s.status||(playing?'Ao vivo':'Pronto');
   cabinet.classList.toggle('is-loading',/Localizando|Conectando|Trocando/i.test(currentStatus));
   cabinet.classList.toggle('is-error',/indisponível|não foi possível|erro/i.test(currentStatus));
@@ -531,7 +589,10 @@ main{width:100%;max-width:660px;margin:0 auto;padding:12px 16px 15px}
  $('play').addEventListener('click',()=>send(playing?'pause':'play'));
  $('stop').addEventListener('click',()=>send('stop'));
  $('visit').addEventListener('click',()=>{if(websites[mode])window.open(websites[mode],'_blank','noopener')});
- if(channel){channel.addEventListener('message',e=>{if(e.data?.type==='state')sync(e.data)});send('state-request')}
+ if(channel){channel.addEventListener('message',e=>{
+  if(e.data?.type==='state')sync(e.data);
+  else if(e.data?.type==='spectrum')updateEqualizer(e.data.values,e.data.analysis||'idle');
+ });send('state-request')}
  const params=new URLSearchParams(location.search),initial=params.get('station');if(initial&&stations[initial]){mode=initial;select.value=initial}
  updateStationReadout();$('track').textContent=stations[mode];$('status').textContent='Conectando ao player principal…';setVolume(100,false);
  if(!channel){$('status').textContent='Este navegador não oferece sincronização. Use o player na página principal.';$('play').disabled=true;$('stop').disabled=true;$('station').disabled=true}
