@@ -1287,6 +1287,73 @@ const cineRadioStations={
  soflashback:{label:'Rádio Só Flashback · Love Songs',website:'https://www.soflashback.net/'}
 };
 const cineRadioChannel=(()=>{try{return new BroadcastChannel('cineprime-radio-sync-v1')}catch{return null}})();
+
+/* Spectrum real no áudio já existente. A fonte só é conectada após validar CORS
+   em todas as URLs diretas conhecidas; se alguma bloquear, o áudio original permanece intocado. */
+const cineRadioSpectrumEngine=(()=>{
+ let context=null,analyser=null,source=null,frequencyData=null,raf=0,lastFrame=0,enabled=true,playing=false,status='idle',probePromise=null,attached=false;
+ const AudioCtor=window.AudioContext||window.webkitAudioContext;
+ const urls=[...new Set(Object.values(cineRadioStations).map(st=>st.stream).filter(Boolean))];
+ async function probeCors(url){
+  const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),2600);
+  try{
+   const response=await fetch(url,{method:'GET',mode:'cors',headers:{Range:'bytes=0-0'},cache:'no-store',signal:controller.signal});
+   const allowed=response.type==='cors';try{response.body?.cancel()}catch{}
+   controller.abort();return allowed;
+  }catch{return false}finally{clearTimeout(timer)}
+ }
+ async function prepare(){
+  if(attached)return true;if(probePromise)return probePromise;
+  probePromise=(async()=>{
+   if(!AudioCtor||!cineRadioChannel){status='blocked';return false}
+   try{
+    context=new AudioCtor();try{await context.resume()}catch{}
+    const results=await Promise.all(urls.map(probeCors));
+    if(!results.length||results.some(ok=>!ok)){
+     status='blocked';try{await context.close()}catch{}context=null;
+     cineRadioChannel?.postMessage({type:'spectrum',values:null,analysis:'blocked'});return false;
+    }
+    cineRadioAudio.crossOrigin='anonymous';
+    source=context.createMediaElementSource(cineRadioAudio);
+    analyser=context.createAnalyser();analyser.fftSize=2048;analyser.smoothingTimeConstant=.78;
+    source.connect(analyser);analyser.connect(context.destination);
+    frequencyData=new Uint8Array(analyser.frequencyBinCount);attached=true;status='checking';return true;
+   }catch(error){
+    status='blocked';console.warn('Spectrum indisponível; reprodução original preservada:',error);
+    try{if(context&&context.state!=='closed')await context.close()}catch{}
+    context=null;analyser=null;source=null;frequencyData=null;attached=false;
+    cineRadioChannel?.postMessage({type:'spectrum',values:null,analysis:'blocked'});return false;
+   }
+  })();return probePromise;
+ }
+ function stop(){if(raf){cancelAnimationFrame(raf);raf=0}lastFrame=0;cineRadioChannel?.postMessage({type:'spectrum',values:null,analysis:status==='blocked'?'blocked':'idle'})}
+ function draw(now){
+  raf=0;if(!enabled||!playing||!analyser||!frequencyData)return;
+  if(now-lastFrame>=50){
+   lastFrame=now;analyser.getByteFrequencyData(frequencyData);
+   const nyquist=context.sampleRate/2,values=[];let total=0;
+   for(let band=0;band<9;band++){
+    const low=48*Math.pow(10000/48,band/9),high=48*Math.pow(10000/48,(band+1)/9);
+    const first=Math.max(1,Math.floor(low/nyquist*frequencyData.length));
+    const last=Math.min(frequencyData.length-1,Math.max(first+1,Math.ceil(high/nyquist*frequencyData.length)));
+    let sum=0,count=0;for(let i=first;i<=last;i++){sum+=frequencyData[i];count++}
+    const avg=count?sum/count:0;total+=avg;values.push(Math.max(0,Math.min(1,Math.pow(avg/255,.72)*1.55)));
+   }
+   cineRadioChannel?.postMessage({type:'spectrum',values,analysis:total<5?'silent':'live'});
+  }
+  raf=requestAnimationFrame(draw);
+ }
+ function start(){
+  playing=!cineRadioAudio.paused&&!cineRadioAudio.ended;
+  if(!enabled||!playing||!analyser){if(!analyser&&status==='blocked')cineRadioChannel?.postMessage({type:'spectrum',values:null,analysis:'blocked'});return}
+  if(context?.state==='suspended')context.resume().catch(()=>{});
+  if(!raf)raf=requestAnimationFrame(draw);
+ }
+ function setEnabled(on){enabled=!!on;if(!enabled)stop();else start()}
+ function setPlaying(on){playing=!!on;if(!playing)stop();else start()}
+ return {prepare,start,stop,setEnabled,setPlaying,get status(){return status}};
+})();
+
 function cineRadioBroadcast(){
  if(!cineRadioChannel)return;
  const st=cineRadioStations[cineRadioMode];
@@ -1295,6 +1362,7 @@ function cineRadioBroadcast(){
 if(cineRadioChannel)cineRadioChannel.addEventListener('message',e=>{
  const msg=e.data||{};
  if(msg.type==='state-request'){cineRadioBroadcast();return;}
+ if(msg.type==='led-power'){cineRadioSpectrumEngine.setEnabled(!!msg.on);return;}
  if(msg.type==='select'){if(cineRadioStations[msg.mode])cineRadioTune(msg.mode);return;}
  if(msg.type==='play'){if(cineRadioMode==='film')cineRadioTune('cinema');else if(cineRadioAudio.paused)cineMusicPauseToggle();return;}
  if(msg.type==='pause'){if(cineRadioMode!=='film'&&!cineRadioAudio.paused)cineMusicPauseToggle();else if(cineRadioMode==='film'&&cineMusicPlayer)try{cineMusicPlayer.pauseVideo()}catch{}return;}
@@ -1352,6 +1420,8 @@ async function cineRadioTune(mode){
   const stream=await cineRadioResolve(mode);
   if(token!==cineRadioTuneToken||cineRadioMode!==mode)return;
   if(!stream?.url){$('cineMusicState').textContent=station.website?'Esta estação abre pelo site oficial.':'Não há transmissão direta disponível.';$('cineMusicOpen').href=station.website||'#';$('cineMusicOpen').textContent='Abrir rádio';$('cineMusicOpen').hidden=!station.website;$('cineMusicPlay').textContent='▶';cineRadioBroadcast();return;}
+  await cineRadioSpectrumEngine.prepare();
+  if(token!==cineRadioTuneToken||cineRadioMode!==mode)return;
   cineRadioAudio.src=stream.url;cineRadioAudio.load();
   await cineRadioAudio.play();
   if(token!==cineRadioTuneToken||cineRadioMode!==mode){cineRadioAudio.pause();return;}
@@ -1382,6 +1452,8 @@ cineRadioAudio.addEventListener('error',()=>{
 cineRadioAudio.addEventListener('pause',()=>{
  if(cineRadioMode!=='film'&&cineRadioAudio.paused){$('cineMusicPlay').textContent='▶';$('cineMusicPlay').setAttribute('aria-label','Reproduzir rádio');}cineRadioBroadcast();
 });
+cineRadioAudio.addEventListener('playing',()=>{cineRadioSpectrumEngine.setPlaying(true);cineRadioBroadcast()});
+cineRadioAudio.addEventListener('pause',()=>cineRadioSpectrumEngine.setPlaying(false));
 cineRadioAudio.addEventListener('playing',cineRadioBroadcast);
 cineRadioAudio.addEventListener('volumechange',cineRadioBroadcast);
 cineRadioAudio.addEventListener('error',cineRadioBroadcast);
