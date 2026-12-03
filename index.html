@@ -1404,27 +1404,45 @@ function cineRadioStartSpectrum(){
  if(!cineRadioAudioIsAnalyzed||!cineRadioAudioAnalyser||cineRadioAnalysisMode!=='live'||cineRadioAudio.paused||cineRadioAnalysisFrame)return;
  const frequencyData=new Uint8Array(cineRadioAudioAnalyser.frequencyBinCount);
  const timeData=new Uint8Array(cineRadioAudioAnalyser.fftSize);
+ const smoothedBands=Array(9).fill(0);
  let lastSent=0;
  const tick=()=>{
-  if(!cineRadioAudioIsAnalyzed||cineRadioAnalysisMode!=='live'||cineRadioAudio.paused){cineRadioAnalysisFrame=0;cineRadioSendSpectrum(cineRadioZeroSpectrum,0);return}
+  if(!cineRadioAudioIsAnalyzed||cineRadioAnalysisMode!=='live'||cineRadioAudio.paused){
+   cineRadioAnalysisFrame=0;cineRadioSendSpectrum(cineRadioZeroSpectrum,0);return;
+  }
   const now=performance.now();
-  if(now-lastSent>=50){
+  if(now-lastSent>=40){
    cineRadioAudioAnalyser.getByteFrequencyData(frequencyData);
    cineRadioAudioAnalyser.getByteTimeDomainData(timeData);
-   let squared=0;
-   for(let i=0;i<timeData.length;i++){const sample=(timeData[i]-128)/128;squared+=sample*sample}
+   let squared=0,peakWave=0;
+   for(let i=0;i<timeData.length;i++){
+    const sample=(timeData[i]-128)/128;squared+=sample*sample;
+    peakWave=Math.max(peakWave,Math.abs(sample));
+   }
    const rms=Math.sqrt(squared/timeData.length);
-   const voiceLevel=Math.min(1,Math.max(0,(rms-.006)*8.5));
+   const voiceLevel=Math.min(1,Math.max(0,(rms-.0025)*13));
+   const logRange=Math.log2(frequencyData.length);
    const bands=Array.from({length:9},(_,band)=>{
-    const start=Math.max(1,Math.floor(Math.pow(frequencyData.length,band/9)));
-    const end=Math.min(frequencyData.length,Math.max(start+1,Math.floor(Math.pow(frequencyData.length,(band+1)/9))));
-    let total=0,count=0;
-    for(let i=start;i<end;i++){total+=frequencyData[i];count++}
-    const average=count?total/count/255:0;
-    const spectral=Math.pow(Math.max(0,(average-.035)*1.85),.74);
-    return Math.min(1,Math.max(spectral,voiceLevel*.22));
+    const start=Math.max(1,Math.floor(Math.pow(2,(band/9)*logRange)));
+    const end=Math.min(frequencyData.length,Math.max(start+1,Math.floor(Math.pow(2,((band+1)/9)*logRange))));
+    let total=0,count=0,peak=0;
+    for(let i=start;i<end;i++){
+     const value=frequencyData[i];total+=value;count++;
+     if(value>peak)peak=value;
+    }
+    const average=count?total/count:0;
+    const peakLevel=Math.max(0,Math.min(1,(peak-15)/145));
+    const averageLevel=Math.max(0,Math.min(1,(average-9)/110));
+    const spectral=Math.pow(Math.max(peakLevel*.88,averageLevel*.72),.72);
+    const speechFloor=voiceLevel*(band>=2&&band<=7 ? .38 : .24);
+    const raw=Math.max(spectral,speechFloor);
+    const previous=smoothedBands[band]||0;
+    const factor=raw>previous ? .68 : .24;
+    smoothedBands[band]=previous+(raw-previous)*factor;
+    return Math.max(0,Math.min(1,smoothedBands[band]));
    });
-   cineRadioSendSpectrum(bands,voiceLevel,'live');
+   const overallLevel=Math.max(voiceLevel,peakWave*.28);
+   cineRadioSendSpectrum(bands,overallLevel,'live');
    lastSent=now;
   }
   cineRadioAnalysisFrame=requestAnimationFrame(tick);
