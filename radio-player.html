@@ -221,6 +221,10 @@ small{font-size:8px;margin-top:5px;color:#d2d9df}
 @media(max-width:390px){body{padding:3px}.radio-cabinet{padding:18px 6px 8px}.cp-radio-front{grid-template-columns:minmax(0,.76fr) minmax(0,1.24fr);gap:6px}.cp-speaker-grille{height:105px}.cp-speaker-caption{font-size:5px}.cp-speaker-badge{padding:4px}.cp-speaker-badge b{font-size:8px}.cp-speaker-badge span{font-size:4px}.cp-tuner-section{padding:5px;gap:6px}.cp-radio-display{padding:6px 5px}.cp-radio-display h1{font-size:8px}.cp-radio-display #stationName{font-size:8px}.cp-radio-display #track{font-size:10px}.cp-radio-display #status{font-size:7px}.cp-scale-numbers{font-size:6px}.cp-physical-controls{gap:4px}.cp-knob{width:25px;height:25px}.cp-radio-unit .brand{gap:4px}.cp-radio-unit .model-picker select{max-width:104px}}
 @media(prefers-reduced-motion:reduce){.radio-cabinet.is-playing .cp-top-indicators i,.radio-cabinet.is-playing .speaker-led,.radio-cabinet.is-playing .cp-radio-display .eq i{animation:none!important}}
 
+
+/* Mantém a grande grade frontal retangular mesmo com as skins antigas de cada modelo. */
+.radio-cabinet .cp-speaker-grille{position:relative;width:100%;height:clamp(110px,18vw,178px);border-radius:3px!important;display:block!important}
+.radio-cabinet.model-toshiba .cp-speaker-grille{width:100%;height:clamp(110px,18vw,178px);border-radius:3px!important}
 </style>
 </head>
 <body>
