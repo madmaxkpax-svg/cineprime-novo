@@ -222,74 +222,182 @@ small{font-size:8px;margin-top:5px;color:#d2d9df}
 @media(prefers-reduced-motion:reduce){.radio-cabinet.is-playing .cp-top-indicators i,.radio-cabinet.is-playing .speaker-led,.radio-cabinet.is-playing .cp-radio-display .eq i{animation:none!important}}
 
 
-/* Mantém a grande grade frontal retangular mesmo com as skins antigas de cada modelo. */
-.radio-cabinet .cp-speaker-grille{position:relative;width:100%;height:clamp(110px,18vw,178px);border-radius:3px!important;display:block!important}
-.radio-cabinet.model-toshiba .cp-speaker-grille{width:100%;height:clamp(110px,18vw,178px);border-radius:3px!important}
-
-/* Aproveita a largura da janela ampliada sem estourar em telas menores. */
+/* Toshiba boombox: dois alto-falantes circulares e painel central, fiel à referência enviada. */
 main{width:100%;max-width:660px;margin:0 auto;padding:12px 16px 15px}
+#radioModel{display:none!important}
+.brand{display:flex;align-items:center;gap:8px;padding:0 3px 7px;color:#d8dce0;font-size:9px;letter-spacing:.17em}
+.brand #pipButton{margin-left:auto}
+.radio-cabinet.model-toshiba{display:block;position:relative;overflow:visible;min-height:0;margin:32px 0 11px;padding:17px 11px 9px;border:2px solid #7c858c;border-radius:12px;background:linear-gradient(155deg,#c4c8c8 0%,#616b70 9%,#262d32 25%,#111619 72%,#5a6264 94%,#c0c5c4 100%);box-shadow:inset 0 2px 3px #fff8,inset 0 -8px 13px #000d,0 9px 19px #000b}
+.radio-cabinet.model-toshiba:before{content:"";position:absolute;inset:5px;border:1px solid #ffffff35;border-radius:8px;pointer-events:none}
+.cp-boombox-handle{position:absolute;z-index:1;top:-30px;left:34%;width:32%;height:30px;border:5px solid #6e7475;border-bottom:0;border-radius:12px 12px 0 0;background:linear-gradient(90deg,#4b5152,#bfc5c4 45%,#4f5556);box-shadow:inset 0 2px 2px #fff8}
+.cp-boombox-handle span{position:absolute;left:7px;right:7px;top:5px;height:14px;border-radius:5px 5px 0 0;background:#171c1e}
+.cp-boombox-header{position:relative;display:flex;align-items:center;justify-content:space-between;gap:8px;margin:1px 5px 8px;padding:0 5px 6px;border-bottom:1px solid #d9dfe033;color:#d9dce0;text-shadow:0 1px 2px #000}
+.cp-top-brand{font:900 17px/1 Arial,sans-serif;letter-spacing:.17em}
+.cp-top-model{font:800 7px Arial,sans-serif;letter-spacing:.16em;color:#c2c9c9;text-align:center}
+.cp-top-indicators{display:flex;gap:4px}
+.cp-top-indicators i{width:13px;height:5px;border-radius:2px;background:#ce4b3d;box-shadow:0 0 5px #e14a40}
+.cp-top-indicators i:nth-child(2){background:#e3c15c;box-shadow:0 0 5px #e3c15c}
+.cp-top-indicators i:nth-child(3){background:#62c987;box-shadow:0 0 5px #62c987}
+.cp-boombox-tuner-strip{margin:0 4px 9px;padding:5px 8px 6px;border:1px solid #8f999b;border-radius:4px;background:linear-gradient(180deg,#0b1114,#293237 42%,#101619);box-shadow:inset 0 0 10px #000d}
+.cp-tuner-title{display:flex;justify-content:space-between;align-items:center;gap:6px;color:#c9d1d0;font:800 7px Arial,sans-serif;letter-spacing:.12em}
+.cp-tuner-title strong{color:#f0d18a;font:900 9px "Courier New",monospace;letter-spacing:.08em}
+.cp-boombox-tuner-strip .cp-frequency-scale{margin-top:4px;padding:4px 5px 3px;border:0;border-radius:0;background:linear-gradient(180deg,#171d20,#273033 50%,#13191b);box-shadow:none}
+.cp-boombox-tuner-strip .cp-scale-color{height:3px;margin-bottom:3px}
+.cp-boombox-tuner-strip .cp-scale-numbers{font-size:7px;color:#e4e5dd}
+.cp-boombox-tuner-strip .cp-scale-rail{height:6px;margin-top:3px;border-color:#a3a9a4;background:repeating-linear-gradient(90deg,#e9e7d8 0 1px,transparent 1px 5px)}
+.cp-boombox-tuner-strip .cp-scale-rail i{top:-4px;height:14px;width:2px}
+.cp-boombox-tuner-strip .cp-scale-labels{margin-top:3px;color:#aeb8b7;font:700 5px Arial,sans-serif}
+.cp-boombox-front{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.62fr) minmax(0,1fr);gap:9px;align-items:stretch}
+.cp-speaker-section{display:flex;min-width:0;flex-direction:column;align-items:center;justify-content:center;gap:7px;padding:8px 5px;border:1px solid #7f898a;border-radius:7px;background:linear-gradient(145deg,#444b4d 0%,#1b2225 45%,#080d0f 100%);box-shadow:inset 0 1px 4px #ffffff24,inset 0 -4px 9px #000c}
+.cp-speaker-rim{position:relative;width:min(100%,142px);aspect-ratio:1;padding:6px;border:4px solid #899294;border-radius:50%;background:linear-gradient(145deg,#d1d2ca,#4d5658 28%,#111719 70%,#aab0aa);box-shadow:inset 0 2px 4px #fff7,0 3px 7px #000b}
+.radio-cabinet.model-toshiba .speaker.cp-speaker-grille{position:relative;display:block!important;width:100%!important;height:100%!important;aspect-ratio:1;border:2px solid #0a0e10!important;border-radius:50%!important;background-color:#171d20!important;background-image:radial-gradient(circle at 50% 50%,#a6ada9 0 5%,#242a2b 5.8% 10%,#090d0f 11% 19%,transparent 20%),repeating-radial-gradient(circle at 50% 50%,#090c0e 0 1px,#31383a 1.8px 2.8px,#111719 3.4px 4px)!important;background-size:100% 100%!important;background-position:center!important;box-shadow:inset 0 0 13px #000d,0 0 0 1px #070a0b,0 0 5px #000}
+.radio-cabinet.model-toshiba .cp-speaker-grille:after{content:none!important}
+.cp-cone-cap{position:absolute;z-index:1;left:50%;top:50%;width:25%;height:25%;transform:translate(-50%,-50%);border:2px solid #8b9695;border-radius:50%;background:radial-gradient(circle at 35% 30%,#aab1ac,#343c3d 58%,#0b1012 75%);box-shadow:inset 0 1px 4px #000,0 0 3px #000}
+.radio-cabinet.model-toshiba .speaker-led{position:absolute;z-index:3;inset:-7px;border:0;border-radius:50%;opacity:.8;background:repeating-conic-gradient(from -9deg,#f02f32 0deg 3deg,transparent 3deg 45deg);-webkit-mask:radial-gradient(circle,transparent 0 73%,#000 76% 87%,transparent 90%);mask:radial-gradient(circle,transparent 0 73%,#000 76% 87%,transparent 90%);box-shadow:0 0 7px #ed282b;pointer-events:none}
+.cp-speaker-caption{display:flex;width:100%;flex-direction:column;align-items:center;gap:2px;margin:0;color:#aeb8b5;font:800 6px Arial,sans-serif;letter-spacing:.12em;text-align:center}
+.cp-speaker-caption b{color:#e0d4b6;font-size:7px}
+.cp-center-module{display:flex;min-width:0;flex-direction:column;justify-content:space-between;gap:7px;padding:7px;border:1px solid #8d9694;border-radius:6px;background:linear-gradient(145deg,#9da4a0 0%,#343c3d 13%,#171d1f 48%,#080d0f 100%);box-shadow:inset 0 1px 4px #fff4,inset 0 -4px 8px #000b}
+.cp-center-middle{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(55px,.75fr);gap:6px;align-items:stretch}
+.cp-radio-display{position:relative;min-width:0;min-height:118px;padding:7px 7px 6px;border:2px solid #747f7e!important;border-radius:3px!important;background:linear-gradient(180deg,#080e11,#202a2c 48%,#080d0f)!important;box-shadow:inset 0 0 13px #000,inset 0 0 13px #b6c9c522!important;text-align:left}
+.cp-radio-display:before,.cp-radio-display:after{content:none!important}
+.cp-display-head{display:flex;align-items:center;justify-content:space-between;gap:4px;color:#c4ccbf;font:800 6px Arial,sans-serif;letter-spacing:.08em}
+.cp-live-indicator{color:#d4ded4;white-space:nowrap;font-size:6px}
+.cp-live-indicator i{display:inline-block;width:5px;height:5px;border-radius:50%;background:#65e38d;box-shadow:0 0 7px #65e38d}
+.cp-radio-display .eq{height:15px;display:flex;justify-content:flex-start;align-items:end;gap:3px;margin:5px 0 4px}
+.cp-radio-display .eq i{width:4px;height:var(--h,8px);border-radius:1px;background:#e4ba60;box-shadow:0 0 5px #e7b856}
+.cp-radio-display h1{margin:2px 0 4px;color:#e1d4aa;font:bold 8px Arial,sans-serif;letter-spacing:.12em}
+.cp-radio-display #stationName{font-size:8px;color:#becac6;line-height:1.2}
+.cp-radio-display #track{margin:4px 0 2px;font-size:11px;line-height:1.2;color:#fff;overflow-wrap:anywhere}
+.cp-radio-display #film{font-size:6px;color:#e4c775;min-height:8px}
+.cp-radio-display #status{margin-top:4px;font-size:7px;color:#aeb9b5;line-height:1.2}
+.cp-equalizer-panel{display:flex;min-width:0;flex-direction:column;align-items:center;justify-content:center;padding:6px 4px;border:1px solid #737d7b;border-radius:3px;background:linear-gradient(180deg,#111719,#303839 50%,#0c1113);box-shadow:inset 0 0 8px #000}
+.cp-equalizer-title{color:#d0c7a9;font:800 5px Arial,sans-serif;letter-spacing:.08em;text-align:center}
+.cp-eq-faders{display:flex;align-items:center;justify-content:center;gap:5px;width:100%;height:60px;margin:5px 0 3px;border-bottom:1px solid #7f8981;background:repeating-linear-gradient(0deg,transparent 0 10px,#aeb6aa2b 10px 11px)}
+.cp-eq-faders i{position:relative;display:block;width:5px;height:var(--f,50%);border:1px solid #b6bdb4;border-radius:2px;background:linear-gradient(90deg,#29302e,#d3d0bd 50%,#39413d);box-shadow:0 0 2px #000}
+.cp-eq-labels{display:flex;justify-content:space-between;width:100%;color:#aeb8af;font:600 5px Arial,sans-serif}
+.cp-physical-controls{display:flex;align-items:center;justify-content:space-around;gap:5px;min-width:0;padding:5px 3px;border:1px solid #737d7b;border-radius:4px;background:linear-gradient(180deg,#30393a,#101618);box-shadow:inset 0 1px 3px #fff2,inset 0 -3px 5px #000b}
+.cp-knob-group{display:flex;flex-direction:column;align-items:center;gap:2px;color:#d8d1bb;font:800 5px Arial,sans-serif;letter-spacing:.08em}
+.cp-knob-group small{margin:0;color:#aeb5a9;font-size:4px}
+.cp-knob{position:relative;width:23px;height:23px;border:2px solid #99a19c;border-radius:50%;background:radial-gradient(circle at 32% 27%,#c0c4ba 0,#626b68 29%,#222b2c 65%,#090e0f 77%);box-shadow:0 2px 4px #000b,inset 0 1px 2px #fff5}
+.cp-knob:before{content:"";position:absolute;left:50%;top:2px;width:2px;height:6px;border-radius:2px;background:#f0d78d;transform:translateX(-50%);box-shadow:0 0 3px #fff}
+.cp-side-status{display:flex;flex-direction:column;align-items:center;gap:3px;color:#c8d0c8;font:800 5px Arial,sans-serif;letter-spacing:.08em}
+.cp-side-status i{width:6px;height:6px;border-radius:50%;background:#4ee28b;box-shadow:0 0 7px #4ee28b}
+.cp-side-status b{color:#e7d49c}
+.cp-cassette-keys{display:flex;align-items:center;justify-content:center;gap:3px;padding-top:5px;border-top:1px solid #aeb7a533}
+.cp-cassette-keys span{flex:1;min-width:0;padding:5px 1px;border:1px solid #b1b8b1;border-radius:2px;background:linear-gradient(180deg,#d4d6ca,#666f6e 45%,#272e30);color:#101516;font:bold 7px Arial,sans-serif;text-align:center;box-shadow:0 2px 2px #0009}
+.cp-radio-lower{display:flex;align-items:center;justify-content:space-between;gap:6px;margin-top:8px;padding:6px 5px 0;border-top:1px solid #e7d9b455;color:#bdc4bd;font:800 5px Arial,sans-serif;letter-spacing:.12em}
+.cp-radio-lower strong{color:#f0dca9;font:bold 9px Arial,sans-serif;letter-spacing:.18em}
+.radio-cabinet.model-toshiba.is-playing .cp-top-indicators i{animation:toshibaLeds .48s ease-in-out infinite alternate}
+.radio-cabinet.model-toshiba.is-playing .cp-top-indicators i:nth-child(2){animation-delay:.16s}
+.radio-cabinet.model-toshiba.is-playing .cp-top-indicators i:nth-child(3){animation-delay:.32s}
+.radio-cabinet.model-toshiba.is-playing .speaker-led{animation:toshibaSpeaker .65s ease-in-out infinite alternate}
+.radio-cabinet.model-toshiba.is-playing .cp-radio-display{box-shadow:inset 0 0 14px #000,inset 0 0 16px #b9c4ba33,0 0 8px #c9d0c455!important}
+@media(max-width:560px){
+ .radio-cabinet.model-toshiba{padding:15px 7px 8px}
+ .cp-boombox-front{grid-template-columns:minmax(0,.9fr) minmax(0,1.45fr) minmax(0,.9fr);gap:5px}
+ .cp-speaker-section{padding:6px 3px;gap:5px}
+ .cp-speaker-rim{width:min(100%,110px);padding:4px;border-width:3px}
+ .cp-speaker-caption{font-size:5px;letter-spacing:.05em}
+ .cp-speaker-caption b{font-size:6px}
+ .cp-center-module{padding:5px;gap:5px}
+ .cp-center-middle{grid-template-columns:minmax(0,1.2fr) minmax(42px,.8fr);gap:4px}
+ .cp-radio-display{min-height:110px;padding:5px}
+ .cp-eq-faders{gap:3px;height:52px}
+ .cp-physical-controls{gap:3px}
+ .cp-knob{width:20px;height:20px}
+ .cp-top-model{font-size:6px}
+}
+@media(max-width:390px){
+ body{padding:3px}
+ main{padding:7px}
+ .radio-cabinet.model-toshiba{margin-top:27px;padding:12px 5px 7px}
+ .cp-boombox-handle{top:-25px;height:25px;border-width:4px}
+ .cp-boombox-front{grid-template-columns:minmax(0,.82fr) minmax(0,1.5fr) minmax(0,.82fr);gap:3px}
+ .cp-speaker-rim{width:min(100%,76px);padding:3px;border-width:2px}
+ .cp-speaker-caption{font-size:4px}
+ .cp-speaker-caption b{font-size:5px}
+ .cp-center-middle{grid-template-columns:minmax(0,1fr)}
+ .cp-equalizer-panel{display:none}
+ .cp-radio-display{min-height:105px}
+ .cp-radio-display #track{font-size:9px}
+ .cp-knob-group{font-size:4px}
+ .cp-knob{width:17px;height:17px}
+ .cp-cassette-keys span{font-size:6px;padding:4px 0}
+ .cp-top-brand{font-size:13px}
+ .cp-top-model{font-size:5px;letter-spacing:.06em}
+ .cp-top-indicators{gap:2px}
+ .cp-top-indicators i{width:7px}
+}
+@media(prefers-reduced-motion:reduce){.radio-cabinet.is-playing .cp-top-indicators i,.radio-cabinet.is-playing .speaker-led{animation:none!important}}
 </style>
 </head>
 <body>
 <main>
  <div class="brand"><span>▣</span> CINEPRIME · RÁDIO
   <button id="pipButton" type="button" title="Abrir o player em janela flutuante">⧉ Picture-in-Picture</button>
-  <label class="model-picker">MODELO
-   <select id="radioModel" aria-label="Escolha o modelo do rádio">
-    <option value="model-novik">Novik Prata LED</option>
-    <option value="model-toshiba" selected>Toshiba Retrô Prata</option>
-    <option value="model-classic">Vintage Cromado</option>
-    <option value="model-glass">CinePrime Glass</option>
-    <option value="model-neon">Cyber Neon</option>
-    <option value="model-boombox">Boombox Color</option>
-   </select>
-  </label>
+  <select id="radioModel" aria-label="Modelo do rádio" tabindex="-1" aria-hidden="true"><option value="model-toshiba" selected>Toshiba Boombox</option></select>
  </div>
- <section id="radioCabinet" class="radio-cabinet model-toshiba" aria-label="Rádio portátil Toshiba retrô CinePrime">
-  <div class="cp-antenna" aria-hidden="true"><span></span><i></i><b></b></div>
-  <div class="cp-top-handle" aria-hidden="true"></div>
-  <div class="cp-radio-topline" aria-hidden="true">
+ <section id="radioCabinet" class="radio-cabinet model-toshiba" aria-label="Rádio gravador estéreo Toshiba boombox dos anos 80">
+  <div class="cp-boombox-handle" aria-hidden="true"><span></span></div>
+  <div class="cp-boombox-header" aria-hidden="true">
+   <span class="cp-top-brand">TOSHIBA</span>
+   <span class="cp-top-model">STEREO RADIO CASSETTE RECORDER</span>
    <span class="cp-top-indicators"><i></i><i></i><i></i></span>
-   <span class="cp-top-brand">TOSHIBA <small>STEREO RADIO</small></span>
-   <span class="cp-model-number">CINEPRIME · CP-1984</span>
   </div>
-  <div class="cp-radio-front">
-   <div class="cp-speaker-section">
-    <div class="cp-speaker-rim">
-     <div class="speaker cp-speaker-grille" aria-hidden="true"><span class="speaker-led"></span></div>
-    </div>
-    <div class="cp-speaker-caption"><span>2 WAY SPEAKER</span><b>STEREO SOUND</b></div>
-    <div class="cp-speaker-badge" aria-hidden="true"><b>TOSHIBA</b><span>HIGH FIDELITY</span></div>
+  <div class="cp-boombox-tuner-strip" aria-label="Escala de sintonia FM e AM">
+   <div class="cp-tuner-title"><span>FM / AM TUNING</span><strong id="frequency">FM · ONLINE</strong><span>STEREO</span></div>
+   <div class="cp-frequency-scale">
+    <div class="cp-scale-color"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    <div class="cp-scale-numbers"><span>88</span><span>92</span><span>96</span><span>100</span><span>104</span><span>108</span></div>
+    <div class="cp-scale-rail"><i id="frequencyNeedle"></i></div>
+    <div class="cp-scale-labels"><span>FM MHz</span><span>AM kHz</span><span>STEREO</span></div>
    </div>
-   <div class="cp-tuner-section">
-    <div class="radio-center cp-radio-display">
-     <div class="cp-display-head"><span>FM / AM DIGITAL TUNER</span><span class="cp-live-indicator"><i></i> ON AIR</span></div>
-     <div class="eq" aria-hidden="true">
-      <i style="--h:6px"></i><i style="--h:13px"></i><i style="--h:9px"></i><i style="--h:15px"></i><i style="--h:8px"></i><i style="--h:12px"></i><i style="--h:6px"></i><i style="--h:11px"></i><i style="--h:15px"></i><i style="--h:8px"></i><i style="--h:12px"></i>
-     </div>
-     <div class="cp-frequency-readout"><strong id="frequency">FM · ONLINE</strong><span>STEREO</span></div>
-     <h1>PLAYER SINCRONIZADO</h1>
-     <div id="stationName">Escolha a estação e pressione reproduzir.</div>
-     <div id="track" aria-live="polite">Rádio Cinema</div>
-     <div id="film">AGUARDANDO FAIXA</div>
-     <div id="status" role="status">Pronto para reproduzir</div>
+  </div>
+  <div class="cp-boombox-front">
+   <div class="cp-speaker-section cp-speaker-left" aria-label="Alto-falante esquerdo">
+    <div class="cp-speaker-rim">
+     <div class="speaker cp-speaker-grille" aria-hidden="true"><span class="cp-cone-cap"></span><span class="speaker-led"></span></div>
     </div>
-
-    <div class="cp-frequency-scale" aria-label="Escala de sintonia FM">
-     <div class="cp-scale-color"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
-     <div class="cp-scale-numbers"><span>88</span><span>92</span><span>96</span><span>100</span><span>104</span><span>108</span></div>
-     <div class="cp-scale-rail"><i id="frequencyNeedle"></i></div>
-     <div class="cp-scale-labels"><span>FM MHz</span><span>AM kHz</span><span>STEREO</span></div>
+    <div class="cp-speaker-caption"><span>LEFT CHANNEL</span><b>3 WAY SPEAKER</b></div>
+   </div>
+   <div class="cp-center-module">
+    <div class="cp-center-middle">
+     <div class="radio-center cp-radio-display">
+      <div class="cp-display-head"><span>TOSHIBA STEREO</span><span class="cp-live-indicator"><i></i> ON AIR</span></div>
+      <div class="eq" aria-hidden="true">
+       <i style="--h:6px"></i><i style="--h:13px"></i><i style="--h:9px"></i><i style="--h:15px"></i><i style="--h:8px"></i><i style="--h:12px"></i><i style="--h:6px"></i><i style="--h:11px"></i><i style="--h:15px"></i>
+      </div>
+      <h1>RÁDIO ONLINE</h1>
+      <div id="stationName">Escolha a estação e pressione reproduzir.</div>
+      <div id="track" aria-live="polite">Rádio Cinema</div>
+      <div id="film">CINEPRIME · STEREO</div>
+      <div id="status" role="status">Pronto para reproduzir</div>
+     </div>
+     <div class="cp-equalizer-panel" aria-hidden="true">
+      <div class="cp-equalizer-title">GRAPHIC EQUALIZER</div>
+      <div class="cp-eq-faders"><i style="--f:28%"></i><i style="--f:58%"></i><i style="--f:42%"></i><i style="--f:78%"></i><i style="--f:50%"></i></div>
+      <div class="cp-eq-labels"><span>LOW</span><span>MID</span><span>HIGH</span></div>
+     </div>
     </div>
     <div class="cp-physical-controls">
-     <div class="cp-knob-group"><span>VOLUME</span><div class="cp-knob cp-volume-knob" aria-hidden="true"></div><small>MIN · MAX</small></div>
-     <div class="cp-knob-group"><span>TUNING</span><div class="cp-knob cp-tuning-knob" aria-hidden="true"></div><small>MANUAL SEEK</small></div>
+     <div class="cp-knob-group"><span>VOLUME</span><div class="cp-knob" aria-hidden="true"></div><small>MIN · MAX</small></div>
+     <div class="cp-knob-group"><span>BALANCE</span><div class="cp-knob" aria-hidden="true"></div><small>L · R</small></div>
+     <div class="cp-knob-group"><span>TUNING</span><div class="cp-knob" aria-hidden="true"></div><small>FM · AM</small></div>
      <div class="cp-side-status"><i></i><span>POWER</span><b>ON</b></div>
     </div>
+    <div class="cp-cassette-keys" aria-hidden="true">
+     <span>⏏</span><span>◀</span><span>▶</span><span>▮▮</span><span>■</span><span>● REC</span>
+    </div>
+   </div>
+   <div class="cp-speaker-section cp-speaker-right" aria-label="Alto-falante direito">
+    <div class="cp-speaker-rim">
+     <div class="speaker cp-speaker-grille" aria-hidden="true"><span class="cp-cone-cap"></span><span class="speaker-led"></span></div>
+    </div>
+    <div class="cp-speaker-caption"><span>RIGHT CHANNEL</span><b>3 WAY SPEAKER</b></div>
    </div>
   </div>
   <div class="cp-radio-lower" aria-hidden="true">
-   <span>AM · FM · SHORT WAVE</span><strong>TOSHIBA</strong><span>PORTABLE STEREO RECEIVER</span>
+   <span>AM · FM · SHORT WAVE</span><strong>TOSHIBA STEREO</strong><span>PORTABLE CASSETTE RECORDER</span>
   </div>
  </section>
  <div class="library-label">Biblioteca de estações</div>
