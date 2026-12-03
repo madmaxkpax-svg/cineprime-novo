@@ -1360,7 +1360,7 @@ cineRadioSpectrumEngine.prepare();
 function cineRadioBroadcast(){
  if(!cineRadioChannel)return;
  const st=cineRadioStations[cineRadioMode];
- cineRadioChannel.postMessage({type:'state',mode:cineRadioMode,label:st?.label||'Playlist musical',playing:!cineRadioAudio.paused&&cineRadioMode!=='film',status:$('cineMusicState').textContent,title:$('cineMusicTitle').textContent,film:$('cineMusicFilm').textContent,volume:cineRadioAudio.volume});
+ cineRadioChannel.postMessage({type:'state',mode:cineRadioMode,label:st?.label||'Playlist musical',playing:!cineRadioAudio.paused&&cineRadioMode!=='film',status:$('cineMusicState').textContent,title:$('cineMusicTitle').textContent,film:$('cineMusicFilm').textContent,volume:cineRadioAudio.volume,analysis:cineRadioSpectrumEngine.status});
 }
 if(cineRadioChannel)cineRadioChannel.addEventListener('message',e=>{
  const msg=e.data||{};
