@@ -162,6 +162,65 @@ small{font-size:8px;margin-top:5px;color:#d2d9df}
 @media(prefers-reduced-motion:reduce){.radio-cabinet.is-playing .speaker-led,.radio-cabinet.is-playing .eq i{animation:none!important}}
 
 
+
+/* Gabinete Toshiba portátil: acabamento moldado, grelha acústica e escala de sintonia. */
+.radio-cabinet{position:relative;display:block;overflow:visible;min-height:0;margin:23px 0 11px;padding:23px 15px 12px;border:2px solid #d5c6a6;border-radius:20px;background:linear-gradient(145deg,#eee9db 0%,#b8ad96 8%,#776d58 16%,#29271f 28%,#171713 72%,#b8aa88 94%,#e6dfcf 100%);box-shadow:inset 0 2px 4px #fff9,inset 0 -9px 16px #000d,0 10px 20px #000b}
+.radio-cabinet:before{content:"";position:absolute;inset:5px;border:1px solid #fff5;border-radius:14px;pointer-events:none}
+.cp-antenna{position:absolute;z-index:0;top:-43px;right:15%;width:4px;height:76px;border-radius:4px;background:linear-gradient(90deg,#6a6a65,#f7f5e9 45%,#686861);transform:rotate(31deg);transform-origin:bottom center;box-shadow:1px 1px 3px #000b}
+.cp-antenna:before{content:"";position:absolute;bottom:-1px;left:-7px;width:18px;height:12px;border-radius:4px 4px 2px 2px;background:linear-gradient(90deg,#57534a,#e7e2d3 48%,#5c594f)}
+.cp-antenna:after{content:"";position:absolute;top:-3px;left:-1px;width:6px;height:6px;border-radius:50%;background:#f7f4e9;box-shadow:0 0 2px #fff}
+.cp-antenna span{position:absolute;top:24px;left:-1px;width:6px;height:1px;background:#fff9}.cp-antenna i,.cp-antenna b{position:absolute;left:0;width:100%;height:1px;background:#fff9}.cp-antenna i{top:43px}.cp-antenna b{top:59px}
+.cp-top-handle{position:absolute;top:-12px;left:27%;width:46%;height:17px;border:4px solid #5a5548;border-bottom:0;border-radius:12px 12px 0 0;box-shadow:inset 0 3px 2px #fff6}
+.cp-radio-topline{position:relative;display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 4px 15px;padding:0 2px 8px;border-bottom:1px solid #f4e9cc55;color:#d9cba9;font:800 7px/1.2 Arial,sans-serif;letter-spacing:.17em;text-shadow:0 1px 2px #000}
+.cp-top-indicators{display:flex;gap:4px}.cp-top-indicators i{width:12px;height:5px;border-radius:2px;background:#d85b4e;box-shadow:0 0 5px #d85b4e}.cp-top-indicators i:nth-child(2){background:#edc35d;box-shadow:0 0 5px #edc35d}.cp-top-indicators i:nth-child(3){background:#62c583;box-shadow:0 0 5px #62c583}
+.cp-top-brand{color:#f1e7cc;font:bold 13px/1 Arial,sans-serif;letter-spacing:.13em;text-shadow:0 1px 2px #000}.cp-top-brand small{display:block;margin:3px 0 0;color:#c1b28e;font:700 6px Arial,sans-serif;letter-spacing:.25em}
+.cp-model-number{font-size:6px;color:#b3a98f;letter-spacing:.13em}
+.cp-radio-front{position:relative;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1.35fr);gap:14px;align-items:stretch}
+.cp-speaker-section{display:flex;flex-direction:column;align-items:stretch;justify-content:center;min-width:0;padding:9px 8px;border:1px solid #c4b58e;border-radius:9px;background:linear-gradient(145deg,#28251f,#11110f 55%,#3e392d);box-shadow:inset 0 1px 4px #000b,0 1px 3px #fff2}
+.cp-speaker-rim{position:relative;padding:7px;border:3px solid #b1a17a;border-radius:7px;background:linear-gradient(145deg,#151511,#64583e 48%,#171610);box-shadow:inset 0 1px 3px #fff5,0 2px 5px #000a}
+.cp-speaker-grille{position:relative;display:block!important;width:100%;height:clamp(110px,18vw,178px);border:1px solid #5f573f!important;border-radius:3px!important;background-color:#191813!important;background-image:radial-gradient(circle,#070706 0 1.35px,transparent 1.7px),radial-gradient(circle,#6d6044 0 1.1px,transparent 1.6px),linear-gradient(145deg,#514835,#171611 45%,#3b3425)!important;background-size:6px 6px,6px 6px,100% 100%!important;background-position:0 0,3px 3px,0 0!important;box-shadow:inset 0 0 12px #000d,0 0 0 1px #090806}
+.cp-speaker-grille:after{content:"";position:absolute;inset:5px;border:1px solid #b7a67866;border-radius:2px;pointer-events:none}
+.cp-speaker-grille .speaker-led{position:absolute;z-index:2;inset:-5px;border:2px solid #f1c25e;border-radius:4px;opacity:var(--beat-level,.16);box-shadow:0 0 9px #f1c25e,inset 0 0 7px #f1c25e;pointer-events:none}
+.cp-speaker-caption{display:flex;justify-content:space-between;gap:4px;margin-top:7px;color:#bdb18f;font:800 6px Arial,sans-serif;letter-spacing:.1em}.cp-speaker-caption b{color:#e6d5ab}
+.cp-speaker-badge{display:flex;align-items:center;justify-content:space-between;gap:6px;margin-top:8px;padding:5px 7px;border:1px solid #988760;border-radius:4px;background:linear-gradient(#5d523b,#272319);box-shadow:inset 0 1px 2px #fff3}
+.cp-speaker-badge b{color:#eee0bd;font:bold 10px Arial,sans-serif;letter-spacing:.2em}.cp-speaker-badge span{color:#c0b28e;font:700 5px Arial,sans-serif;letter-spacing:.13em}
+.cp-tuner-section{display:flex;flex-direction:column;justify-content:space-between;gap:9px;min-width:0;padding:8px;border:1px solid #b3a27d;border-radius:9px;background:linear-gradient(145deg,#5e5542,#25231c 27%,#12120f 78%,#6b6048);box-shadow:inset 0 1px 4px #fff3,inset 0 -4px 8px #000a}
+.cp-radio-display{position:relative;min-width:0;padding:8px 9px;border:2px solid #a9915e!important;border-radius:5px!important;background:linear-gradient(180deg,#100f0b,#292417 45%,#100f0a)!important;box-shadow:inset 0 0 15px #000,inset 0 0 18px #c99d3a22!important;text-align:center}
+.cp-display-head{display:flex;align-items:center;justify-content:space-between;gap:5px;color:#b7a77e;font:800 6px Arial,sans-serif;letter-spacing:.12em}.cp-live-indicator{color:#e2d29d;white-space:nowrap}.cp-live-indicator i{display:inline-block;width:5px;height:5px;border-radius:50%;background:#65e38d;box-shadow:0 0 7px #65e38d}
+.cp-radio-display .eq{height:17px;display:flex;justify-content:center;align-items:end;gap:3px;margin:6px 0 4px}.cp-radio-display .eq i{width:4px;height:var(--h,8px);border-radius:1px;background:#f0c66d;box-shadow:0 0 5px #e7b856}
+.cp-frequency-readout{display:flex;align-items:center;justify-content:space-between;gap:5px;padding:4px 5px;border-top:1px solid #c4a45a44;border-bottom:1px solid #c4a45a44;color:#e6cb83;font:900 9px "Courier New",monospace;letter-spacing:.08em;text-align:left}.cp-frequency-readout span{color:#b6d7a1;font-size:7px}
+.cp-radio-display h1{margin:6px 0 3px;color:#e2d3a5;font:bold 9px Arial,sans-serif;letter-spacing:.16em}
+.cp-radio-display #stationName{color:#eadfbe;font-size:9px;line-height:1.35;overflow-wrap:anywhere}.cp-radio-display #track{min-height:18px;margin:4px 0 2px;color:#f7d98b;font-size:12px;font-weight:bold;line-height:1.3;overflow-wrap:anywhere}.cp-radio-display #film{min-height:10px;color:#c4b58b;font-size:7px;letter-spacing:.09em}.cp-radio-display #status{min-height:12px;margin-top:5px;color:#b9ad8b;font-size:8px}
+.cp-frequency-scale{padding:6px 7px 5px;border:1px solid #99875c;border-radius:4px;background:linear-gradient(180deg,#19170f,#302919 50%,#12110c);box-shadow:inset 0 0 9px #000b}
+.cp-scale-color{display:flex;gap:2px;height:4px;margin-bottom:5px}.cp-scale-color i{flex:1;background:#e75e4f;box-shadow:0 0 4px #e75e4f}.cp-scale-color i:nth-child(2){background:#eeb752;box-shadow:0 0 4px #eeb752}.cp-scale-color i:nth-child(3){background:#b6d35e;box-shadow:0 0 4px #b6d35e}.cp-scale-color i:nth-child(4){background:#54c883;box-shadow:0 0 4px #54c883}.cp-scale-color i:nth-child(5){background:#54c8da;box-shadow:0 0 4px #54c8da}.cp-scale-color i:nth-child(6){background:#6597de;box-shadow:0 0 4px #6597de}.cp-scale-color i:nth-child(7){background:#ae7acb;box-shadow:0 0 4px #ae7acb}
+.cp-scale-numbers{display:flex;justify-content:space-between;color:#e0d4b5;font:700 7px "Courier New",monospace}.cp-scale-rail{position:relative;height:8px;margin-top:5px;border:1px solid #8c805f;background:repeating-linear-gradient(90deg,#ded2b0 0 1px,transparent 1px 5px)}.cp-scale-rail i{position:absolute;top:-5px;left:12%;width:3px;height:17px;background:#ffe394;box-shadow:0 0 7px #ffc64d;transition:left .2s}.cp-scale-labels{display:flex;justify-content:space-between;margin-top:4px;color:#c6b98e;font:800 6px Arial,sans-serif;letter-spacing:.1em}
+.cp-physical-controls{display:flex;align-items:center;justify-content:space-around;gap:8px;min-width:0;padding:7px 4px;border:1px solid #a28c5d;border-radius:5px;background:linear-gradient(180deg,#3a3426,#17150f);box-shadow:inset 0 1px 3px #fff2,inset 0 -3px 5px #000b}
+.cp-knob-group{display:flex;flex-direction:column;align-items:center;gap:3px;color:#d7c89f;font:800 6px Arial,sans-serif;letter-spacing:.1em}.cp-knob-group small{margin:0;color:#a99d7e;font-size:5px}
+.cp-knob{position:relative;width:30px;height:30px;border:2px solid #b8ac91;border-radius:50%;background:radial-gradient(circle at 32% 27%,#b9b4a4 0,#5e594c 30%,#29261e 62%,#090907 75%);box-shadow:0 2px 4px #000b,inset 0 1px 2px #fff5}
+.cp-knob:before{content:"";position:absolute;left:50%;top:3px;width:2px;height:7px;border-radius:2px;background:#f5d98c;transform:translateX(-50%);box-shadow:0 0 3px #fff}
+.cp-knob:after{content:"";position:absolute;inset:8px;border:1px solid #aaa18b66;border-radius:50%}
+.cp-side-status{display:flex;flex-direction:column;align-items:center;gap:4px;color:#c6b991;font:800 6px Arial,sans-serif;letter-spacing:.1em}.cp-side-status i{width:7px;height:7px;border-radius:50%;background:#4ee28b;box-shadow:0 0 7px #4ee28b}.cp-side-status b{color:#e7d49c}
+.cp-radio-lower{display:flex;align-items:center;justify-content:space-between;gap:6px;margin-top:12px;padding:8px 5px 0;border-top:1px solid #e7d9b455;color:#b9aa85;font:800 6px Arial,sans-serif;letter-spacing:.13em}.cp-radio-lower strong{color:#e8dbb7;font:bold 10px Arial,sans-serif;letter-spacing:.2em}
+.cp-volume-control{display:flex;align-items:center;gap:7px;min-width:135px;flex:1;padding:4px 7px;border:1px solid #a18d61;border-radius:6px;background:linear-gradient(#3b3426,#17140e);color:#e4d4a7;font-size:9px;font-weight:800}.cp-volume-control span{white-space:nowrap}.cp-volume-control output{color:#fff;font-variant-numeric:tabular-nums}
+#volume{appearance:none;-webkit-appearance:none;width:100%;height:6px;padding:0;border:1px solid #9c8c65;border-radius:8px;background:linear-gradient(90deg,#f1c66a 0%,#f1c66a var(--volume-level,100%),#080806 var(--volume-level,100%),#080806 100%);cursor:pointer}
+#volume::-webkit-slider-thumb{-webkit-appearance:none;width:14px;height:14px;border:2px solid #e6ddc4;border-radius:50%;background:linear-gradient(#f6df9e,#655b45);box-shadow:0 0 5px #f1c66a}#volume::-moz-range-thumb{width:11px;height:11px;border:2px solid #e6ddc4;border-radius:50%;background:linear-gradient(#f6df9e,#655b45)}
+#stationPrev,#stationNext{padding:7px 8px;font-size:9px;letter-spacing:.05em}.controls{align-items:center}
+.radio-cabinet.model-toshiba{--glow:#d29b3c;--eq:#ffd16a}
+.radio-cabinet.model-toshiba.is-playing .cp-top-indicators i{animation:toshibaLeds .48s ease-in-out infinite alternate}.radio-cabinet.model-toshiba.is-playing .cp-top-indicators i:nth-child(2){animation-delay:.16s}.radio-cabinet.model-toshiba.is-playing .cp-top-indicators i:nth-child(3){animation-delay:.32s}
+.radio-cabinet.model-toshiba.is-playing .speaker-led{animation:toshibaSpeaker .65s ease-in-out infinite alternate}
+.radio-cabinet.model-toshiba.is-playing .cp-radio-display{box-shadow:inset 0 0 15px #000,inset 0 0 20px #d39d3e55,0 0 10px #f2c45b55!important}
+.radio-cabinet.model-toshiba.is-playing .cp-radio-display .eq i{animation:toshibaBars .43s ease-in-out infinite alternate}
+.radio-cabinet.model-toshiba.is-playing .cp-radio-display .eq i:nth-child(2n){animation-delay:.12s}.radio-cabinet.model-toshiba.is-playing .cp-radio-display .eq i:nth-child(3n){animation-delay:.23s}
+.radio-cabinet.model-toshiba.is-playing .cp-live-indicator i{background:#7eff9e;box-shadow:0 0 10px #7eff9e}
+.radio-cabinet.is-loading .cp-live-indicator i{background:#ffd56f;box-shadow:0 0 9px #ffd56f}
+.radio-cabinet.is-error .cp-live-indicator i{background:#ff655d;box-shadow:0 0 9px #ff655d}
+@keyframes toshibaLeds{from{opacity:.3;filter:brightness(.7)}to{opacity:1;filter:brightness(1.9);box-shadow:0 0 11px currentColor}}
+@keyframes toshibaSpeaker{from{opacity:.18}to{opacity:.9;box-shadow:0 0 12px #f2c45b,inset 0 0 7px #f2c45b}}
+@keyframes toshibaBars{from{height:4px}to{height:var(--h,15px)}}
+@media(max-width:560px){.radio-cabinet{padding:20px 9px 10px}.cp-radio-front{grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:8px}.cp-speaker-grille{height:clamp(102px,24vw,150px)}.cp-tuner-section{padding:6px;gap:7px}.cp-radio-display{padding:7px 6px}.cp-radio-unit .favorite-slots{grid-template-columns:repeat(2,minmax(0,1fr))}.cp-volume-control{min-width:100%;order:5}}
+@media(max-width:390px){body{padding:3px}.radio-cabinet{padding:18px 6px 8px}.cp-radio-front{grid-template-columns:minmax(0,.76fr) minmax(0,1.24fr);gap:6px}.cp-speaker-grille{height:105px}.cp-speaker-caption{font-size:5px}.cp-speaker-badge{padding:4px}.cp-speaker-badge b{font-size:8px}.cp-speaker-badge span{font-size:4px}.cp-tuner-section{padding:5px;gap:6px}.cp-radio-display{padding:6px 5px}.cp-radio-display h1{font-size:8px}.cp-radio-display #stationName{font-size:8px}.cp-radio-display #track{font-size:10px}.cp-radio-display #status{font-size:7px}.cp-scale-numbers{font-size:6px}.cp-physical-controls{gap:4px}.cp-knob{width:25px;height:25px}.cp-radio-unit .brand{gap:4px}.cp-radio-unit .model-picker select{max-width:104px}}
+@media(prefers-reduced-motion:reduce){.radio-cabinet.is-playing .cp-top-indicators i,.radio-cabinet.is-playing .speaker-led,.radio-cabinet.is-playing .cp-radio-display .eq i{animation:none!important}}
+
 </style>
 </head>
 <body>
@@ -171,7 +230,7 @@ small{font-size:8px;margin-top:5px;color:#d2d9df}
   <label class="model-picker">MODELO
    <select id="radioModel" aria-label="Escolha o modelo do rádio">
     <option value="model-novik">Novik Prata LED</option>
-    <option value="model-toshiba">Toshiba Retrô Prata</option>
+    <option value="model-toshiba" selected>Toshiba Retrô Prata</option>
     <option value="model-classic">Vintage Cromado</option>
     <option value="model-glass">CinePrime Glass</option>
     <option value="model-neon">Cyber Neon</option>
@@ -179,17 +238,52 @@ small{font-size:8px;margin-top:5px;color:#d2d9df}
    </select>
   </label>
  </div>
- <section id="radioCabinet" class="radio-cabinet model-novik" aria-label="Aparelho de rádio">
-  <div class="speaker" aria-hidden="true"><span class="speaker-led"></span></div>
-  <div class="radio-center">
-   <div class="eq" aria-hidden="true"><i style="--h:6px"></i><i style="--h:13px"></i><i style="--h:9px"></i><i style="--h:15px"></i><i style="--h:8px"></i><i style="--h:12px"></i><i style="--h:6px"></i><i style="--h:11px"></i><i style="--h:15px"></i><i style="--h:8px"></i><i style="--h:12px"></i></div>
-   <h1>Player sincronizado</h1>
-   <div id="stationName">Escolha a estação e pressione reproduzir.</div>
-   <div id="track" aria-live="polite">Rádio Cinema</div>
-   <div id="film">Aguardando faixa</div>
-   <div id="status" role="status">Pronto para reproduzir</div>
+ <section id="radioCabinet" class="radio-cabinet model-toshiba" aria-label="Rádio portátil Toshiba retrô CinePrime">
+  <div class="cp-antenna" aria-hidden="true"><span></span><i></i><b></b></div>
+  <div class="cp-top-handle" aria-hidden="true"></div>
+  <div class="cp-radio-topline" aria-hidden="true">
+   <span class="cp-top-indicators"><i></i><i></i><i></i></span>
+   <span class="cp-top-brand">TOSHIBA <small>STEREO RADIO</small></span>
+   <span class="cp-model-number">CINEPRIME · CP-1984</span>
   </div>
-  <div class="speaker" aria-hidden="true"><span class="speaker-led"></span></div>
+  <div class="cp-radio-front">
+   <div class="cp-speaker-section">
+    <div class="cp-speaker-rim">
+     <div class="speaker cp-speaker-grille" aria-hidden="true"><span class="speaker-led"></span></div>
+    </div>
+    <div class="cp-speaker-caption"><span>2 WAY SPEAKER</span><b>STEREO SOUND</b></div>
+    <div class="cp-speaker-badge" aria-hidden="true"><b>TOSHIBA</b><span>HIGH FIDELITY</span></div>
+   </div>
+   <div class="cp-tuner-section">
+    <div class="radio-center cp-radio-display">
+     <div class="cp-display-head"><span>FM / AM DIGITAL TUNER</span><span class="cp-live-indicator"><i></i> ON AIR</span></div>
+     <div class="eq" aria-hidden="true">
+      <i style="--h:6px"></i><i style="--h:13px"></i><i style="--h:9px"></i><i style="--h:15px"></i><i style="--h:8px"></i><i style="--h:12px"></i><i style="--h:6px"></i><i style="--h:11px"></i><i style="--h:15px"></i><i style="--h:8px"></i><i style="--h:12px"></i>
+     </div>
+     <div class="cp-frequency-readout"><strong id="frequency">FM · ONLINE</strong><span>STEREO</span></div>
+     <h1>PLAYER SINCRONIZADO</h1>
+     <div id="stationName">Escolha a estação e pressione reproduzir.</div>
+     <div id="track" aria-live="polite">Rádio Cinema</div>
+     <div id="film">AGUARDANDO FAIXA</div>
+     <div id="status" role="status">Pronto para reproduzir</div>
+    </div>
+
+    <div class="cp-frequency-scale" aria-label="Escala de sintonia FM">
+     <div class="cp-scale-color"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+     <div class="cp-scale-numbers"><span>88</span><span>92</span><span>96</span><span>100</span><span>104</span><span>108</span></div>
+     <div class="cp-scale-rail"><i id="frequencyNeedle"></i></div>
+     <div class="cp-scale-labels"><span>FM MHz</span><span>AM kHz</span><span>STEREO</span></div>
+    </div>
+    <div class="cp-physical-controls">
+     <div class="cp-knob-group"><span>VOLUME</span><div class="cp-knob cp-volume-knob" aria-hidden="true"></div><small>MIN · MAX</small></div>
+     <div class="cp-knob-group"><span>TUNING</span><div class="cp-knob cp-tuning-knob" aria-hidden="true"></div><small>MANUAL SEEK</small></div>
+     <div class="cp-side-status"><i></i><span>POWER</span><b>ON</b></div>
+    </div>
+   </div>
+  </div>
+  <div class="cp-radio-lower" aria-hidden="true">
+   <span>AM · FM · SHORT WAVE</span><strong>TOSHIBA</strong><span>PORTABLE STEREO RECEIVER</span>
+  </div>
  </section>
  <div class="library-label">Biblioteca de estações</div>
  <div class="controls">
@@ -212,6 +306,9 @@ small{font-size:8px;margin-top:5px;color:#d2d9df}
    <optgroup label="Sertanejo antigo"><option value="buteco">Rádio Buteco Sertanejo · Anos 80 e 90</option><option value="sertaneja106">Sertaneja 106.7</option></optgroup>
    <optgroup label="Rádio local"><option value="antena1poa">Antena 1 · Porto Alegre</option><option value="radio102">Rádio 102.3 FM · Porto Alegre</option></optgroup>
   </select>
+  <button id="stationPrev" type="button" aria-label="Estação anterior" title="Estação anterior">◀ SEEK</button>
+  <button id="stationNext" type="button" aria-label="Próxima estação" title="Próxima estação">SEEK ▶</button>
+  <label class="cp-volume-control" for="volume"><span>VOLUME <output id="volumeValue">100%</output></span><input id="volume" type="range" min="0" max="100" step="1" value="100" aria-label="Volume da rádio"></label>
   <button class="primary" id="play">▶ Reproduzir</button>
   <button id="stop">■ Parar</button>
   <button id="visit" type="button">↗ Abrir rádio</button>
@@ -272,12 +369,31 @@ small{font-size:8px;margin-top:5px;color:#d2d9df}
  let mode='cinema',playing=false;
  function send(type,data={}){if(channel)channel.postMessage({type,...data});else $('status').textContent='Sincronização indisponível. Abra o player pela página principal.'}
  function visual(on){cabinet.classList.toggle('is-playing',on);cabinet.querySelectorAll('.eq i').forEach((b,i)=>b.style.height=(on?5+(i*7)%13:5+(i%4)*3)+'px');cabinet.style.setProperty('--beat-level',on?'.75':'.18')}
+ function updateStationReadout(){
+  const known={saudade:'99,7',radio102:'102,3',sertaneja106:'106,7'};
+  $('frequency').textContent=known[mode]?'FM '+known[mode]+' MHz':'FM · ONLINE';
+  const opts=Array.from(select.options),at=Math.max(0,opts.findIndex(o=>o.value===mode));
+  $('frequencyNeedle').style.left=(8+(at/Math.max(1,opts.length-1))*84)+'%';
+  $('stationName').textContent=stations[mode]||'Rádio online';
+ }
+ function setVolume(value,notify=true){
+  const level=Math.max(0,Math.min(100,Math.round(Number(value)||0)));
+  $('volume').value=String(level);$('volumeValue').textContent=level+'%';
+  $('volume').style.setProperty('--volume-level',level+'%');
+  if(notify)send('volume',{value:level/100});
+ }
  function sync(s){
   if(!s)return;
-  if(s.mode&&s.mode!=='film'&&stations[s.mode]){mode=s.mode;select.value=mode;$('stationName').textContent=stations[mode]}
-  playing=!!s.playing;visual(playing);$('track').textContent=s.title&&s.title!=='Nenhuma música cadastrada'?s.title:(stations[mode]||'Rádio online');
-  $('film').textContent=s.film||'CINEPRIME · RÁDIO ONLINE';$('status').textContent=s.status||(playing?'Ao vivo':'Pronto');
-  $('play').textContent=playing?'Ⅱ Pausar':'▶ Reproduzir';$('visit').style.display=websites[mode]?'inline-block':'none';
+  if(s.mode&&s.mode!=='film'&&stations[s.mode]){mode=s.mode;select.value=mode;updateStationReadout()}
+  playing=!!s.playing;visual(playing);
+  const currentStatus=s.status||(playing?'Ao vivo':'Pronto');
+  cabinet.classList.toggle('is-loading',/Localizando|Conectando|Trocando/i.test(currentStatus));
+  cabinet.classList.toggle('is-error',/indisponível|não foi possível|erro/i.test(currentStatus));
+  $('track').textContent=s.title&&s.title!=='Nenhuma música cadastrada'?s.title:(stations[mode]||'Rádio online');
+  $('film').textContent=s.film||'CINEPRIME · RÁDIO ONLINE';$('status').textContent=currentStatus;
+  $('play').textContent=playing?'Ⅱ Pausar':'▶ Reproduzir';
+  $('visit').style.display=websites[mode]?'inline-block':'none';
+  if(Number.isFinite(Number(s.volume)))setVolume(Number(s.volume)*100,false);
  }
  const key='cineprime-radio-favorites-v1';let favorites=[];try{favorites=JSON.parse(localStorage.getItem(key)||'[]').filter(x=>stations[x]).slice(0,6)}catch{}
  function save(){try{localStorage.setItem(key,JSON.stringify(favorites))}catch{$('status').textContent='Não foi possível salvar os favoritos.'}}
@@ -285,7 +401,7 @@ small{font-size:8px;margin-top:5px;color:#d2d9df}
   const host=$('favoriteSlots');host.innerHTML='';
   for(let i=0;i<6;i++){const id=favorites[i],slot=document.createElement('div');slot.className='favorite-slot'+(id?'':' empty');
    const play=document.createElement('button');play.type='button';play.className='slot-play';play.textContent=id?stations[id]:'＋ Espaço '+(i+1);
-   play.addEventListener('click',()=>{if(id){select.value=id;mode=id;send('select',{mode:id})}});slot.appendChild(play);
+   play.addEventListener('click',()=>{if(id){select.value=id;mode=id;updateStationReadout();send('select',{mode:id})}});slot.appendChild(play);
    if(id){const remove=document.createElement('button');remove.type='button';remove.className='slot-remove';remove.textContent='×';remove.setAttribute('aria-label','Remover favorito');remove.addEventListener('click',()=>{favorites.splice(i,1);save();render()});slot.appendChild(remove)}
    host.appendChild(slot)
   }
@@ -293,13 +409,16 @@ small{font-size:8px;margin-top:5px;color:#d2d9df}
  }
  render();
  $('saveFavorite').addEventListener('click',()=>{const id=select.value;if(favorites.includes(id))return $('status').textContent='Esta estação já está nos favoritos.';if(favorites.length>=6)return $('status').textContent='Remova um favorito para liberar espaço.';favorites.push(id);save();render();$('status').textContent='Estação salva nos favoritos.'});
- select.addEventListener('change',()=>{mode=select.value;$('stationName').textContent=stations[mode];$('track').textContent=stations[mode];$('status').textContent='Trocando estação no player principal…';send('select',{mode})});
+ select.addEventListener('change',()=>{mode=select.value;updateStationReadout();$('track').textContent=stations[mode];$('status').textContent='Trocando estação no player principal…';cabinet.classList.add('is-loading');cabinet.classList.remove('is-error');send('select',{mode})});
+ function stepStation(delta){const opts=Array.from(select.options);if(!opts.length)return;const at=Math.max(0,opts.findIndex(o=>o.value===select.value));select.value=opts[(at+delta+opts.length)%opts.length].value;select.dispatchEvent(new Event('change',{bubbles:true}))}
+ $('stationPrev').addEventListener('click',()=>stepStation(-1));$('stationNext').addEventListener('click',()=>stepStation(1));
+ $('volume').addEventListener('input',()=>setVolume($('volume').value));
  $('play').addEventListener('click',()=>send(playing?'pause':'play'));
  $('stop').addEventListener('click',()=>send('stop'));
  $('visit').addEventListener('click',()=>{if(websites[mode])window.open(websites[mode],'_blank','noopener')});
  if(channel){channel.addEventListener('message',e=>{if(e.data?.type==='state')sync(e.data)});send('state-request')}
  const params=new URLSearchParams(location.search),initial=params.get('station');if(initial&&stations[initial]){mode=initial;select.value=initial}
- $('stationName').textContent=stations[mode];$('track').textContent=stations[mode];$('status').textContent='Conectando ao player principal…';
+ updateStationReadout();$('track').textContent=stations[mode];$('status').textContent='Conectando ao player principal…';setVolume(100,false);
  if(!channel){$('status').textContent='Este navegador não oferece sincronização. Use o player na página principal.';$('play').disabled=true;$('stop').disabled=true;$('station').disabled=true}
  addEventListener('beforeunload',()=>channel?.close());
 })();
