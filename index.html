@@ -617,6 +617,11 @@ body.cine-tv .resource-link{min-height:48px;font-size:14px}
 .cine-nav-link.active span,.cine-nav-link[aria-current="page"] span{background:radial-gradient(circle at 35% 25%,#c6ffd8,#35c978 60%,#126638)!important;border-color:#b8ffcf!important;color:#062b16!important}
 .cine-nav-link:active{transform:translateY(1px)}
 @media(prefers-reduced-motion:reduce){.cine-nav-link{transition:none}}
+
+/* Selos independentes: ACERVO centralizado no topo; CONTADA/MANUTENÇÃO preservado no canto superior direito. */
+.film .poster>.film-acervo-stamp{left:50%;right:auto;top:9px;transform:translateX(-50%);z-index:4}
+.film .poster>.admin-cover-status{left:auto;right:8px;top:8px;z-index:5}
+@media(max-width:420px){.film .poster>.film-acervo-stamp{top:8px}.film .poster>.admin-cover-status{right:5px;top:5px;padding:4px 5px;font-size:8px}}
 </style>
 </head>
 <body>
