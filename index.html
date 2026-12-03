@@ -1271,6 +1271,8 @@ function setAuthView(signedIn){
 /* Estações online integradas ao mesmo mini-player. */
 let cineRadioMode='film',cineRadioResolved={};
 const cineRadioAudio=$('cineRadioAudio');
+/* Definir CORS antes de qualquer emissora receber src. */
+cineRadioAudio.crossOrigin='anonymous';
 const cineRadioStations={
  cinema:{label:'1.FM · Movie Soundtracks Hits',stream:'https://strm112.1.fm/moviesoundtracks_mobile_mp3'},
  eighties:{label:'Rádio Anos 80 · Rock',stream:'https://streams.radiobob.de/bob-80srock/mp3-128/streams.radiobob.de/'},
@@ -1291,7 +1293,7 @@ const cineRadioChannel=(()=>{try{return new BroadcastChannel('cineprime-radio-sy
 /* Spectrum real no áudio já existente. A fonte só é conectada após validar CORS
    em todas as URLs diretas conhecidas; se alguma bloquear, o áudio original permanece intocado. */
 const cineRadioSpectrumEngine=(()=>{
- let context=null,analyser=null,source=null,frequencyData=null,raf=0,lastFrame=0,enabled=true,playing=false,status='idle',probePromise=null,attached=false,locked=false;
+ let context=null,analyser=null,source=null,frequencyData=null,raf=0,lastFrame=0,enabled=true,playing=false,status='idle',probePromise=null,attached=false;
  const AudioCtor=window.AudioContext||window.webkitAudioContext;
  const urls=[...new Set(Object.values(cineRadioStations).map(st=>st.stream).filter(Boolean))];
  async function probeCors(url){
@@ -1312,7 +1314,6 @@ const cineRadioSpectrumEngine=(()=>{
      status='blocked';try{await context.close()}catch{}context=null;
      cineRadioChannel?.postMessage({type:'spectrum',values:null,analysis:'blocked'});return false;
     }
-    if(locked){status='blocked';cineRadioChannel?.postMessage({type:'spectrum',values:null,analysis:'blocked'});return false;}
     context=new AudioCtor();
     cineRadioAudio.crossOrigin='anonymous';
     source=context.createMediaElementSource(cineRadioAudio);
@@ -1344,7 +1345,15 @@ const cineRadioSpectrumEngine=(()=>{
   }
   raf=requestAnimationFrame(draw);
  }
- function activate(){if(attached&&context?.state==='suspended')context.resume().catch(()=>{});else if(!attached)locked=true}
+ function activate(){
+  /* Não bloquear a preparação se a emissora for selecionada durante a checagem CORS. */
+  const resumeAndStart=()=>{
+   if(context?.state==='suspended')context.resume().catch(()=>{});
+   if(!cineRadioAudio.paused&&!cineRadioAudio.ended)setPlaying(true);
+  };
+  if(attached){resumeAndStart();return}
+  prepare().then(ok=>{if(ok)resumeAndStart()}).catch(error=>console.debug('Spectrum ainda não disponível:',error));
+ }
  function start(){
   playing=!cineRadioAudio.paused&&!cineRadioAudio.ended;
   if(!enabled||!playing||!analyser){if(!analyser&&status==='blocked')cineRadioChannel?.postMessage({type:'spectrum',values:null,analysis:'blocked'});return}
