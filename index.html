@@ -1291,7 +1291,7 @@ const cineRadioChannel=(()=>{try{return new BroadcastChannel('cineprime-radio-sy
 /* Spectrum real no áudio já existente. A fonte só é conectada após validar CORS
    em todas as URLs diretas conhecidas; se alguma bloquear, o áudio original permanece intocado. */
 const cineRadioSpectrumEngine=(()=>{
- let context=null,analyser=null,source=null,frequencyData=null,raf=0,lastFrame=0,enabled=true,playing=false,status='idle',probePromise=null,attached=false;
+ let context=null,analyser=null,source=null,frequencyData=null,raf=0,lastFrame=0,enabled=true,playing=false,status='idle',probePromise=null,attached=false,locked=false;
  const AudioCtor=window.AudioContext||window.webkitAudioContext;
  const urls=[...new Set(Object.values(cineRadioStations).map(st=>st.stream).filter(Boolean))];
  async function probeCors(url){
@@ -1307,12 +1307,13 @@ const cineRadioSpectrumEngine=(()=>{
   probePromise=(async()=>{
    if(!AudioCtor||!cineRadioChannel){status='blocked';return false}
    try{
-    context=new AudioCtor();try{await context.resume()}catch{}
     const results=await Promise.all(urls.map(probeCors));
     if(!results.length||results.some(ok=>!ok)){
      status='blocked';try{await context.close()}catch{}context=null;
      cineRadioChannel?.postMessage({type:'spectrum',values:null,analysis:'blocked'});return false;
     }
+    if(locked){status='blocked';cineRadioChannel?.postMessage({type:'spectrum',values:null,analysis:'blocked'});return false;}
+    context=new AudioCtor();
     cineRadioAudio.crossOrigin='anonymous';
     source=context.createMediaElementSource(cineRadioAudio);
     analyser=context.createAnalyser();analyser.fftSize=2048;analyser.smoothingTimeConstant=.78;
@@ -1343,6 +1344,7 @@ const cineRadioSpectrumEngine=(()=>{
   }
   raf=requestAnimationFrame(draw);
  }
+ function activate(){if(attached&&context?.state==='suspended')context.resume().catch(()=>{});else if(!attached)locked=true}
  function start(){
   playing=!cineRadioAudio.paused&&!cineRadioAudio.ended;
   if(!enabled||!playing||!analyser){if(!analyser&&status==='blocked')cineRadioChannel?.postMessage({type:'spectrum',values:null,analysis:'blocked'});return}
@@ -1351,9 +1353,10 @@ const cineRadioSpectrumEngine=(()=>{
  }
  function setEnabled(on){enabled=!!on;if(!enabled)stop();else start()}
  function setPlaying(on){playing=!!on;if(!playing)stop();else start()}
- return {prepare,start,stop,setEnabled,setPlaying,get status(){return status}};
+ return {prepare,activate,start,stop,setEnabled,setPlaying,get status(){return status}};
 })();
 
+cineRadioSpectrumEngine.prepare();
 function cineRadioBroadcast(){
  if(!cineRadioChannel)return;
  const st=cineRadioStations[cineRadioMode];
@@ -1404,6 +1407,7 @@ function cineRadioStopAudio(){
 }
 async function cineRadioTune(mode){
  const station=cineRadioStations[mode];if(!station)return;
+ cineRadioSpectrumEngine.activate();
  const token=++cineRadioTuneToken;
  cineMusicRequestToken++;
  cineRadioStopMetadataPolling();
@@ -1420,8 +1424,6 @@ async function cineRadioTune(mode){
   const stream=await cineRadioResolve(mode);
   if(token!==cineRadioTuneToken||cineRadioMode!==mode)return;
   if(!stream?.url){$('cineMusicState').textContent=station.website?'Esta estação abre pelo site oficial.':'Não há transmissão direta disponível.';$('cineMusicOpen').href=station.website||'#';$('cineMusicOpen').textContent='Abrir rádio';$('cineMusicOpen').hidden=!station.website;$('cineMusicPlay').textContent='▶';cineRadioBroadcast();return;}
-  await cineRadioSpectrumEngine.prepare();
-  if(token!==cineRadioTuneToken||cineRadioMode!==mode)return;
   cineRadioAudio.src=stream.url;cineRadioAudio.load();
   await cineRadioAudio.play();
   if(token!==cineRadioTuneToken||cineRadioMode!==mode){cineRadioAudio.pause();return;}
