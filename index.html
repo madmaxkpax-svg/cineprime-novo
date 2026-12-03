@@ -1290,7 +1290,7 @@ const cineRadioChannel=(()=>{try{return new BroadcastChannel('cineprime-radio-sy
 function cineRadioBroadcast(){
  if(!cineRadioChannel)return;
  const st=cineRadioStations[cineRadioMode];
- cineRadioChannel.postMessage({type:'state',mode:cineRadioMode,label:st?.label||'Playlist musical',playing:!cineRadioAudio.paused&&cineRadioMode!=='film',status:$('cineMusicState').textContent,title:$('cineMusicTitle').textContent,film:$('cineMusicFilm').textContent});
+ cineRadioChannel.postMessage({type:'state',mode:cineRadioMode,label:st?.label||'Playlist musical',playing:!cineRadioAudio.paused&&cineRadioMode!=='film',status:$('cineMusicState').textContent,title:$('cineMusicTitle').textContent,film:$('cineMusicFilm').textContent,volume:cineRadioAudio.volume});
 }
 if(cineRadioChannel)cineRadioChannel.addEventListener('message',e=>{
  const msg=e.data||{};
@@ -1299,6 +1299,7 @@ if(cineRadioChannel)cineRadioChannel.addEventListener('message',e=>{
  if(msg.type==='play'){if(cineRadioMode==='film')cineRadioTune('cinema');else if(cineRadioAudio.paused)cineMusicPauseToggle();return;}
  if(msg.type==='pause'){if(cineRadioMode!=='film'&&!cineRadioAudio.paused)cineMusicPauseToggle();else if(cineRadioMode==='film'&&cineMusicPlayer)try{cineMusicPlayer.pauseVideo()}catch{}return;}
  if(msg.type==='stop'){cineMusicStop();return;}
+ if(msg.type==='volume'){if(typeof msg.value==='number'&&Number.isFinite(msg.value))cineRadioAudio.volume=Math.max(0,Math.min(1,msg.value));return;}
  if(msg.type==='open-station'){const st=cineRadioStations[msg.mode];if(st?.website)window.open(st.website,'_blank','noopener');}
 });
 async function cineRadioResolve(mode){
@@ -1382,6 +1383,7 @@ cineRadioAudio.addEventListener('pause',()=>{
  if(cineRadioMode!=='film'&&cineRadioAudio.paused){$('cineMusicPlay').textContent='▶';$('cineMusicPlay').setAttribute('aria-label','Reproduzir rádio');}cineRadioBroadcast();
 });
 cineRadioAudio.addEventListener('playing',cineRadioBroadcast);
+cineRadioAudio.addEventListener('volumechange',cineRadioBroadcast);
 cineRadioAudio.addEventListener('error',cineRadioBroadcast);
 
 /* Metadados da 1.FM: consulta a faixa atual sem interferir no áudio. */
