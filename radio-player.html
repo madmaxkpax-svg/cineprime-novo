@@ -505,7 +505,7 @@ main{width:100%;max-width:660px;margin:0 auto;padding:12px 16px 15px}
   const state=$('cpEqAnalysisState');
   if(state){
    state.dataset.state=analysis||'idle';
-   state.textContent=analysis==='live'?'SINAL REAL · AO VIVO':analysis==='blocked'?'CORS · ANÁLISE INDISPONÍVEL':analysis==='checking'?'VERIFICANDO SINAL':'AGUARDANDO ÁUDIO';
+   state.textContent=analysis==='live'?'ÁUDIO REAL DETECTADO · AO VIVO':analysis==='blocked'?'CORS · ANÁLISE INDISPONÍVEL':analysis==='checking'?'VERIFICANDO AMOSTRAS DE ÁUDIO':analysis==='silent'?'SEM DADOS DE ÁUDIO · CORS/STREAM':'AGUARDANDO ÁUDIO';
   }
  }
  updateEqualizer(null,'idle');
