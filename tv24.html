@@ -20,8 +20,80 @@ footer{border-top:1px solid var(--line);margin-top:32px;padding-top:14px;color:v
 .mtv-featured{padding:clamp(14px,2.5vw,28px);border-color:#b68b3d;box-shadow:0 18px 55px #0008}.mtv-featured .mtv-head h3{font-size:clamp(27px,4vw,40px);letter-spacing:.04em}.mtv-programs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:16px}.mtv-program{background:linear-gradient(145deg,#222027,#111216);border:1px solid #48404a;border-radius:12px;padding:14px;min-width:0}.mtv-program>span{font-size:9px;letter-spacing:.13em;color:var(--gold)}.mtv-program strong{display:block;font:700 19px Georgia,serif;margin:8px 0}.mtv-program p{color:var(--muted);font-size:12px;line-height:1.5;min-height:54px}.mtv-program .btn,.mtv-program a{display:inline-block;text-decoration:none;margin-top:4px}@media(max-width:700px){.mtv-programs{grid-template-columns:1fr}.mtv-program p{min-height:0}}@media(prefers-reduced-motion:reduce){.program{transition:none}.program:hover{transform:none}}
  .mtv-section{margin-top:8px;border:1px solid #6b5835;border-radius:16px;padding:16px;background:linear-gradient(145deg,#1c1920,#101115)}.mtv-head{display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap}.mtv-head h3{margin:0;color:#f0d28c;font:700 24px Georgia,serif}.mtv-head p{margin:5px 0 0;color:var(--muted);font-size:12px}.mtv-controls{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}.mtv-controls .btn.active{background:linear-gradient(135deg,#e4c77e,#b68b3d);color:#19140b;border-color:#e4c77e;font-weight:800}.mtv-frame-wrap{aspect-ratio:16/9;min-height:300px;background:#050608;border:1px solid #4b4538;border-radius:12px;overflow:hidden}.mtv-frame{width:100%;height:100%;min-height:300px;border:0;background:#050608}.mtv-foot{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;color:var(--muted);font-size:11px;margin-top:10px}.mtv-foot strong{color:var(--gold)}</style>
 
-<style>
-
+<style id="mtv-portable-tv-style">
+/* TV portátil retrô: a moldura é construída em CSS; o iframe continua sendo o player real. */
+.mtv-tv{--tv-case:#20252b;--tv-edge:#707983;position:relative;width:min(100%,1080px);margin:42px auto 12px;padding-top:28px;isolation:isolate}
+.mtv-tv-shell{position:relative;padding:19px clamp(12px,2.2vw,25px) 15px;border:2px solid #68717b;border-radius:30px 30px 26px 26px;background:linear-gradient(145deg,#68717a 0%,#343b43 7%,#15191e 24%,#090b0e 54%,#30363d 91%,#15191e 100%);box-shadow:0 24px 48px #000b,inset 0 2px 3px #ffffff66,inset 0 -7px 13px #000b}
+.mtv-tv-shell:before{content:"";position:absolute;inset:5px;border:1px solid #ffffff17;border-radius:24px;pointer-events:none}
+.mtv-tv-antenna{position:absolute;z-index:0;top:-25px;right:15%;width:4px;height:74px;border-radius:4px;background:linear-gradient(90deg,#59616a,#e0e4e8 45%,#626a73);transform:rotate(36deg);transform-origin:bottom center;box-shadow:1px 1px 2px #0008}
+.mtv-tv-antenna:before{content:"";position:absolute;bottom:0;left:-5px;width:14px;height:12px;border-radius:4px 4px 2px 2px;background:linear-gradient(90deg,#15191e,#8c949b,#262c32);transform:rotate(-36deg)}
+.mtv-tv-antenna:after{content:"";position:absolute;top:-3px;left:-1px;width:6px;height:6px;border-radius:50%;background:#d8dde0;box-shadow:0 0 2px #fff}
+.mtv-tv-topline{position:relative;display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 5px 13px;color:#c1c7cd;font:700 9px/1.2 system-ui,sans-serif;letter-spacing:.19em;text-shadow:0 1px 2px #000}
+.mtv-tv-indicators{display:flex;gap:4px}.mtv-tv-indicators i{display:block;width:17px;height:6px;border-radius:2px;border:1px solid #0008;background:linear-gradient(#ff9b73,#a63b32)}.mtv-tv-indicators i:nth-child(2){background:linear-gradient(#a6e58b,#287348)}.mtv-tv-indicators i:nth-child(3){background:linear-gradient(#83d6ed,#286b9d)}
+.mtv-tv-model{font-size:9px;letter-spacing:.12em;color:#8e989f}
+.mtv-tv-front{display:grid;grid-template-columns:minmax(0,1fr) clamp(116px,17%,184px);gap:clamp(10px,2vw,22px);align-items:stretch;position:relative}
+.mtv-tv-display{min-width:0;padding:clamp(9px,1.8vw,17px);border:1px solid #727a82;border-radius:24px;background:linear-gradient(145deg,#30363c,#171b20 35%,#080a0d 78%,#252b31);box-shadow:inset 0 2px 5px #ffffff35,inset 0 -5px 10px #000c,0 3px 9px #0008}
+.mtv-tv-bezel{padding:clamp(7px,1.2vw,13px);border:3px solid #68717a;border-radius:17px;background:linear-gradient(145deg,#080a0c,#3d444c 12%,#14181d 35%,#050608 100%);box-shadow:inset 0 0 0 2px #080a0c,inset 0 2px 5px #ffffff22,0 2px 5px #000b}
+.mtv-tv-glass{position:relative;isolation:isolate;overflow:hidden;aspect-ratio:4/3;width:100%;border:2px solid #020304;border-radius:7px;background:#000;box-shadow:inset 0 0 22px #000,0 0 0 1px #aeb5ba55}
+.mtv-tv .mtv-frame{position:absolute;inset:0;z-index:1;display:block;width:100%;height:100%;min-height:0!important;border:0;background:#000}
+.mtv-tv-scanlines{position:absolute;z-index:2;inset:0;pointer-events:none;background:linear-gradient(115deg,#ffffff0b 0%,transparent 28%,transparent 72%,#00000018 100%),repeating-linear-gradient(0deg,#ffffff08 0 1px,transparent 1px 4px);box-shadow:inset 0 0 24px #0008}
+.mtv-tv-screen-caption{display:flex;justify-content:space-between;gap:8px;padding:9px 5px 0;color:#aeb5bc;font:800 8px/1.2 system-ui,sans-serif;letter-spacing:.14em;text-shadow:0 1px 2px #000}
+.mtv-tv-screen-caption span:last-child{color:#e0c98c}
+.mtv-tv-radio{min-width:0;display:flex;flex-direction:column;align-items:stretch;gap:9px;padding:10px 9px;border:1px solid #626b74;border-radius:16px;background:linear-gradient(145deg,#353d46 0%,#151a20 18%,#090c10 70%,#252c33 100%);box-shadow:inset 0 1px 3px #ffffff25,inset 0 -4px 8px #000b,0 2px 5px #0008}
+.mtv-tv-radio-title{display:flex;align-items:center;justify-content:center;gap:5px;flex-wrap:wrap;padding:2px 0 5px;border-bottom:1px solid #ffffff20}
+.mtv-tv-radio-title strong{font:1000 22px/1 Arial,sans-serif;letter-spacing:-.13em;color:#f4c72e;text-shadow:2px 2px 0 #dc3028,0 0 8px #ffbb3155}
+.mtv-tv-radio-title span{font:900 7px/1.1 system-ui,sans-serif;letter-spacing:.12em;color:#e1e4e8}
+.mtv-tv-band-label{text-align:center;color:#d0d5da;font:800 7px/1.2 system-ui,sans-serif;letter-spacing:.1em}
+.mtv-tv-tuner{position:relative;padding:7px 5px 5px;min-height:77px;border:1px solid #69747d;border-radius:5px;background:linear-gradient(180deg,#0b2438,#102f49 46%,#071c2c);box-shadow:inset 0 0 8px #000b}
+.mtv-tv-colorband{display:flex;height:5px;gap:2px;margin-bottom:8px}.mtv-tv-colorband i{flex:1;border-radius:1px;background:#e44e48}.mtv-tv-colorband i:nth-child(2){background:#f0b632}.mtv-tv-colorband i:nth-child(3){background:#57b76d}.mtv-tv-colorband i:nth-child(4){background:#48a9d6}.mtv-tv-colorband i:nth-child(5){background:#bc62ba}
+.mtv-tv-frequency{display:flex;justify-content:space-between;color:#e1e8ee;font:700 7px/1 system-ui,sans-serif}
+.mtv-tv-frequency-rules{height:17px;margin-top:4px;background:repeating-linear-gradient(90deg,#e2ebf3 0 1px,transparent 1px 5px);opacity:.85}
+.mtv-tv-needle{position:absolute;top:23px;left:63%;width:2px;height:23px;background:#ffcf52;box-shadow:0 0 5px #ffb52b}
+.mtv-tv-needle:before{content:"";position:absolute;top:-4px;left:-3px;border-left:4px solid transparent;border-right:4px solid transparent;border-top:5px solid #ffcf52}
+.mtv-tv-tuner-caption{display:flex;justify-content:space-between;margin-top:3px;color:#b9c9d5;font:700 6px/1 system-ui,sans-serif;letter-spacing:.08em}
+.mtv-tv-bands{display:flex;justify-content:space-between;gap:4px}.mtv-tv-bands span{flex:1;text-align:center;padding:4px 2px;border:1px solid #7a828a;border-radius:3px;background:linear-gradient(#3c444d,#171c22);color:#e8edf1;font:900 7px/1 system-ui,sans-serif;letter-spacing:.08em}
+.mtv-tv-bands span:nth-child(1){border-color:#bb8942}.mtv-tv-bands span:nth-child(2){border-color:#4d9fbd}.mtv-tv-bands span:nth-child(3){border-color:#bf6859}
+.mtv-tv-speaker{flex:1;min-height:63px;border:1px solid #626a72;border-radius:7px;background-color:#171c22;background-image:radial-gradient(circle,#050709 0 1.6px,transparent 1.9px),linear-gradient(145deg,#343c44,#13181e);background-size:8px 8px,100% 100%;box-shadow:inset 0 1px 3px #ffffff20,inset 0 0 9px #000b}
+.mtv-tv-knobs{display:flex;justify-content:space-around;gap:8px;padding:3px 0 0}.mtv-tv-knobs>div{display:flex;flex-direction:column;align-items:center;gap:4px}.mtv-tv-knobs small{color:#aab2b9;font:800 7px/1 system-ui,sans-serif;letter-spacing:.12em}
+.mtv-tv-knob{position:relative;display:block;width:29px;height:29px;border:2px solid #727b84;border-radius:50%;background:radial-gradient(circle at 35% 30%,#59636c 0,#252c33 38%,#080a0d 72%);box-shadow:0 2px 4px #000c,inset 0 1px 2px #ffffff45}
+.mtv-tv-knob:after{content:"";position:absolute;left:50%;top:3px;width:2px;height:8px;background:#e5d7a9;border-radius:2px;transform:translateX(-50%);box-shadow:0 0 3px #fff}
+.mtv-tv-knob-tuning{background:radial-gradient(circle at 35% 30%,#606b76 0,#222a31 42%,#080a0d 75%)}
+.mtv-tv-power{display:flex;align-items:center;justify-content:center;gap:5px;padding-top:7px;border-top:1px solid #ffffff20;color:#c2c9ce;font:800 7px/1 system-ui,sans-serif;letter-spacing:.08em}
+.mtv-tv-power i{width:6px;height:6px;border-radius:50%;background:#e4ad38;box-shadow:0 0 7px #e4ad38}
+.mtv-tv-power b{color:#86919a;font-size:6px}
+.mtv-tv-bottomline{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:12px 6px 0;color:#89939c;font:800 7px/1.2 system-ui,sans-serif;letter-spacing:.17em}
+.mtv-tv-bottomline strong{color:#c8ced3;font-size:9px;letter-spacing:.28em}
+.mtv-tv-stand{position:relative;display:flex;justify-content:space-around;align-items:flex-end;width:min(60%,470px);height:42px;margin:-1px auto 0}
+.mtv-tv-stand:before{content:"";position:absolute;left:12%;right:12%;top:0;height:19px;border:1px solid #555e67;border-radius:0 0 8px 8px;background:linear-gradient(180deg,#39424a,#171c22);box-shadow:0 5px 9px #0009}
+.mtv-tv-stand span{position:relative;z-index:1;width:22%;height:20px;border:1px solid #454e57;border-radius:2px 2px 8px 8px;background:linear-gradient(90deg,#11161b,#424b54 50%,#10151a);box-shadow:0 4px 7px #0009}
+@media(max-width:680px){
+ .mtv-tv{margin-top:36px;padding-top:23px}
+ .mtv-tv-shell{padding:14px 10px 12px;border-radius:23px 23px 20px 20px}
+ .mtv-tv-front{grid-template-columns:minmax(0,1fr) 105px;gap:9px}
+ .mtv-tv-display{padding:8px;border-radius:17px}
+ .mtv-tv-bezel{padding:7px;border-width:2px;border-radius:13px}
+ .mtv-tv-radio{gap:7px;padding:8px 6px}
+ .mtv-tv-radio-title strong{font-size:18px}
+ .mtv-tv-tuner{min-height:69px;padding:6px 4px}
+ .mtv-tv-frequency{font-size:6px}
+ .mtv-tv-speaker{min-height:48px}
+ .mtv-tv-knob{width:25px;height:25px}
+ .mtv-tv-screen-caption{font-size:7px;letter-spacing:.08em}
+}
+@media(max-width:400px){
+ .mtv-tv-front{grid-template-columns:minmax(0,1fr) 87px;gap:7px}
+ .mtv-tv-shell{padding:12px 8px 10px}
+ .mtv-tv-display{padding:6px}
+ .mtv-tv-bezel{padding:5px}
+ .mtv-tv-radio{padding:7px 5px;gap:6px}
+ .mtv-tv-radio-title span{font-size:6px}
+ .mtv-tv-tuner{min-height:64px}
+ .mtv-tv-frequency{font-size:5px}
+ .mtv-tv-bands span{font-size:6px}
+ .mtv-tv-screen-caption{font-size:6px}
+ .mtv-tv-bottomline{letter-spacing:.08em}
+}
+@media(prefers-reduced-motion:reduce){.mtv-tv *{scroll-behavior:auto}}
 </style>
 <style id="cineprime-glass-nav">.cine-nav-link{position:relative;overflow:hidden;transition:background .2s,border-color .2s,box-shadow .2s;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}.cine-nav-link::after{content:"";position:absolute;inset:0;pointer-events:none;border-radius:inherit;background:linear-gradient(135deg,rgba(255,255,255,.13),transparent 48%)}.cine-nav-link.active,.cine-nav-link[aria-current="page"]{background:linear-gradient(135deg,rgba(28,150,82,.58),rgba(9,76,43,.72))!important;border-color:rgba(106,255,167,.85)!important;color:#effff4!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.32),0 0 0 1px rgba(45,220,115,.22),0 0 18px rgba(36,190,94,.25)}.cine-nav-link.active span,.cine-nav-link[aria-current="page"] span{background:radial-gradient(circle at 35% 25%,#c6ffd8,#35c978 60%,#126638)!important;border-color:#b8ffcf!important;color:#062b16!important}</style></head>
 <body><main class="wrap">
@@ -43,7 +115,54 @@ footer{border-top:1px solid var(--line);margin-top:32px;padding-top:14px;color:v
     <button class="btn" type="button" data-mode="unplugged" data-label="MTV Unplugged">MTV Unplugged</button>
     <button class="btn" type="button" data-mode="luau" data-label="Luau MTV">Luau MTV · episódio completo</button>
   </div>
-  <div class="mtv-frame-wrap"><iframe id="mtvFrame" class="mtv-frame" title="MTV Clips e especiais musicais" src="https://wantmymtv.org/player.html?channel=80s" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>
+  <div class="mtv-tv" role="group" aria-label="Televisor portátil retrô com tela MTV e painel de rádio AM e FM">
+  <div class="mtv-tv-antenna" aria-hidden="true"></div>
+  <div class="mtv-tv-shell">
+    <div class="mtv-tv-topline" aria-hidden="true">
+      <span class="mtv-tv-indicators"><i></i><i></i><i></i></span>
+      <span>COLOR TV · AM / FM RADIO</span>
+      <span class="mtv-tv-model">CP-05</span>
+    </div>
+    <div class="mtv-tv-front">
+      <div class="mtv-tv-display">
+        <div class="mtv-tv-bezel">
+          <div class="mtv-tv-glass">
+            <iframe id="mtvFrame" class="mtv-frame" title="MTV Clips e especiais musicais" src="https://wantmymtv.org/player.html?channel=80s" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+            <div class="mtv-tv-scanlines" aria-hidden="true"></div>
+          </div>
+        </div>
+        <div class="mtv-tv-screen-caption" aria-hidden="true">
+          <span>CINEPRIME · MUSIC TELEVISION</span>
+          <span>5” COLOR SCREEN</span>
+        </div>
+      </div>
+      <aside class="mtv-tv-radio" aria-label="Detalhes decorativos do rádio AM e FM">
+        <div class="mtv-tv-radio-title"><strong>MTV</strong><span>COLOR RADIO</span></div>
+        <div class="mtv-tv-band-label">FM · AM · TV TUNER</div>
+        <div class="mtv-tv-tuner" aria-hidden="true">
+          <div class="mtv-tv-colorband"><i></i><i></i><i></i><i></i><i></i></div>
+          <div class="mtv-tv-frequency">
+            <span>88</span><span>92</span><span>96</span><span>100</span><span>104</span><span>108</span>
+          </div>
+          <div class="mtv-tv-frequency-rules"></div>
+          <div class="mtv-tv-needle"></div>
+          <div class="mtv-tv-tuner-caption"><span>FM MHz</span><span>AM kHz</span></div>
+        </div>
+        <div class="mtv-tv-bands" aria-hidden="true"><span>AM</span><span>FM</span><span>TV</span></div>
+        <div class="mtv-tv-speaker" aria-hidden="true"></div>
+        <div class="mtv-tv-knobs" aria-hidden="true">
+          <div><span class="mtv-tv-knob mtv-tv-knob-volume"></span><small>VOL</small></div>
+          <div><span class="mtv-tv-knob mtv-tv-knob-tuning"></span><small>TUNE</small></div>
+        </div>
+        <div class="mtv-tv-power" aria-hidden="true"><i></i><span>POWER</span><b>ON · OFF</b></div>
+      </aside>
+    </div>
+    <div class="mtv-tv-bottomline" aria-hidden="true">
+      <span>PORTABLE TELEVISION</span><strong>CINEPRIME</strong><span>STEREO SOUND</span>
+    </div>
+  </div>
+  <div class="mtv-tv-stand" aria-hidden="true"><span></span><span></span></div>
+</div>
   <div class="mtv-foot"><span>Videoclipes: <strong>MTV Rewind</strong> · acervo independente. Especial Luau: <strong>canal oficial MTV Brasil</strong>.</span><span id="mtvStatus">No ar: MTV 80s</span></div>
   <div class="mtv-programs">
     <article class="mtv-program"><span>ESPECIAL MUSICAL</span><strong>Luau MTV</strong><p>Programa completo publicado pela MTV Brasil: Marcelo Falcão e L7nnon.</p><button class="btn primary" type="button" data-mode="luau" data-label="Luau MTV">Assistir no player</button></article>
