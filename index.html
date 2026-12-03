@@ -662,8 +662,8 @@ body.cine-tv .resource-link{min-height:48px;font-size:14px}
 </div>
 </div><!-- /.cinema-intro -->
 <nav aria-label="Navegação principal do CinePrime" style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:13px 0 18px;margin:0 0 12px;border-bottom:1px solid #ffffff18">
-<a href="./index.html" style="display:inline-flex;align-items:center;gap:9px;min-height:46px;padding:6px 14px 6px 7px;border:1px solid #b99a5855;border-radius:999px;background:linear-gradient(145deg,#1b1b20,#101013);color:#f4f0e8;text-decoration:none;font-size:12px;font-weight:800;letter-spacing:.03em"><span style="width:32px;height:32px;flex:0 0 32px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 35% 28%,#f5d56f,#d27b1b 62%,#8f3e12);border:1px solid #ffe08b;color:#17110b;font-size:9px;font-weight:1000">CP</span> Minha coleção</a>
-<a href="./index.html#guideView" style="display:inline-flex;align-items:center;gap:9px;min-height:46px;padding:6px 14px 6px 7px;border:1px solid #b99a5855;border-radius:999px;background:linear-gradient(145deg,#1b1b20,#101013);color:#f4f0e8;text-decoration:none;font-size:12px;font-weight:800;letter-spacing:.03em"><span style="width:32px;height:32px;flex:0 0 32px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 35% 28%,#f5d56f,#d27b1b 62%,#8f3e12);border:1px solid #ffe08b;color:#17110b;font-size:9px;font-weight:1000">GUIA</span> Guia de filmes</a>
+<a href="#collectionView" style="display:inline-flex;align-items:center;gap:9px;min-height:46px;padding:6px 14px 6px 7px;border:1px solid #b99a5855;border-radius:999px;background:linear-gradient(145deg,#1b1b20,#101013);color:#f4f0e8;text-decoration:none;font-size:12px;font-weight:800;letter-spacing:.03em"><span style="width:32px;height:32px;flex:0 0 32px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 35% 28%,#f5d56f,#d27b1b 62%,#8f3e12);border:1px solid #ffe08b;color:#17110b;font-size:9px;font-weight:1000">CP</span> Minha coleção</a>
+<a href="#guideView" style="display:inline-flex;align-items:center;gap:9px;min-height:46px;padding:6px 14px 6px 7px;border:1px solid #b99a5855;border-radius:999px;background:linear-gradient(145deg,#1b1b20,#101013);color:#f4f0e8;text-decoration:none;font-size:12px;font-weight:800;letter-spacing:.03em"><span style="width:32px;height:32px;flex:0 0 32px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 35% 28%,#f5d56f,#d27b1b 62%,#8f3e12);border:1px solid #ffe08b;color:#17110b;font-size:9px;font-weight:1000">GUIA</span> Guia de filmes</a>
 <a href="./podcasts.html" style="display:inline-flex;align-items:center;gap:9px;min-height:46px;padding:6px 14px 6px 7px;border:1px solid #b99a5855;border-radius:999px;background:linear-gradient(145deg,#1b1b20,#101013);color:#f4f0e8;text-decoration:none;font-size:12px;font-weight:800;letter-spacing:.03em"><span style="width:32px;height:32px;flex:0 0 32px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 35% 28%,#f5d56f,#d27b1b 62%,#8f3e12);border:1px solid #ffe08b;color:#17110b;font-size:15px;font-weight:1000">♫</span> Podcasts</a>
 <a href="./tv24.html" style="display:inline-flex;align-items:center;gap:9px;min-height:46px;padding:6px 14px 6px 7px;border:1px solid #b99a5855;border-radius:999px;background:linear-gradient(145deg,#1b1b20,#101013);color:#f4f0e8;text-decoration:none;font-size:12px;font-weight:800;letter-spacing:.03em"><span style="width:32px;height:32px;flex:0 0 32px;border-radius:44% 56% 50% 48%;display:grid;place-items:center;background:radial-gradient(circle at 35% 28%,#f5d56f,#d27b1b 62%,#8f3e12);border:1px solid #ffe08b;color:#17110b;font-size:10px;font-weight:1000">MTV</span> MTV</a>
 </nav>
@@ -928,7 +928,7 @@ body.cine-tv .resource-link{min-height:48px;font-size:14px}
 <script>
 const SUPABASE_URL='https://ajfqoixqewykognhzgls.supabase.co';
 const SUPABASE_PUBLISHABLE_KEY='sb_publishable_ouAeLEXS702j-jK8GMGMNg_58w1-DFo';
-const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY);
+const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY,{auth:{storage:window.localStorage,storageKey:'sb-ajfqoixqewykognhzgls-auth-token',persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});
 // Estado do carrossel inicializado antes de qualquer callback de autenticação ou renderização.
 var CAROUSEL_BUCKET='cineprime-carousel';
 var carouselImages=[],carouselManagerFilmKey='';
@@ -1985,6 +1985,7 @@ function showGuideSection(section){
 }
 $('collectionTab').addEventListener('click',()=>showGuideSection('collection'));
 $('guideTab').addEventListener('click',()=>showGuideSection('guide'));
+window.addEventListener('hashchange',()=>{if(location.hash==='#guideView')showGuideSection('guide');else if(location.hash==='#collectionView'||!location.hash)showGuideSection('collection')});
 async function importGuideTwenty(){
  const button=$('guideImport20Btn'),status=$('guideImport20Status');
  if(!currentUser||isVisitor){toast('Entre na sua conta para adicionar títulos ao guia.');return;}
