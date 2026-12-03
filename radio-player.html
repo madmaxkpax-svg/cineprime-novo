@@ -494,10 +494,12 @@ main{width:100%;max-width:660px;margin:0 auto;padding:12px 16px 15px}
   }
  }
  function updateEqualizer(values,analysis='idle'){
-  const live=analysis==='live'&&Array.isArray(values);
+  const hasSpectrum=Array.isArray(values);
+  if(analysis==='live'&&!hasSpectrum)return;
+  const live=analysis==='live'&&hasSpectrum;
   eqColumns.forEach((leds,band)=>{
    const level=live?Math.max(0,Math.min(1,Number(values[band])||0)):0;
-   const lit=Math.round(level*leds.length);
+   const lit=Math.min(leds.length,Math.max(0,Math.ceil(level*leds.length)));
    leds.forEach((led,index)=>led.classList.toggle('is-lit',index<lit));
   });
   const state=$('cpEqAnalysisState');
