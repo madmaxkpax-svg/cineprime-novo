@@ -65,7 +65,7 @@ button{border:1px solid #b48d43;border-radius:11px;background:linear-gradient(14
 (()=> {
  const SUPABASE_URL='https://ajfqoixqewykognhzgls.supabase.co';
  const SUPABASE_PUBLISHABLE_KEY='sb_publishable_ouAeLEXS702j-jK8GMGMNg_58w1-DFo';
- const JUKEBOX_KEY='__CINEPRIME_JUKEBOX__';
+ const JUKEBOX_PREFIX='__CINEPRIME_JUKEBOX__|';
  const db=window.supabase?.createClient(SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY,{auth:{storage:window.localStorage,storageKey:'sb-ajfqoixqewykognhzgls-auth-token',persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});
  const $=id=>document.getElementById(id);
  const genres=['Todas','Trilhas de cinema','Pop','Flashback','Funk','Rock clássico','Outros'];
@@ -105,6 +105,12 @@ button{border:1px solid #b48d43;border-radius:11px;background:linear-gradient(14
  function render(){
   const q=$('search').value.trim().toLocaleLowerCase('pt-BR');
   let rows=tracks.filter(t=>(activeGenre==='Todas'||t.genre===activeGenre)&&(!q||(t.track_title+' '+(t.artist||'')+' '+(t.genre||'')).toLocaleLowerCase('pt-BR').includes(q)));
+  if(!tracks.length){
+   const picks=suggestions.filter(([title,artist,genre])=>(activeGenre==='Todas'||genre===activeGenre)&&(!q||(title+' '+artist+' '+genre).toLocaleLowerCase('pt-BR').includes(q)));
+   $('trackCount').textContent='22 sugestões de músicas';$('listHeading').textContent='Escolha os primeiros sucessos';$('listSubheading').textContent='Selecione uma faixa para incluí-la na sua discoteca';
+   $('trackGrid').innerHTML=picks.length?picks.map(([title,artist,genre,year])=>'<article class="track"><div class="trackTop"><div class="disc"></div><div style="min-width:0"><h3>'+esc(title)+'</h3><p>'+esc(artist)+' · '+esc(genre)+' · '+year+'</p></div></div><div class="trackActions"><a href="'+esc(searchUrl(title,artist))+'" target="_blank" rel="noopener noreferrer">⌕ Buscar no YouTube Music</a><button type="button" data-add-suggest="'+esc(title)+'" data-artist="'+esc(artist)+'" data-genre="'+esc(genre)+'" data-year="'+year+'">＋ Selecionar</button></div></article>').join(''):'<div class="empty">Nenhuma sugestão encontrada neste filtro.</div>';
+   return;
+  }
   const sort=$('sort').value;
   rows.sort((a,b)=>sort==='artist'?String(a.artist||a.film_title).localeCompare(String(b.artist||b.film_title)):sort==='genre'?String(a.genre).localeCompare(String(b.genre)):sort==='new'?String(b.created_at||'').localeCompare(String(a.created_at||'')):a.track_title.localeCompare(b.track_title));
   $('trackCount').textContent=tracks.length+' música(s) na sua seleção';
@@ -116,9 +122,9 @@ button{border:1px solid #b48d43;border-radius:11px;background:linear-gradient(14
  async function loadTracks(){
   if(!user){tracks=[];render();return}
   $('trackGrid').innerHTML='<div class="empty">Carregando músicas salvas na nuvem…</div>';
-  const {data,error}=await db.from('cineprime_music_tracks').select('id,film_title,track_title,youtube_url,position,created_at,genre,artist,year').eq('owner_id',user.id).eq('wallpaper_key',JUKEBOX_KEY).order('position',{ascending:true});
+  const {data,error}=await db.from('cineprime_music_tracks').select('id,film_title,track_title,youtube_url,wallpaper_key,position,created_at').eq('owner_id',user.id).like('wallpaper_key',JUKEBOX_PREFIX+'%').order('position',{ascending:true});
   if(error){$('trackGrid').innerHTML='<div class="empty">Não foi possível consultar a discoteca: '+esc(error.message)+'.</div>';return}
-  tracks=(data||[]);render();
+  tracks=(data||[]).map(t=>{const meta=String(t.wallpaper_key||'').slice(JUKEBOX_PREFIX.length).split('|');return {...t,genre:meta[0]||'Outros',year:meta[1]||'',artist:t.film_title||''}});render();
  }
  async function addTrack(){
   if(!user){setStatus('Entre no CinePrime primeiro para salvar músicas na sua conta.');return}
@@ -127,7 +133,7 @@ button{border:1px solid #b48d43;border-radius:11px;background:linear-gradient(14
   if(url&&!/^https?:\/\/(music\.youtube\.com|www\.youtube\.com|youtube\.com|youtu\.be)\//i.test(url)){setStatus('Use um link do YouTube ou YouTube Music.');return}
   if(tracks.some(t=>t.track_title.toLowerCase()===title.toLowerCase()&&(t.artist||t.film_title||'').toLowerCase()===artist.toLowerCase())){setStatus('Essa música já está na sua discoteca.');return}
   $('saveSong').disabled=true;setStatus('Salvando na nuvem…');
-  const {error}=await db.from('cineprime_music_tracks').insert({owner_id:user.id,wallpaper_key:JUKEBOX_KEY,film_title:artist,track_title:title,youtube_url:url||searchUrl(title,artist),position:tracks.length,genre,artist,year:year?Number(year):null});
+  const {error}=await db.from('cineprime_music_tracks').insert({owner_id:user.id,wallpaper_key:JUKEBOX_PREFIX+genre+'|'+(year||''),film_title:artist,track_title:title,youtube_url:url||searchUrl(title,artist),position:tracks.length});
   $('saveSong').disabled=false;
   if(error){setStatus('Falha ao salvar: '+error.message);return}
   ['songTitle','songArtist','songYear','songUrl'].forEach(id=>$(id).value='');
