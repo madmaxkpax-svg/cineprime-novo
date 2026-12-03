@@ -535,6 +535,8 @@ main{width:100%;max-width:660px;margin:0 auto;padding:12px 16px 15px}
     const lit=Math.min(leds.length,Math.max(0,Math.ceil(level*leds.length)));
     leds.forEach((led,index)=>led.classList.toggle('is-lit',index<lit));
    });
+  }else{
+   eqColumns.forEach(leds=>leds.forEach(led=>led.classList.remove('is-lit')));
   }
   const state=$('cpEqAnalysisState');
   cabinet.classList.toggle('has-analysis',analysis==='live'||analysis==='silent');
