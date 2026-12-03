@@ -1405,6 +1405,7 @@ function cineRadioStartSpectrum(){
  const frequencyData=new Uint8Array(cineRadioAudioAnalyser.frequencyBinCount);
  const timeData=new Uint8Array(cineRadioAudioAnalyser.fftSize);
  const smoothedBands=Array(9).fill(0);
+ const startedAt=performance.now();
  let lastSent=0,lastSignalAt=0,lastSilentReport=0,activeFrames=0;
  const tick=()=>{
   if(!cineRadioAudioIsAnalyzed||!['checking','live','silent'].includes(cineRadioAnalysisMode)||cineRadioAudio.paused){
@@ -1434,6 +1435,10 @@ function cineRadioStartSpectrum(){
     }
    }else{
     activeFrames=0;
+    if(cineRadioAnalysisMode==='checking'&&now-startedAt>6000){
+     cineRadioAnalysisMode='silent';
+     cineRadioBroadcast();
+    }
     if(cineRadioAnalysisMode==='live'&&now-lastSignalAt>1800){
      cineRadioAnalysisMode='silent';
      cineRadioBroadcast();
