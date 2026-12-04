@@ -85,7 +85,8 @@ let user=null,tracks=[],activeGenre='Todas';
  const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
  const searchUrl=(title,artist)=>'https://music.youtube.com/search?q='+encodeURIComponent(title+' '+artist);
  const getUrl=(t)=>t.youtube_url||searchUrl(t.track_title,t.film_title||'');
- function setStatus(msg){$('status').textContent=msg}\n function youtubeVideoId(value){
+ function setStatus(msg){$('status').textContent=msg}
+ function youtubeVideoId(value){
   try{
    const u=new URL(value);
    const host=u.hostname.replace('www.','').toLowerCase();
@@ -115,12 +116,6 @@ let user=null,tracks=[],activeGenre='Todas';
  function render(){
   const q=$('search').value.trim().toLocaleLowerCase('pt-BR');
   let rows=tracks.filter(t=>(activeGenre==='Todas'||t.genre===activeGenre)&&(!q||(t.track_title+' '+(t.artist||'')+' '+(t.genre||'')).toLocaleLowerCase('pt-BR').includes(q)));
-  if(!tracks.length){
-   const picks=suggestions.filter(([title,artist,genre])=>(activeGenre==='Todas'||genre===activeGenre)&&(!q||(title+' '+artist+' '+genre).toLocaleLowerCase('pt-BR').includes(q)));
-   $('trackCount').textContent='22 sugestões de músicas';$('listHeading').textContent='Escolha os primeiros sucessos';$('listSubheading').textContent='Selecione uma faixa para incluí-la na sua discoteca';
-   $('trackGrid').innerHTML=picks.length?picks.map(([title,artist,genre,year])=>'<article class="track"><div class="trackTop"><div class="disc"></div><div style="min-width:0"><h3>'+esc(title)+'</h3><p>'+esc(artist)+' · '+esc(genre)+' · '+year+'</p></div></div><div class="trackActions"><a href="'+esc(searchUrl(title,artist))+'" target="_blank" rel="noopener noreferrer">⌕ Buscar no YouTube Music</a><button type="button" data-add-suggest="'+esc(title)+'" data-artist="'+esc(artist)+'" data-genre="'+esc(genre)+'" data-year="'+year+'">＋ Selecionar</button></div></article>').join(''):'<div class="empty">Nenhuma sugestão encontrada neste filtro.</div>';
-   return;
-  }
   const sort=$('sort').value;
   rows.sort((a,b)=>sort==='artist'?String(a.artist||a.film_title).localeCompare(String(b.artist||b.film_title)):sort==='genre'?String(a.genre).localeCompare(String(b.genre)):sort==='new'?String(b.created_at||'').localeCompare(String(a.created_at||'')):a.track_title.localeCompare(b.track_title));
   $('trackCount').textContent=tracks.length+' música(s) salvas · '+suggestions.length+' sugestões';
