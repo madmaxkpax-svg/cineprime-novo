@@ -119,6 +119,17 @@ footer{border-top:1px solid var(--line);margin-top:32px;padding-top:14px;color:v
 .mtv-love-note{margin:13px 0 0;color:#9e9aa0;font-size:11px;line-height:1.5}
 @media(max-width:700px){.mtv-love-library{padding:12px}.mtv-love-track-grid{grid-template-columns:1fr}.mtv-love-track{padding:9px}.mtv-love-tools{align-items:stretch}.mtv-love-search{flex-basis:100%}}
 
+
+.mtv-love-controls{display:flex;align-items:center;gap:7px;flex-wrap:wrap;margin:12px 0 15px;padding:10px;border:1px solid #6d5737;border-radius:11px;background:#0a0c10}
+.mtv-love-controls .btn{font-size:11px;padding:8px 11px}
+.mtv-love-controls .btn.primary{background:linear-gradient(135deg,#e4c77e,#b68b3d);color:#19140b;border:0}
+.mtv-love-live-state{margin-left:auto;color:#d8c69d;font:700 10px/1.4 system-ui,sans-serif;letter-spacing:.08em}
+.mtv-love-progress{height:3px;margin:8px 0 0;border-radius:99px;background:#39343a;overflow:hidden}
+.mtv-love-progress span{display:block;width:100%;height:100%;transform:scaleX(0);transform-origin:left;background:linear-gradient(90deg,#d6b15e,#f5e1a5)}
+.mtv-frame-host{position:absolute;inset:0;width:100%;height:100%;z-index:2;background:#000}
+.mtv-frame-host iframe,.mtv-frame-host>div{display:block;width:100%!important;height:100%!important;min-height:0!important;border:0!important;background:#000}
+@media(max-width:700px){.mtv-love-controls{gap:6px}.mtv-love-controls .btn{flex:1 1 calc(50% - 6px)}.mtv-love-live-state{flex-basis:100%;margin:2px 0 0}}
+
 </style></head>
 <body><main class="wrap">
 <header><div class="brand"><div class="logo">▶</div><div><h1>CINEPRIME TV</h1><div class="sub">24 HORAS · CLÁSSICOS DA TV E DO CINEMA</div></div></div><a class="back" href="./index.html#collectionView">← Voltar ao CinePrime</a></header>
@@ -143,15 +154,23 @@ footer{border-top:1px solid var(--line);margin-top:32px;padding-top:14px;color:v
 
   <section id="mtvLoveLibrary" class="mtv-love-library" aria-label="Biblioteca MTV Love Songs" hidden>
     <div class="mtv-love-library-head">
-      <div><div class="eyebrow">ESPECIAL ROMÂNTICO</div><h3>♥ MTV LOVE SONGS</h3><p>Baladas inesquecíveis em videoclipes. Escolha uma faixa para tocar na tela da TV retrô.</p></div>
-      <span class="mtv-love-count" id="mtvLoveCount">18 videoclipes</span>
+      <div><div class="eyebrow">CANAL CONTÍNUO · 24 HORAS</div><h3>♥ MTV LOVE SONGS</h3><p>Videoclipes românticos em sequência automática. A programação percorre toda a seleção e recomeça ao chegar à última faixa.</p></div>
+      <span class="mtv-love-count" id="mtvLoveCount">38 videoclipes</span>
     </div>
     <div class="mtv-love-tools">
       <input id="mtvLoveSearch" class="mtv-love-search" type="search" placeholder="Buscar música ou artista..." aria-label="Buscar música ou artista">
       <button id="mtvLoveRandom" class="btn mtv-love-random" type="button">✦ Escolher por mim</button>
     </div>
+    <div class="mtv-love-controls" role="group" aria-label="Controles da programação contínua">
+      <button id="mtvLoveStart" class="btn primary" type="button">▶ Iniciar programação 24h</button>
+      <button id="mtvLovePrevious" class="btn" type="button">|◀ Anterior</button>
+      <button id="mtvLovePause" class="btn" type="button">Ⅱ Pausar</button>
+      <button id="mtvLoveNext" class="btn" type="button">Próxima ▶|</button>
+      <span id="mtvLoveLiveState" class="mtv-love-live-state">NO AR · AGUARDANDO INÍCIO</span>
+    </div>
+    <div class="mtv-love-progress" aria-hidden="true"><span id="mtvLoveProgressBar"></span></div>
     <div id="mtvLoveSongsList"></div>
-    <p class="mtv-love-note">Os videoclipes são incorporados do YouTube em canais oficiais de artistas ou gravadoras. A disponibilidade de incorporação pode variar conforme região, navegador e configurações do próprio canal.</p>
+    <p class="mtv-love-note">A reprodução avança sozinha ao terminar cada videoclipe e volta ao início ao fim da lista. Deixe o CinePrime aberto e o dispositivo ativo. O YouTube pode impedir algumas incorporações; quando isso ocorrer, o canal pula a faixa e segue para a próxima.</p>
   </section>
 
   <div class="mtv-tv" role="group" aria-label="Televisor portátil retrô com tela MTV e painel de rádio AM e FM">
@@ -166,7 +185,7 @@ footer{border-top:1px solid var(--line);margin-top:32px;padding-top:14px;color:v
       <div class="mtv-tv-display">
         <div class="mtv-tv-bezel">
           <div class="mtv-tv-glass">
-            <iframe id="mtvFrame" class="mtv-frame" title="MTV Clips e especiais musicais" src="https://wantmymtv.org/player.html?channel=80s" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+            <div id="mtvFrameHost" class="mtv-frame-host"><iframe id="mtvFrame" class="mtv-frame" title="MTV Clips e especiais musicais" src="https://wantmymtv.org/player.html?channel=80s" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>
             <div class="mtv-tv-scanlines" aria-hidden="true"></div>
           </div>
         </div>
@@ -213,7 +232,8 @@ footer{border-top:1px solid var(--line);margin-top:32px;padding-top:14px;color:v
 <footer>CinePrime TV 24 Horas · Primeira versão do layout e catálogo de programação.</footer>
 </main>
 <script>
-const mtvFrame=document.getElementById('mtvFrame');
+let mtvFrame=document.getElementById('mtvFrame');
+const mtvFrameHost=document.getElementById('mtvFrameHost');
 const mtvLoveLibrary=document.getElementById('mtvLoveLibrary');
 const mtvLoveSongs=[
  {title:'Always',artist:'Bon Jovi',id:'9BMwcO6_hyA',group:'Internacionais'},
@@ -231,26 +251,49 @@ const mtvLoveSongs=[
  {title:'My Heart Will Go On',artist:'Céline Dion',id:'9bFHsd3o1w0',group:'Internacionais'},
  {title:'The Power of Love',artist:'Céline Dion',id:'Y8HOfcYWZoo',group:'Internacionais'},
  {title:'Never Tear Us Apart',artist:'INXS',id:'AIBv2GEnXlc',group:'Internacionais'},
+ {title:'Every Breath You Take',artist:'The Police',id:'OMOGaugKpzs',group:'Internacionais'},
+ {title:'Time After Time',artist:'Cyndi Lauper',id:'VdQY7BusJNU',group:'Internacionais'},
+ {title:'Iris',artist:'Goo Goo Dolls',id:'NdYWuo9OFAw',group:'Internacionais'},
+ {title:'Truly Madly Deeply',artist:'Savage Garden',id:'WQnAxOQxQIU',group:'Internacionais'},
+ {title:'I Will Always Love You',artist:'Whitney Houston',id:'3JWTaaS7LdU',group:'Internacionais'},
+ {title:"You're Still the One",artist:'Shania Twain',id:'KNZH-emehxA',group:'Internacionais'},
+ {title:'From This Moment On',artist:'Shania Twain',id:'a-Lp2uC_1lg',group:'Internacionais'},
+ {title:'Forever and for Always',artist:'Shania Twain',id:'IpT-FW_G8-A',group:'Internacionais'},
+ {title:'Un-Break My Heart',artist:'Toni Braxton',id:'p2Rch6WvPJE',group:'Internacionais'},
+ {title:'Breathe Again',artist:'Toni Braxton',id:'pRFEz2MjZgg',group:'Internacionais'},
+ {title:'Spanish Guitar',artist:'Toni Braxton',id:'bvd3qCnsAaY',group:'Internacionais'},
+ {title:'How Could an Angel Break My Heart',artist:'Toni Braxton',id:'qsDJRTzN9FY',group:'Internacionais'},
+ {title:'You Mean the World to Me',artist:'Toni Braxton',id:'JB5FxcI7Pyw',group:'Internacionais'},
+ {title:'Alone',artist:'Heart',id:'1Cw1ng75KP0',group:'Internacionais'},
+ {title:'These Dreams',artist:'Heart',id:'41P8UxneDJE',group:'Internacionais'},
+ {title:'What About Love?',artist:'Heart',id:'KE5GGMhmo-M',group:'Internacionais'},
+ {title:'Kiss from a Rose',artist:'Seal',id:'hDd2G_V1rzc',group:'Internacionais'},
+ {title:'Alma Gêmea',artist:'Fábio Jr.',id:'S5SAZGSL6LI',group:'Brasileiras'},
+ {title:'Dois Rios',artist:'Skank',id:'PL53fH-x0rw',group:'Brasileiras'},
+ {title:'Oceano',artist:'Djavan',id:'MWh78SM5G7k',group:'Brasileiras'},
  {title:'All Star',artist:'Nando Reis',id:'C4HeeSug3J8',group:'Brasileiras'},
  {title:'Pra Você Guardei o Amor',artist:'Nando Reis e Marisa Monte',id:'aCGukq_ZVIA',group:'Brasileiras'},
  {title:'Relicário',artist:'Nando Reis',id:'pozh1hnhU5s',group:'Brasileiras'}
 ];
-let mtvLoveCurrent=-1;
+let mtvLoveCurrent=-1,mtvLovePlayer=null,mtvLoveActive=false,mtvLoveYTApiPromise=null,mtvLoveSkipped=new Set(),mtvLovePlaying=false;
 function escapeMtvText(value){
  return String(value).replace(/[&<>"']/g,char=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));
 }
-function playMtvLoveSong(index){
+function setMtvLoveState(message){const el=document.getElementById('mtvLoveLiveState');if(el)el.textContent=message;}
+function refreshMtvLoveButtons(){
+ const pause=document.getElementById('mtvLovePause');if(pause)pause.textContent=mtvLovePlaying?'Ⅱ Pausar':'▶ Continuar';
+ const bar=document.getElementById('mtvLoveProgressBar');if(bar)bar.style.transform='scaleX('+(mtvLoveSongs.length?((mtvLoveCurrent+1)/mtvLoveSongs.length):0)+')';
+}
+function showMtvLoveTrack(index){
  const song=mtvLoveSongs[index];if(!song)return;
  mtvLoveCurrent=index;
- mtvFrame.src='https://www.youtube-nocookie.com/embed/'+encodeURIComponent(song.id)+'?autoplay=1&controls=1&rel=0&modestbranding=1&playsinline=1';
  document.querySelectorAll('[data-love-song]').forEach(button=>{
   const active=Number(button.dataset.loveSong)===index;
-  button.classList.toggle('is-playing',active);
-  button.setAttribute('aria-pressed',active?'true':'false');
-  const playLabel=button.querySelector('.mtv-love-track-play');
-  if(playLabel)playLabel.textContent=active?'● TOCANDO':'▶ TOCAR';
+  button.classList.toggle('is-playing',active);button.setAttribute('aria-pressed',active?'true':'false');
+  const label=button.querySelector('.mtv-love-track-play');if(label)label.textContent=active?'● NO AR':'▶ TOCAR';
  });
- document.getElementById('mtvStatus').textContent='MTV LOVE SONGS · '+song.title+' — '+song.artist;
+ document.getElementById('mtvStatus').textContent='MTV LOVE SONGS · '+song.title+' — '+song.artist+' · '+(index+1)+'/'+mtvLoveSongs.length;
+ refreshMtvLoveButtons();
 }
 function renderMtvLoveSongs(filter=''){
  const list=document.getElementById('mtvLoveSongsList'),count=document.getElementById('mtvLoveCount');
@@ -258,33 +301,98 @@ function renderMtvLoveSongs(filter=''){
  const filtered=mtvLoveSongs.map((song,index)=>({...song,index})).filter(song=>(song.title+' '+song.artist).toLocaleLowerCase('pt-BR').includes(query));
  count.textContent=filtered.length+' de '+mtvLoveSongs.length+' videoclipes';
  list.innerHTML=['Internacionais','Brasileiras'].map(group=>{
-  const items=filtered.filter(song=>song.group===group);
-  if(!items.length)return '';
-  return '<section class="mtv-love-group"><h4>'+group+'</h4><div class="mtv-love-track-grid">'+items.map(song=>'<button class="mtv-love-track'+(song.index===mtvLoveCurrent?' is-playing':'')+'" type="button" data-love-song="'+song.index+'" aria-pressed="'+(song.index===mtvLoveCurrent?'true':'false')+'"><span class="mtv-love-track-number">'+String(song.index+1).padStart(2,'0')+'</span><span class="mtv-love-track-copy"><strong>'+escapeMtvText(song.title)+'</strong><small>'+escapeMtvText(song.artist)+'</small></span><span class="mtv-love-track-play">'+(song.index===mtvLoveCurrent?'● TOCANDO':'▶ TOCAR')+'</span></button>').join('')+'</div></section>';
+  const items=filtered.filter(song=>song.group===group);if(!items.length)return '';
+  return '<section class="mtv-love-group"><h4>'+group+'</h4><div class="mtv-love-track-grid">'+items.map(song=>'<button class="mtv-love-track'+(song.index===mtvLoveCurrent?' is-playing':'')+'" type="button" data-love-song="'+song.index+'" aria-pressed="'+(song.index===mtvLoveCurrent?'true':'false')+'"><span class="mtv-love-track-number">'+String(song.index+1).padStart(2,'0')+'</span><span class="mtv-love-track-copy"><strong>'+escapeMtvText(song.title)+'</strong><small>'+escapeMtvText(song.artist)+'</small></span><span class="mtv-love-track-play">'+(song.index===mtvLoveCurrent?'● NO AR':'▶ TOCAR')+'</span></button>').join('')+'</div></section>';
  }).join('');
  list.querySelectorAll('[data-love-song]').forEach(button=>button.addEventListener('click',()=>playMtvLoveSong(Number(button.dataset.loveSong))));
 }
+function loadMtvYouTubeAPI(){
+ if(window.YT&&window.YT.Player)return Promise.resolve();
+ if(mtvLoveYTApiPromise)return mtvLoveYTApiPromise;
+ mtvLoveYTApiPromise=new Promise((resolve,reject)=>{
+  const previous=window.onYouTubeIframeAPIReady;
+  window.onYouTubeIframeAPIReady=()=>{if(typeof previous==='function')previous();resolve();};
+  const script=document.createElement('script');script.src='https://www.youtube.com/iframe_api';script.async=true;
+  script.onerror=()=>reject(new Error('Não foi possível carregar o player do YouTube.'));
+  document.head.appendChild(script);
+ });
+ return mtvLoveYTApiPromise;
+}
+async function startMtvLoveChannel(index=0){
+ mtvLoveActive=true;
+ const safeIndex=((Number(index)||0)%mtvLoveSongs.length+mtvLoveSongs.length)%mtvLoveSongs.length;
+ showMtvLoveTrack(safeIndex);setMtvLoveState('NO AR · CARREGANDO CANAL');
+ try{
+  await loadMtvYouTubeAPI();if(!mtvLoveActive)return;
+  if(mtvLovePlayer){mtvLovePlayer.loadVideoById(mtvLoveSongs[mtvLoveCurrent].id);return;}
+  mtvFrameHost.innerHTML='<div id="mtvApiPlayer" style="width:100%;height:100%"></div>';
+  mtvLovePlayer=new YT.Player('mtvApiPlayer',{
+   width:'100%',height:'100%',videoId:mtvLoveSongs[mtvLoveCurrent].id,
+   playerVars:{autoplay:1,controls:1,rel:0,modestbranding:1,playsinline:1,iv_load_policy:3},
+   events:{
+    onReady:event=>{if(!mtvLoveActive)return;event.target.loadVideoById(mtvLoveSongs[mtvLoveCurrent].id);event.target.playVideo();setMtvLoveState('NO AR · PROGRAMAÇÃO CONTÍNUA');},
+    onStateChange:event=>{
+     if(!mtvLoveActive)return;
+     if(event.data===YT.PlayerState.PLAYING){mtvLovePlaying=true;setMtvLoveState('NO AR · PROGRAMAÇÃO CONTÍNUA');refreshMtvLoveButtons();}
+     else if(event.data===YT.PlayerState.PAUSED){mtvLovePlaying=false;setMtvLoveState('PAUSADO');refreshMtvLoveButtons();}
+     else if(event.data===YT.PlayerState.ENDED){mtvLovePlaying=false;playNextMtvLoveSong();}
+    },
+    onError:event=>{if(!mtvLoveActive)return;mtvLoveSkipped.add(mtvLoveCurrent);setMtvLoveState('VÍDEO INDISPONÍVEL · AVANÇANDO');window.setTimeout(()=>playNextMtvLoveSong(true),1400);}
+   }
+  });
+ }catch(error){console.error('MTV LOVE SONGS:',error);setMtvLoveState('ERRO AO CARREGAR · TENTE INICIAR NOVAMENTE');}
+}
+function playMtvLoveSong(index){
+ const safeIndex=((Number(index)||0)%mtvLoveSongs.length+mtvLoveSongs.length)%mtvLoveSongs.length;
+ mtvLoveSkipped.delete(safeIndex);showMtvLoveTrack(safeIndex);
+ if(!mtvLoveActive||!mtvLovePlayer){startMtvLoveChannel(safeIndex);return;}
+ mtvLovePlayer.loadVideoById(mtvLoveSongs[safeIndex].id);mtvLovePlayer.playVideo();
+}
+function playNextMtvLoveSong(skipCurrent=false){
+ if(!mtvLoveActive)return;
+ let next=(mtvLoveCurrent+1)%mtvLoveSongs.length;
+ for(let tries=0;tries<mtvLoveSongs.length&&mtvLoveSkipped.has(next);tries++)next=(next+1)%mtvLoveSongs.length;
+ if(mtvLoveSkipped.size>=mtvLoveSongs.length){mtvLoveSkipped.clear();setMtvLoveState('REINICIANDO A SELEÇÃO');}
+ if(skipCurrent)setMtvLoveState('FAIXA COM RESTRIÇÃO · PULANDO');
+ playMtvLoveSong(next);
+}
+function stopMtvLovePlayer(){
+ mtvLoveActive=false;mtvLovePlaying=false;
+ if(mtvLovePlayer){try{mtvLovePlayer.destroy()}catch(error){console.warn('Falha ao encerrar MTV Love:',error)}mtvLovePlayer=null;}
+}
+function mountMtvNormalPlayer(src,title='MTV Clips e especiais musicais'){
+ stopMtvLovePlayer();
+ mtvFrameHost.innerHTML='<iframe id="mtvFrame" class="mtv-frame" title="'+escapeMtvText(title)+'" src="'+src+'" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>';
+ mtvFrame=document.getElementById('mtvFrame');
+}
 function setMtvMode(mode,label){
- if(mtvLoveLibrary)mtvLoveLibrary.hidden=mode!=='love';
+ mtvLoveLibrary.hidden=mode!=='love';
  if(mode==='love'){
   renderMtvLoveSongs(document.getElementById('mtvLoveSearch').value);
-  const startIndex=mtvLoveCurrent>=0?mtvLoveCurrent:0;
-  playMtvLoveSong(startIndex);
+  if(!mtvLovePlayer)startMtvLoveChannel(mtvLoveCurrent>=0?mtvLoveCurrent:0);
+  else if(!mtvLovePlaying){mtvLovePlayer.playVideo();setMtvLoveState('NO AR · RETOMANDO PROGRAMAÇÃO');}
  }else if(mode==='luau'){
-  mtvFrame.src='https://www.youtube-nocookie.com/embed/oPVxqABuPpU?autoplay=1&rel=0&modestbranding=1';
+  mountMtvNormalPlayer('https://www.youtube-nocookie.com/embed/oPVxqABuPpU?autoplay=1&rel=0&modestbranding=1','Luau MTV');
  }else{
-  mtvFrame.src='https://wantmymtv.org/player.html?channel='+encodeURIComponent(mode);
+  mountMtvNormalPlayer('https://wantmymtv.org/player.html?channel='+encodeURIComponent(mode));
  }
  document.querySelectorAll('[data-mode]').forEach(b=>b.classList.toggle('active',b.dataset.mode===mode));
  if(mode!=='love')document.getElementById('mtvStatus').textContent='No ar: '+label;
 }
 document.querySelectorAll('[data-mode]').forEach(btn=>btn.addEventListener('click',()=>setMtvMode(btn.dataset.mode,btn.dataset.label)));
-document.getElementById('mtvLoveSearch')?.addEventListener('input',event=>renderMtvLoveSongs(event.target.value));
-document.getElementById('mtvLoveRandom')?.addEventListener('click',()=>{
- const candidates=mtvLoveSongs.map((song,index)=>index).filter(index=>index!==mtvLoveCurrent);
- const next=candidates[Math.floor(Math.random()*candidates.length)]??0;
- playMtvLoveSong(next);
+document.getElementById('mtvLoveSearch').addEventListener('input',event=>renderMtvLoveSongs(event.target.value));
+document.getElementById('mtvLoveStart').addEventListener('click',()=>startMtvLoveChannel(mtvLoveCurrent>=0?mtvLoveCurrent:0));
+document.getElementById('mtvLovePrevious').addEventListener('click',()=>playMtvLoveSong((mtvLoveCurrent-1+mtvLoveSongs.length)%mtvLoveSongs.length));
+document.getElementById('mtvLoveNext').addEventListener('click',()=>playNextMtvLoveSong());
+document.getElementById('mtvLovePause').addEventListener('click',()=>{
+ if(!mtvLovePlayer){startMtvLoveChannel(mtvLoveCurrent>=0?mtvLoveCurrent:0);return;}
+ if(mtvLovePlaying)mtvLovePlayer.pauseVideo();else mtvLovePlayer.playVideo();
 });
+document.getElementById('mtvLoveRandom').addEventListener('click',()=>{
+ const choices=mtvLoveSongs.map((song,index)=>index).filter(index=>index!==mtvLoveCurrent);
+ const next=choices[Math.floor(Math.random()*choices.length)]??0;playMtvLoveSong(next);
+});
+renderMtvLoveSongs();
 </script>
 
 </body></html>
