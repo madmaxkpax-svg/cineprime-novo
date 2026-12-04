@@ -24,7 +24,7 @@ button{border:1px solid #b48d43;border-radius:11px;background:linear-gradient(14
 .sectionTitle{display:flex;justify-content:space-between;align-items:end;gap:10px;flex-wrap:wrap;margin:22px 0 12px}.sectionTitle h2{font:700 23px Georgia,serif;margin:0;color:#f1d58f}.sectionTitle small{color:var(--muted)}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,245px),1fr));gap:13px}.track{border:1px solid #705a32;border-radius:15px;background:linear-gradient(150deg,#211c14,#101111 72%);padding:14px;box-shadow:0 9px 22px #0005;min-width:0}.trackTop{display:flex;gap:11px;align-items:center}.disc{width:54px;height:54px;flex:0 0 54px;border-radius:50%;background:repeating-radial-gradient(circle,#171717 0 2px,#36312a 3px 4px,#101010 5px 7px);border:3px solid #bba16a;display:grid;place-items:center}.disc:after{content:"";width:12px;height:12px;border-radius:50%;background:#d9b65e;border:2px solid #f4df9e}.track h3{font-size:15px;margin:0 0 2px}.track p{font-size:12px;color:#bdb19a;margin:0}.trackActions{display:flex;gap:7px;flex-wrap:wrap;margin-top:12px}.trackActions a,.trackActions button{font-size:12px;padding:8px 10px;text-decoration:none}.trackActions a{border:1px solid #76603a;border-radius:9px;background:#111;color:#f0d58f}
 .empty{padding:25px;border:1px dashed #76603a;border-radius:14px;color:var(--muted);text-align:center}
-.playerPanel{margin:18px 0 24px;padding:16px;border:1px solid #b48d4366;border-radius:17px;background:linear-gradient(145deg,#211b12,#0e1010 75%);box-shadow:inset 0 1px #fff2,0 12px 30px #0006}.playerHead{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:12px}.playerHead h2{font:700 21px Georgia,serif;margin:5px 0;color:#f4d98f}.playerHead p,.playerFoot{font-size:12px;color:#b9ae98;margin:0}.playerLamp{color:#5ce3a0;font-size:11px;font-weight:900;letter-spacing:.12em}.videoFrame{width:min(100%,720px);aspect-ratio:16/9;min-height:200px;background:#050505;border:1px solid #705a32;border-radius:12px;overflow:hidden}.videoFrame iframe{display:block;width:100%;height:100%;min-height:200px;border:0}.playerFoot{margin-top:10px}.admin{margin-top:24px;border:1px solid #66512d;border-radius:16px;padding:17px;background:#12110f}.admin h2{font:700 21px Georgia,serif;color:#f0d58f;margin:0 0 5px}.admin p{color:var(--muted);font-size:13px;margin:0 0 13px}.formGrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.formGrid input,.formGrid select{width:100%;background:#080909;color:#fff;border:1px solid #66512d;border-radius:10px;padding:11px}.formGrid .wide{grid-column:1/-1}.status{min-height:22px;color:#bce9ca;font-size:13px;margin-top:8px}.note{color:#a99e89;font-size:12px;margin-top:12px}.loginHint{border:1px solid #806a3b;background:#17140e;border-radius:12px;padding:13px;margin:15px 0;color:#e5d3a7}
+.admin{margin-top:24px;border:1px solid #66512d;border-radius:16px;padding:17px;background:#12110f}.admin h2{font:700 21px Georgia,serif;color:#f0d58f;margin:0 0 5px}.admin p{color:var(--muted);font-size:13px;margin:0 0 13px}.formGrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.formGrid input,.formGrid select{width:100%;background:#080909;color:#fff;border:1px solid #66512d;border-radius:10px;padding:11px}.formGrid .wide{grid-column:1/-1}.status{min-height:22px;color:#bce9ca;font-size:13px;margin-top:8px}.note{color:#a99e89;font-size:12px;margin-top:12px}.loginHint{border:1px solid #806a3b;background:#17140e;border-radius:12px;padding:13px;margin:15px 0;color:#e5d3a7}
 @media(max-width:560px){.formGrid{grid-template-columns:1fr}.formGrid .wide{grid-column:auto}.turntable{width:88px;height:88px}.heroRow{align-items:flex-start}}
 </style>
 </head>
@@ -42,18 +42,16 @@ button{border:1px solid #b48d43;border-radius:11px;background:linear-gradient(14
 </section>
 <div class="stats"><div class="stat" id="trackCount">0 músicas na sua seleção</div><div class="stat" id="genreCount">5 estilos musicais</div><div class="stat" id="accountState">Verificando acesso…</div></div>
 <div class="controls"><input id="search" type="search" placeholder="Buscar música ou artista…" aria-label="Buscar música ou artista"><select id="sort"><option value="title">Ordem alfabética</option><option value="artist">Artista</option><option value="genre">Estilo</option><option value="new">Adicionadas recentemente</option></select></div>
-<div class="categories" id="categories"></div>\n<section class="playerPanel" id="jukeboxPlayer"><div class="playerHead"><div><div class="eyebrow">TOCA-DISCOS CINEPRIME</div><h2 id="nowPlaying">Escolha uma música para tocar</h2><p id="playerMessage">As faixas com link direto do YouTube podem tocar aqui, sem sair da Jukebox.</p></div><span class="playerLamp">● PRONTO</span></div><div class="videoFrame"><iframe id="ytFrame" title="Player de música do CinePrime" src="about:blank" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div><div class="playerFoot">A reprodução usa o player oficial incorporado do YouTube. Alguns vídeos podem bloquear incorporação por decisão do canal ou região.</div></section>
+<div class="categories" id="categories"></div>
 <div class="sectionTitle"><h2 id="listHeading">Minha seleção musical</h2><small id="listSubheading">Sugestões para montar sua discoteca</small></div>
 <div class="grid" id="trackGrid"><div class="empty">Carregando sua discoteca…</div></div>
-<div class="sectionTitle"><h2>Mais sucessos para adicionar</h2><small>Escolha novas faixas para sua coleção</small></div>
-<div class="grid" id="suggestionGrid"></div>
 <section class="admin" id="adminPanel">
  <h2>Adicionar música à discoteca</h2>
  <p>Você escolhe as faixas. Cole um link específico do YouTube Music ou use a busca sugerida para localizar a versão desejada.</p>
  <div class="formGrid">
   <input id="songTitle" placeholder="Nome da música" aria-label="Nome da música">
   <input id="songArtist" placeholder="Artista / intérprete" aria-label="Artista">
-  <select id="songGenre" aria-label="Estilo musical"><option>Trilhas de cinema</option><option>MPB</option><option>Pop</option><option>Flashback</option><option>Funk</option><option>Rock clássico</option><option>Outros</option></select>
+  <select id="songGenre" aria-label="Estilo musical"><option>Trilhas de cinema</option><option>Pop</option><option>Flashback</option><option>Funk</option><option>Rock clássico</option><option>Outros</option></select>
   <input id="songYear" type="number" min="1900" max="2100" placeholder="Ano (opcional)" aria-label="Ano">
   <input id="songUrl" class="wide" type="url" placeholder="https://music.youtube.com/watch?v=… (ou link do YouTube)" aria-label="Link da música">
   <button id="saveSong" class="primary wide" type="button">＋ Adicionar à minha discoteca</button>
@@ -70,45 +68,36 @@ button{border:1px solid #b48d43;border-radius:11px;background:linear-gradient(14
  const JUKEBOX_PREFIX='__CINEPRIME_JUKEBOX__|';
  const db=window.supabase?.createClient(SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY,{auth:{storage:window.localStorage,storageKey:'sb-ajfqoixqewykognhzgls-auth-token',persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});
  const $=id=>document.getElementById(id);
- const genres=['Todas','Trilhas de cinema','MPB','Pop','Flashback','Funk','Rock clássico','Outros'];
+ const genres=['Todas','Trilhas de cinema','Pop','Flashback','Funk','Rock clássico','Outros'];
  const suggestions=[
-['Eye of the Tiger','Survivor','Trilhas de cinema',1982],['Ghostbusters','Ray Parker Jr.','Trilhas de cinema',1984],['Footloose','Kenny Loggins','Trilhas de cinema',1984],['Danger Zone','Kenny Loggins','Trilhas de cinema',1986],['Take My Breath Away','Berlin','Trilhas de cinema',1986],['My Heart Will Go On','Celine Dion','Trilhas de cinema',1997],['The Power of Love','Huey Lewis and the News','Trilhas de cinema',1985],['Maniac','Michael Sembello','Trilhas de cinema',1983],['Flashdance... What a Feeling','Irene Cara','Trilhas de cinema',1983],['Stayin’ Alive','Bee Gees','Trilhas de cinema',1977],['Unchained Melody','The Righteous Brothers','Trilhas de cinema',1990],['I Will Always Love You','Whitney Houston','Trilhas de cinema',1992],['Kiss from a Rose','Seal','Trilhas de cinema',1995],['Iris','Goo Goo Dolls','Trilhas de cinema',1998],['(I’ve Had) The Time of My Life','Bill Medley & Jennifer Warnes','Trilhas de cinema',1987],
-['Take On Me','a-ha','Flashback',1985],['Everybody Wants to Rule the World','Tears for Fears','Flashback',1985],['Careless Whisper','George Michael','Flashback',1984],['Never Gonna Give You Up','Rick Astley','Flashback',1987],['Africa','Toto','Flashback',1982],
-['The Way You Make Me Feel','Michael Jackson','Pop',1987],['Billie Jean','Michael Jackson','Pop',1982],['Like a Prayer','Madonna','Pop',1989],['Girls Just Want to Have Fun','Cyndi Lauper','Pop',1983],['I Wanna Dance with Somebody','Whitney Houston','Pop',1987],
-['Livin’ on a Prayer','Bon Jovi','Rock clássico',1986],['You Give Love a Bad Name','Bon Jovi','Rock clássico',1986],['It’s My Life','Bon Jovi','Rock clássico',2000],['Always','Bon Jovi','Rock clássico',1994],['Bed of Roses','Bon Jovi','Rock clássico',1992],['Wanted Dead or Alive','Bon Jovi','Rock clássico',1986],
-['Sweet Child O’ Mine','Guns N’ Roses','Rock clássico',1987],['Welcome to the Jungle','Guns N’ Roses','Rock clássico',1987],['Paradise City','Guns N’ Roses','Rock clássico',1987],['November Rain','Guns N’ Roses','Rock clássico',1991],['Patience','Guns N’ Roses','Rock clássico',1988],['Knockin’ on Heaven’s Door','Guns N’ Roses','Rock clássico',1990],['Bohemian Rhapsody','Queen','Rock clássico',1975],['We Will Rock You','Queen','Rock clássico',1977],['Another One Bites the Dust','Queen','Rock clássico',1980],['Dream On','Aerosmith','Rock clássico',1973],['I Don’t Want to Miss a Thing','Aerosmith','Rock clássico',1998],['With or Without You','U2','Rock clássico',1987],['Every Breath You Take','The Police','Rock clássico',1983],
-['Menina Má','Anitta','Funk',2013],['Rap da Felicidade','Cidinho & Doca','Funk',1995],['Glamurosa','MC Marcinho','Funk',2000],['Cerol na Mão','Bonde do Tigrão','Funk',2001],['Um Tapinha Não Dói','Bonde do Tigrão','Funk',2001],['Ela Só Pensa em Beijar','MC Leozinho','Funk',2006],['Tá Tranquilo, Tá Favorável','MC Bin Laden','Funk',2015],
-['João e Maria','Chico Buarque','MPB',1977],['Construção','Chico Buarque','MPB',1971,'suia_i5dEZc'],['Apesar de Você','Chico Buarque','MPB',1970],['O Que Será (À Flor da Pele)','Chico Buarque','MPB',1976],['Cálice','Chico Buarque & Milton Nascimento','MPB',1973,'xly306XjocM'],['A Banda','Chico Buarque','MPB',1966],['Roda Viva','Chico Buarque','MPB',1967,'qMC1P-hKaCw'],['Cotidiano','Chico Buarque','MPB',1971],['Geni e o Zepelim','Chico Buarque','MPB',1978,'jWHH4MlyXQQ'],['Olhos nos Olhos','Chico Buarque','MPB',1976],['Meu Caro Amigo','Chico Buarque','MPB',1976],['Mulheres de Atenas','Chico Buarque','MPB',1976],['Partido Alto','Chico Buarque','MPB',1972],
-['Como Nossos Pais','Elis Regina','MPB',1976],['O Bêbado e a Equilibrista','Elis Regina','MPB',1979],['Águas de Março','Elis Regina & Tom Jobim','MPB',1974],['Sampa','Caetano Veloso','MPB',1978],['Sozinho','Caetano Veloso','MPB',1998],['Você é Linda','Caetano Veloso','MPB',1983],['Aquele Abraço','Gilberto Gil','MPB',1969],['Andar com Fé','Gilberto Gil','MPB',1982],['Palco','Gilberto Gil','MPB',1981],['Oceano','Djavan','MPB',1989],['Flor de Lis','Djavan','MPB',1976],['Sina','Djavan','MPB',1982],['Maria, Maria','Milton Nascimento','MPB',1978],['Canção da América','Milton Nascimento','MPB',1979],['Travessia','Milton Nascimento','MPB',1967],['Azul da Cor do Mar','Tim Maia','MPB',1970],['Gostava Tanto de Você','Tim Maia','MPB',1973],['Não Quero Dinheiro (Só Quero Amar)','Tim Maia','MPB',1971],['Ovelha Negra','Rita Lee','MPB',1975],['Lança Perfume','Rita Lee','MPB',1980],['Exagerado','Cazuza','MPB',1985],['Codinome Beija-Flor','Cazuza','MPB',1985],['Tempo Perdido','Legião Urbana','MPB',1986],['Pais e Filhos','Legião Urbana','MPB',1989],['Eduardo e Mônica','Legião Urbana','MPB',1986],['Meu Erro','Os Paralamas do Sucesso','MPB',1984],['Lanterna dos Afogados','Os Paralamas do Sucesso','MPB',1989]
-];
-let user=null,tracks=[],activeGenre='Todas';
+  ['Eye of the Tiger','Survivor','Trilhas de cinema',1982],
+  ['Ghostbusters','Ray Parker Jr.','Trilhas de cinema',1984],
+  ['Footloose','Kenny Loggins','Trilhas de cinema',1984],
+  ['Danger Zone','Kenny Loggins','Trilhas de cinema',1986],
+  ['Take My Breath Away','Berlin','Trilhas de cinema',1986],
+  ['My Heart Will Go On','Celine Dion','Trilhas de cinema',1997],
+  ['Take On Me','a-ha','Flashback',1985],
+  ['Billie Jean','Michael Jackson','Pop',1982],
+  ['Everybody Wants to Rule the World','Tears for Fears','Flashback',1985],
+  ['Like a Prayer','Madonna','Pop',1989],
+  ['Livin’ on a Prayer','Bon Jovi','Rock clássico',1986],
+  ['You Give Love a Bad Name','Bon Jovi','Rock clássico',1986],
+  ['It’s My Life','Bon Jovi','Rock clássico',2000],
+  ['Always','Bon Jovi','Rock clássico',1994],
+  ['Sweet Child O’ Mine','Guns N’ Roses','Rock clássico',1987],
+  ['Welcome to the Jungle','Guns N’ Roses','Rock clássico',1987],
+  ['Paradise City','Guns N’ Roses','Rock clássico',1987],
+  ['November Rain','Guns N’ Roses','Rock clássico',1991],
+  ['Menina Má','Anitta','Funk',2013],
+  ['Rap da Felicidade','Cidinho & Doca','Funk',1995],
+  ['Glamurosa','MC Marcinho','Funk',2000],
+  ['Cerol na Mão','Bonde do Tigrão','Funk',2001]
+ ];
+ let user=null,tracks=[],activeGenre='Todas';
  const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
  const searchUrl=(title,artist)=>'https://music.youtube.com/search?q='+encodeURIComponent(title+' '+artist);
  const getUrl=(t)=>t.youtube_url||searchUrl(t.track_title,t.film_title||'');
  function setStatus(msg){$('status').textContent=msg}
- function youtubeVideoId(value){
-  try{
-   const u=new URL(value);
-   const host=u.hostname.replace('www.','').toLowerCase();
-   if(host==='youtu.be')return u.pathname.split('/').filter(Boolean)[0]||'';
-   if(['youtube.com','m.youtube.com','music.youtube.com','youtube-nocookie.com'].includes(host)){
-    const v=u.searchParams.get('v');if(v)return v;
-    const parts=u.pathname.split('/').filter(Boolean);
-    if(['embed','shorts','live','v'].includes(parts[0]))return parts[1]||'';
-   }
-  }catch(e){}
-  return '';
- }
- function playInside(url,title){
-  const id=youtubeVideoId(url||'');
-  if(!id){$('playerMessage').textContent='Este item ainda não tem link direto de vídeo. Informe um link youtube.com/watch?v=… ou youtu.be para reproduzir dentro do CinePrime.';return}
-  $('nowPlaying').textContent=title||'Reproduzindo seleção';
-  $('playerMessage').textContent='Carregando a faixa no player incorporado…';
-  $('ytFrame').src='https://www.youtube-nocookie.com/embed/'+encodeURIComponent(id)+'?autoplay=1&rel=0&playsinline=1';
-  $('playerMessage').textContent='Se o vídeo permitir incorporação, a música começará aqui. Caso contrário, use o link externo da faixa.';
-  $('jukeboxPlayer').scrollIntoView({behavior:'smooth',block:'nearest'});
- }
- 
  function renderCategories(){
   $('categories').innerHTML=genres.map(g=>'<button type="button" data-genre="'+esc(g)+'" class="'+(g===activeGenre?'active':'')+'">'+esc(g)+'</button>').join('');
   $('categories').querySelectorAll('[data-genre]').forEach(b=>b.addEventListener('click',()=>{activeGenre=b.dataset.genre;renderCategories();render()}));
@@ -116,18 +105,19 @@ let user=null,tracks=[],activeGenre='Todas';
  function render(){
   const q=$('search').value.trim().toLocaleLowerCase('pt-BR');
   let rows=tracks.filter(t=>(activeGenre==='Todas'||t.genre===activeGenre)&&(!q||(t.track_title+' '+(t.artist||'')+' '+(t.genre||'')).toLocaleLowerCase('pt-BR').includes(q)));
+  if(!tracks.length){
+   const picks=suggestions.filter(([title,artist,genre])=>(activeGenre==='Todas'||genre===activeGenre)&&(!q||(title+' '+artist+' '+genre).toLocaleLowerCase('pt-BR').includes(q)));
+   $('trackCount').textContent='22 sugestões de músicas';$('listHeading').textContent='Escolha os primeiros sucessos';$('listSubheading').textContent='Selecione uma faixa para incluí-la na sua discoteca';
+   $('trackGrid').innerHTML=picks.length?picks.map(([title,artist,genre,year])=>'<article class="track"><div class="trackTop"><div class="disc"></div><div style="min-width:0"><h3>'+esc(title)+'</h3><p>'+esc(artist)+' · '+esc(genre)+' · '+year+'</p></div></div><div class="trackActions"><a href="'+esc(searchUrl(title,artist))+'" target="_blank" rel="noopener noreferrer">⌕ Buscar no YouTube Music</a><button type="button" data-add-suggest="'+esc(title)+'" data-artist="'+esc(artist)+'" data-genre="'+esc(genre)+'" data-year="'+year+'">＋ Selecionar</button></div></article>').join(''):'<div class="empty">Nenhuma sugestão encontrada neste filtro.</div>';
+   return;
+  }
   const sort=$('sort').value;
   rows.sort((a,b)=>sort==='artist'?String(a.artist||a.film_title).localeCompare(String(b.artist||b.film_title)):sort==='genre'?String(a.genre).localeCompare(String(b.genre)):sort==='new'?String(b.created_at||'').localeCompare(String(a.created_at||'')):a.track_title.localeCompare(b.track_title));
-  $('trackCount').textContent=tracks.length+' música(s) salvas · '+suggestions.length+' sugestões';
+  $('trackCount').textContent=tracks.length+' música(s) na sua seleção';
   $('listHeading').textContent=activeGenre==='Todas'?'Minha seleção musical':activeGenre;
   $('listSubheading').textContent=rows.length+' faixa(s) encontradas';
-  $('trackGrid').innerHTML=rows.length?rows.map((t,i)=>'<article class="track"><div class="trackTop"><div class="disc"></div><div style="min-width:0"><h3>'+esc(t.track_title)+'</h3><p>'+esc(t.artist||t.film_title||'Artista não informado')+' · '+esc(t.genre||'Outros')+(t.year?' · '+esc(t.year):'')+'</p></div></div><div class="trackActions"><button type="button" data-play-url="'+esc(t.youtube_url||'')+'" data-play-title="'+esc(t.track_title)+'">▶ Tocar no CinePrime</button><a href="'+esc(getUrl(t))+'" target="_blank" rel="noopener noreferrer">Abrir YouTube Music</a>'+(user?'<button type="button" data-remove="'+esc(t.id)+'">Remover</button>':'')+'</div></article>').join(''):'<div class="empty">Nenhuma música nesta categoria. Adicione suas favoritas no painel abaixo.</div>';
+  $('trackGrid').innerHTML=rows.length?rows.map((t,i)=>'<article class="track"><div class="trackTop"><div class="disc"></div><div style="min-width:0"><h3>'+esc(t.track_title)+'</h3><p>'+esc(t.artist||t.film_title||'Artista não informado')+' · '+esc(t.genre||'Outros')+(t.year?' · '+esc(t.year):'')+'</p></div></div><div class="trackActions"><a href="'+esc(getUrl(t))+'" target="_blank" rel="noopener noreferrer">▶ Ouvir no YouTube Music</a>'+(user?'<button type="button" data-remove="'+esc(t.id)+'">Remover</button>':'')+'</div></article>').join(''):'<div class="empty">Nenhuma música nesta categoria. Adicione suas favoritas no painel abaixo.</div>';
   $('trackGrid').querySelectorAll('[data-remove]').forEach(b=>b.addEventListener('click',()=>removeTrack(b.dataset.remove)));
-  $('trackGrid').querySelectorAll('[data-play-url]').forEach(b=>b.addEventListener('click',()=>playInside(b.dataset.playUrl,b.dataset.playTitle)));
-  const known=new Set(tracks.map(t=>(t.track_title+'|'+(t.artist||'')).toLocaleLowerCase('pt-BR')));
-  const picks=suggestions.filter(([title,artist,genre])=>(activeGenre==='Todas'||genre===activeGenre)&&(!q||(title+' '+artist+' '+genre).toLocaleLowerCase('pt-BR').includes(q))&&!known.has((title+'|'+artist).toLocaleLowerCase('pt-BR')));
-  $('suggestionGrid').innerHTML=picks.map(([title,artist,genre,year,videoId])=>'<article class="track"><div class="trackTop"><div class="disc"></div><div style="min-width:0"><h3>'+esc(title)+'</h3><p>'+esc(artist)+' · '+esc(genre)+' · '+year+'</p></div></div><div class="trackActions"><a href="'+esc(searchUrl(title,artist))+'" target="_blank" rel="noopener noreferrer">⌕ Buscar no YouTube Music</a><button type="button" data-add-suggest="'+esc(title)+'" data-artist="'+esc(artist)+'" data-genre="'+esc(genre)+'" data-year="'+year+'">＋ Selecionar</button></div></article>').join('')||'<div class="empty">Todas as sugestões deste filtro já foram adicionadas ou não há resultados.</div>';
-
  }
  async function loadTracks(){
   if(!user){tracks=[];render();return}
@@ -172,12 +162,6 @@ let user=null,tracks=[],activeGenre='Todas';
   if(!user)$('trackGrid').innerHTML='<div class="empty">Faça login no CinePrime para acessar sua discoteca pessoal. Depois volte a esta página.</div>';
  }
  $('search').addEventListener('input',render);$('sort').addEventListener('change',render);$('saveSong').addEventListener('click',addTrack);
-
- $('suggestionGrid').addEventListener('click',e=>{
-  const b=e.target.closest('[data-add-suggest]');if(!b)return;
-  $('songTitle').value=b.dataset.addSuggest;$('songArtist').value=b.dataset.artist;$('songGenre').value=b.dataset.genre;$('songYear').value=b.dataset.year;$('songUrl').value=b.dataset.video?'https://www.youtube.com/watch?v='+b.dataset.video:'';
-  $('songTitle').focus();setStatus('Sugestão selecionada. O link de vídeo já veio preenchido quando disponível. Confira e salve na sua discoteca.');
- });
  $('trackGrid').addEventListener('click',e=>{
   const b=e.target.closest('[data-add-suggest]');if(!b)return;
   $('songTitle').value=b.dataset.addSuggest;$('songArtist').value=b.dataset.artist;$('songGenre').value=b.dataset.genre;$('songYear').value=b.dataset.year;$('songUrl').value='';
