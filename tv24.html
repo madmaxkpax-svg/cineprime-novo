@@ -555,7 +555,7 @@ async function startMtvLoveChannel(index=0){
      if(!mtvLoveActive)return;
      if(event.data===YT.PlayerState.PLAYING){mtvLovePlaying=true;setMtvLoveState('NO AR · PROGRAMAÇÃO CONTÍNUA');refreshMtvLoveButtons();}
      else if(event.data===YT.PlayerState.PAUSED){mtvLovePlaying=false;setMtvLoveState('PAUSADO');refreshMtvLoveButtons();}
-     else if(event.data===YT.PlayerState.ENDED){mtvLovePlaying=false;mtvLoveSinceBumper++;const showBumper=mtvLoveSinceBumper>=4;if(showBumper)mtvLoveSinceBumper=0;playNextMtvLoveSong(false,showBumper);}
+     else if(event.data===YT.PlayerState.ENDED){mtvLovePlaying=false;mtvLoveSinceBumper=0;playNextMtvLoveSong(false,true);}
     },
     onAutoplayBlocked:()=>{if(!mtvLoveActive)return;mtvLovePlaying=false;setMtvLoveState('AUTOPLAY BLOQUEADO · CLIQUE EM CONTINUAR');refreshMtvLoveButtons();},
     onError:event=>{if(!mtvLoveActive)return;mtvLoveSkipped.add(mtvLoveCurrent);setMtvLoveState('VÍDEO INDISPONÍVEL · AVANÇANDO');window.setTimeout(()=>playNextMtvLoveSong(true),1400);}
