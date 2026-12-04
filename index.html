@@ -605,6 +605,33 @@ body.cine-tv .resource-link{min-height:48px;font-size:14px}
 .trailer-player-dialog[open] .trailer-player-foot,.trailer-player-dialog.tv-interface-active .trailer-player-foot{display:flex!important}
 @media(max-width:560px){.trailer-player-dialog[open],.trailer-player-dialog.tv-interface-active{left:8px!important;top:50%!important;transform:translateY(-50%)!important;width:calc(100vw - 16px)!important;max-width:none!important}}
 .guide-collection-badge{display:flex;align-items:center;gap:8px;background:linear-gradient(110deg,#26040a,#50101b);border:1px solid #a86a31;border-radius:9px;padding:5px 9px;width:max-content;max-width:100%;color:#f6d48b;box-shadow:inset 0 0 12px #d62b3925}.cp-acervo-mark{display:inline-flex;align-items:center;gap:5px;flex:none;color:#ffe0a0}.cp-seal-icon{width:28px;height:34px;filter:drop-shadow(0 1px 2px #0008)}.cp-acervo-mark strong{display:block;font:800 10px/1.1 Georgia,serif;letter-spacing:.13em}.cp-acervo-mark small{display:block;font:700 7px/1.2 Arial,sans-serif;letter-spacing:.15em;color:#f3c66e}.cp-collection-copy{font-size:9px;letter-spacing:.08em;font-weight:800}.cp-collection-copy small{display:block;margin-top:3px;font-size:10px;letter-spacing:0;font-weight:500;color:#e6cda0}.film-acervo-stamp{position:absolute;z-index:4;top:9px;right:8px;display:flex;align-items:center;gap:3px;padding:3px 5px 3px 3px;border:1px solid #d8a74d;border-radius:7px;background:linear-gradient(135deg,#39040b,#780b1c 65%,#31040a);color:#ffe6a4;font:900 8px/1 Arial,sans-serif;letter-spacing:.08em;text-shadow:0 1px 2px #000;box-shadow:0 2px 8px #0009}.film-acervo-stamp svg{width:20px;height:24px;display:block;filter:drop-shadow(0 1px 1px #0008)}
+
+/* CinePrime · PiP redimensionável v1 */
+.trailer-player-dialog{
+  resize:both!important;
+  overflow:auto!important;
+  min-width:210px!important;
+  min-height:150px!important;
+  max-width:calc(100vw - 12px)!important;
+  max-height:calc(100vh - 12px)!important;
+  scrollbar-width:thin;
+  scrollbar-color:#9b793b #171615;
+}
+.trailer-tv-shell{min-width:0!important;width:100%;height:auto}
+.trailer-tv-body{min-width:0}
+.trailer-player-screen{min-width:0;aspect-ratio:16/9}
+.trailer-player-screen iframe{min-height:0!important}
+.trailer-player-dialog.tv-compact .trailer-tv-body{grid-template-columns:minmax(0,1fr)!important;gap:0!important;padding:6px!important}
+.trailer-player-dialog.tv-compact .trailer-tv-controls{display:none!important}
+.trailer-player-dialog.tv-compact .trailer-tv-shell{padding:7px!important;border-radius:13px}
+.trailer-player-dialog.tv-compact .trailer-player-head{padding:2px 3px 6px}
+.trailer-player-dialog.tv-compact .trailer-player-head h3{font-size:13px}
+.trailer-player-dialog.tv-compact .trailer-kicker{font-size:8px}
+.trailer-player-dialog.tv-compact .trailer-player-foot{padding:5px 2px 0;font-size:9px}
+@media(max-width:560px){
+ .trailer-player-dialog{resize:none!important;min-width:0!important}
+}
+
 </style>
 
 <style>
@@ -981,7 +1008,25 @@ body.cine-tv .shell>.cinema-intro{
  </form>
 </dialog>
 
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2">
+/* Ajusta automaticamente o layout da TV flutuante quando o usuário redimensiona a janela. */
+(function enableResizableCineTv(){
+ const dialog=$('trailerPlayerDialog');
+ if(!dialog)return;
+ const updateCompact=()=>{
+  const width=dialog.getBoundingClientRect().width;
+  dialog.classList.toggle('tv-compact',width<390);
+ };
+ if('ResizeObserver' in window){
+  const observer=new ResizeObserver(updateCompact);
+  observer.observe(dialog);
+ }else{
+  window.addEventListener('resize',updateCompact,{passive:true});
+ }
+ updateCompact();
+})();
+
+</script>
 <script src="https://unpkg.com/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
 <script>
 const SUPABASE_URL='https://ajfqoixqewykognhzgls.supabase.co';
