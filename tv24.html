@@ -352,7 +352,7 @@ function showMtvLoveTrack(index){
  document.querySelectorAll('[data-love-song]').forEach(button=>{
   const active=Number(button.dataset.loveSong)===index;
   button.classList.toggle('is-playing',active);button.setAttribute('aria-pressed',active?'true':'false');
-  const label=button.querySelector('.mtv-love-track-play');if(label)label.textContent=active?'● NO AR':'▶ TOCAR';
+  const label=button.querySelector('.mtv-love-track-play'),track=mtvLoveSongs[Number(button.dataset.loveSong)];if(label)label.textContent=active?'● NO AR':(track?.id?'▶ TOCAR':'↗ BUSCAR CLIPE');
  });
  document.getElementById('mtvStatus').textContent='MTV LOVE SONGS · '+song.title+' — '+song.artist+' · '+(index+1)+'/'+mtvLoveSongs.length;
  refreshMtvLoveButtons();
