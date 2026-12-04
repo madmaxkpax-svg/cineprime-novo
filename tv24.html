@@ -399,6 +399,7 @@ async function startMtvLoveChannel(index=0){
      else if(event.data===YT.PlayerState.PAUSED){mtvLovePlaying=false;setMtvLoveState('PAUSADO');refreshMtvLoveButtons();}
      else if(event.data===YT.PlayerState.ENDED){mtvLovePlaying=false;playNextMtvLoveSong();}
     },
+    onAutoplayBlocked:()=>{if(!mtvLoveActive)return;mtvLovePlaying=false;setMtvLoveState('AUTOPLAY BLOQUEADO · CLIQUE EM CONTINUAR');refreshMtvLoveButtons();},
     onError:event=>{if(!mtvLoveActive)return;mtvLoveSkipped.add(mtvLoveCurrent);setMtvLoveState('VÍDEO INDISPONÍVEL · AVANÇANDO');window.setTimeout(()=>playNextMtvLoveSong(true),1400);}
    }
   });
