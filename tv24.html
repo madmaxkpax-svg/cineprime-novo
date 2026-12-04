@@ -130,6 +130,7 @@ footer{border-top:1px solid var(--line);margin-top:32px;padding-top:14px;color:v
 .mtv-frame-host iframe,.mtv-frame-host>div{display:block;width:100%!important;height:100%!important;min-height:0!important;border:0!important;background:#000}
 @media(max-width:700px){.mtv-love-controls{gap:6px}.mtv-love-controls .btn{flex:1 1 calc(50% - 6px)}.mtv-love-live-state{flex-basis:100%;margin:2px 0 0}}
 
+ .mtv-love-track--search{border-style:dashed;border-color:#615347}.mtv-love-track--search .mtv-love-track-play{color:#b8aaa0}
 </style></head>
 <body><main class="wrap">
 <header><div class="brand"><div class="logo">▶</div><div><h1>CINEPRIME TV</h1><div class="sub">24 HORAS · CLÁSSICOS DA TV E DO CINEMA</div></div></div><a class="back" href="./index.html#collectionView">← Voltar ao CinePrime</a></header>
@@ -154,8 +155,8 @@ footer{border-top:1px solid var(--line);margin-top:32px;padding-top:14px;color:v
 
   <section id="mtvLoveLibrary" class="mtv-love-library" aria-label="Biblioteca MTV Love Songs" hidden>
     <div class="mtv-love-library-head">
-      <div><div class="eyebrow">CANAL CONTÍNUO · 24 HORAS</div><h3>♥ MTV LOVE SONGS</h3><p>Videoclipes românticos em sequência automática. A programação percorre toda a seleção e recomeça ao chegar à última faixa.</p></div>
-      <span class="mtv-love-count" id="mtvLoveCount">38 videoclipes</span>
+      <div><div class="eyebrow">CANAL CONTÍNUO · 24 HORAS</div><h3>♥ MTV LOVE SONGS</h3><p>Acervo com 300 baladas românticas: clássicos internacionais, soft rock, pop/R&B e música brasileira.</p></div>
+      <span class="mtv-love-count" id="mtvLoveCount">300 músicas · 38 clipes integrados</span>
     </div>
     <div class="mtv-love-tools">
       <input id="mtvLoveSearch" class="mtv-love-search" type="search" placeholder="Buscar música ou artista..." aria-label="Buscar música ou artista">
@@ -170,7 +171,7 @@ footer{border-top:1px solid var(--line);margin-top:32px;padding-top:14px;color:v
     </div>
     <div class="mtv-love-progress" aria-hidden="true"><span id="mtvLoveProgressBar"></span></div>
     <div id="mtvLoveSongsList"></div>
-    <p class="mtv-love-note">A reprodução avança sozinha ao terminar cada videoclipe e volta ao início ao fim da lista. Deixe o CinePrime aberto e o dispositivo ativo. O YouTube pode impedir algumas incorporações; quando isso ocorrer, o canal pula a faixa e segue para a próxima.</p>
+    <p class="mtv-love-note">A programação automática percorre os videoclipes já vinculados ao player e reinicia continuamente. As demais músicas ficam no catálogo com atalho para localizar o clipe no YouTube. Para uma programação com as 300 faixas em sequência, cada vídeo precisa de um link incorporável confirmado. Deixe o CinePrime aberto e o dispositivo ativo.</p>
   </section>
 
   <div class="mtv-tv" role="group" aria-label="Televisor portátil retrô com tela MTV e painel de rádio AM e FM">
@@ -275,6 +276,67 @@ const mtvLoveSongs=[
  {title:'Pra Você Guardei o Amor',artist:'Nando Reis e Marisa Monte',id:'aCGukq_ZVIA',group:'Brasileiras'},
  {title:'Relicário',artist:'Nando Reis',id:'pozh1hnhU5s',group:'Brasileiras'}
 ];
+
+const mtvLoveExtraGroupsRaw=[
+"Barry Manilow|Internacionais|Mandy;Could It Be Magic;Weekend in New England;Somewhere Down the Road;Even Now;Copacabana",
+"Eric Carmen|Internacionais|All by Myself;Never Gonna Fall in Love Again;Hungry Eyes;Make Me Lose Control;I Wanna Hear It from Your Lips;I'm Through with Love",
+"Lionel Richie|Internacionais|Hello;Stuck on You;Say You Say Me;Penny Lover;Truly;Love Will Conquer All",
+"Commodores|Internacionais|Three Times a Lady;Easy;Sail On;Still;Just to Be Close to You;Oh No",
+"Bee Gees|Internacionais|How Deep Is Your Love;Words;Too Much Heaven;Run to Me;More Than a Woman;Love You Inside Out",
+"Elton John|Internacionais|Your Song;Sacrifice;Can You Feel the Love Tonight;Something About the Way You Look Tonight;Blue Eyes;The One",
+"Carpenters|Internacionais|Close to You;We've Only Just Begun;Superstar;Rainy Days and Mondays;I Need to Be in Love;There's a Kind of Hush",
+"Bread|Internacionais|Make It with You;If;Baby I'm-a Want You;Everything I Own;Diary;Lost Without Your Love",
+"America|Internacionais|I Need You;Sister Golden Hair;Daisy Jane;You Can Do Magic;Lonely People;Tin Man",
+"Christopher Cross|Internacionais|Sailing;Arthur's Theme;Think of Laura;All Right;Never Be the Same;Open Up My Window",
+"Dan Fogelberg|Internacionais|Longer;Leader of the Band;Same Old Lang Syne;Heart Hotels;Run for the Roses;Hard to Say",
+"Hall & Oates|Internacionais|Sara Smile;She's Gone;One on One;Kiss on My List;Everytime You Go Away;Out of Touch",
+"Chris Rea|Internacionais|Fool (If You Think It’s Over);Josephine;On the Beach;Looking for the Summer;I Can Hear Your Heartbeat;Loving You Again",
+"John Waite|Internacionais|Missing You;If Anybody Had a Heart;Change;When I See You Smile;Price of Love;Restless Heart",
+"Dan Hill|Internacionais|Sometimes When We Touch;Can't We Try;Never Thought;I Fall All Over Again;In Your Eyes;Hold Me Now",
+"Glenn Medeiros|Internacionais|Nothing's Gonna Change My Love for You;She Ain't Worth It;Long and Lasting Love;All I'm Missing Is You;Watching Over You;Love Always Finds a Way",
+"Michael Bolton|Internacionais|How Am I Supposed to Live Without You;When a Man Loves a Woman;Soul Provider;Missing You Now;How Can We Be Lovers;Love Is a Wonderful Thing",
+"Boyz II Men|Internacionais|End of the Road;I'll Make Love to You;On Bended Knee;Water Runs Dry;4 Seasons of Loneliness;A Song for Mama",
+"All-4-One|Internacionais|I Swear;So Much in Love;I Can Love You Like That;These Arms;Beautiful as You;Someday",
+"Backstreet Boys|Internacionais|As Long As You Love Me;All I Have to Give;I Want It That Way;Show Me the Meaning of Being Lonely;Shape of My Heart;Drowning",
+"Westlife|Internacionais|Swear It Again;Flying Without Wings;My Love;If I Let You Go;Fool Again;World of Our Own",
+"The Corrs|Internacionais|Runaway;What Can I Do;Breathless;So Young;Radio;Irresistible",
+"Savage Garden|Internacionais|To the Moon and Back;I Knew I Loved You;Crash and Burn;Affirmation;The Animal Song;Hold Me",
+"Lifehouse|Internacionais|Hanging by a Moment;You and Me;Everything;Blind;From Where You Are;Whatever It Takes",
+"The Calling|Internacionais|Wherever You Will Go;Adrienne;Could It Be Any Harder;Our Lives;Things Don't Always Turn Out That Way;Stigmatized",
+"3 Doors Down|Internacionais|Here Without You;Be Like That;Away from the Sun;Let Me Go;Landing in London;When I'm Gone",
+"Matchbox Twenty|Internacionais|Unwell;If You're Gone;Bent;Push;3AM;Back 2 Good",
+"Goo Goo Dolls|Internacionais|Name;Slide;Black Balloon;Here Is Gone;Better Days;Come to Me",
+"Train|Internacionais|Drops of Jupiter;Marry Me;Calling All Angels;Meet Virginia;Hey, Soul Sister;When I Look to the Sky",
+"Coldplay|Internacionais|Yellow;The Scientist;Fix You;Sparks;In My Place;Swallowed in the Sea",
+"Snow Patrol|Internacionais|Chasing Cars;Run;Open Your Eyes;Set the Fire to the Third Bar;You Could Be Happy;Crack the Shutters",
+"James Blunt|Internacionais|You're Beautiful;Goodbye My Lover;1973;High;Same Mistake;Carry You Home",
+"Roupa Nova|Brasileiras|Dona;Volta pra Mim;A Viagem;Coração Pirata;Anjo;Seguindo no Trem Azul",
+"Roberto Carlos|Brasileiras|Detalhes;Outra Vez;Como É Grande o Meu Amor por Você;Emoções;Amigo;Cama e Mesa",
+"Fábio Jr.|Brasileiras|Caça e Caçador;Só Você;20 e Poucos Anos;Enrosca;Quando Gira o Mundo;Pareço um Menino",
+"Djavan|Brasileiras|Se;Meu Bem Querer;Flor de Lis;Sina;Lilás;Pétala",
+"Lulu Santos|Brasileiras|Um Certo Alguém;Apenas Mais Uma de Amor;Toda Forma de Amor;Como Uma Onda;A Cura;Tão Bem",
+"Kid Abelha|Brasileiras|Como Eu Quero;Nada Sei;Lágrimas e Chuva;Alice;Pintura Íntima;Amanhã é 23",
+"Marisa Monte|Brasileiras|Ainda Bem;Beija Eu;Amor I Love You;Depois;Não Vá Embora;Vilarejo",
+"Ana Carolina|Brasileiras|Quem de Nós Dois;Garganta;Encostar na Tua;Pra Rua Me Levar;É Isso Aí;Rosas"
+];
+const mtvLoveExtraGroups=mtvLoveExtraGroupsRaw.map(line=>{
+ const [artist,group,titles]=line.split('|');
+ return {artist,group,songs:titles.split(';')};
+});
+const mtvLoveExtraSongs=mtvLoveExtraGroups.flatMap(group=>group.songs.map(title=>({title,artist:group.artist,id:null,group:group.group})));
+const mtvLoveAdditionalSingles=[
+ ['Toto',"I'll Be Over You"],['Toto',"I Won't Hold You Back"],
+ ['Journey','Faithfully'],['Journey','Open Arms'],['Journey','When You Love a Woman'],
+ ['Styx','Babe'],['Styx','Lady'],['REO Speedwagon','Keep on Loving You'],
+ ['Def Leppard','Love Bites'],['Def Leppard','Two Steps Behind'],
+ ['Whitesnake','Is This Love'],["Guns N' Roses",'November Rain'],["Guns N' Roses",'Patience'],
+ ['Aerosmith','Crazy'],['Aerosmith','Cryin'],['Queen','Love of My Life'],['Queen','Somebody to Love'],
+ ['Meat Loaf',"I'd Do Anything for Love (But I Won't Do That)"],['Mariah Carey','Without You'],
+ ['Whitney Houston','Greatest Love of All'],['Shania Twain',"You've Got a Way"],['Toni Braxton','Let It Flow']
+].map(([artist,title])=>({title,artist,id:null,group:'Internacionais'}));
+mtvLoveSongs.push(...mtvLoveExtraSongs,...mtvLoveAdditionalSingles);
+function getMtvLovePlayableIndices(){return mtvLoveSongs.map((song,index)=>song.id?index:-1).filter(index=>index>=0);}
+
 let mtvLoveCurrent=-1,mtvLovePlayer=null,mtvLoveActive=false,mtvLoveYTApiPromise=null,mtvLoveSkipped=new Set(),mtvLovePlaying=false;
 function escapeMtvText(value){
  return String(value).replace(/[&<>"']/g,char=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));
@@ -282,7 +344,7 @@ function escapeMtvText(value){
 function setMtvLoveState(message){const el=document.getElementById('mtvLoveLiveState');if(el)el.textContent=message;}
 function refreshMtvLoveButtons(){
  const pause=document.getElementById('mtvLovePause');if(pause)pause.textContent=mtvLovePlaying?'Ⅱ Pausar':'▶ Continuar';
- const bar=document.getElementById('mtvLoveProgressBar');if(bar)bar.style.transform='scaleX('+(mtvLoveSongs.length?((mtvLoveCurrent+1)/mtvLoveSongs.length):0)+')';
+ const bar=document.getElementById('mtvLoveProgressBar'),playable=getMtvLovePlayableIndices(),position=playable.indexOf(mtvLoveCurrent);if(bar)bar.style.transform='scaleX('+(playable.length&&position>=0?((position+1)/playable.length):0)+')';
 }
 function showMtvLoveTrack(index){
  const song=mtvLoveSongs[index];if(!song)return;
@@ -299,10 +361,10 @@ function renderMtvLoveSongs(filter=''){
  const list=document.getElementById('mtvLoveSongsList'),count=document.getElementById('mtvLoveCount');
  const query=filter.trim().toLocaleLowerCase('pt-BR');
  const filtered=mtvLoveSongs.map((song,index)=>({...song,index})).filter(song=>(song.title+' '+song.artist).toLocaleLowerCase('pt-BR').includes(query));
- count.textContent=filtered.length+' de '+mtvLoveSongs.length+' videoclipes';
+ count.textContent=filtered.length+' de '+mtvLoveSongs.length+' músicas · '+getMtvLovePlayableIndices().length+' clipes integrados';
  list.innerHTML=['Internacionais','Brasileiras'].map(group=>{
   const items=filtered.filter(song=>song.group===group);if(!items.length)return '';
-  return '<section class="mtv-love-group"><h4>'+group+'</h4><div class="mtv-love-track-grid">'+items.map(song=>'<button class="mtv-love-track'+(song.index===mtvLoveCurrent?' is-playing':'')+'" type="button" data-love-song="'+song.index+'" aria-pressed="'+(song.index===mtvLoveCurrent?'true':'false')+'"><span class="mtv-love-track-number">'+String(song.index+1).padStart(2,'0')+'</span><span class="mtv-love-track-copy"><strong>'+escapeMtvText(song.title)+'</strong><small>'+escapeMtvText(song.artist)+'</small></span><span class="mtv-love-track-play">'+(song.index===mtvLoveCurrent?'● NO AR':'▶ TOCAR')+'</span></button>').join('')+'</div></section>';
+  return '<section class="mtv-love-group"><h4>'+group+'</h4><div class="mtv-love-track-grid">'+items.map(song=>'<button class="mtv-love-track'+(song.index===mtvLoveCurrent?' is-playing':'')+(song.id?'':' mtv-love-track--search')+'" type="button" data-love-song="'+song.index+'" aria-pressed="'+(song.index===mtvLoveCurrent?'true':'false')+'"><span class="mtv-love-track-number">'+String(song.index+1).padStart(3,'0')+'</span><span class="mtv-love-track-copy"><strong>'+escapeMtvText(song.title)+'</strong><small>'+escapeMtvText(song.artist)+'</small></span><span class="mtv-love-track-play">'+(song.id?(song.index===mtvLoveCurrent?'● NO AR':'▶ TOCAR'):'↗ BUSCAR CLIPE')+'</span></button>').join('')+'</div></section>';
  }).join('');
  list.querySelectorAll('[data-love-song]').forEach(button=>button.addEventListener('click',()=>playMtvLoveSong(Number(button.dataset.loveSong))));
 }
@@ -344,15 +406,24 @@ async function startMtvLoveChannel(index=0){
 }
 function playMtvLoveSong(index){
  const safeIndex=((Number(index)||0)%mtvLoveSongs.length+mtvLoveSongs.length)%mtvLoveSongs.length;
+ const song=mtvLoveSongs[safeIndex];
+ if(!song.id){
+  const search='https://www.youtube.com/results?search_query='+encodeURIComponent(song.artist+' '+song.title+' official music video');
+  window.open(search,'_blank','noopener');
+  setMtvLoveState('PESQUISA DO CLIPE ABERTA EM OUTRA ABA');
+  document.getElementById('mtvStatus').textContent='MTV LOVE SONGS · '+song.title+' — '+song.artist+' · link de vídeo não associado';
+  return;
+ }
  mtvLoveSkipped.delete(safeIndex);showMtvLoveTrack(safeIndex);
  if(!mtvLoveActive||!mtvLovePlayer){startMtvLoveChannel(safeIndex);return;}
- mtvLovePlayer.loadVideoById(mtvLoveSongs[safeIndex].id);mtvLovePlayer.playVideo();
+ mtvLovePlayer.loadVideoById(song.id);mtvLovePlayer.playVideo();
 }
 function playNextMtvLoveSong(skipCurrent=false){
  if(!mtvLoveActive)return;
- let next=(mtvLoveCurrent+1)%mtvLoveSongs.length;
- for(let tries=0;tries<mtvLoveSongs.length&&mtvLoveSkipped.has(next);tries++)next=(next+1)%mtvLoveSongs.length;
- if(mtvLoveSkipped.size>=mtvLoveSongs.length){mtvLoveSkipped.clear();setMtvLoveState('REINICIANDO A SELEÇÃO');}
+ const playable=getMtvLovePlayableIndices();if(!playable.length){setMtvLoveState('NENHUM CLIPE COM VÍDEO ASSOCIADO');return;}
+ let position=playable.indexOf(mtvLoveCurrent),next=playable[(position+1+playable.length)%playable.length];
+ for(let tries=0;tries<playable.length&&mtvLoveSkipped.has(next);tries++){position=playable.indexOf(next);next=playable[(position+1)%playable.length];}
+ if(playable.every(index=>mtvLoveSkipped.has(index))){mtvLoveSkipped.clear();next=playable[0];setMtvLoveState('REINICIANDO A SELEÇÃO DE CLIPES');}
  if(skipCurrent)setMtvLoveState('FAIXA COM RESTRIÇÃO · PULANDO');
  playMtvLoveSong(next);
 }
@@ -382,14 +453,14 @@ function setMtvMode(mode,label){
 document.querySelectorAll('[data-mode]').forEach(btn=>btn.addEventListener('click',()=>setMtvMode(btn.dataset.mode,btn.dataset.label)));
 document.getElementById('mtvLoveSearch').addEventListener('input',event=>renderMtvLoveSongs(event.target.value));
 document.getElementById('mtvLoveStart').addEventListener('click',()=>startMtvLoveChannel(mtvLoveCurrent>=0?mtvLoveCurrent:0));
-document.getElementById('mtvLovePrevious').addEventListener('click',()=>playMtvLoveSong((mtvLoveCurrent-1+mtvLoveSongs.length)%mtvLoveSongs.length));
+document.getElementById('mtvLovePrevious').addEventListener('click',()=>{const playable=getMtvLovePlayableIndices(),position=playable.indexOf(mtvLoveCurrent);if(playable.length)playMtvLoveSong(playable[(position-1+playable.length)%playable.length]);});
 document.getElementById('mtvLoveNext').addEventListener('click',()=>playNextMtvLoveSong());
 document.getElementById('mtvLovePause').addEventListener('click',()=>{
  if(!mtvLovePlayer){startMtvLoveChannel(mtvLoveCurrent>=0?mtvLoveCurrent:0);return;}
  if(mtvLovePlaying)mtvLovePlayer.pauseVideo();else mtvLovePlayer.playVideo();
 });
 document.getElementById('mtvLoveRandom').addEventListener('click',()=>{
- const choices=mtvLoveSongs.map((song,index)=>index).filter(index=>index!==mtvLoveCurrent);
+ const choices=getMtvLovePlayableIndices().filter(index=>index!==mtvLoveCurrent);
  const next=choices[Math.floor(Math.random()*choices.length)]??0;playMtvLoveSong(next);
 });
 renderMtvLoveSongs();
