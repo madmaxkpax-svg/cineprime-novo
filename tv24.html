@@ -373,13 +373,30 @@ const mtvLoveAdditionalSingles=[
  ['Whitesnake','Is This Love'],["Guns N' Roses",'November Rain'],["Guns N' Roses",'Patience'],
  ['Aerosmith','Crazy'],['Aerosmith','Cryin'],['Queen','Love of My Life'],['Queen','Somebody to Love'],
  ['Meat Loaf',"I'd Do Anything for Love (But I Won't Do That)"],['Mariah Carey','Without You'],
- ['Whitney Houston','Greatest Love of All'],['Shania Twain',"You've Got a Way"],['Toni Braxton','Let It Flow']
-].map(([artist,title])=>({title,artist,id:null,group:'Internacionais'}));
+ ['Whitney Houston','Greatest Love of All'],['Shania Twain',"You've Got a Way"],['Toni Braxton','Let It Flow'],
+ ['Australian Crawl',"Reckless (Don't Be So...)"],
+ ['Australian Crawl','The Boys Light Up'],
+ ['Australian Crawl','Errol'],
+ ['Australian Crawl','Oh No Not You Again'],
+ ['Australian Crawl','Downhearted'],
+ ['Australian Crawl','Unpublished Critics'],
+ ['Australian Crawl','Hoochie Gucci Fiorucci Mama'],
+ ['Australian Crawl','Indisposed'],
+ ['Australian Crawl','Lakeside'],
+ ['Australian Crawl',"Things Don't Seem"],
+ ['Australian Crawl','Beautiful People'],
+ ['Australian Crawl','Runaway Girls'],
+ ['Australian Crawl','Shut Down'],
+ ['Australian Crawl','Daughters Of The Northern Coast'],
+ ['Australian Crawl','Easy On Your Own'],
+ ['Australian Crawl','White Limbo'],
+ ['Australian Crawl','Trouble Spot Rock']
+].map(([artist,title])=>({title,artist,id:null,group:artist==='Australian Crawl'?'Internacionais · Rock Australiano':'Internacionais'}));
 mtvLoveSongs.push(...mtvLoveExtraSongs,...mtvLoveAdditionalSingles);
 // Clipes adicionais identificados em canais oficiais de artistas/gravadoras.
 const mtvLoveVerifiedVideoIds={
  'christopher cross|sailing':'9PnXcP8ZI7M',
- "christopher cross|arthur s theme":'wJ6zs2WSCjk',
+ 'christopher cross|arthur s theme':'wJ6zs2WSCjk',
  'savage garden|i knew i loved you':'jjnmICxvoVY',
  'all 4 one|i swear':'cVpvlaKfLQc',
  'barry manilow|could it be magic':'KE2xWITnqBM',
@@ -416,14 +433,14 @@ const mtvLoveVerifiedVideoIds={
  'eric carmen|hungry eyes':'2ssCL292DQA',
  'goo goo dolls|black balloon':'emguA0RIH4k',
  'queen|love of my life':'sUJkCXE4sAA',
- 'carpenters|superstar':'SJmmaIGiGBg'
+ 'carpenters|superstar':'SJmmaIGiGBg',
  'backstreet boys|as long as you love me':'0Gl2QnHNpkA',
  'james blunt|carry you home':'2IFF9yu5i3k',
  'james blunt|same mistake':'b3c32wBYdU0',
  'james blunt|goodbye my lover':'wVyggTKDcOE',
  'james blunt|1973':'y7BkeW9hfPE',
  'savage garden|affirmation':'RFzZ-xpyfoo',
- 'coldplay|in my place':'gnIZ7RMuLpU'
+ 'coldplay|in my place':'gnIZ7RMuLpU',
  'eric carmen|make me lose control':'fQlKa1IeZF8',
  'commodores|sail on':'AsJuD-bFeCQ',
  'backstreet boys|i want it that way':'4fndeDfaWCg',
@@ -431,43 +448,43 @@ const mtvLoveVerifiedVideoIds={
  'elton john|blue eyes':'4CiyKeSnSxk',
  'elton john|the one':'85B_REWeNcM',
  'barry manilow|mandy':'4oh5fEIpx-E',
- 'america|sister golden hair':'miN4pNaZQGY'
+ 'america|sister golden hair':'miN4pNaZQGY',
  'lionel richie|penny lover':'T9zX1V2WYhE',
  'all 4 one|i can love you like that':'FEHQnTXC3SI',
  'boyz ii men|on bended knee':'jSUSFow70no',
  'westlife|if i let you go':'1QeQBzT0o8M',
- 'michael bolton|when a man loves a woman':'MUuNDb-nm5M'
+ 'michael bolton|when a man loves a woman':'MUuNDb-nm5M',
  'whitesnake|is this love':'GOJk0HW_hJw',
- 'aerosmith|crazy':'NMNgbISmF4I'
+ 'aerosmith|crazy':'NMNgbISmF4I',
  'shania twain|you ve got a way':'Cytj0nrLaCs',
- 'queen|somebody to love':'kijpcUv-b8M'
+ 'queen|somebody to love':'kijpcUv-b8M',
  'goo goo dolls|slide':'yP4qdefD2To',
- '3 doors down|here without you':'kPBzTxZQG5Q'
+ '3 doors down|here without you':'kPBzTxZQG5Q',
  'barry manilow|even now':'fvsaZO3y9rE',
- 'barry manilow|copacabana':'nJuwxIbwz7g'
+ 'barry manilow|copacabana':'nJuwxIbwz7g',
  'the calling|wherever you will go':'iAP9AF6DCu4',
  'the calling|adrienne':'pnUEiEW8lmc',
  'the calling|our lives':'Vn7CBtdM3dE',
- 'train|marry me':'ghZt2cILcCU'
+ 'train|marry me':'ghZt2cILcCU',
  'snow patrol|run':'AOBs8dU4Pb8',
  'coldplay|the scientist':'RB-RcX5DS5A',
- 'coldplay|fix you':'k4V3Mo61fJM'
- 'matchbox twenty|if you re gone':'clKAdQnwJ7A'
+ 'coldplay|fix you':'k4V3Mo61fJM',
+ 'matchbox twenty|if you re gone':'clKAdQnwJ7A',
  'all 4 one|so much in love':'kJjVjUWBhyk',
  'michael bolton|soul provider':'LXO7UL84rK0',
  'michael bolton|missing you now':'xo-jCrIRb9g',
- 'michael bolton|how can we be lovers':'L0frA_0MjW8'
+ 'michael bolton|how can we be lovers':'L0frA_0MjW8',
  'boyz ii men|i ll make love to you':'fV8vB1BB2qc',
  'mariah carey|without you':'Hat1Hc9SNwE',
- 'def leppard|love bites':'W4XiSFyYRE8'
+ 'def leppard|love bites':'W4XiSFyYRE8',
  'journey|faithfully':'OMD8hBsA-RI',
  'journey|open arms':'i5pUOVC50Y8',
- 'journey|when you love a woman':'idE1lsqG2Vc'
+ 'journey|when you love a woman':'idE1lsqG2Vc',
  'goo goo dolls|name':'yQOBUrRaPU0',
- 'lifehouse|you and me':'ac3HkriqdGQ'
+ 'lifehouse|you and me':'ac3HkriqdGQ',
  '3 doors down|when i m gone':'pFq1eT9tMJ4',
- 'america|you can do magic':'GYecRM81jS0'
- 'coldplay|yellow':'yKNxeF4KMsY'
+ 'america|you can do magic':'GYecRM81jS0',
+ 'coldplay|yellow':'yKNxeF4KMsY',
  'eric carmen|i wanna hear it from your lips':'KVgRpNGw0Wk',
  'eric carmen|never gonna fall in love again':'lK_tErs-d2Y',
  'lionel richie|say you say me':'NxMl44Zd5HE',
@@ -482,7 +499,16 @@ const mtvLoveVerifiedVideoIds={
  'hall oates|out of touch':'D00M2KZH1J0',
  'chris rea|on the beach':'-yXVufG5oV0',
  'chris rea|josephine':'cHlwmqOCyCc',
- 'barry manilow|weekend in new england':'X1QuYT311i8'
+ 'barry manilow|weekend in new england':'X1QuYT311i8',
+ 'australian crawl|reckless don t be so':'yEPp5gJaCXM',
+ 'australian crawl|the boys light up':'xImwExvyG0o',
+ 'australian crawl|errol':'rpxgn01rwjE',
+ 'australian crawl|oh no not you again':'1hpzRJCZ0oE',
+ 'australian crawl|unpublished critics':'3hdRruOj7UI',
+ 'australian crawl|hoochie gucci fiorucci mama':'LYFND3lewm8',
+ 'australian crawl|indisposed':'q3mz2BoohKM',
+ 'australian crawl|lakeside':'8kWiGRYYmDI',
+ 'australian crawl|things don t seem':'pv9nyNb4NTk'
 
 };
 function normalizeMtvLoveKey(value){
