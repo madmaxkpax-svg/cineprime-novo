@@ -397,7 +397,7 @@ async function loadMtvLoveVideoLinks(){
   });
   mtvLoveLinksLoaded=true;
   const cloud=document.getElementById('mtvLoveCloudState');
-  if(cloud)cloud.textContent='Nuvem sincronizada · '+(data||[]).length+' clipe(s) associado(s) · '+(mtvLoveCurrentUser?'edição habilitada nesta conta':'entre na conta para associar ou trocar clipes');
+  if(cloud)cloud.textContent='Nuvem sincronizada · '+(data||[]).length+' vínculo(s) adicional(is) salvo(s) · '+(mtvLoveCurrentUser?'edição habilitada nesta conta':'entre na conta para associar ou trocar clipes');
   return true;
  })().catch(error=>{
   console.warn('Não foi possível carregar os links da MTV Love Songs:',error);
