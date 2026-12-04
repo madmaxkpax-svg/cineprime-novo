@@ -625,7 +625,7 @@ body.cine-tv .resource-link{min-height:48px;font-size:14px}
 </style>
 <style id="cineprime-theme-book-layout">
 /* Fundo cinematográfico em largura total, mantendo o conteúdo alinhado ao painel central. */
-html,body{overflow-x:clip}
+html,body{overflow-x:hidden;overflow-x:clip}
 .shell>.cinema-intro{
  width:100vw!important;
  margin-left:calc(50% - 50vw)!important;
@@ -633,6 +633,10 @@ html,body{overflow-x:clip}
  padding-left:max(clamp(14px,3vw,34px),calc((100vw - 1320px)/2 + clamp(14px,3vw,34px)))!important;
  padding-right:max(clamp(14px,3vw,34px),calc((100vw - 1320px)/2 + clamp(14px,3vw,34px)))!important;
  border-radius:0!important;
+body.cine-tv .shell>.cinema-intro{
+ padding-left:calc(max(0px,(100vw - 1800px)/2) + 4vw)!important;
+ padding-right:calc(max(0px,(100vw - 1800px)/2) + 4vw)!important;
+}
  box-shadow:none!important;
 }
 .cine-theme-book{display:block!important;border:1px solid #9b7a3e;border-radius:13px;padding:14px;background:linear-gradient(135deg,#211b11,#121216 72%);margin-top:10px}
