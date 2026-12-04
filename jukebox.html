@@ -45,6 +45,8 @@ button{border:1px solid #b48d43;border-radius:11px;background:linear-gradient(14
 <div class="categories" id="categories"></div>\n<section class="playerPanel" id="jukeboxPlayer"><div class="playerHead"><div><div class="eyebrow">TOCA-DISCOS CINEPRIME</div><h2 id="nowPlaying">Escolha uma música para tocar</h2><p id="playerMessage">As faixas com link direto do YouTube podem tocar aqui, sem sair da Jukebox.</p></div><span class="playerLamp">● PRONTO</span></div><div class="videoFrame"><iframe id="ytFrame" title="Player de música do CinePrime" src="about:blank" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div><div class="playerFoot">A reprodução usa o player oficial incorporado do YouTube. Alguns vídeos podem bloquear incorporação por decisão do canal ou região.</div></section>
 <div class="sectionTitle"><h2 id="listHeading">Minha seleção musical</h2><small id="listSubheading">Sugestões para montar sua discoteca</small></div>
 <div class="grid" id="trackGrid"><div class="empty">Carregando sua discoteca…</div></div>
+<div class="sectionTitle"><h2>Mais sucessos para adicionar</h2><small>Escolha novas faixas para sua coleção</small></div>
+<div class="grid" id="suggestionGrid"></div>
 <section class="admin" id="adminPanel">
  <h2>Adicionar música à discoteca</h2>
  <p>Você escolhe as faixas. Cole um link específico do YouTube Music ou use a busca sugerida para localizar a versão desejada.</p>
@@ -121,11 +123,15 @@ let user=null,tracks=[],activeGenre='Todas';
   }
   const sort=$('sort').value;
   rows.sort((a,b)=>sort==='artist'?String(a.artist||a.film_title).localeCompare(String(b.artist||b.film_title)):sort==='genre'?String(a.genre).localeCompare(String(b.genre)):sort==='new'?String(b.created_at||'').localeCompare(String(a.created_at||'')):a.track_title.localeCompare(b.track_title));
-  $('trackCount').textContent=tracks.length+' música(s) na sua seleção';
+  $('trackCount').textContent=tracks.length+' música(s) salvas · '+suggestions.length+' sugestões';
   $('listHeading').textContent=activeGenre==='Todas'?'Minha seleção musical':activeGenre;
   $('listSubheading').textContent=rows.length+' faixa(s) encontradas';
   $('trackGrid').innerHTML=rows.length?rows.map((t,i)=>'<article class="track"><div class="trackTop"><div class="disc"></div><div style="min-width:0"><h3>'+esc(t.track_title)+'</h3><p>'+esc(t.artist||t.film_title||'Artista não informado')+' · '+esc(t.genre||'Outros')+(t.year?' · '+esc(t.year):'')+'</p></div></div><div class="trackActions"><button type="button" data-play-url="'+esc(t.youtube_url||'')+'" data-play-title="'+esc(t.track_title)+'">▶ Tocar no CinePrime</button><a href="'+esc(getUrl(t))+'" target="_blank" rel="noopener noreferrer">Abrir YouTube Music</a>'+(user?'<button type="button" data-remove="'+esc(t.id)+'">Remover</button>':'')+'</div></article>').join(''):'<div class="empty">Nenhuma música nesta categoria. Adicione suas favoritas no painel abaixo.</div>';
   $('trackGrid').querySelectorAll('[data-remove]').forEach(b=>b.addEventListener('click',()=>removeTrack(b.dataset.remove)));\n  $('trackGrid').querySelectorAll('[data-play-url]').forEach(b=>b.addEventListener('click',()=>playInside(b.dataset.playUrl,b.dataset.playTitle)));
+  const known=new Set(tracks.map(t=>(t.track_title+'|'+(t.artist||'')).toLocaleLowerCase('pt-BR')));
+  const picks=suggestions.filter(([title,artist,genre])=>(activeGenre==='Todas'||genre===activeGenre)&&(!q||(title+' '+artist+' '+genre).toLocaleLowerCase('pt-BR').includes(q))&&!known.has((title+'|'+artist).toLocaleLowerCase('pt-BR')));
+  $('suggestionGrid').innerHTML=picks.map(([title,artist,genre,year])=>'<article class="track"><div class="trackTop"><div class="disc"></div><div style="min-width:0"><h3>'+esc(title)+'</h3><p>'+esc(artist)+' · '+esc(genre)+' · '+year+'</p></div></div><div class="trackActions"><a href="'+esc(searchUrl(title,artist))+'" target="_blank" rel="noopener noreferrer">⌕ Buscar no YouTube Music</a><button type="button" data-add-suggest="'+esc(title)+'" data-artist="'+esc(artist)+'" data-genre="'+esc(genre)+'" data-year="'+year+'">＋ Selecionar</button></div></article>').join('')||'<div class="empty">Todas as sugestões deste filtro já foram adicionadas ou não há resultados.</div>';
+
  }
  async function loadTracks(){
   if(!user){tracks=[];render();return}
@@ -170,6 +176,12 @@ let user=null,tracks=[],activeGenre='Todas';
   if(!user)$('trackGrid').innerHTML='<div class="empty">Faça login no CinePrime para acessar sua discoteca pessoal. Depois volte a esta página.</div>';
  }
  $('search').addEventListener('input',render);$('sort').addEventListener('change',render);$('saveSong').addEventListener('click',addTrack);
+
+ $('suggestionGrid').addEventListener('click',e=>{
+  const b=e.target.closest('[data-add-suggest]');if(!b)return;
+  $('songTitle').value=b.dataset.addSuggest;$('songArtist').value=b.dataset.artist;$('songGenre').value=b.dataset.genre;$('songYear').value=b.dataset.year;$('songUrl').value='';
+  $('songTitle').focus();setStatus('Sugestão selecionada. Cole o link direto do vídeo, se quiser tocar dentro do CinePrime, e salve na sua discoteca.');
+ });
  $('trackGrid').addEventListener('click',e=>{
   const b=e.target.closest('[data-add-suggest]');if(!b)return;
   $('songTitle').value=b.dataset.addSuggest;$('songArtist').value=b.dataset.artist;$('songGenre').value=b.dataset.genre;$('songYear').value=b.dataset.year;$('songUrl').value='';
