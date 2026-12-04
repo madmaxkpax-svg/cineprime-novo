@@ -405,23 +405,7 @@ const mtvLoveAdditionalSingles=[
  ['Meat Loaf',"I'd Do Anything for Love (But I Won't Do That)"],['Mariah Carey','Without You'],
  ['Whitney Houston','Greatest Love of All'],['Shania Twain',"You've Got a Way"],['Toni Braxton','Let It Flow'],
  ['Australian Crawl',"Reckless (Don't Be So...)"],
- ['Australian Crawl','The Boys Light Up'],
- ['Australian Crawl','Errol'],
- ['Australian Crawl','Oh No Not You Again'],
- ['Australian Crawl','Downhearted'],
- ['Australian Crawl','Unpublished Critics'],
- ['Australian Crawl','Hoochie Gucci Fiorucci Mama'],
- ['Australian Crawl','Indisposed'],
- ['Australian Crawl','Lakeside'],
- ['Australian Crawl',"Things Don't Seem"],
- ['Australian Crawl','Beautiful People'],
- ['Australian Crawl','Runaway Girls'],
- ['Australian Crawl','Shut Down'],
- ['Australian Crawl','Daughters Of The Northern Coast'],
- ['Australian Crawl','Easy On Your Own'],
- ['Australian Crawl','White Limbo'],
- ['Australian Crawl','Trouble Spot Rock']
-].map(([artist,title])=>({title,artist,id:null,group:artist==='Australian Crawl'?'Internacionais · Rock Australiano':'Internacionais'}));
+].map(([artist,title])=>({title,artist,id:null,group:'Internacionais'}));
 mtvLoveSongs.push(...mtvLoveExtraSongs,...mtvLoveAdditionalSingles);
 // Clipes adicionais identificados em canais oficiais de artistas/gravadoras.
 const mtvLoveVerifiedVideoIds={
@@ -531,14 +515,6 @@ const mtvLoveVerifiedVideoIds={
  'chris rea|josephine':'cHlwmqOCyCc',
  'barry manilow|weekend in new england':'X1QuYT311i8',
  'australian crawl|reckless don t be so':'yEPp5gJaCXM',
- 'australian crawl|the boys light up':'xImwExvyG0o',
- 'australian crawl|errol':'rpxgn01rwjE',
- 'australian crawl|oh no not you again':'1hpzRJCZ0oE',
- 'australian crawl|unpublished critics':'3hdRruOj7UI',
- 'australian crawl|hoochie gucci fiorucci mama':'LYFND3lewm8',
- 'australian crawl|indisposed':'q3mz2BoohKM',
- 'australian crawl|lakeside':'8kWiGRYYmDI',
- 'australian crawl|things don t seem':'pv9nyNb4NTk'
 
 };
 function normalizeMtvLoveKey(value){
