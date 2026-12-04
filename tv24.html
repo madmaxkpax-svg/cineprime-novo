@@ -131,7 +131,25 @@ footer{border-top:1px solid var(--line);margin-top:32px;padding-top:14px;color:v
 @media(max-width:700px){.mtv-love-controls{gap:6px}.mtv-love-controls .btn{flex:1 1 calc(50% - 6px)}.mtv-love-live-state{flex-basis:100%;margin:2px 0 0}}
 
  .mtv-love-track--search{border-style:dashed;border-color:#615347}.mtv-love-track--search .mtv-love-track-play{color:#b8aaa0}
-</style></head>
+</style>
+<style id="mtv-love-bumpers-style">
+.mtv-love-bumper{position:absolute;inset:0;z-index:4;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(8px,2vw,18px);overflow:hidden;padding:7%;text-align:center;color:#fff;background:radial-gradient(ellipse at 50% 40%,#59314d 0,#20152b 48%,#090b14 100%);animation:mtvLoveBumperIn .45s ease-out both}
+.mtv-love-bumper[hidden]{display:none!important}
+.mtv-love-bumper:before{content:"";position:absolute;inset:-35%;background:conic-gradient(from 0deg,transparent 0 12%,#ed3b8c55 15%,transparent 22% 35%,#f6c34a55 39%,transparent 47% 62%,#4ab5df55 67%,transparent 73% 100%);animation:mtvLoveBumperSpin 8s linear infinite}
+.mtv-love-bumper:after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(0deg,#fff0 0 3px,#ffffff12 4px,transparent 5px 8px);pointer-events:none}
+.mtv-love-bumper[data-style="2"]{background:radial-gradient(ellipse at 50% 40%,#254d61 0,#171d36 48%,#080a11 100%)}
+.mtv-love-bumper[data-style="3"]{background:radial-gradient(ellipse at 50% 40%,#6a3328 0,#2b182a 48%,#090a12 100%)}
+.mtv-love-bumper[data-style="4"]{background:radial-gradient(ellipse at 50% 40%,#43542b 0,#1b2630 48%,#080b12 100%)}
+.mtv-love-bumper>*{position:relative;z-index:1}
+.mtv-love-bumper-kicker{font:800 clamp(8px,1.4vw,12px)/1.3 system-ui,sans-serif;letter-spacing:.28em;color:#f5d99a;text-transform:uppercase}
+.mtv-love-bumper strong{font:1000 clamp(25px,6vw,64px)/.95 Arial,sans-serif;letter-spacing:-.055em;color:#fff;text-shadow:3px 3px 0 #e23679,6px 6px 0 #245b8b,0 0 24px #ffb1d477}
+.mtv-love-bumper-copy{max-width:80%;font:800 clamp(8px,1.7vw,13px)/1.4 system-ui,sans-serif;letter-spacing:.16em;color:#ffe9cf;text-transform:uppercase}
+.mtv-love-bumper-mark{width:clamp(34px,6vw,62px);height:3px;border-radius:10px;background:linear-gradient(90deg,#f34c9b,#f6c34a,#52c5e8);box-shadow:0 0 16px #f7b3d6}
+@keyframes mtvLoveBumperSpin{to{transform:rotate(360deg)}}
+@keyframes mtvLoveBumperIn{from{opacity:0;transform:scale(1.04)}to{opacity:1;transform:scale(1)}}
+@media(prefers-reduced-motion:reduce){.mtv-love-bumper,.mtv-love-bumper:before{animation:none}}
+</style>
+</head>
 <body><main class="wrap">
 <header><div class="brand"><div class="logo">▶</div><div><h1>CINEPRIME TV</h1><div class="sub">24 HORAS · CLÁSSICOS DA TV E DO CINEMA</div></div></div><a class="back" href="./index.html#collectionView">← Voltar ao CinePrime</a></header>
 <nav aria-label="Navegação principal do CinePrime" style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:13px 0 18px;margin:0 0 12px;border-bottom:1px solid #ffffff18">
@@ -156,7 +174,7 @@ footer{border-top:1px solid var(--line);margin-top:32px;padding-top:14px;color:v
   <section id="mtvLoveLibrary" class="mtv-love-library" aria-label="Biblioteca MTV Love Songs" hidden>
     <div class="mtv-love-library-head">
       <div><div class="eyebrow">CANAL CONTÍNUO · 24 HORAS</div><h3>♥ MTV LOVE SONGS</h3><p>Acervo com 300 baladas românticas: clássicos internacionais, soft rock, pop/R&B e música brasileira.</p></div>
-      <span class="mtv-love-count" id="mtvLoveCount">300 músicas · 38 clipes integrados</span>
+      <span class="mtv-love-count" id="mtvLoveCount">300 músicas · 38 vídeos no player · 262 opções no YouTube</span>
     </div>
     <div class="mtv-love-tools">
       <input id="mtvLoveSearch" class="mtv-love-search" type="search" placeholder="Buscar música ou artista..." aria-label="Buscar música ou artista">
@@ -171,7 +189,7 @@ footer{border-top:1px solid var(--line);margin-top:32px;padding-top:14px;color:v
     </div>
     <div class="mtv-love-progress" aria-hidden="true"><span id="mtvLoveProgressBar"></span></div>
     <div id="mtvLoveSongsList"></div>
-    <p class="mtv-love-note">A programação automática percorre os videoclipes já vinculados ao player e reinicia continuamente. As demais músicas ficam no catálogo com atalho para localizar o clipe no YouTube. Para uma programação com as 300 faixas em sequência, cada vídeo precisa de um link incorporável confirmado. Deixe o CinePrime aberto e o dispositivo ativo.</p>
+    <p class="mtv-love-note">Vinhetas originais da MTV LOVE SONGS entram na abertura e entre blocos musicais. As 38 faixas com vídeo integrado tocam em sequência automática dentro do televisor. As outras 262 têm a opção VER VÍDEO, que abre os resultados do YouTube para escolher o clipe; elas ainda precisam de links incorporáveis confirmados para entrar na fila automática. Deixe o CinePrime aberto e o dispositivo ativo.</p>
   </section>
 
   <div class="mtv-tv" role="group" aria-label="Televisor portátil retrô com tela MTV e painel de rádio AM e FM">
@@ -187,7 +205,7 @@ footer{border-top:1px solid var(--line);margin-top:32px;padding-top:14px;color:v
         <div class="mtv-tv-bezel">
           <div class="mtv-tv-glass">
             <div id="mtvFrameHost" class="mtv-frame-host"><iframe id="mtvFrame" class="mtv-frame" title="MTV Clips e especiais musicais" src="https://wantmymtv.org/player.html?channel=80s" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>
-            <div class="mtv-tv-scanlines" aria-hidden="true"></div>
+            <div class="mtv-tv-scanlines" aria-hidden="true"></div><div id="mtvLoveBumper" class="mtv-love-bumper" aria-live="polite" hidden><span class="mtv-love-bumper-kicker">CINEPRIME APRESENTA</span><strong>MTV LOVE SONGS</strong><span id="mtvLoveBumperCopy" class="mtv-love-bumper-copy">BALADAS QUE MARCARAM GERAÇÕES</span><i class="mtv-love-bumper-mark" aria-hidden="true"></i></div>
           </div>
         </div>
         <div class="mtv-tv-screen-caption" aria-hidden="true">
@@ -338,10 +356,26 @@ mtvLoveSongs.push(...mtvLoveExtraSongs,...mtvLoveAdditionalSingles);
 function getMtvLovePlayableIndices(){return mtvLoveSongs.map((song,index)=>song.id?index:-1).filter(index=>index>=0);}
 
 let mtvLoveCurrent=-1,mtvLovePlayer=null,mtvLoveActive=false,mtvLoveYTApiPromise=null,mtvLoveSkipped=new Set(),mtvLovePlaying=false;
+let mtvLoveBumperTimer=null,mtvLoveBumperIndex=0,mtvLoveSinceBumper=0;
+const mtvLoveBumperPhrases=['BALADAS QUE MARCARAM GERAÇÕES','O AMOR TEM TRILHA SONORA','CLÁSSICOS ROMÂNTICOS, SEMPRE','SEU CORAÇÃO SINTONIZADO NA MTV'];
 function escapeMtvText(value){
  return String(value).replace(/[&<>"']/g,char=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));
 }
 function setMtvLoveState(message){const el=document.getElementById('mtvLoveLiveState');if(el)el.textContent=message;}
+function clearMtvLoveBumper(){
+ if(mtvLoveBumperTimer){window.clearTimeout(mtvLoveBumperTimer);mtvLoveBumperTimer=null;}
+ const bumper=document.getElementById('mtvLoveBumper');if(bumper)bumper.hidden=true;
+}
+function showMtvLoveBumper(onFinish){
+ clearMtvLoveBumper();
+ const bumper=document.getElementById('mtvLoveBumper'),copy=document.getElementById('mtvLoveBumperCopy');
+ if(!bumper){if(typeof onFinish==='function')onFinish();return;}
+ const phrase=mtvLoveBumperPhrases[mtvLoveBumperIndex%mtvLoveBumperPhrases.length];
+ bumper.dataset.style=String((mtvLoveBumperIndex%4)+1);
+ if(copy)copy.textContent=phrase;
+ mtvLoveBumperIndex++;bumper.hidden=false;setMtvLoveState('MTV LOVE SONGS · VINHETA');
+ mtvLoveBumperTimer=window.setTimeout(()=>{mtvLoveBumperTimer=null;bumper.hidden=true;if(mtvLoveActive&&typeof onFinish==='function')onFinish();},5600);
+}
 function refreshMtvLoveButtons(){
  const pause=document.getElementById('mtvLovePause');if(pause)pause.textContent=mtvLovePlaying?'Ⅱ Pausar':'▶ Continuar';
  const bar=document.getElementById('mtvLoveProgressBar'),playable=getMtvLovePlayableIndices(),position=playable.indexOf(mtvLoveCurrent);if(bar)bar.style.transform='scaleX('+(playable.length&&position>=0?((position+1)/playable.length):0)+')';
@@ -352,7 +386,7 @@ function showMtvLoveTrack(index){
  document.querySelectorAll('[data-love-song]').forEach(button=>{
   const active=Number(button.dataset.loveSong)===index;
   button.classList.toggle('is-playing',active);button.setAttribute('aria-pressed',active?'true':'false');
-  const label=button.querySelector('.mtv-love-track-play'),track=mtvLoveSongs[Number(button.dataset.loveSong)];if(label)label.textContent=active?'● NO AR':(track?.id?'▶ TOCAR':'↗ BUSCAR CLIPE');
+  const label=button.querySelector('.mtv-love-track-play'),track=mtvLoveSongs[Number(button.dataset.loveSong)];if(label)label.textContent=active?'● NO AR':(track?.id?'▶ TOCAR':'▶ VER VÍDEO');
  });
  document.getElementById('mtvStatus').textContent='MTV LOVE SONGS · '+song.title+' — '+song.artist+' · '+(index+1)+'/'+mtvLoveSongs.length;
  refreshMtvLoveButtons();
@@ -361,10 +395,10 @@ function renderMtvLoveSongs(filter=''){
  const list=document.getElementById('mtvLoveSongsList'),count=document.getElementById('mtvLoveCount');
  const query=filter.trim().toLocaleLowerCase('pt-BR');
  const filtered=mtvLoveSongs.map((song,index)=>({...song,index})).filter(song=>(song.title+' '+song.artist).toLocaleLowerCase('pt-BR').includes(query));
- count.textContent=filtered.length+' de '+mtvLoveSongs.length+' músicas · '+getMtvLovePlayableIndices().length+' clipes integrados';
+ count.textContent=filtered.length+' de '+mtvLoveSongs.length+' músicas · '+getMtvLovePlayableIndices().length+' no player · '+(mtvLoveSongs.length-getMtvLovePlayableIndices().length)+' opções no YouTube';
  list.innerHTML=['Internacionais','Brasileiras'].map(group=>{
   const items=filtered.filter(song=>song.group===group);if(!items.length)return '';
-  return '<section class="mtv-love-group"><h4>'+group+'</h4><div class="mtv-love-track-grid">'+items.map(song=>'<button class="mtv-love-track'+(song.index===mtvLoveCurrent?' is-playing':'')+(song.id?'':' mtv-love-track--search')+'" type="button" data-love-song="'+song.index+'" aria-pressed="'+(song.index===mtvLoveCurrent?'true':'false')+'"><span class="mtv-love-track-number">'+String(song.index+1).padStart(3,'0')+'</span><span class="mtv-love-track-copy"><strong>'+escapeMtvText(song.title)+'</strong><small>'+escapeMtvText(song.artist)+'</small></span><span class="mtv-love-track-play">'+(song.id?(song.index===mtvLoveCurrent?'● NO AR':'▶ TOCAR'):'↗ BUSCAR CLIPE')+'</span></button>').join('')+'</div></section>';
+  return '<section class="mtv-love-group"><h4>'+group+'</h4><div class="mtv-love-track-grid">'+items.map(song=>'<button class="mtv-love-track'+(song.index===mtvLoveCurrent?' is-playing':'')+(song.id?'':' mtv-love-track--search')+'" type="button" data-love-song="'+song.index+'" aria-pressed="'+(song.index===mtvLoveCurrent?'true':'false')+'"><span class="mtv-love-track-number">'+String(song.index+1).padStart(3,'0')+'</span><span class="mtv-love-track-copy"><strong>'+escapeMtvText(song.title)+'</strong><small>'+escapeMtvText(song.artist)+'</small></span><span class="mtv-love-track-play">'+(song.id?(song.index===mtvLoveCurrent?'● NO AR':'▶ TOCAR'):'▶ VER VÍDEO')+'</span></button>').join('')+'</div></section>';
  }).join('');
  list.querySelectorAll('[data-love-song]').forEach(button=>button.addEventListener('click',()=>playMtvLoveSong(Number(button.dataset.loveSong))));
 }
@@ -390,14 +424,14 @@ async function startMtvLoveChannel(index=0){
   mtvFrameHost.innerHTML='<div id="mtvApiPlayer" style="width:100%;height:100%"></div>';
   mtvLovePlayer=new YT.Player('mtvApiPlayer',{
    width:'100%',height:'100%',videoId:mtvLoveSongs[mtvLoveCurrent].id,
-   playerVars:{autoplay:1,controls:1,rel:0,modestbranding:1,playsinline:1,iv_load_policy:3},
+   playerVars:{autoplay:0,controls:1,rel:0,modestbranding:1,playsinline:1,iv_load_policy:3},
    events:{
-    onReady:event=>{if(!mtvLoveActive)return;event.target.loadVideoById(mtvLoveSongs[mtvLoveCurrent].id);event.target.playVideo();setMtvLoveState('NO AR · PROGRAMAÇÃO CONTÍNUA');},
+    onReady:event=>{if(!mtvLoveActive)return;event.target.cueVideoById(mtvLoveSongs[mtvLoveCurrent].id);showMtvLoveBumper(()=>{if(!mtvLoveActive)return;event.target.playVideo();setMtvLoveState('NO AR · PROGRAMAÇÃO CONTÍNUA');});},
     onStateChange:event=>{
      if(!mtvLoveActive)return;
      if(event.data===YT.PlayerState.PLAYING){mtvLovePlaying=true;setMtvLoveState('NO AR · PROGRAMAÇÃO CONTÍNUA');refreshMtvLoveButtons();}
      else if(event.data===YT.PlayerState.PAUSED){mtvLovePlaying=false;setMtvLoveState('PAUSADO');refreshMtvLoveButtons();}
-     else if(event.data===YT.PlayerState.ENDED){mtvLovePlaying=false;playNextMtvLoveSong();}
+     else if(event.data===YT.PlayerState.ENDED){mtvLovePlaying=false;mtvLoveSinceBumper++;const showBumper=mtvLoveSinceBumper>=4;if(showBumper)mtvLoveSinceBumper=0;playNextMtvLoveSong(false,showBumper);}
     },
     onAutoplayBlocked:()=>{if(!mtvLoveActive)return;mtvLovePlaying=false;setMtvLoveState('AUTOPLAY BLOQUEADO · CLIQUE EM CONTINUAR');refreshMtvLoveButtons();},
     onError:event=>{if(!mtvLoveActive)return;mtvLoveSkipped.add(mtvLoveCurrent);setMtvLoveState('VÍDEO INDISPONÍVEL · AVANÇANDO');window.setTimeout(()=>playNextMtvLoveSong(true),1400);}
@@ -406,12 +440,13 @@ async function startMtvLoveChannel(index=0){
  }catch(error){console.error('MTV LOVE SONGS:',error);setMtvLoveState('ERRO AO CARREGAR · TENTE INICIAR NOVAMENTE');}
 }
 function playMtvLoveSong(index){
+ clearMtvLoveBumper();
  const safeIndex=((Number(index)||0)%mtvLoveSongs.length+mtvLoveSongs.length)%mtvLoveSongs.length;
  const song=mtvLoveSongs[safeIndex];
  if(!song.id){
   const search='https://www.youtube.com/results?search_query='+encodeURIComponent(song.artist+' '+song.title+' official music video');
   window.open(search,'_blank','noopener');
-  setMtvLoveState('PESQUISA DO CLIPE ABERTA EM OUTRA ABA');
+  setMtvLoveState('VÍDEOS NO YOUTUBE · ESCOLHA O CLIPE');
   document.getElementById('mtvStatus').textContent='MTV LOVE SONGS · '+song.title+' — '+song.artist+' · link de vídeo não associado';
   return;
  }
@@ -419,17 +454,18 @@ function playMtvLoveSong(index){
  if(!mtvLoveActive||!mtvLovePlayer){startMtvLoveChannel(safeIndex);return;}
  mtvLovePlayer.loadVideoById(song.id);mtvLovePlayer.playVideo();
 }
-function playNextMtvLoveSong(skipCurrent=false){
+function playNextMtvLoveSong(skipCurrent=false,withBumper=false){
  if(!mtvLoveActive)return;
  const playable=getMtvLovePlayableIndices();if(!playable.length){setMtvLoveState('NENHUM CLIPE COM VÍDEO ASSOCIADO');return;}
  let position=playable.indexOf(mtvLoveCurrent),next=playable[(position+1+playable.length)%playable.length];
  for(let tries=0;tries<playable.length&&mtvLoveSkipped.has(next);tries++){position=playable.indexOf(next);next=playable[(position+1)%playable.length];}
  if(playable.every(index=>mtvLoveSkipped.has(index))){mtvLoveSkipped.clear();next=playable[0];setMtvLoveState('REINICIANDO A SELEÇÃO DE CLIPES');}
  if(skipCurrent)setMtvLoveState('FAIXA COM RESTRIÇÃO · PULANDO');
+ if(withBumper){showMtvLoveBumper(()=>playMtvLoveSong(next));return;}
  playMtvLoveSong(next);
 }
 function stopMtvLovePlayer(){
- mtvLoveActive=false;mtvLovePlaying=false;
+ clearMtvLoveBumper();mtvLoveActive=false;mtvLovePlaying=false;
  if(mtvLovePlayer){try{mtvLovePlayer.destroy()}catch(error){console.warn('Falha ao encerrar MTV Love:',error)}mtvLovePlayer=null;}
 }
 function mountMtvNormalPlayer(src,title='MTV Clips e especiais musicais'){
