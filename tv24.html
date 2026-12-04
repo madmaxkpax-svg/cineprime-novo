@@ -368,7 +368,7 @@ mtvLoveSongs.push(...mtvLoveExtraSongs,...mtvLoveAdditionalSingles);
 // Clipes adicionais identificados em canais oficiais de artistas/gravadoras.
 const mtvLoveVerifiedVideoIds={
  'christopher cross|sailing':'9PnXcP8ZI7M',
- "christopher cross|arthur's theme":'wJ6zs2WSCjk',
+ "christopher cross|arthur s theme":'wJ6zs2WSCjk',
  'savage garden|i knew i loved you':'jjnmICxvoVY',
  'all 4 one|i swear':'cVpvlaKfLQc'
 };
@@ -571,11 +571,14 @@ function mountMtvNormalPlayer(src,title='MTV Clips e especiais musicais'){
  mtvFrameHost.innerHTML='<iframe id="mtvFrame" class="mtv-frame" title="'+escapeMtvText(title)+'" src="'+src+'" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>';
  mtvFrame=document.getElementById('mtvFrame');
 }
+let mtvModeRequest=0;
 async function setMtvMode(mode,label){
+ const request=++mtvModeRequest;
  mtvLoveLibrary.hidden=mode!=='love';
  if(mode==='love'){
   setMtvLoveState('CARREGANDO VÍDEOS SALVOS NA NUVEM');
   await loadMtvLoveVideoLinks();
+  if(request!==mtvModeRequest)return;
   renderMtvLoveSongs(document.getElementById('mtvLoveSearch').value);
   if(!mtvLovePlayer)startMtvLoveChannel(mtvLoveCurrent>=0?mtvLoveCurrent:0);
   else if(!mtvLovePlaying){mtvLovePlayer.playVideo();setMtvLoveState('NO AR · RETOMANDO PROGRAMAÇÃO');}
