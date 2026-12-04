@@ -619,7 +619,10 @@ async function setMtvMode(mode,label){
   mountMtvNormalPlayer('https://wantmymtv.org/player.html?channel='+encodeURIComponent(mode));
  }
  document.querySelectorAll('[data-mode]').forEach(b=>b.classList.toggle('active',b.dataset.mode===mode));
- if(mode!=='love')document.getElementById('mtvStatus').textContent='No ar: '+label;
+ if(mode!=='love'){
+  document.getElementById('mtvStatus').textContent='No ar: '+label;
+  showMtvLoveBumper(null,'transition');
+ }
 }
 document.querySelectorAll('[data-mode]').forEach(btn=>btn.addEventListener('click',()=>{void setMtvMode(btn.dataset.mode,btn.dataset.label);}));
 document.getElementById('mtvLoveSearch').addEventListener('input',event=>renderMtvLoveSongs(event.target.value));
@@ -636,6 +639,8 @@ document.getElementById('mtvLoveRandom').addEventListener('click',()=>{
  const next=choices[Math.floor(Math.random()*choices.length)]??0;playMtvLoveSong(next);
 });
 renderMtvLoveSongs();
+/* Vinheta de abertura também nos canais MTV 80s/90s/2000s, não apenas em Love Songs. */
+showMtvLoveBumper(null,'opening');
 void loadMtvLoveVideoLinks().then(()=>renderMtvLoveSongs(document.getElementById('mtvLoveSearch').value));
 </script>
 
