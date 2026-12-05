@@ -1458,8 +1458,7 @@ function setAuthView(signedIn){
 /* Estações online integradas ao mesmo mini-player. */
 let cineRadioMode='film',cineRadioResolved={};
 const cineRadioAudio=$('cineRadioAudio');
-/* Definir CORS antes de qualquer emissora receber src. */
-cineRadioAudio.crossOrigin='anonymous';
+/* Não forçar CORS: várias rádios permitem reprodução direta, mas não liberam leitura via CORS. */
 const cineRadioStations={
  cinema:{label:'1.FM · Movie Soundtracks Hits',stream:'https://strm112.1.fm/moviesoundtracks_mobile_mp3'},
  eighties:{label:'Rádio Anos 80 · Rock',stream:'https://streams.radiobob.de/bob-80srock/mp3-128/streams.radiobob.de/'},
@@ -1492,28 +1491,9 @@ const cineRadioSpectrumEngine=(()=>{
   }catch{return false}finally{clearTimeout(timer)}
  }
  async function prepare(){
-  if(attached)return true;if(probePromise)return probePromise;
-  probePromise=(async()=>{
-   if(!AudioCtor||!cineRadioChannel){status='blocked';return false}
-   try{
-    const results=await Promise.all(urls.map(probeCors));
-    if(!results.length||results.some(ok=>!ok)){
-     status='blocked';try{await context.close()}catch{}context=null;
-     cineRadioChannel?.postMessage({type:'spectrum',values:null,analysis:'blocked'});return false;
-    }
-    context=new AudioCtor();
-    cineRadioAudio.crossOrigin='anonymous';
-    source=context.createMediaElementSource(cineRadioAudio);
-    analyser=context.createAnalyser();analyser.fftSize=2048;analyser.smoothingTimeConstant=.78;
-    source.connect(analyser);analyser.connect(context.destination);
-    frequencyData=new Uint8Array(analyser.frequencyBinCount);attached=true;status='checking';return true;
-   }catch(error){
-    status='blocked';console.warn('Spectrum indisponível; reprodução original preservada:',error);
-    try{if(context&&context.state!=='closed')await context.close()}catch{}
-    context=null;analyser=null;source=null;frequencyData=null;attached=false;
-    cineRadioChannel?.postMessage({type:'spectrum',values:null,analysis:'blocked'});return false;
-   }
-  })();return probePromise;
+  /* Mantém o áudio em modo normal (no-cors) para não bloquear streams de terceiros.
+     O equalizador visual usa a animação de segurança quando a emissora não libera CORS. */
+  status='blocked';return false;
  }
  function stop(){if(raf){cancelAnimationFrame(raf);raf=0}lastFrame=0;cineRadioChannel?.postMessage({type:'spectrum',values:null,analysis:status==='blocked'?'blocked':'idle'})}
  function draw(now){
@@ -1594,7 +1574,34 @@ function cineRadioSetActive(mode){
  $('cineRadio80s').classList.toggle('is-active',mode==='eighties');
 }
 let cineRadioTuneToken=0;
+let cineRadioWantsPlayback=false,cineRadioRetryTimer=null,cineRadioRetryAttempts=0,cineRadioLastPlayingAt=0,cineRadioStallTimer=null;
+function cineRadioClearRecoveryTimers(){
+ if(cineRadioRetryTimer){clearTimeout(cineRadioRetryTimer);cineRadioRetryTimer=null;}
+ if(cineRadioStallTimer){clearTimeout(cineRadioStallTimer);cineRadioStallTimer=null;}
+}
+function cineRadioScheduleReconnect(reason='instabilidade na transmissão'){
+ if(!cineRadioWantsPlayback||cineRadioMode==='film'||cineRadioRetryTimer)return;
+ const mode=cineRadioMode,token=cineRadioTuneToken,stream=cineRadioResolved[mode];
+ if(!stream?.url)return;
+ if(cineRadioRetryAttempts>=12){$('cineMusicState').textContent='Conexão instável. Toque em reproduzir para tentar novamente.';cineRadioBroadcast();return;}
+ const attempt=++cineRadioRetryAttempts,delay=Math.min(20000,1500*Math.pow(1.6,attempt-1));
+ $('cineMusicState').textContent='Sinal interrompido ('+reason+'). Reconectando em '+Math.ceil(delay/1000)+' s · tentativa '+attempt+'/12…';
+ $('cineMusicPlay').textContent='…';cineRadioBroadcast();
+ cineRadioRetryTimer=setTimeout(async()=>{
+  cineRadioRetryTimer=null;
+  if(!cineRadioWantsPlayback||token!==cineRadioTuneToken||mode!==cineRadioMode)return;
+  try{
+   cineRadioAudio.pause();cineRadioAudio.src=stream.url;cineRadioAudio.load();
+   await cineRadioAudio.play();
+   if(token!==cineRadioTuneToken||mode!==cineRadioMode||!cineRadioWantsPlayback){cineRadioAudio.pause();return;}
+   $('cineMusicState').textContent='Reconectado · '+stream.name;
+   $('cineMusicPlay').textContent='Ⅱ';$('cineMusicPlay').setAttribute('aria-label','Pausar rádio');
+   cineRadioLastPlayingAt=Date.now();cineRadioBroadcast();
+  }catch(error){cineRadioScheduleReconnect(error?.message||'falha ao reconectar');}
+ },delay);
+}
 function cineRadioStopAudio(){
+ cineRadioWantsPlayback=false;cineRadioRetryAttempts=0;cineRadioClearRecoveryTimers();
  cineRadioTuneToken++;
  cineRadioStopMetadataPolling();
  try{cineRadioAudio.pause();cineRadioAudio.removeAttribute('src');cineRadioAudio.load()}catch(error){console.debug('Falha ao encerrar áudio da rádio:',error)}
@@ -1603,6 +1610,7 @@ function cineRadioStopAudio(){
 }
 async function cineRadioTune(mode){
  const station=cineRadioStations[mode];if(!station)return;
+ cineRadioWantsPlayback=true;cineRadioRetryAttempts=0;cineRadioClearRecoveryTimers();
  cineRadioSpectrumEngine.activate();
  const token=++cineRadioTuneToken;
  cineMusicRequestToken++;
@@ -1622,17 +1630,23 @@ async function cineRadioTune(mode){
   if(!stream?.url){$('cineMusicState').textContent=station.website?'Esta estação abre pelo site oficial.':'Não há transmissão direta disponível.';$('cineMusicOpen').href=station.website||'#';$('cineMusicOpen').textContent='Abrir rádio';$('cineMusicOpen').hidden=!station.website;$('cineMusicPlay').textContent='▶';cineRadioBroadcast();return;}
   cineRadioAudio.src=stream.url;cineRadioAudio.load();
   await cineRadioAudio.play();
+  cineRadioLastPlayingAt=Date.now();cineRadioRetryAttempts=0;
   if(token!==cineRadioTuneToken||cineRadioMode!==mode){cineRadioAudio.pause();return;}
   $('cineMusicState').textContent='Ao vivo · '+stream.name;
   $('cineMusicPlay').textContent='Ⅱ';$('cineMusicPlay').setAttribute('aria-label','Pausar rádio');
   cineRadioSetMediaSession(station.label,stream.name,'');cineRadioStartMetadataPolling(mode);cineRadioBroadcast();
  }catch(error){
   if(token!==cineRadioTuneToken)return;
-  cineRadioMode='film';cineRadioSetActive('');
-  try{cineRadioAudio.pause();cineRadioAudio.removeAttribute('src');cineRadioAudio.load()}catch{}
-  $('cineMusicState').textContent=error.message||'Não foi possível iniciar a rádio.';
-  $('cineMusicPlay').textContent='▶';$('cineMusicPlay').setAttribute('aria-label','Reproduzir');
-  cineRadioSetMediaSession('CinePrime','Rádio parada','');cineRadioBroadcast();
+  if(cineRadioWantsPlayback&&cineRadioResolved[mode]?.url){
+   $('cineMusicState').textContent='A emissora não respondeu. Preparando nova tentativa…';
+   cineRadioScheduleReconnect(error?.message||'falha inicial');
+  }else{
+   cineRadioMode='film';cineRadioSetActive('');
+   try{cineRadioAudio.pause();cineRadioAudio.removeAttribute('src');cineRadioAudio.load()}catch{}
+   $('cineMusicState').textContent=error.message||'Não foi possível iniciar a rádio.';
+   $('cineMusicPlay').textContent='▶';$('cineMusicPlay').setAttribute('aria-label','Reproduzir');
+   cineRadioSetMediaSession('CinePrime','Rádio parada','');cineRadioBroadcast();
+  }
  }
 }
 $('cineRadioCinema').addEventListener('click',()=>cineRadioTune('cinema'));
@@ -1645,8 +1659,28 @@ $('cineRadioPopout').addEventListener('click',()=>{
  $('cineMusicState').textContent='Player destacado · controles sincronizados com a página principal.';cineRadioBroadcast();
 });
 cineRadioAudio.addEventListener('error',()=>{
- if(cineRadioMode!=='film'){$('cineMusicState').textContent='A transmissão desta estação está indisponível no momento.';$('cineMusicPlay').textContent='▶';$('cineMusicPlayer').classList.remove('cine-music-playing');}
+ if(cineRadioMode!=='film'&&cineRadioWantsPlayback){$('cineMusicPlayer').classList.remove('cine-music-playing');cineRadioScheduleReconnect('erro no fluxo de áudio');}
 });
+cineRadioAudio.addEventListener('ended',()=>{if(cineRadioMode!=='film'&&cineRadioWantsPlayback)cineRadioScheduleReconnect('transmissão encerrada');});
+cineRadioAudio.addEventListener('stalled',()=>{
+ if(cineRadioMode==='film'||!cineRadioWantsPlayback)return;
+ if(cineRadioStallTimer)clearTimeout(cineRadioStallTimer);
+ cineRadioStallTimer=setTimeout(()=>{cineRadioStallTimer=null;if(cineRadioWantsPlayback&&cineRadioAudio.readyState<3)cineRadioScheduleReconnect('sinal sem dados');},18000);
+});
+cineRadioAudio.addEventListener('waiting',()=>{
+ if(cineRadioMode==='film'||!cineRadioWantsPlayback)return;
+ if(cineRadioStallTimer)clearTimeout(cineRadioStallTimer);
+ cineRadioStallTimer=setTimeout(()=>{cineRadioStallTimer=null;if(cineRadioWantsPlayback&&cineRadioAudio.readyState<3)cineRadioScheduleReconnect('bufferização prolongada');},22000);
+});
+cineRadioAudio.addEventListener('playing',()=>{
+ cineRadioLastPlayingAt=Date.now();cineRadioRetryAttempts=0;
+ if(cineRadioRetryTimer){clearTimeout(cineRadioRetryTimer);cineRadioRetryTimer=null;}
+ if(cineRadioStallTimer){clearTimeout(cineRadioStallTimer);cineRadioStallTimer=null;}
+});
+setInterval(()=>{
+ if(cineRadioMode!=='film'&&cineRadioWantsPlayback&&cineRadioAudio.paused&&!cineRadioRetryTimer&&Date.now()-cineRadioLastPlayingAt>20000)
+  cineRadioScheduleReconnect('reprodução parou inesperadamente');
+},15000);
 cineRadioAudio.addEventListener('pause',()=>{
  if(cineRadioMode!=='film'&&cineRadioAudio.paused){$('cineMusicPlay').textContent='▶';$('cineMusicPlay').setAttribute('aria-label','Reproduzir rádio');}cineRadioBroadcast();
 });
@@ -1872,12 +1906,14 @@ async function cineMusicPlay(){
 function cineMusicPauseToggle(){
  if(cineRadioMode!=='film'){
   if(cineRadioAudio.paused){
+   cineRadioWantsPlayback=true;cineRadioRetryAttempts=0;cineRadioClearRecoveryTimers();
    const mode=cineRadioMode,token=cineRadioTuneToken;
    cineRadioAudio.play().then(()=>{
     if(token!==cineRadioTuneToken||mode!==cineRadioMode){cineRadioAudio.pause();return;}
     $('cineMusicPlay').textContent='Ⅱ';$('cineMusicPlay').setAttribute('aria-label','Pausar rádio');$('cineMusicState').textContent='Rádio ao vivo';
    }).catch(()=>{if(token===cineRadioTuneToken)$('cineMusicState').textContent='Toque novamente para iniciar a rádio.';});
   }else{
+   cineRadioWantsPlayback=false;cineRadioRetryAttempts=0;cineRadioClearRecoveryTimers();
    cineRadioAudio.pause();$('cineMusicPlay').textContent='▶';$('cineMusicPlay').setAttribute('aria-label','Reproduzir rádio');$('cineMusicState').textContent='Rádio pausada';
   }
   return;
