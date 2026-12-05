@@ -106,6 +106,7 @@ footer{border-top:1px solid var(--line);margin-top:32px;padding-top:14px;color:v
 </style>
 <style id="cineprime-glass-nav">.cine-nav-link{position:relative;overflow:hidden;transition:background .2s,border-color .2s,box-shadow .2s;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}.cine-nav-link::after{content:"";position:absolute;inset:0;pointer-events:none;border-radius:inherit;background:linear-gradient(135deg,rgba(255,255,255,.13),transparent 48%)}.cine-nav-link.active,.cine-nav-link[aria-current="page"]{background:linear-gradient(135deg,rgba(28,150,82,.58),rgba(9,76,43,.72))!important;border-color:rgba(106,255,167,.85)!important;color:#effff4!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.32),0 0 0 1px rgba(45,220,115,.22),0 0 18px rgba(36,190,94,.25)}.cine-nav-link.active span,.cine-nav-link[aria-current="page"] span{background:radial-gradient(circle at 35% 25%,#c6ffd8,#35c978 60%,#126638)!important;border-color:#b8ffcf!important;color:#062b16!important}
 /* MTV LOVE SONGS — biblioteca de videoclipes no próprio televisor */
+.mtv-cast-panel{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:12px 0 16px;padding:12px 14px;border:1px solid #6b5835;border-radius:12px;background:linear-gradient(145deg,#211d16,#111216)}.mtv-cast-button{border-color:#d6b15e!important;color:#f0d28c!important;font-weight:800;white-space:nowrap}.mtv-cast-button:disabled{opacity:.55;cursor:not-allowed}.mtv-cast-panel span{font-size:12px;line-height:1.5;color:#c3c0b8;flex:1;min-width:190px}
 .mtv-love-library{margin:18px 0 4px;padding:18px;border:1px solid #b68b3d;border-radius:15px;background:linear-gradient(145deg,#211c21,#0d1015);box-shadow:inset 0 1px 0 #ffffff12,0 10px 28px #0005}
 .mtv-love-library[hidden]{display:none!important}
 .mtv-love-library-head{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:13px}
@@ -206,6 +207,11 @@ footer{border-top:1px solid var(--line);margin-top:32px;padding-top:14px;color:v
     <button class="btn" type="button" data-mode="love" data-label="MTV LOVE SONGS">♥ MTV LOVE SONGS</button>
   </div>
 
+  <div class="mtv-cast-panel" aria-label="Transmitir a programação MTV">
+    <button id="mtvCastButton" class="btn mtv-cast-button" type="button">▣ Transmitir MTV para TV</button>
+    <span id="mtvCastStatus" role="status" aria-live="polite">Prepare a TCL com Chromecast integrado para receber a programação MTV.</span>
+  </div>
+
   <section id="mtvLoveLibrary" class="mtv-love-library" aria-label="Biblioteca MTV Love Songs" hidden>
     <div class="mtv-love-library-head">
       <div><div class="eyebrow">CANAL CONTÍNUO · 24 HORAS</div><h3>♥ MTV LOVE SONGS</h3><p>Acervo contínuo de baladas românticas: clássicos internacionais, soft rock, pop/R&B e música brasileira.</p></div>
@@ -300,6 +306,48 @@ footer{border-top:1px solid var(--line);margin-top:32px;padding-top:14px;color:v
 </main>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
+const MTV_CAST_APP_ID='REPLACE_WITH_CAST_APP_ID';
+const MTV_CAST_NAMESPACE='urn:x-cast:com.cineprime.mtv';
+let mtvCastAvailable=false,mtvCastSession=null;
+function setMtvCastStatus(message){const node=document.getElementById('mtvCastStatus');if(node)node.textContent=message;}
+function getMtvCastProgram(){
+ const active=document.querySelector('[data-mode].active');
+ const mode=active?.dataset.mode||'80s';
+ const song=mode==='love'?mtvLoveSongs[mtvLoveCurrent>=0?mtvLoveCurrent:0]:null;
+ return {type:'play-program',mode:mode,videoId:song?.id||null,title:song?.title||active?.dataset.label||'MTV',artist:song?.artist||''};
+}
+function sendMtvCastProgram(){
+ if(!mtvCastSession)return;
+ mtvCastSession.sendMessage(MTV_CAST_NAMESPACE,getMtvCastProgram()).then(
+  ()=>setMtvCastStatus('MTV transmitindo na TV. Use os controles da aba MTV para trocar a programação.'),
+  error=>{console.warn('MTV Cast:',error);setMtvCastStatus('A TV conectou, mas não recebeu a programação. Tente novamente.');}
+ );
+}
+function initializeMtvCast(isAvailable){
+ mtvCastAvailable=!!isAvailable;
+ const button=document.getElementById('mtvCastButton');
+ if(!isAvailable){setMtvCastStatus('Google Cast não disponível neste navegador. Abra o CinePrime no Chrome e tente novamente.');return;}
+ if(MTV_CAST_APP_ID==='REPLACE_WITH_CAST_APP_ID'){
+  if(button)button.title='Aguardando o ID do aplicativo receptor Google Cast';
+  setMtvCastStatus('Transmissão preparada. Falta registrar o receptor MTV no Google Cast e inserir o ID do aplicativo.');
+  return;
+ }
+ cast.framework.CastContext.getInstance().setOptions({receiverApplicationId:MTV_CAST_APP_ID,autoJoinPolicy:chrome.cast.AutoJoinPolicy.ORIGIN_SCOPED});
+ cast.framework.CastContext.getInstance().addEventListener(cast.framework.CastContextEventType.SESSION_STATE_CHANGED,event=>{
+  mtvCastSession=cast.framework.CastContext.getInstance().getCurrentSession();
+  if(event.sessionState===cast.framework.SessionState.SESSION_STARTED||event.sessionState===cast.framework.SessionState.SESSION_RESUMED){
+   setMtvCastStatus('Conectado à TV. Enviando a programação MTV…');sendMtvCastProgram();
+   if(document.querySelector('[data-mode].active')?.dataset.mode==='love'&&mtvLovePlayer&&mtvLovePlaying)mtvLovePlayer.pauseVideo();
+  }else if(event.sessionState===cast.framework.SessionState.SESSION_ENDED){mtvCastSession=null;setMtvCastStatus('Transmissão encerrada.');}
+ });
+}
+window.__onGCastApiAvailable=initializeMtvCast;
+const mtvCastSdk=document.createElement('script');mtvCastSdk.src='https://www.gstatic.com/cv/js/sender/v1/cast_sender.js?loadCastFramework=1';mtvCastSdk.async=true;document.head.appendChild(mtvCastSdk);
+document.getElementById('mtvCastButton')?.addEventListener('click',()=>{
+ if(MTV_CAST_APP_ID==='REPLACE_WITH_CAST_APP_ID'){setMtvCastStatus('Para ativar, é necessário registrar o receptor MTV no Google Cast e configurar o ID do aplicativo.');return;}
+ if(!mtvCastAvailable){setMtvCastStatus('Google Cast ainda não ficou disponível. Verifique se está usando o Chrome.');return;}
+ cast.framework.CastContext.getInstance().requestSession().catch(error=>{console.warn('MTV Cast:',error);setMtvCastStatus('Não foi possível iniciar a conexão. Confira se celular e TCL estão na mesma rede Wi-Fi.');});
+});
 const MTV_SUPABASE_URL="https://ajfqoixqewykognhzgls.supabase.co";
 const MTV_SUPABASE_PUBLISHABLE_KEY="sb_publishable_ouAeLEXS702j-jK8GMGMNg_58w1-DFo";
 const mtvDb=window.supabase.createClient(MTV_SUPABASE_URL,MTV_SUPABASE_PUBLISHABLE_KEY,{auth:{storage:window.localStorage,storageKey:"sb-ajfqoixqewykognhzgls-auth-token",persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});
@@ -659,6 +707,7 @@ function showMtvLoveTrack(index){
  document.getElementById('mtvStatus').textContent='MTV LOVE SONGS · '+song.title+' — '+song.artist+' · '+String(index+1).padStart(3,'0')+'/'+mtvLoveSongs.length;
  refreshMtvLoveNowPlaying(mtvLovePlaying?'NO AR · REPRODUZINDO':'FAIXA SELECIONADA');
  refreshMtvLoveButtons();
+ if(mtvCastSession)sendMtvCastProgram();
 }
 function renderMtvLoveSongs(filter=''){
  const list=document.getElementById('mtvLoveSongsList'),count=document.getElementById('mtvLoveCount');
@@ -773,6 +822,7 @@ async function setMtvMode(mode,label){
   document.getElementById('mtvStatus').textContent='No ar: '+label;
   showMtvLoveBumper(null,'transition');
  }
+ if(mtvCastSession)sendMtvCastProgram();
 }
 document.querySelectorAll('[data-mode]').forEach(btn=>btn.addEventListener('click',()=>{void setMtvMode(btn.dataset.mode,btn.dataset.label);}));
 document.getElementById('mtvLoveSearch').addEventListener('input',event=>renderMtvLoveSongs(event.target.value));
