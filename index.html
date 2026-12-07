@@ -1466,6 +1466,7 @@ const cineRadioStations={
  lovetimes:{label:'LOVETIMES · Romantic Music Hits',stream:'https://c15.radioboss.fm:8152/stream'},
  '80hits':{label:'80 Hits Brasil',stream:'https://stm5.painelcast.com:7662/stream'},
  saudade:{label:'Saudade FM 99,7 · Santos',stream:'https://playerservices.streamtheworld.com/api/livestream-redirect/SAUDADE_FMAAC.aac',website:'https://www.saudadefm.com.br/'},
+ continental:{label:'Continental FM 98,3 · Porto Alegre',search:'Continental FM Porto Alegre',website:'https://radiocontinental.net/'},
  fmodia:{label:'FM O Dia · Samba e Pagode',stream:'https://wz7.servidoresbrasil.com:8274/stream'},
  buteco:{label:'Rádio Buteco Sertanejo · Anos 80 e 90',stream:'https://stream.zeno.fm/6kumndewqbruv'},
  sertaneja106:{label:'Sertaneja 106.7',stream:'https://sc4s.cdn.upx.com:8067/stream'},
@@ -1766,28 +1767,8 @@ async function cineRadioRefreshMetadata(mode){
     const holder=document.createElement('div');holder.innerHTML=raw;
     data=holder.textContent||raw;
    }
-  }else if(mode==='saudade'){
-   /* API pública de now-playing: consulta os metadados do mesmo stream que está tocando.
-      Não altera a URL nem reinicia o áudio da emissora. */
-   const stream=cineRadioStations.saudade.stream;
-   const endpoint='https://api.twj.es/?url='+encodeURIComponent(stream);
-   const response=await fetch(endpoint,{cache:'no-store',headers:{Accept:'application/json'}});
-   if(!response.ok)throw new Error('Serviço de identificação da Saudade indisponível');
-   data=await response.json();
-   if(data?.loading||/^(carregando|loading)$/i.test(String(data?.songtitle||data?.song?.title||'')))return;
   }else return;
   let track=cineRadioFindTrack(data);
-  if(!track&&mode==='saudade'){
-   const rawTitle=String(data?.songtitle||data?.now_playing?.songtitle||'').trim();
-   const rawArtist=String(data?.artist||data?.now_playing?.artist||'').trim();
-   if(rawTitle&&rawArtist){
-    const split=rawTitle.match(/^(.{1,100}?)\s+[–—-]\s+(.{1,160})$/);
-    track=split?{artist:split[1].trim(),title:split[2].trim()}:{artist:rawArtist,title:rawTitle};
-   }else if(rawTitle){
-    const split=rawTitle.match(/^(.{1,100}?)\s+[–—-]\s+(.{1,160})$/);
-    if(split)track={artist:split[1].trim(),title:split[2].trim()};
-   }
-  }
   if(!track||!track.title||!track.artist)return;
   const key=(track.artist+'|'+track.title).toLowerCase();
   if(key===cineRadioMetadataKey)return;
@@ -1802,7 +1783,7 @@ async function cineRadioRefreshMetadata(mode){
  }
 }
 function cineRadioStartMetadataPolling(mode){
- if(mode!=='cinema'&&mode!=='saudade')return;
+ if(mode!=='cinema')return;
  cineRadioRefreshMetadata(mode);
  cineRadioMetadataTimer=setInterval(()=>cineRadioRefreshMetadata(mode),15000);
 }
