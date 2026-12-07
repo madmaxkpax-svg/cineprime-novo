@@ -1466,7 +1466,7 @@ const cineRadioStations={
  lovetimes:{label:'LOVETIMES · Romantic Music Hits',stream:'https://c15.radioboss.fm:8152/stream'},
  '80hits':{label:'80 Hits Brasil',stream:'https://stm5.painelcast.com:7662/stream'},
  saudade:{label:'Saudade FM 99,7 · Santos',stream:'https://playerservices.streamtheworld.com/api/livestream-redirect/SAUDADE_FMAAC.aac',website:'https://www.saudadefm.com.br/'},
- continental:{label:'Continental FM 98,3 · Porto Alegre',search:'Continental FM Porto Alegre',website:'https://radiocontinental.net/'},
+ continental:{label:'Continental FM 98,3 · Porto Alegre',search:'Continental FM 98.3 Porto Alegre',website:'https://radiocontinental.com.br/'},
  fmodia:{label:'FM O Dia · Samba e Pagode',stream:'https://wz7.servidoresbrasil.com:8274/stream'},
  buteco:{label:'Rádio Buteco Sertanejo · Anos 80 e 90',stream:'https://stream.zeno.fm/6kumndewqbruv'},
  sertaneja106:{label:'Sertaneja 106.7',stream:'https://sc4s.cdn.upx.com:8067/stream'},
@@ -1554,7 +1554,7 @@ async function cineRadioResolve(mode){
  if(cineRadioResolved[mode])return cineRadioResolved[mode];
  const station=cineRadioStations[mode];
  if(station.stream){cineRadioResolved[mode]={url:station.stream,name:station.label};return cineRadioResolved[mode]}
- if(station.website){cineRadioResolved[mode]={url:'',name:station.label};return cineRadioResolved[mode]}
+ if(station.website&&!station.search){cineRadioResolved[mode]={url:'',name:station.label};return cineRadioResolved[mode]}
  const endpoints=['https://de1.api.radio-browser.info/json/stations/search','https://at1.api.radio-browser.info/json/stations/search','https://nl1.api.radio-browser.info/json/stations/search'];
  for(const endpoint of endpoints){
   try{
