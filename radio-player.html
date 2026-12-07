@@ -467,6 +467,7 @@ main{width:100%;max-width:660px;margin:0 auto;padding:12px 16px 15px}
    <optgroup label="Clássicos, retrô e flashbacks">
     <option value="kgbclassic">KGB Classic · Anos 70, 80 e 90</option>
     <option value="saudade">Saudade FM 99,7 · Santos</option>
+    <option value="continental">Continental FM 98,3 · Porto Alegre</option>
     <option value="eighties">Rádio Anos 80 · Rock</option>
     <option value="80hits">80 Hits Brasil</option>
    </optgroup>
@@ -488,8 +489,19 @@ main{width:100%;max-width:660px;margin:0 auto;padding:12px 16px 15px}
   <div id="favoriteSlots" class="favorite-slots"></div>
   <div class="controls"><button id="saveFavorite">＋ Salvar estação atual</button></div>
  </section>
+ <section class="favorites" aria-label="Minhas músicas boas">
+  <div class="favorites-head"><strong>♫ Minhas músicas boas</strong><span id="songFavoriteCount">0 salvas</span></div>
+  <div class="controls" style="display:grid;grid-template-columns:1fr 1fr">
+   <input id="favoriteSongTitle" type="text" maxlength="160" placeholder="Nome da música" aria-label="Nome da música">
+   <input id="favoriteSongArtist" type="text" maxlength="120" placeholder="Artista" aria-label="Artista">
+  </div>
+  <div class="controls"><button class="primary" id="saveFavoriteSong" type="button">★ Salvar música</button><button id="refreshFavoriteSongs" type="button">↻ Atualizar pasta</button></div>
+  <div id="favoriteSongsList" style="display:grid;gap:5px;margin-top:7px" aria-live="polite"><small>Entre no CinePrime para sincronizar sua pasta de músicas na nuvem.</small></div>
+  <small>Se a rádio não enviar os metadados, informe o título e o artista manualmente antes de salvar.</small>
+ </section>
  <small>Esta janela controla o mesmo áudio da página principal. Troque estações, pause ou pare sem criar uma segunda transmissão.</small>
  </main>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
 <script>
 (()=>{
  let uiDocument=document;
@@ -498,11 +510,11 @@ main{width:100%;max-width:660px;margin:0 auto;padding:12px 16px 15px}
  const stations={
  cinema:'1.FM · Movie Soundtracks Hits',eighties:'Rádio Anos 80 · Rock',antena1poa:'Antena 1 · Porto Alegre',
  radio102:'Rádio 102.3 FM · Porto Alegre',lovetimes:'LOVETIMES · Romantic Music Hits','80hits':'80 Hits Brasil',
- saudade:'Saudade FM 99,7 · Santos',fmodia:'FM O Dia · Samba e Pagode',buteco:'Rádio Buteco Sertanejo · Anos 80 e 90',
+ saudade:'Saudade FM 99,7 · Santos',continental:'Continental FM 98,3 · Porto Alegre',fmodia:'FM O Dia · Samba e Pagode',buteco:'Rádio Buteco Sertanejo · Anos 80 e 90',
  sertaneja106:'Sertaneja 106.7',kgbclassic:'KGB Classic · Anos 70, 80 e 90',lovenight:'Love Night · Porto Alegre',
  soflashback:'Rádio Só Flashback · Love Songs'
  };
- const websites={radio102:'https://1023fm.clicrbs.com.br/',saudade:'https://www.saudadefm.com.br/',kgbclassic:'https://radiokgb.com.br/',lovenight:'https://lovenight.orplay.com.br/',soflashback:'https://www.soflashback.net/'};
+ const websites={continental:'https://radiocontinental.net/',radio102:'https://1023fm.clicrbs.com.br/',saudade:'https://www.saudadefm.com.br/',kgbclassic:'https://radiokgb.com.br/',lovenight:'https://lovenight.orplay.com.br/',soflashback:'https://www.soflashback.net/'};
  const select=$('station'),cabinet=$('radioCabinet'),model=$('radioModel'),pipButton=$('pipButton'),playerPanel=document.querySelector('main');
 
  const eqHost=$('cpEqLedBars'),eqColumns=[];
@@ -578,6 +590,39 @@ main{width:100%;max-width:660px;margin:0 auto;padding:12px 16px 15px}
  });
  try{const v=sessionStorage.getItem('cineprime-radio-model');if(v&&[...model.options].some(o=>o.value===v)){model.value=v;cabinet.className='radio-cabinet '+v}}catch{}
  model.addEventListener('change',()=>{cabinet.className='radio-cabinet '+model.value;try{sessionStorage.setItem('cineprime-radio-model',model.value)}catch{}});
+ const SUPABASE_URL='https://ajfqoixqewykognhzgls.supabase.co';
+ const SUPABASE_KEY='sb_publishable_ouAeLEXS702j-jK8GMGMNg_58w1-DFo';
+ const songDb=window.supabase?.createClient(SUPABASE_URL,SUPABASE_KEY,{auth:{storage:window.localStorage,storageKey:'sb-ajfqoixqewykognhzgls-auth-token',persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});
+ async function loadFavoriteSongs(){
+  const host=$('favoriteSongsList');if(!songDb){host.textContent='Serviço de nuvem indisponível.';return}
+  const {data:sessionData}=await songDb.auth.getSession();
+  const user=sessionData?.session?.user;
+  if(!user){host.textContent='Entre no CinePrime pela página principal para acessar sua pasta sincronizada.';$('songFavoriteCount').textContent='—';return}
+  const {data,error}=await songDb.from('cineprime_favorite_songs').select('id,title,artist,station,created_at').eq('owner_id',user.id).order('created_at',{ascending:false}).limit(200);
+  if(error){host.textContent='Não foi possível carregar a pasta: '+error.message;return}
+  host.innerHTML='';
+  $('songFavoriteCount').textContent=(data?.length||0)+' salvas';
+  if(!data?.length){host.textContent='Sua pasta está vazia. Identifique uma música e salve aqui.';return}
+  for(const song of data){
+   const row=document.createElement('div');row.style.cssText='display:flex;align-items:center;justify-content:space-between;gap:7px;padding:6px;border:1px solid #d6b15e44;border-radius:7px;background:#111820';
+   const label=document.createElement('span');label.style.cssText='min-width:0;overflow-wrap:anywhere;font-size:10px';label.textContent=song.title+(song.artist?' — '+song.artist:'')+' · '+(song.station||'Rádio online');
+   const del=document.createElement('button');del.type='button';del.textContent='×';del.setAttribute('aria-label','Excluir música salva');
+   del.addEventListener('click',async()=>{const {error}=await songDb.from('cineprime_favorite_songs').delete().eq('id',song.id).eq('owner_id',user.id);if(error){$('status').textContent='Falha ao excluir: '+error.message;return}loadFavoriteSongs()});
+   row.append(label,del);host.appendChild(row);
+  }
+ }
+ async function saveFavoriteSong(){
+  const title=$('favoriteSongTitle').value.trim(),artist=$('favoriteSongArtist').value.trim();
+  if(!title){$('status').textContent='Informe o nome da música antes de salvar.';return}
+  const {data:sessionData}=await songDb.auth.getSession();const user=sessionData?.session?.user;
+  if(!user){$('status').textContent='Faça login no CinePrime para salvar músicas na nuvem.';return}
+  const {error}=await songDb.from('cineprime_favorite_songs').upsert({owner_id:user.id,title,artist,station:stations[mode]||mode},{onConflict:'owner_id,title,artist'});
+  if(error){$('status').textContent='Não foi possível salvar: '+error.message;return}
+  $('favoriteSongTitle').value='';$('favoriteSongArtist').value='';$('status').textContent='Música salva em Minhas músicas boas.';await loadFavoriteSongs();
+ }
+ $('saveFavoriteSong').addEventListener('click',saveFavoriteSong);
+ $('refreshFavoriteSongs').addEventListener('click',loadFavoriteSongs);
+ loadFavoriteSongs();
  let mode='cinema',playing=false;
  function send(type,data={}){if(channel)channel.postMessage({type,...data});else $('status').textContent='Sincronização indisponível. Abra o player pela página principal.'}
  function visual(on){cabinet.classList.toggle('is-playing',on);cabinet.style.setProperty('--beat-level','.18')}
