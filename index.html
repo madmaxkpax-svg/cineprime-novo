@@ -1712,7 +1712,7 @@ function cineRadioFindTrack(data){
   if(typeof value!=='object'||seen.has(value))return null;seen.add(value);
   if(Array.isArray(value)){for(const item of value){const found=visit(item,depth+1);if(found)return found;}return null;}
   const artist=value.artist||value.performer||value.artist_name||value.band||'';
-  const title=value.title||value.track_title||value.song||value.track||value.name||'';
+  const title=value.title||value.track_title||value.songtitle||value.song_title||value.song||value.track||value.name||'';
   if(typeof title==='string'&&title.trim()&&typeof artist==='string'&&artist.trim())
    return {artist:artist.trim(),title:title.trim()};
   for(const key of ['now_playing','nowPlaying','current_track','currentTrack','playing','track','song','playlist','tracks','data','result','current']){
@@ -1757,31 +1757,54 @@ function cineRadioSetMediaSession(title,artist,film){
 async function cineRadioRefreshMetadata(mode){
  if(cineRadioMode!==mode||cineRadioAudio.paused)return;
  try{
-  const response=await fetch('https://www.1.fm/stplaylist/moviesoundtracks',{cache:'no-store',headers:{Accept:'application/json,text/plain,text/html'}});
-  if(!response.ok)throw new Error('Metadados indisponíveis');
-  const raw=await response.text();let data=raw;
-  try{data=JSON.parse(raw)}catch{
-   const holder=document.createElement('div');holder.innerHTML=raw;
-   data=holder.textContent||raw;
+  let data=null;
+  if(mode==='cinema'){
+   const response=await fetch('https://www.1.fm/stplaylist/moviesoundtracks',{cache:'no-store',headers:{Accept:'application/json,text/plain,text/html'}});
+   if(!response.ok)throw new Error('Metadados indisponíveis');
+   const raw=await response.text();
+   try{data=JSON.parse(raw)}catch{
+    const holder=document.createElement('div');holder.innerHTML=raw;
+    data=holder.textContent||raw;
+   }
+  }else if(mode==='saudade'){
+   /* API pública de now-playing: consulta os metadados do mesmo stream que está tocando.
+      Não altera a URL nem reinicia o áudio da emissora. */
+   const stream=cineRadioStations.saudade.stream;
+   const endpoint='https://api.twj.es/?url='+encodeURIComponent(stream);
+   const response=await fetch(endpoint,{cache:'no-store',headers:{Accept:'application/json'}});
+   if(!response.ok)throw new Error('Serviço de identificação da Saudade indisponível');
+   data=await response.json();
+   if(data?.loading||/^(carregando|loading)$/i.test(String(data?.songtitle||data?.song?.title||'')))return;
+  }else return;
+  let track=cineRadioFindTrack(data);
+  if(!track&&mode==='saudade'){
+   const rawTitle=String(data?.songtitle||data?.now_playing?.songtitle||'').trim();
+   const rawArtist=String(data?.artist||data?.now_playing?.artist||'').trim();
+   if(rawTitle&&rawArtist){
+    const split=rawTitle.match(/^(.{1,100}?)\s+[–—-]\s+(.{1,160})$/);
+    track=split?{artist:split[1].trim(),title:split[2].trim()}:{artist:rawArtist,title:rawTitle};
+   }else if(rawTitle){
+    const split=rawTitle.match(/^(.{1,100}?)\s+[–—-]\s+(.{1,160})$/);
+    if(split)track={artist:split[1].trim(),title:split[2].trim()};
+   }
   }
-  const track=cineRadioFindTrack(data);
-  if(!track)return;
+  if(!track||!track.title||!track.artist)return;
   const key=(track.artist+'|'+track.title).toLowerCase();
   if(key===cineRadioMetadataKey)return;
   cineRadioMetadataKey=key;
-  const film=cineRadioFilmFromTrack(track.title,track.artist);
+  const film=mode==='cinema'?cineRadioFilmFromTrack(track.title,track.artist):'';
   $('cineMusicTitle').textContent=track.title+' — '+track.artist;
-  $('cineMusicFilm').textContent=film?'FILME · '+film.toUpperCase():'TRILHA DE CINEMA · FILME NÃO INFORMADO PELA RÁDIO';
+  $('cineMusicFilm').textContent=film?'FILME · '+film.toUpperCase():(mode==='saudade'?'MÚSICA ATUAL · SAUDADE FM':'TRILHA DE CINEMA · FILME NÃO INFORMADO PELA RÁDIO');
   $('cineMusicState').textContent='Ao vivo · '+(cineRadioStations[mode]?.label||'Rádio online');
-  cineRadioSetMediaSession(track.title,track.artist,film);
+  cineRadioSetMediaSession(track.title,track.artist,film||'CinePrime · Rádio online');
  }catch(error){
-  console.debug('Não foi possível atualizar a faixa atual da 1.FM:',error);
+  console.debug('Não foi possível atualizar os metadados da rádio '+mode+':',error);
  }
 }
 function cineRadioStartMetadataPolling(mode){
- if(mode!=='cinema')return;
+ if(mode!=='cinema'&&mode!=='saudade')return;
  cineRadioRefreshMetadata(mode);
- cineRadioMetadataTimer=setInterval(()=>cineRadioRefreshMetadata(mode),30000);
+ cineRadioMetadataTimer=setInterval(()=>cineRadioRefreshMetadata(mode),15000);
 }
 cineRadioAudio.addEventListener('play',()=>{if(cineRadioMode!=='film'){cineRadioSetMediaSession($('cineMusicTitle').textContent,'1.FM Movie Soundtracks Hits','');$('cineMusicPlay').textContent='Ⅱ';}});
 cineRadioAudio.addEventListener('pause',()=>{if(cineRadioMode!=='film'){if('mediaSession' in navigator)try{navigator.mediaSession.playbackState='paused'}catch{}$('cineMusicPlay').textContent='▶';}});
