@@ -3595,10 +3595,12 @@ window.openDigitalPlayer = openDigitalPlayer;
    zip.file('program/index.html',source);
    programIncluded=true;
   }catch(error){programNote='Cópia do programa não incluída: '+(error.message||'falha ao buscar a página atual.');}
+  const localSettings={};
+  ['cineprime_music_window','cineprimeLedEffectsV2'].forEach(key=>{try{const value=localStorage.getItem(key);if(value!==null)localSettings[key]=value}catch(error){console.warn('Preferência local não lida:',key,error)}});
   const backup={
    app:'CinePrime',format:'cineprime-full-backup',format_version:1,created_at:createdAt,
    user:{id:currentUser.id,email:currentUser.email||null},
-   tables:tables,storage_files:storageFiles,
+   tables:tables,storage_files:storageFiles,local_settings:localSettings,
    summary:{table_counts:counts,storage_file_count:storageFiles.length,program_source_included:programIncluded,program_note:programNote},
    notes:[
     'O backup contém registros do banco, arquivos de imagem do Arquivo permanente e do carrossel, além de uma cópia da página do programa quando disponível.',
@@ -3703,6 +3705,7 @@ window.openDigitalPlayer = openDigitalPlayer;
   if(!confirmed)return;
   say('Iniciando recuperação do CinePrime...');
   const mediaResult=await restoreStorageFiles(zip,backup.storage_files||[]);
+  Object.entries(backup.local_settings||{}).forEach(([key,value])=>{if(['cineprime_music_window','cineprimeLedEffectsV2'].includes(key)){try{localStorage.setItem(key,String(value))}catch(error){console.warn('Preferência local não restaurada:',key,error)}}});
   let restoredRows=0;
   for(const spec of TABLES)restoredRows+=await upsertTable(spec,backup.tables[spec.name]||[]);
   say('Atualizando sequências do catálogo...');
