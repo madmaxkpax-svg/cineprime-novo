@@ -1540,6 +1540,7 @@ function cineRadioBroadcast(){
 if(cineRadioChannel)cineRadioChannel.addEventListener('message',e=>{
  const msg=e.data||{};
  if(msg.type==='radio-player-state'){
+  cineRadioWantsPlayback=false;cineRadioRetryAttempts=0;cineRadioClearRecoveryTimers();
   if(!cineRadioAudio.paused)try{cineRadioAudio.pause()}catch{}
   $('cineMusicTitle').textContent=msg.title||'Rádio online';
   $('cineMusicState').textContent=msg.status||(msg.playing?'Rádio ao vivo':'Rádio pronta');
@@ -1565,7 +1566,7 @@ async function cineRadioDiscoverAlternatives(mode,exclude=[]){
  for(const endpoint of endpoints){
   const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),5500);
   try{
-   const params=new URLSearchParams({name:query,hidebroken:'true',limit:'30',order:'clickcount',reverse:'true'});
+   const params=new URLSearchParams({name:query,countrycode:'BR',hidebroken:'true',limit:'30',order:'clickcount',reverse:'true'});
    const response=await fetch(endpoint+'?'+params.toString(),{headers:{Accept:'application/json'},cache:'no-store',signal:controller.signal});
    if(!response.ok)continue;
    const rows=await response.json();
