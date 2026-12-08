@@ -500,7 +500,9 @@ main{width:100%;max-width:660px;margin:0 auto;padding:12px 16px 15px}
   <small>Se a rádio não enviar os metadados, informe o título e o artista manualmente antes de salvar.</small>
  </section>
  <small>Esta janela controla o mesmo áudio da página principal. Troque estações, pause ou pare sem criar uma segunda transmissão.</small>
- </main>
+   <audio id="stationAudio" preload="none"></audio>
+  <iframe id="continentalLive" title="Continental FM 98,3 ao vivo" allow="autoplay" style="display:none;width:100%;height:92px;border:0;border-radius:8px;margin-top:8px;background:#101318"></iframe>
+</main>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
 <script>
 (()=>{
@@ -515,7 +517,22 @@ main{width:100%;max-width:660px;margin:0 auto;padding:12px 16px 15px}
  soflashback:'Rádio Só Flashback · Love Songs'
  };
  const websites={continental:'https://radiocontinental.net/',radio102:'https://1023fm.clicrbs.com.br/',saudade:'https://www.saudadefm.com.br/',kgbclassic:'https://radiokgb.com.br/',lovenight:'https://lovenight.orplay.com.br/',soflashback:'https://www.soflashback.net/'};
+ const directStreams={
+  cinema:'https://strm112.1.fm/moviesoundtracks_mobile_mp3',
+  eighties:'https://streams.radiobob.de/bob-80srock/mp3-192/streams.radiobob.de/',
+  antena1poa:'https://antenaone.crossradio.com.br/stream/1',
+  lovetimes:'https://c15.radioboss.fm:8152/stream',
+  '80hits':'https://stm5.painelcast.com:7662/stream',
+  saudade:'https://playerservices.streamtheworld.com/api/livestream-redirect/SAUDADE_FMAAC.aac',
+  fmodia:'https://wz7.servidoresbrasil.com:8274/stream',
+  buteco:'https://stream.zeno.fm/6kumndewqbruv',
+  sertaneja106:'https://sc4s.cdn.upx.com:8067/stream',
+  soflashback:'https://servidor40-5.brlogic.com:8122/live'
+ };
+ const stationSearches={radio102:'102.3 FM Porto Alegre',kgbclassic:'KGB Classic',lovenight:'Love Night Porto Alegre'};
+ const resolvedStreams={...directStreams};
  const select=$('station'),cabinet=$('radioCabinet'),model=$('radioModel'),pipButton=$('pipButton'),playerPanel=document.querySelector('main');
+ const stationAudio=$('stationAudio'),continentalLive=$('continentalLive');
 
  const eqHost=$('cpEqLedBars'),eqColumns=[];
  if(eqHost){
@@ -637,20 +654,14 @@ main{width:100%;max-width:660px;margin:0 auto;padding:12px 16px 15px}
   const level=Math.max(0,Math.min(100,Math.round(Number(value)||0)));
   $('volume').value=String(level);$('volumeValue').textContent=level+'%';
   $('volume').style.setProperty('--volume-level',level+'%');
-  if(notify){send('volume',{value:level/100});$('status').textContent='Volume ajustado para '+level+'%';}
+  stationAudio.volume=level/100;
+  if(notify){send('volume',{value:level/100});if(playing)$('status').textContent='Volume ajustado para '+level+'%';}
  }
  function sync(s){
   if(!s)return;
-  if(s.mode&&s.mode!=='film'&&stations[s.mode]){mode=s.mode;select.value=mode;updateStationReadout()}
-  playing=!!s.playing;visual(playing);if(s.analysis)updateEqualizer(null,s.analysis);
-  const currentStatus=s.status||(playing?'Ao vivo':'Pronto');
-  cabinet.classList.toggle('is-loading',/Localizando|Conectando|Trocando/i.test(currentStatus));
-  cabinet.classList.toggle('is-error',/indisponível|não foi possível|erro/i.test(currentStatus));
-  $('track').textContent=s.title&&s.title!=='Nenhuma música cadastrada'?s.title:(stations[mode]||'Rádio online');
-  $('film').textContent=s.film||'CINEPRIME · RÁDIO ONLINE';$('status').textContent=currentStatus;
-  $('play').textContent=playing?'Ⅱ Pausar':'▶ Reproduzir';
-  $('visit').style.display=websites[mode]?'inline-block':'none';
-  if(Number.isFinite(Number(s.volume)))setVolume(Number(s.volume)*100,false);
+  if(s.mode&&s.mode!=='film'&&stations[s.mode]&&!playing&&!stationAudio.src){mode=s.mode;select.value=mode;updateStationReadout()}
+  if(s.analysis)updateEqualizer(null,s.analysis);
+  if(Number.isFinite(Number(s.volume))&&s.volume!==undefined)setVolume(Number(s.volume)*100,false);
  }
  const key='cineprime-radio-favorites-v1';let favorites=[];try{favorites=JSON.parse(localStorage.getItem(key)||'[]').filter(x=>stations[x]).slice(0,6)}catch{}
  function save(){try{localStorage.setItem(key,JSON.stringify(favorites))}catch{$('status').textContent='Não foi possível salvar os favoritos.'}}
@@ -658,7 +669,7 @@ main{width:100%;max-width:660px;margin:0 auto;padding:12px 16px 15px}
   const host=$('favoriteSlots');host.innerHTML='';
   for(let i=0;i<6;i++){const id=favorites[i],slot=document.createElement('div');slot.className='favorite-slot'+(id?'':' empty');
    const play=document.createElement('button');play.type='button';play.className='slot-play';play.textContent=id?stations[id]:'＋ Espaço '+(i+1);
-   play.addEventListener('click',()=>{if(id){select.value=id;mode=id;updateStationReadout();send('select',{mode:id})}});slot.appendChild(play);
+   play.addEventListener('click',()=>{if(id){select.value=id;select.dispatchEvent(new Event('change',{bubbles:true}))}});slot.appendChild(play);
    if(id){const remove=document.createElement('button');remove.type='button';remove.className='slot-remove';remove.textContent='×';remove.setAttribute('aria-label','Remover favorito');remove.addEventListener('click',()=>{favorites.splice(i,1);save();render()});slot.appendChild(remove)}
    host.appendChild(slot)
   }
@@ -666,21 +677,129 @@ main{width:100%;max-width:660px;margin:0 auto;padding:12px 16px 15px}
  }
  render();
  $('saveFavorite').addEventListener('click',()=>{const id=select.value;if(favorites.includes(id))return $('status').textContent='Esta estação já está nos favoritos.';if(favorites.length>=6)return $('status').textContent='Remova um favorito para liberar espaço.';favorites.push(id);save();render();$('status').textContent='Estação salva nos favoritos.'});
- select.addEventListener('change',()=>{mode=select.value;updateStationReadout();$('track').textContent=stations[mode];$('status').textContent='Trocando estação no player principal…';cabinet.classList.add('is-loading');cabinet.classList.remove('is-error');send('select',{mode})});
+ async function resolveStation(modeToResolve){
+  if(resolvedStreams[modeToResolve])return resolvedStreams[modeToResolve];
+  const query=stationSearches[modeToResolve];if(!query)return null;
+  const endpoints=['https://de1.api.radio-browser.info/json/stations/search','https://at1.api.radio-browser.info/json/stations/search','https://nl1.api.radio-browser.info/json/stations/search'];
+  for(const endpoint of endpoints){
+   const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),5000);
+   try{
+    const url=endpoint+'?name='+encodeURIComponent(query)+'&hidebroken=true&limit=18&order=clickcount&reverse=true';
+    const response=await fetch(url,{headers:{Accept:'application/json'},signal:controller.signal,cache:'no-store'});
+    if(!response.ok)continue;
+    const rows=await response.json();
+    const row=(rows||[]).filter(item=>item.url_resolved&&/^https:\/\//i.test(item.url_resolved)&&Number(item.lastcheckok)!==0)
+     .sort((a,b)=>Number(b.clickcount||0)-Number(a.clickcount||0))[0];
+    if(row){resolvedStreams[modeToResolve]=row.url_resolved;return row.url_resolved}
+   }catch(error){console.debug('Diretório de rádios indisponível:',endpoint,error)}
+   finally{clearTimeout(timer)}
+  }
+  return null;
+ }
+ function reportPlayerState(message){
+  $('status').textContent=message;
+  if(channel)channel.postMessage({type:'radio-player-state',mode,playing,status:message,title:stations[mode],film:'CINEPRIME · RÁDIO ONLINE',volume:stationAudio.volume});
+ }
+ function stopLocalPlayback(){
+  try{stationAudio.pause();stationAudio.removeAttribute('src');stationAudio.load()}catch{}
+  if(continentalLive){continentalLive.src='about:blank';continentalLive.style.display='none'}
+  playing=false;visual(false);cabinet.classList.remove('is-loading');
+  $('play').textContent='▶ Reproduzir';
+ }
+ function selectStation(id){
+  mode=id;updateStationReadout();stopLocalPlayback();
+  $('track').textContent=stations[mode]||'Rádio online';
+  $('film').textContent='CINEPRIME · RÁDIO ONLINE';
+  $('visit').style.display=websites[mode]?'inline-block':'none';
+  cabinet.classList.remove('is-error');cabinet.classList.add('is-loading');
+  if(mode==='continental'){
+   cabinet.classList.remove('is-loading');$('status').textContent='Continental FM 98,3 selecionada. Pressione Reproduzir.';
+   reportPlayerState($('status').textContent);return;
+  }
+  if(resolvedStreams[mode]){
+   cabinet.classList.remove('is-loading');$('status').textContent='Sinal disponível. Pressione Reproduzir.';
+   reportPlayerState($('status').textContent);return;
+  }
+  if(!stationSearches[mode]){
+   cabinet.classList.remove('is-loading');cabinet.classList.add('is-error');
+   $('status').textContent='Esta emissora não tem um endereço direto configurado. Use “Abrir rádio” no site oficial.';
+   reportPlayerState($('status').textContent);return;
+  }
+  $('status').textContent='Localizando transmissão de '+stations[mode]+'…';
+  resolveStation(mode).then(url=>{
+   if(mode!==select.value)return;
+   cabinet.classList.remove('is-loading');
+   if(url){$('status').textContent='Transmissão encontrada. Pressione Reproduzir.';cabinet.classList.remove('is-error')}
+   else{$('status').textContent='Não encontrei um sinal direto agora. Você pode abrir o site oficial.';cabinet.classList.add('is-error')}
+   reportPlayerState($('status').textContent);
+  });
+ }
+ async function playLocalStation(){
+  if(mode==='continental'){
+   stopLocalPlayback();
+   continentalLive.src='https://ondacast.com/embed/station/cml3nonw10108dkgeitbc7ff6';
+   continentalLive.style.display='block';playing=true;visual(true);
+   cabinet.classList.remove('is-error','is-loading');$('play').textContent='Ⅱ Pausar';
+   $('status').textContent='Continental FM 98,3 · conectando à transmissão OndaCast…';
+   reportPlayerState($('status').textContent);return;
+  }
+  const stream=resolvedStreams[mode];
+  if(!stream){
+   $('status').textContent='Aguarde a localização do sinal e pressione Reproduzir novamente.';
+   cabinet.classList.add('is-loading');resolveStation(mode).then(url=>{
+    cabinet.classList.remove('is-loading');
+    if(url){$('status').textContent='Transmissão encontrada. Pressione Reproduzir novamente.';cabinet.classList.remove('is-error')}
+    else{$('status').textContent='Não foi possível localizar um fluxo direto. Use “Abrir rádio”.';cabinet.classList.add('is-error')}
+    reportPlayerState($('status').textContent);
+   });return;
+  }
+  if(!stationAudio.src||stationAudio.src!==stream){stationAudio.pause();stationAudio.src=stream;stationAudio.load()}
+  stationAudio.volume=Number($('volume').value)/100;
+  try{
+   await stationAudio.play();
+   playing=true;visual(true);cabinet.classList.remove('is-error','is-loading');
+   $('play').textContent='Ⅱ Pausar';$('track').textContent=stations[mode];
+   $('status').textContent='Ao vivo · '+stations[mode];
+   reportPlayerState($('status').textContent);
+  }catch(error){
+   playing=false;visual(false);cabinet.classList.add('is-error');
+   const detail=error?.name==='NotAllowedError'?'O navegador bloqueou a reprodução. Clique novamente em Reproduzir.':error?.name==='NotSupportedError'?'Formato ou transmissão não compatível com este navegador.':(error?.message||'falha ao iniciar o áudio.');
+   $('status').textContent='Falha ao reproduzir: '+detail;
+   $('visit').style.display=websites[mode]?'inline-block':'none';
+   reportPlayerState($('status').textContent);
+  }
+ }
+ stationAudio.addEventListener('playing',()=>{playing=true;visual(true);cabinet.classList.remove('is-error','is-loading');$('play').textContent='Ⅱ Pausar';$('status').textContent='Ao vivo · '+stations[mode];reportPlayerState($('status').textContent)});
+ stationAudio.addEventListener('pause',()=>{if(!stationAudio.src)return;playing=false;visual(false);$('play').textContent='▶ Reproduzir';reportPlayerState('Rádio pausada.')});
+ stationAudio.addEventListener('waiting',()=>{cabinet.classList.add('is-loading');$('status').textContent='Carregando transmissão…';reportPlayerState($('status').textContent)});
+ stationAudio.addEventListener('error',()=>{if(!stationAudio.src)return;playing=false;visual(false);cabinet.classList.remove('is-loading');cabinet.classList.add('is-error');const code=stationAudio.error?.code;const details={1:'reprodução interrompida',2:'falha de rede ou servidor',3:'falha ao decodificar o áudio',4:'formato não suportado'};$('status').textContent='A rádio não respondeu: '+(details[code]||'erro de transmissão')+'. Tente novamente ou abra o site oficial.';$('play').textContent='▶ Reproduzir';reportPlayerState($('status').textContent)});
+ select.addEventListener('change',()=>selectStation(select.value));
  function stepStation(delta){const opts=Array.from(select.options);if(!opts.length)return;const at=Math.max(0,opts.findIndex(o=>o.value===select.value));select.value=opts[(at+delta+opts.length)%opts.length].value;select.dispatchEvent(new Event('change',{bubbles:true}))}
  $('stationPrev').addEventListener('click',()=>stepStation(-1));$('stationNext').addEventListener('click',()=>stepStation(1));
  $('volume').addEventListener('input',()=>setVolume($('volume').value));
- $('play').addEventListener('click',()=>send(playing?'pause':'play'));
- $('stop').addEventListener('click',()=>send('stop'));
+ $('play').addEventListener('click',()=>{
+  if(mode==='continental'&&playing){stopLocalPlayback();reportPlayerState('Continental FM 98,3 pausada.');return}
+  if(playing&&!stationAudio.paused){stationAudio.pause();playing=false;visual(false);$('play').textContent='▶ Reproduzir';reportPlayerState('Rádio pausada.');return}
+  playLocalStation();
+ });
+ $('stop').addEventListener('click',()=>{stopLocalPlayback();reportPlayerState('Rádio parada.')});
  $('visit').addEventListener('click',()=>{if(websites[mode])window.open(websites[mode],'_blank','noopener')});
  if(channel){channel.addEventListener('message',e=>{
   if(e.data?.type==='state')sync(e.data);
   else if(e.data?.type==='spectrum')updateEqualizer(e.data.values,e.data.analysis||'idle');
- });send('state-request')}
+  else if(e.data?.type==='radio-player-command'){
+   const command=e.data.command;
+   if(command==='play')playLocalStation();
+   else if(command==='pause'){if(mode==='continental'){stopLocalPlayback();reportPlayerState('Rádio pausada.')}else stationAudio.pause()}
+   else if(command==='stop'){stopLocalPlayback();reportPlayerState('Rádio parada.')}
+  }
+ });}
  const params=new URLSearchParams(location.search),initial=params.get('station');if(initial&&stations[initial]){mode=initial;select.value=initial}
- updateStationReadout();$('track').textContent=stations[mode];$('status').textContent='Conectando ao player principal…';setVolume(100,false);
- if(!channel){$('status').textContent='Este navegador não oferece sincronização. Use o player na página principal.';$('play').disabled=true;$('stop').disabled=true;$('station').disabled=true}
- addEventListener('beforeunload',()=>channel?.close());
+ stationAudio.volume=1;
+ updateStationReadout();$('track').textContent=stations[mode];$('status').textContent='Player independente pronto. Escolha a estação e pressione Reproduzir.';setVolume(100,false);
+ selectStation(mode);
+ if(!channel){$('status').textContent='Sincronização com a página principal indisponível, mas a reprodução local continua disponível.'}
+ addEventListener('beforeunload',()=>{stopLocalPlayback();channel?.close()});
 })();
 </script>
 </body>
