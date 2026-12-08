@@ -1466,7 +1466,7 @@ const cineRadioStations={
  lovetimes:{label:'LOVETIMES · Romantic Music Hits',stream:'https://c15.radioboss.fm:8152/stream'},
  '80hits':{label:'80 Hits Brasil',stream:'https://stm5.painelcast.com:7662/stream'},
  saudade:{label:'Saudade FM 99,7 · Santos',stream:'https://playerservices.streamtheworld.com/api/livestream-redirect/SAUDADE_FMAAC.aac',website:'https://www.saudadefm.com.br/'},
- continental:{label:'Continental FM 98,3 · Porto Alegre',search:'Continental FM 98.3 Porto Alegre',website:'https://radiocontinental.com.br/'},
+ continental:{label:'Continental FM 98,3 · Porto Alegre',stream:'http://cast4.audiostream.com.br:8650/mp3',website:'https://radiosaovivo.net/continental-poa/'},
  fmodia:{label:'FM O Dia · Samba e Pagode',stream:'https://wz7.servidoresbrasil.com:8274/stream'},
  buteco:{label:'Rádio Buteco Sertanejo · Anos 80 e 90',stream:'https://stream.zeno.fm/6kumndewqbruv'},
  sertaneja106:{label:'Sertaneja 106.7',stream:'https://sc4s.cdn.upx.com:8067/stream'},
@@ -1639,18 +1639,6 @@ async function cineRadioTune(mode){
   cineContinentalEmbedStop();
   $('cineMusicPlayer').classList.remove('cine-music-playing');
   cineRadioAudio.pause();cineRadioAudio.removeAttribute('src');cineRadioAudio.load();
-  if(mode==='continental'){
-   cineContinentalEmbedStop();
-   if(token!==cineRadioTuneToken||cineRadioMode!==mode)return;
-   cineRadioAudio.pause();
-   $('cineMusicState').textContent='Continental FM 98,3 pronta. Clique em “Abrir player da rádio” para ouvir no Radiosaovivo.';
-   $('cineMusicTitle').textContent='Continental FM 98,3 · Porto Alegre';
-   $('cineMusicFilm').textContent='PLAYER EXTERNO · RADIOSAOVIVO';
-   $('cineMusicPlay').textContent='↗';$('cineMusicPlay').setAttribute('aria-label','Abrir player da Continental');
-   $('cineMusicOpen').href='https://radiosaovivo.net/continental-poa/';
-   $('cineMusicOpen').textContent='Abrir player da rádio';$('cineMusicOpen').hidden=false;
-   cineRadioBroadcast();return;
-  }
   const stream=await cineRadioResolve(mode);
   if(token!==cineRadioTuneToken||cineRadioMode!==mode)return;
   if(!stream?.url){$('cineMusicState').textContent=station.website?'Esta estação abre pelo site oficial.':'Não há transmissão direta disponível.';$('cineMusicOpen').href=station.website||'#';$('cineMusicOpen').textContent='Abrir rádio';$('cineMusicOpen').hidden=!station.website;$('cineMusicPlay').textContent='▶';cineRadioBroadcast();return;}
@@ -1664,6 +1652,7 @@ async function cineRadioTune(mode){
  }catch(error){
   if(token!==cineRadioTuneToken)return;
   if(cineRadioWantsPlayback&&cineRadioResolved[mode]?.url){
+   if(station.website){$('cineMusicOpen').href=station.website;$('cineMusicOpen').textContent='Abrir site da rádio';$('cineMusicOpen').hidden=false;}
    $('cineMusicState').textContent='A emissora não respondeu. Preparando nova tentativa…';
    cineRadioScheduleReconnect(error?.message||'falha inicial');
   }else{
@@ -1933,14 +1922,6 @@ async function cineMusicPlay(){
  }
 }
 function cineMusicPauseToggle(){
- if(cineRadioMode==='continental'){
-  window.open('https://radiosaovivo.net/continental-poa/','_blank','noopener');
-  $('cineMusicState').textContent='Página da Continental aberta. Pressione ▶ no player do Radiosaovivo.';
-  $('cineMusicOpen').href='https://radiosaovivo.net/continental-poa/';
-  $('cineMusicOpen').textContent='Abrir player da rádio';$('cineMusicOpen').hidden=false;
-  $('cineMusicPlay').textContent='↗';$('cineMusicPlay').setAttribute('aria-label','Abrir player da Continental');
-  cineRadioBroadcast();return;
- }
  if(cineRadioMode!=='film'){
   if(cineRadioAudio.paused){
    cineRadioWantsPlayback=true;cineRadioRetryAttempts=0;cineRadioClearRecoveryTimers();
