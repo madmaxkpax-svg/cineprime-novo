@@ -3509,7 +3509,7 @@ window.openDigitalPlayer = openDigitalPlayer;
 (function(){
  const PAGE_SIZE=500;
  const OWNER_ID='88d18d5c-eec2-48df-8008-80ae18f4af64';
- const BUCKETS={carousel:'cineprime-carousel',archive:'cineprime-wallpapers'};
+ const BUCKETS={carousel:'cineprime-carousel',archive:'cineprime-wallpapers',covers:'cineprime-capas'};
  const TABLES=[
   {name:'filmes',order:'id',conflict:'id'},
   {name:'guia_catalogo',order:'id',conflict:'id'},
@@ -3560,6 +3560,15 @@ window.openDigitalPlayer = openDigitalPlayer;
   });
   (tables.cineprime_media_archive||[]).forEach(row=>{
    if(row.storage_path)refs.set(BUCKETS.archive+'|'+row.storage_path,{bucket:BUCKETS.archive,path:row.storage_path});
+  });
+  (tables.filmes||[]).forEach(row=>{
+   const raw=String(row.imagem_url||'');if(!raw)return;
+   try{
+    const url=new URL(raw),marker='/storage/v1/object/public/'+BUCKETS.covers+'/';
+    const offset=url.pathname.indexOf(marker);if(offset<0)return;
+    const path=decodeURIComponent(url.pathname.slice(offset+marker.length));
+    if(path)refs.set(BUCKETS.covers+'|'+path,{bucket:BUCKETS.covers,path});
+   }catch(error){console.debug('Capa externa não incluída no backup de mídia:',raw,error)}
   });
   return Array.from(refs.values());
  }
@@ -3645,7 +3654,7 @@ window.openDigitalPlayer = openDigitalPlayer;
   let restored=0,already=0;
   for(let i=0;i<refs.length;i++){
    const ref=refs[i];
-   if(!['cineprime-carousel','cineprime-wallpapers'].includes(ref.bucket))throw new Error('Bucket não permitido no backup: '+ref.bucket);
+   if(!['cineprime-carousel','cineprime-wallpapers','cineprime-capas'].includes(ref.bucket))throw new Error('Bucket não permitido no backup: '+ref.bucket);
    const zipped=zip.file(ref.zip_path);
    if(!zipped)throw new Error('Arquivo ausente dentro do ZIP: '+ref.zip_path);
    say('Restaurando mídia '+(i+1)+' de '+refs.length+'...');
