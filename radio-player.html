@@ -658,10 +658,10 @@ main{width:100%;max-width:660px;margin:0 auto;padding:12px 16px 15px}
   if(notify){send('volume',{value:level/100});if(playing)$('status').textContent='Volume ajustado para '+level+'%';}
  }
  function sync(s){
+  /* O popup é o proprietário do áudio. Não importar a estação/estado da janela principal,
+     pois isso poderia trocar a seleção enquanto o usuário estiver ouvindo outra rádio. */
   if(!s)return;
-  if(s.mode&&s.mode!=='film'&&stations[s.mode]&&!playing&&!stationAudio.src){mode=s.mode;select.value=mode;updateStationReadout()}
-  if(s.analysis)updateEqualizer(null,s.analysis);
-  if(Number.isFinite(Number(s.volume))&&s.volume!==undefined)setVolume(Number(s.volume)*100,false);
+  if(s.analysis==='off')updateEqualizer(null,'off');
  }
  const key='cineprime-radio-favorites-v1';let favorites=[];try{favorites=JSON.parse(localStorage.getItem(key)||'[]').filter(x=>stations[x]).slice(0,6)}catch{}
  function save(){try{localStorage.setItem(key,JSON.stringify(favorites))}catch{$('status').textContent='Não foi possível salvar os favoritos.'}}
