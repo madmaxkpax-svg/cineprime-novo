@@ -3089,34 +3089,49 @@ window.openDigitalPlayer = openDigitalPlayer;
 
 
 <style id="mediaArchiveStyles">
-#mediaArchiveDialog{width:min(1100px,calc(100vw - 24px));max-width:1100px;max-height:90vh;padding:0;border:1px solid #b99a58;border-radius:18px;background:#101116;color:#f5f1e8;box-shadow:0 24px 80px #000b}
+#mediaArchiveDialog{width:min(1160px,calc(100vw - 24px));max-width:1160px;max-height:92vh;padding:0;border:1px solid #b99a58;border-radius:18px;background:#101116;color:#f5f1e8;box-shadow:0 24px 80px #000b}
 #mediaArchiveDialog::backdrop{background:#030407d9;backdrop-filter:blur(5px)}
-#mediaArchiveDialog .ma-shell{padding:clamp(14px,3vw,26px);display:grid;gap:16px}
-#mediaArchiveDialog .ma-head,#mediaArchiveDialog .ma-actions,#mediaArchiveDialog .ma-upload,#mediaArchiveDialog .ma-tabs{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+#mediaArchiveDialog .ma-shell{padding:clamp(14px,3vw,26px);display:grid;gap:14px}
+#mediaArchiveDialog .ma-head,#mediaArchiveDialog .ma-actions,#mediaArchiveDialog .ma-tabs,#mediaArchiveDialog .ma-footer{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
 #mediaArchiveDialog .ma-head{justify-content:space-between;border-bottom:1px solid #ffffff22;padding-bottom:12px}
 #mediaArchiveDialog h2{margin:0;color:#e2c37e;font-size:clamp(20px,3vw,27px)}
 #mediaArchiveDialog p{margin:5px 0 0;color:#c9c4b8;font-size:13px;line-height:1.5}
 #mediaArchiveDialog .ma-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
 #mediaArchiveDialog .ma-actions button{min-height:46px}
-#mediaArchiveDialog .ma-upload{padding:12px;border:1px solid #ffffff24;border-radius:12px;background:#ffffff08}
-#mediaArchiveDialog input,#mediaArchiveDialog select{min-width:160px;flex:1;background:#17191f;color:#fff;border:1px solid #555;border-radius:8px;padding:10px}
+#mediaArchiveDialog .ma-upload{display:grid;grid-template-columns:1.1fr 1fr 1fr 1.5fr auto;align-items:end;gap:9px;padding:12px;border:1px solid #ffffff24;border-radius:12px;background:#ffffff08}
+#mediaArchiveDialog .ma-field{display:grid;gap:5px;min-width:0}
+#mediaArchiveDialog .ma-field span{font-size:11px;color:#c9c4b8}
+#mediaArchiveDialog input,#mediaArchiveDialog select{min-width:0;width:100%;background:#17191f;color:#fff;border:1px solid #555;border-radius:8px;padding:10px}
 #mediaArchiveDialog .ma-tabs button{border:1px solid #b99a58;background:#15171d;color:#eee;border-radius:30px;padding:8px 15px;cursor:pointer}
 #mediaArchiveDialog .ma-tabs button[aria-pressed="true"]{background:#b99a58;color:#17130b;font-weight:700}
 #mediaArchiveDialog .ma-status{min-height:20px;color:#e4cb8e;font-size:13px}
-#mediaArchiveDialog .ma-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(175px,1fr));gap:12px;max-height:42vh;overflow:auto;padding:2px}
+#mediaArchiveDialog .ma-footer{justify-content:space-between;border-top:1px solid #ffffff20;padding-top:10px}
+#mediaArchiveDialog .ma-folder-grid,#mediaArchiveDialog .ma-image-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(205px,1fr));gap:12px;max-height:44vh;overflow:auto;padding:2px}
+#mediaArchiveDialog .ma-folder{min-width:0;border:1px solid #b99a5855;border-radius:13px;overflow:hidden;background:linear-gradient(145deg,#22242b,#14151a)}
+#mediaArchiveDialog .ma-folder-preview{height:112px;display:grid;grid-template-columns:repeat(3,1fr);gap:3px;background:#090a0d;overflow:hidden}
+#mediaArchiveDialog .ma-folder-preview img{width:100%;height:112px;object-fit:cover}
+#mediaArchiveDialog .ma-folder-body{padding:11px;display:grid;gap:8px}
+#mediaArchiveDialog .ma-folder-name{font-weight:800;font-size:15px;overflow-wrap:anywhere;color:#f5e6c2}
+#mediaArchiveDialog .ma-folder-meta{font-size:11px;color:#bdb7ab}
+#mediaArchiveDialog .ma-folder-actions,#mediaArchiveDialog .ma-card-actions{display:flex;gap:6px;flex-wrap:wrap}
+#mediaArchiveDialog .ma-folder-actions button,#mediaArchiveDialog .ma-card-actions button{font-size:11px;padding:7px 9px}
+#mediaArchiveDialog .ma-image-grid{grid-template-columns:repeat(auto-fill,minmax(180px,1fr))}
 #mediaArchiveDialog .ma-card{min-width:0;border:1px solid #ffffff24;border-radius:12px;overflow:hidden;background:#191b22}
-#mediaArchiveDialog .ma-card img{display:block;width:100%;height:130px;object-fit:cover;background:#08090c}
+#mediaArchiveDialog .ma-card img{display:block;width:100%;height:132px;object-fit:cover;background:#08090c}
 #mediaArchiveDialog .ma-card-body{padding:9px;display:grid;gap:8px}
 #mediaArchiveDialog .ma-card-title{font-size:13px;font-weight:700;overflow-wrap:anywhere}
 #mediaArchiveDialog .ma-card-meta{font-size:11px;color:#aaa}
-#mediaArchiveDialog .ma-card-actions{display:flex;flex-wrap:wrap;gap:6px}
-#mediaArchiveDialog .ma-card-actions button{font-size:11px;padding:6px 8px}
-@media(max-width:620px){#mediaArchiveDialog .ma-actions{grid-template-columns:1fr}#mediaArchiveDialog .ma-upload{display:grid;grid-template-columns:1fr}#mediaArchiveDialog .ma-upload>*{width:100%}#mediaArchiveDialog .ma-grid{grid-template-columns:repeat(2,minmax(0,1fr));max-height:48vh}#mediaArchiveDialog .ma-card img{height:100px}}
+#mediaArchiveDialog .ma-duplicate{font-size:10px;color:#ffcf79;border:1px solid #9c6b22;border-radius:99px;padding:3px 7px;width:max-content}
+#mediaArchiveDialog .ma-delete{background:#642d2d!important;border-color:#a94c4c!important;color:#fff!important}
+#mediaArchiveDialog .ma-back{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+#mediaArchiveDialog .ma-back h3{margin:0;color:#e2c37e;font-size:17px}
+@media(max-width:760px){#mediaArchiveDialog .ma-upload{grid-template-columns:repeat(2,minmax(0,1fr))}#mediaArchiveDialog .ma-upload>*{width:100%}}
+@media(max-width:520px){#mediaArchiveDialog .ma-actions{grid-template-columns:1fr}#mediaArchiveDialog .ma-upload{grid-template-columns:1fr}#mediaArchiveDialog .ma-folder-grid,#mediaArchiveDialog .ma-image-grid{grid-template-columns:repeat(2,minmax(0,1fr));max-height:48vh}#mediaArchiveDialog .ma-folder-preview,#mediaArchiveDialog .ma-folder-preview img{height:90px}#mediaArchiveDialog .ma-card img{height:100px}}
 </style>
 <dialog id="mediaArchiveDialog" aria-labelledby="mediaArchiveTitle">
  <div class="ma-shell">
   <div class="ma-head">
-   <div><h2 id="mediaArchiveTitle">📚 Arquivo permanente de imagens</h2><p>Guarde imagens importantes e reutilize-as em qualquer computador onde abrir o CinePrime.</p></div>
+   <div><h2 id="mediaArchiveTitle">📚 Arquivo permanente de imagens</h2><p>Organize imagens em pastas/temas, elimine cópias e aplique uma coleção completa no CinePrime.</p></div>
    <button type="button" class="btn mini" id="closeMediaArchiveBtn" aria-label="Fechar arquivo">✕</button>
   </div>
   <div class="ma-actions">
@@ -3124,162 +3139,365 @@ window.openDigitalPlayer = openDigitalPlayer;
    <button type="button" class="btn" id="archiveCurrentCarouselBtn">🎞 Guardar imagens do carrossel atual</button>
   </div>
   <div class="ma-upload">
-   <select id="mediaArchiveUploadType" aria-label="Categoria da imagem">
-    <option value="wallpaper">Papel de parede</option>
-    <option value="carousel">Imagem do carrossel</option>
-   </select>
-   <input id="mediaArchiveTitleInput" type="text" maxlength="140" placeholder="Nome da imagem (opcional)">
-   <input id="mediaArchiveFiles" type="file" accept="image/jpeg,image/png,image/webp,image/avif" multiple>
-   <button type="button" class="btn primary" id="uploadMediaArchiveBtn">Enviar para o arquivo</button>
+   <label class="ma-field"><span>Nome da pasta / tema</span><input id="mediaArchiveCollectionName" type="text" maxlength="80" value="Minha coleção" placeholder="Ex.: Rocky — A Luta Continua"></label>
+   <label class="ma-field"><span>Categoria</span><select id="mediaArchiveUploadType"><option value="wallpaper">Papel de parede</option><option value="carousel">Imagem do carrossel</option></select></label>
+   <label class="ma-field"><span>Nome da imagem</span><input id="mediaArchiveTitleInput" type="text" maxlength="140" placeholder="Opcional"></label>
+   <label class="ma-field"><span>Arquivos</span><input id="mediaArchiveFiles" type="file" accept="image/jpeg,image/png,image/webp,image/avif" multiple></label>
+   <button type="button" class="btn primary" id="uploadMediaArchiveBtn">＋ Guardar na pasta</button>
   </div>
-  <div class="ma-status" id="mediaArchiveStatus" role="status" aria-live="polite">As imagens arquivadas ficam guardadas na nuvem.</div>
-  <div class="ma-tabs" aria-label="Filtrar imagens">
-   <button type="button" data-media-filter="all" aria-pressed="true">Todas</button>
-   <button type="button" data-media-filter="wallpaper" aria-pressed="false">Papéis de parede</button>
-   <button type="button" data-media-filter="carousel" aria-pressed="false">Carrossel</button>
+  <div class="ma-status" id="mediaArchiveStatus" role="status" aria-live="polite">As imagens são salvas imediatamente na nuvem. Use “Salvar e fechar” para confirmar e encerrar.</div>
+  <div class="ma-tabs" aria-label="Filtrar pastas">
+   <button type="button" data-media-filter="all" aria-pressed="true">Todas as pastas</button>
+   <button type="button" data-media-filter="wallpaper" aria-pressed="false">Com papéis de parede</button>
+   <button type="button" data-media-filter="carousel" aria-pressed="false">Com imagens de carrossel</button>
   </div>
-  <div class="ma-grid" id="mediaArchiveGrid"><div class="ma-status">Carregando biblioteca...</div></div>
+  <div id="mediaArchiveFolders" class="ma-folder-grid"><div class="ma-status">Carregando biblioteca...</div></div>
+  <section id="mediaArchiveFolderDetail" hidden>
+   <div class="ma-back"><h3 id="mediaArchiveFolderTitle">Pasta</h3><div class="ma-folder-actions"><button type="button" class="btn mini" id="renameMediaArchiveFolderBtn">Renomear pasta</button><button type="button" class="btn mini" id="backMediaArchiveFoldersBtn">← Todas as pastas</button></div></div>
+   <div id="mediaArchiveImages" class="ma-image-grid" style="margin-top:12px"></div>
+  </section>
+  <div class="ma-footer">
+   <button type="button" class="btn" id="scanMediaArchiveDuplicatesBtn">🔍 Verificar fotos repetidas</button>
+   <button type="button" class="btn primary" id="saveAndCloseMediaArchiveBtn">✓ Salvar e fechar</button>
+  </div>
  </div>
 </dialog>
 <script id="mediaArchiveController">
 (function(){
  const ARCHIVE_BUCKET='cineprime-wallpapers';
- let archiveItems=[],activeFilter='all';
+ let archiveItems=[],activeFilter='all',activeCollection='',duplicateIds=new Set(),hasSuccessfulSave=false;
  const byId=id=>document.getElementById(id);
  const status=message=>{const el=byId('mediaArchiveStatus');if(el)el.textContent=message};
  const mimeExt={'image/jpeg':'jpg','image/png':'png','image/webp':'webp','image/avif':'avif'};
- const esc=value=>String(value??'').replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
+ function currentCollectionName(){
+  return String(byId('mediaArchiveCollectionName').value||'').trim().slice(0,80);
+ }
+ function settingsSnapshot(){
+  const copy={...(visualSettings||{})};delete copy.savedThemes;return copy;
+ }
  function publicArchiveUrl(path){return db.storage.from(ARCHIVE_BUCKET).getPublicUrl(path).data.publicUrl}
- async function archiveBlob(blob,kind,title,sourceUrl){
+ async function hashBlob(blob){
+  if(!window.crypto?.subtle)throw new Error('Este navegador não oferece verificação SHA-256. Atualize o navegador e tente novamente.');
+  const digest=await window.crypto.subtle.digest('SHA-256',await blob.arrayBuffer());
+  return Array.from(new Uint8Array(digest)).map(value=>value.toString(16).padStart(2,'0')).join('');
+ }
+ async function archiveBlob(blob,kind,title,sourceUrl,collectionName,snapshot){
   if(!currentUser||isVisitor)throw new Error('Entre como administrador para guardar imagens.');
-  const type=blob?.type||'';
-  if(!mimeExt[type])throw new Error('Formato não aceito. Use JPG, PNG, WEBP ou AVIF.');
+  if(!mimeExt[blob?.type])throw new Error('Formato não aceito. Use JPG, PNG, WEBP ou AVIF.');
   if(blob.size>8*1024*1024)throw new Error('A imagem ultrapassa o limite de 8 MB.');
-  const ext=mimeExt[type],safeName=(String(title||'imagem').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9_-]+/gi,'-').replace(/^-|-$/g,'').slice(0,70)||'imagem');
-  const path=currentUser.id+'/arquivo/'+kind+'/'+Date.now()+'-'+Math.random().toString(36).slice(2)+'-'+safeName+'.'+ext;
-  const {error:uploadError}=await db.storage.from(ARCHIVE_BUCKET).upload(path,blob,{cacheControl:'31536000',contentType:type,upsert:false});
+  const folder=String(collectionName||'').trim().slice(0,80);
+  if(!folder)throw new Error('Informe o nome da pasta/tema antes de salvar.');
+  const contentHash=await hashBlob(blob);
+  const {data:already,error:checkError}=await db.from('cineprime_media_archive')
+   .select('id,title,collection_name').eq('owner_id',currentUser.id).eq('content_hash',contentHash).limit(1).maybeSingle();
+  if(checkError)throw new Error('Não foi possível conferir imagens repetidas: '+checkError.message);
+  if(already)return {duplicate:true,existing:already};
+  const ext=mimeExt[blob.type],safeName=(String(title||'imagem').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9_-]+/gi,'-').replace(/^-|-$/g,'').slice(0,70)||'imagem');
+  const safeFolder=folder.normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9_-]+/gi,'-').replace(/^-|-$/g,'').slice(0,60)||'colecao';
+  const path=currentUser.id+'/arquivo/'+safeFolder+'/'+Date.now()+'-'+Math.random().toString(36).slice(2)+'-'+safeName+'.'+ext;
+  const {error:uploadError}=await db.storage.from(ARCHIVE_BUCKET).upload(path,blob,{cacheControl:'31536000',contentType:blob.type,upsert:false});
   if(uploadError)throw uploadError;
-  const {data,error:insertError}=await db.from('cineprime_media_archive').insert({owner_id:currentUser.id,media_type:kind,title:String(title||'').trim().slice(0,140)||'Imagem sem título',storage_path:path,source_url:sourceUrl||null}).select('id,owner_id,media_type,title,storage_path,source_url,created_at').single();
+  const {data,error:insertError}=await db.from('cineprime_media_archive').insert({
+   owner_id:currentUser.id,media_type:kind,title:String(title||'').trim().slice(0,140)||'Imagem sem título',
+   storage_path:path,source_url:sourceUrl||null,collection_name:folder,content_hash:contentHash,
+   settings_snapshot:snapshot||settingsSnapshot()
+  }).select('id,owner_id,media_type,title,storage_path,source_url,collection_name,content_hash,settings_snapshot,created_at').single();
   if(insertError){await db.storage.from(ARCHIVE_BUCKET).remove([path]);throw insertError}
-  return {...data,publicUrl:publicArchiveUrl(path)};
+  return {...data,publicUrl:publicArchiveUrl(path),duplicate:false};
  }
  async function loadArchive(){
   if(!currentUser||isVisitor){archiveItems=[];renderArchive();return}
-  const {data,error}=await db.from('cineprime_media_archive').select('id,owner_id,media_type,title,storage_path,source_url,created_at').eq('owner_id',currentUser.id).order('created_at',{ascending:false}).limit(1000);
+  const {data,error}=await db.from('cineprime_media_archive')
+   .select('id,owner_id,media_type,title,storage_path,source_url,collection_name,content_hash,settings_snapshot,created_at')
+   .eq('owner_id',currentUser.id).order('created_at',{ascending:false}).limit(1000);
   if(error){status('Não foi possível carregar o arquivo: '+error.message);return}
   archiveItems=(data||[]).map(item=>({...item,publicUrl:publicArchiveUrl(item.storage_path)}));
   renderArchive();
  }
  function addAction(container,label,action,extraClass){
-  const button=document.createElement('button');button.type='button';button.className='btn mini '+(extraClass||'');button.textContent=label;button.addEventListener('click',action);container.appendChild(button);return button;
+  const button=document.createElement('button');button.type='button';button.className='btn mini '+(extraClass||'');button.textContent=label;
+  button.addEventListener('click',async()=>{button.disabled=true;try{await action()}catch(error){status(error.message||'Não foi possível concluir a ação.')}finally{button.disabled=false}});
+  container.appendChild(button);return button;
+ }
+ function getCollections(){
+  const map=new Map();
+  archiveItems.forEach(item=>{
+   const name=String(item.collection_name||'Arquivo geral').trim()||'Arquivo geral';
+   if(!map.has(name))map.set(name,[]);
+   map.get(name).push(item);
+  });
+  return Array.from(map.entries()).map(([name,items])=>({name,items}))
+   .sort((a,b)=>a.name.localeCompare(b.name,'pt-BR',{sensitivity:'base'}));
+ }
+ function renderArchive(){
+  if(activeCollection){renderFolderDetail();return}
+  const folders=byId('mediaArchiveFolders'),detail=byId('mediaArchiveFolderDetail');
+  detail.hidden=true;folders.hidden=false;folders.replaceChildren();
+  const collections=getCollections().filter(folder=>activeFilter==='all'||folder.items.some(item=>item.media_type===activeFilter));
+  if(!collections.length){const empty=document.createElement('div');empty.className='ma-status';empty.textContent='Nenhuma pasta encontrada. Digite um nome acima e guarde uma imagem para criar a primeira pasta.';folders.appendChild(empty);return}
+  collections.forEach(folder=>{
+   const visible=folder.items.filter(item=>activeFilter==='all'||item.media_type===activeFilter);
+   const previewItems=folder.items.filter(item=>item.media_type==='wallpaper').concat(folder.items.filter(item=>item.media_type==='carousel')).slice(0,3);
+   const card=document.createElement('article');card.className='ma-folder';
+   const preview=document.createElement('div');preview.className='ma-folder-preview';
+   previewItems.forEach(item=>{const image=document.createElement('img');image.loading='lazy';image.src=item.publicUrl;image.alt='Prévia de '+folder.name;preview.appendChild(image)});
+   while(preview.children.length<3){const spacer=document.createElement('div');spacer.style.background='#171920';preview.appendChild(spacer)}
+   const body=document.createElement('div');body.className='ma-folder-body';
+   const name=document.createElement('div');name.className='ma-folder-name';name.textContent='📁 '+folder.name;
+   const wallCount=folder.items.filter(item=>item.media_type==='wallpaper').length;
+   const carouselCount=folder.items.filter(item=>item.media_type==='carousel').length;
+   const meta=document.createElement('div');meta.className='ma-folder-meta';meta.textContent=folder.items.length+' imagens · '+wallCount+' papel(is) de parede · '+carouselCount+' carrossel';
+   const actions=document.createElement('div');actions.className='ma-folder-actions';
+   addAction(actions,'Abrir pasta',()=>{activeCollection=folder.name;byId('mediaArchiveCollectionName').value=folder.name;renderFolderDetail()});
+   addAction(actions,'Aplicar no CinePrime',()=>applyCollection(folder.name),'primary');
+   addAction(actions,'Renomear',()=>renameCollection(folder.name));
+   body.append(name,meta,actions);card.append(preview,body);folders.appendChild(card);
+  });
+ }
+ function renderFolderDetail(){
+  const folders=byId('mediaArchiveFolders'),detail=byId('mediaArchiveFolderDetail'),grid=byId('mediaArchiveImages');
+  folders.hidden=true;detail.hidden=false;byId('mediaArchiveFolderTitle').textContent='📁 '+activeCollection;
+  grid.replaceChildren();
+  const items=archiveItems.filter(item=>(String(item.collection_name||'Arquivo geral').trim()||'Arquivo geral')===activeCollection)
+   .filter(item=>activeFilter==='all'||item.media_type===activeFilter);
+  if(!items.length){const empty=document.createElement('div');empty.className='ma-status';empty.textContent='Esta pasta não contém imagens nesta categoria.';grid.appendChild(empty);return}
+  items.forEach(item=>{
+   const card=document.createElement('article');card.className='ma-card';
+   const image=document.createElement('img');image.loading='lazy';image.src=item.publicUrl;image.alt=item.title||'Imagem arquivada';
+   const body=document.createElement('div');body.className='ma-card-body';
+   const title=document.createElement('div');title.className='ma-card-title';title.textContent=item.title||'Imagem sem título';
+   const meta=document.createElement('div');meta.className='ma-card-meta';
+   meta.textContent=(item.media_type==='wallpaper'?'Papel de parede':'Carrossel')+' · '+new Date(item.created_at).toLocaleDateString('pt-BR');
+   body.append(title,meta);
+   if(duplicateIds.has(Number(item.id))){const duplicate=document.createElement('span');duplicate.className='ma-duplicate';duplicate.textContent='⚠ Possível foto repetida';body.appendChild(duplicate)}
+   const actions=document.createElement('div');actions.className='ma-card-actions';
+   if(item.media_type==='wallpaper')addAction(actions,'Usar como fundo',()=>applyArchivedWallpaper(item),'primary');
+   else addAction(actions,'Enviar ao carrossel',()=>addArchivedToCarousel(item));
+   addAction(actions,'Excluir imagem',()=>removeArchiveItem(item),'ma-delete');
+   body.appendChild(actions);card.append(image,body);grid.appendChild(card);
+  });
  }
  async function removeArchiveItem(item){
-  if(!confirm('Excluir “'+item.title+'” do arquivo permanente?'))return;
+  if(!confirm('Excluir definitivamente “'+item.title+'” da pasta “'+(item.collection_name||'Arquivo geral')+'”?'))return;
   status('Removendo imagem...');
   const {error:storageError}=await db.storage.from(ARCHIVE_BUCKET).remove([item.storage_path]);
   if(storageError){status('Não foi possível remover o arquivo: '+storageError.message);return}
   const {error}=await db.from('cineprime_media_archive').delete().eq('id',item.id).eq('owner_id',currentUser.id);
   if(error){status('O arquivo foi removido, mas o registro não: '+error.message);return}
-  await loadArchive();status('Imagem removida do arquivo.');
+  duplicateIds.delete(Number(item.id));await loadArchive();status('Imagem excluída da biblioteca.');
  }
- function renderArchive(){
-  const grid=byId('mediaArchiveGrid');if(!grid)return;grid.replaceChildren();
-  const rows=archiveItems.filter(item=>activeFilter==='all'||item.media_type===activeFilter);
-  if(!rows.length){const empty=document.createElement('div');empty.className='ma-status';empty.textContent='Nenhuma imagem nesta categoria. Use os botões acima para guardar imagens.';grid.appendChild(empty);return}
-  rows.forEach(item=>{
-   const card=document.createElement('article');card.className='ma-card';
-   const image=document.createElement('img');image.loading='lazy';image.src=item.publicUrl;image.alt=item.title||'Imagem arquivada';
-   const body=document.createElement('div');body.className='ma-card-body';
-   const title=document.createElement('div');title.className='ma-card-title';title.textContent=item.title||'Imagem sem título';
-   const meta=document.createElement('div');meta.className='ma-card-meta';meta.textContent=(item.media_type==='wallpaper'?'Papel de parede':'Carrossel')+' · '+new Date(item.created_at).toLocaleDateString('pt-BR');
-   const actions=document.createElement('div');actions.className='ma-card-actions';
-   addAction(actions,'Usar como fundo',()=>applyArchivedWallpaper(item));
-   addAction(actions,'Enviar ao carrossel',()=>addArchivedToCarousel(item));
-   addAction(actions,'Excluir',()=>removeArchiveItem(item),'danger');
-   body.append(title,meta,actions);card.append(image,body);grid.appendChild(card);
-  });
+ async function renameCollection(oldName){
+  const answer=prompt('Novo nome para a pasta “'+oldName+'”:',oldName);
+  if(answer===null)return;
+  const clean=answer.trim().slice(0,80);if(!clean){status('O nome da pasta não pode ficar vazio.');return}
+  if(clean===oldName)return;
+  status('Renomeando pasta...');
+  const {error}=await db.from('cineprime_media_archive').update({collection_name:clean})
+   .eq('owner_id',currentUser.id).eq('collection_name',oldName);
+  if(error){status('Não foi possível renomear a pasta: '+error.message);return}
+  if(activeCollection===oldName)activeCollection=clean;
+  if(currentCollectionName()===oldName)byId('mediaArchiveCollectionName').value=clean;
+  await loadArchive();status('Pasta renomeada para “'+clean+'”.');
  }
- async function saveCurrentWallpaper(){
-  const url=String(visualSettings.wallpaperUrl||'').trim();
-  if(!url)throw new Error('Não há papel de parede selecionado.');
-  status('Baixando o papel de parede atual para guardar na nuvem...');
+ async function storeCurrentWallpaper(){
+  const folder=currentCollectionName();if(!folder)throw new Error('Digite o nome da pasta/tema.');
+  const url=String(visualSettings.wallpaperUrl||'').trim();if(!url)throw new Error('Não há papel de parede selecionado.');
+  status('Copiando o papel de parede para a pasta “'+folder+'”...');
   const response=await fetch(url,{mode:'cors',credentials:'omit'});
   if(!response.ok)throw new Error('Não foi possível baixar a imagem (HTTP '+response.status+').');
   const blob=await response.blob();
-  const saved=await archiveBlob(blob,'wallpaper','Papel de parede · '+new Date().toLocaleString('pt-BR'),url);
-  await loadArchive();status('Papel de parede guardado permanentemente na biblioteca.');
-  return saved;
+  const result=await archiveBlob(blob,'wallpaper',byId('mediaArchiveTitleInput').value.trim()||'Papel de parede',url,folder,settingsSnapshot());
+  if(result.duplicate){status('Essa foto já está salva na pasta “'+result.existing.collection_name+'”. Não foi criada outra cópia.');return}
+  hasSuccessfulSave=true;await loadArchive();status('Papel de parede guardado na pasta “'+folder+'”.');
  }
- async function saveCurrentCarousel(){
-  if(!String(visualSettings.carouselFilmTitle||'').trim())throw new Error('Selecione primeiro o filme do carrossel nas configurações de aparência.');
+ async function storeCurrentCarousel(){
+  const folder=currentCollectionName();if(!folder)throw new Error('Digite o nome da pasta/tema.');
+  if(!String(visualSettings.carouselFilmTitle||'').trim())throw new Error('Selecione primeiro o filme relacionado ao carrossel nas configurações.');
   status('Lendo as imagens do carrossel atual...');
   await loadCarouselImages();
   if(!carouselImages.length)throw new Error('O carrossel atual não tem imagens para arquivar.');
-  const items=carouselImages.slice();let saved=0,failed=[];
+  const items=carouselImages.slice();let saved=0,duplicates=0,failed=[];
   for(let i=0;i<items.length;i++){
    const item=items[i];
    try{
-    status('Arquivando imagem '+(i+1)+' de '+items.length+'...');
+    status('Verificando e guardando imagem '+(i+1)+' de '+items.length+'...');
     const {data,error}=await db.storage.from(CAROUSEL_BUCKET).download(item.storage_path);
     if(error||!data)throw error||new Error('Falha ao baixar a imagem do carrossel.');
-    const name=(item.film_title||visualSettings.carouselFilmTitle||'Carrossel')+' · imagem '+(i+1);
-    await archiveBlob(data,'carousel',name,item.source_url||item.publicUrl);saved++;
-   }catch(err){failed.push((i+1)+': '+(err.message||'erro'))}
+    const result=await archiveBlob(data,'carousel',folder+' · imagem '+(i+1),item.source_url||item.publicUrl,folder,settingsSnapshot());
+    if(result.duplicate)duplicates++;else saved++;
+   }catch(error){failed.push('Imagem '+(i+1)+': '+(error.message||'erro'))}
   }
+  if(saved)hasSuccessfulSave=true;
   await loadArchive();
-  status(failed.length?'Foram guardadas '+saved+' imagem(ns); '+failed.length+' falharam. '+failed.join(' | '):saved+' imagem(ns) do carrossel guardadas permanentemente.');
+  status('Pasta “'+folder+'”: '+saved+' nova(s), '+duplicates+' repetida(s) ignorada(s)'+(failed.length?', '+failed.length+' falha(s)':'')+'.');
+  if(failed.length)throw new Error(failed.join(' | '));
  }
  async function uploadSelectedFiles(){
-  const files=[...(byId('mediaArchiveFiles').files||[])];if(!files.length){status('Selecione pelo menos uma imagem.');return}
-  const kind=byId('mediaArchiveUploadType').value,title=byId('mediaArchiveTitleInput').value.trim();let saved=0;
+  const files=Array.from(byId('mediaArchiveFiles').files||[]);
+  if(!files.length)throw new Error('Selecione pelo menos uma imagem.');
+  const folder=currentCollectionName();if(!folder)throw new Error('Digite o nome da pasta/tema.');
+  const kind=byId('mediaArchiveUploadType').value,title=byId('mediaArchiveTitleInput').value.trim();
+  let saved=0,duplicates=0,failed=[];
   for(let i=0;i<files.length;i++){
-   try{await archiveBlob(files[i],kind,title||files[i].name.replace(/\.[^.]+$/,''),null);saved++}
-   catch(err){status('Foram guardadas '+saved+' imagem(ns). '+err.message);await loadArchive();return}
+   try{
+    const fileTitle=title?(files.length>1?title+' '+(i+1):title):files[i].name.replace(/\.[^.]+$/,'');
+    const result=await archiveBlob(files[i],kind,fileTitle,null,folder,settingsSnapshot());
+    if(result.duplicate)duplicates++;else saved++;
+   }catch(error){failed.push(files[i].name+': '+(error.message||'erro'))}
+   status('Pasta “'+folder+'”: '+(i+1)+' de '+files.length+' arquivo(s) conferido(s)...');
   }
-  byId('mediaArchiveFiles').value='';byId('mediaArchiveTitleInput').value='';await loadArchive();status(saved+' imagem(ns) enviada(s) ao arquivo permanente.');
+  byId('mediaArchiveFiles').value='';
+  if(saved)hasSuccessfulSave=true;
+  await loadArchive();
+  status(saved+' imagem(ns) guardada(s), '+duplicates+' repetida(s) ignorada(s)'+(failed.length?', '+failed.length+' falha(s)':'')+'.');
+  if(failed.length)throw new Error(failed.join(' | '));
+ }
+ async function scanDuplicates(){
+  if(!archiveItems.length){status('A biblioteca está vazia.');return}
+  duplicateIds=new Set();const firstByHash=new Map();let processed=0,failed=0;
+  for(const item of archiveItems){
+   try{
+    let hash=item.content_hash;
+    if(!hash){
+     const {data,error}=await db.storage.from(ARCHIVE_BUCKET).download(item.storage_path);
+     if(error||!data)throw error||new Error('Arquivo indisponível.');
+     hash=await hashBlob(data);
+     const {error:updateError}=await db.from('cineprime_media_archive').update({content_hash:hash}).eq('id',item.id).eq('owner_id',currentUser.id);
+     if(updateError)throw updateError;
+     item.content_hash=hash;
+    }
+    if(firstByHash.has(hash))duplicateIds.add(Number(item.id));
+    else firstByHash.set(hash,Number(item.id));
+   }catch(error){failed++}
+   processed++;status('Conferindo duplicadas: '+processed+' de '+archiveItems.length+' imagens...');
+  }
+  renderArchive();
+  status(duplicateIds.size+' foto(s) repetida(s) identificada(s). As cópias estão marcadas; exclua apenas as que não deseja manter.'+(failed?' '+failed+' arquivo(s) não puderam ser verificados.':''));
+ }
+ async function syncSettingsFormIfOpen(){
+  const settingsDialog=byId('settingsDialog');
+  if(settingsDialog?.open){
+   settingsDialog.close();
+   openSettings();
+  }
  }
  async function applyArchivedWallpaper(item){
-  const previous=visualSettings.wallpaperUrl;
+  const previous=visualSettings;
   visualSettings={...visualSettings,wallpaperUrl:item.publicUrl};
-  if(byId('wallpaperUrl'))byId('wallpaperUrl').value=item.publicUrl;
   const saved=await saveSettings();
-  if(!saved){visualSettings={...visualSettings,wallpaperUrl:previous};if(byId('wallpaperUrl'))byId('wallpaperUrl').value=previous;applySettings();status('Não foi possível sincronizar a nova imagem com sua conta.');return}
-  if(byId('mediaArchiveDialog').open)byId('mediaArchiveDialog').close();
-  toast('Papel de parede restaurado a partir do arquivo.');
+  if(!saved){visualSettings=previous;applySettings();status('Não foi possível sincronizar o papel de parede com sua conta.');return}
+  await syncSettingsFormIfOpen();
+  byId('mediaArchiveDialog').close();
+  toast('Papel de parede aplicado a partir da biblioteca.');
  }
  async function addArchivedToCarousel(item){
   const title=String(visualSettings.carouselFilmTitle||'').trim();
-  if(!title){status('Informe e salve o filme relacionado ao carrossel nas configurações de aparência.');return}
+  if(!title){status('Informe e salve o nome do filme relacionado ao carrossel nas configurações.');return}
   const key=carouselKey(title);
   const {count,error:countError}=await db.from('cineprime_carousel_images').select('id',{count:'exact',head:true}).eq('wallpaper_key',key);
   if(countError)throw countError;
-  if(Number(count||0)>=20){status('O carrossel ativo aceita até 20 imagens por filme. A imagem continua preservada no arquivo.');return}
-  status('Enviando imagem arquivada para o carrossel...');
+  if(Number(count||0)>=20){status('O carrossel deste filme já possui 20 imagens. A imagem continua preservada na biblioteca.');return}
   const {data:blob,error:downloadError}=await db.storage.from(ARCHIVE_BUCKET).download(item.storage_path);
-  if(downloadError||!blob){status('Não foi possível ler a imagem arquivada: '+(downloadError?.message||'arquivo indisponível'));return}
+  if(downloadError||!blob)throw downloadError||new Error('Não foi possível ler a imagem arquivada.');
   const ext=mimeExt[blob.type]||'jpg',path=currentUser.id+'/'+key+'/'+Date.now()+'-'+Math.random().toString(36).slice(2)+'.'+ext;
   const {error:uploadError}=await db.storage.from(CAROUSEL_BUCKET).upload(path,blob,{cacheControl:'31536000',contentType:blob.type,upsert:false});
-  if(uploadError){status('Falha ao enviar para o carrossel: '+uploadError.message);return}
-  const {error:insertError}=await db.from('cineprime_carousel_images').insert({owner_id:currentUser.id,wallpaper_key:key,film_title:title,storage_path:path,source_url:item.source_url||item.publicUrl,position:Number(count||0)});
-  if(insertError){await db.storage.from(CAROUSEL_BUCKET).remove([path]);status('Falha ao registrar no carrossel: '+insertError.message);return}
-  await loadCarouselImages();status('Imagem adicionada ao carrossel de '+title+'.');
+  if(uploadError)throw uploadError;
+  const {error:insertError}=await db.from('cineprime_carousel_images').insert({
+   owner_id:currentUser.id,wallpaper_key:key,film_title:title,storage_path:path,
+   source_url:item.publicUrl,position:Number(count||0)
+  });
+  if(insertError){await db.storage.from(CAROUSEL_BUCKET).remove([path]);throw insertError}
+  await loadCarouselImages();status('Imagem adicionada ao carrossel de “'+title+'”.');
  }
- byId('openMediaArchiveBtn').addEventListener('click',async()=>{
+ async function applyCollection(collectionName){
+  const items=archiveItems.filter(item=>(String(item.collection_name||'Arquivo geral').trim()||'Arquivo geral')===collectionName);
+  if(!items.length)throw new Error('Esta pasta não contém imagens.');
+  const wallpaper=items.filter(item=>item.media_type==='wallpaper').sort((a,b)=>Date.parse(b.created_at)-Date.parse(a.created_at))[0];
+  const carouselItems=items.filter(item=>item.media_type==='carousel').sort((a,b)=>Date.parse(a.created_at)-Date.parse(b.created_at));
+  let snapshot=wallpaper?.settings_snapshot||items.find(item=>item.settings_snapshot&&Object.keys(item.settings_snapshot).length)?.settings_snapshot||{};
+  const previous=visualSettings;
+  const keptThemes=Array.isArray(previous.savedThemes)?previous.savedThemes:[];
+  let next={...previous,...(snapshot&&typeof snapshot==='object'?snapshot:{}),savedThemes:keptThemes};
+  if(wallpaper)next.wallpaperUrl=wallpaper.publicUrl;
+  if(carouselItems.length)next.carouselFilmTitle=collectionName;
+  const themeSettings={...next};delete themeSettings.savedThemes;
+  const now=new Date().toISOString(),existingTheme=keptThemes.find(theme=>String(theme.name||'').toLocaleLowerCase('pt-BR')===collectionName.toLocaleLowerCase('pt-BR'));
+  const savedTheme={id:existingTheme?.id||('tema_arquivo_'+Date.now()),name:collectionName,settings:themeSettings,createdAt:existingTheme?.createdAt||now,updatedAt:now};
+  next.savedThemes=keptThemes.filter(theme=>String(theme.name||'').toLocaleLowerCase('pt-BR')!==collectionName.toLocaleLowerCase('pt-BR')).concat(savedTheme);
+  visualSettings=next;
+  if(!await saveSettings()){visualSettings=previous;applySettings();throw new Error('Não foi possível salvar o tema na conta CinePrime.')}
+  let added=0,skipped=0,failed=0;
+  if(carouselItems.length){
+   const key=carouselKey(collectionName);
+   const {data:existing,error}=await db.from('cineprime_carousel_images').select('id,source_url').eq('wallpaper_key',key).order('position',{ascending:true});
+   if(error){failed+=carouselItems.length;status('Tema salvo, mas não foi possível consultar o carrossel: '+error.message)}
+   else{
+    const sources=new Set((existing||[]).map(item=>item.source_url).filter(Boolean));
+    let position=(existing||[]).length;
+    for(const item of carouselItems){
+     if(sources.has(item.publicUrl)){skipped++;continue}
+     if(position>=20){skipped++;continue}
+     try{
+      const {data:blob,error:downloadError}=await db.storage.from(ARCHIVE_BUCKET).download(item.storage_path);
+      if(downloadError||!blob)throw downloadError||new Error('Arquivo indisponível.');
+      const ext=mimeExt[blob.type]||'jpg',path=currentUser.id+'/'+key+'/'+Date.now()+'-'+Math.random().toString(36).slice(2)+'.'+ext;
+      const {error:uploadError}=await db.storage.from(CAROUSEL_BUCKET).upload(path,blob,{cacheControl:'31536000',contentType:blob.type,upsert:false});
+      if(uploadError)throw uploadError;
+      const {error:insertError}=await db.from('cineprime_carousel_images').insert({owner_id:currentUser.id,wallpaper_key:key,film_title:collectionName,storage_path:path,source_url:item.publicUrl,position:position});
+      if(insertError){await db.storage.from(CAROUSEL_BUCKET).remove([path]);throw insertError}
+      sources.add(item.publicUrl);position++;added++;
+     }catch(error){failed++}
+    }
+   }
+  }
+  await loadCarouselImages();renderThemeBook();await syncSettingsFormIfOpen();
+  byId('mediaArchiveDialog').close();
+  toast('Tema “'+collectionName+'” aplicado e salvo na sua conta CinePrime.');
+  status('Coleção aplicada. Carrossel: '+added+' adicionada(s), '+skipped+' já existente(s)/limite de 20'+(failed?', '+failed+' falha(s)':'')+'.');
+ }
+ async function openArchive(){
   if(!currentUser||isVisitor){toast('Entre como administrador para abrir o arquivo de imagens.');return}
+  activeCollection='';activeFilter='all';duplicateIds=new Set();
+  byId('mediaArchiveFolders').hidden=false;byId('mediaArchiveFolderDetail').hidden=true;
   byId('mediaArchiveDialog').showModal();await loadArchive();
- });
+ }
+ byId('openMediaArchiveBtn').addEventListener('click',openArchive);
  byId('closeMediaArchiveBtn').addEventListener('click',()=>byId('mediaArchiveDialog').close());
+ byId('backMediaArchiveFoldersBtn').addEventListener('click',()=>{activeCollection='';renderArchive()});
+ byId('renameMediaArchiveFolderBtn').addEventListener('click',()=>renameCollection(activeCollection));
  byId('archiveCurrentWallpaperBtn').addEventListener('click',async()=>{
-  try{byId('archiveCurrentWallpaperBtn').disabled=true;await saveCurrentWallpaper()}catch(err){status('Não foi possível guardar o papel de parede: '+(err.message||'erro desconhecido'))}finally{byId('archiveCurrentWallpaperBtn').disabled=false}
+  try{byId('archiveCurrentWallpaperBtn').disabled=true;await storeCurrentWallpaper()}catch(error){status('Não foi possível guardar o papel de parede: '+(error.message||'erro desconhecido'))}
+  finally{byId('archiveCurrentWallpaperBtn').disabled=false}
  });
  byId('archiveCurrentCarouselBtn').addEventListener('click',async()=>{
-  try{byId('archiveCurrentCarouselBtn').disabled=true;await saveCurrentCarousel()}catch(err){status('Não foi possível arquivar o carrossel: '+(err.message||'erro desconhecido'))}finally{byId('archiveCurrentCarouselBtn').disabled=false}
+  try{byId('archiveCurrentCarouselBtn').disabled=true;await storeCurrentCarousel()}catch(error){status('Não foi possível arquivar o carrossel: '+(error.message||'erro desconhecido'))}
+  finally{byId('archiveCurrentCarouselBtn').disabled=false}
  });
  byId('uploadMediaArchiveBtn').addEventListener('click',async()=>{
-  try{byId('uploadMediaArchiveBtn').disabled=true;await uploadSelectedFiles()}catch(err){status('Falha no envio: '+(err.message||'erro desconhecido'))}finally{byId('uploadMediaArchiveBtn').disabled=false}
+  try{byId('uploadMediaArchiveBtn').disabled=true;await uploadSelectedFiles()}catch(error){status('Falha no envio: '+(error.message||'erro desconhecido'))}
+  finally{byId('uploadMediaArchiveBtn').disabled=false}
+ });
+ byId('scanMediaArchiveDuplicatesBtn').addEventListener('click',async()=>{
+  try{byId('scanMediaArchiveDuplicatesBtn').disabled=true;await loadArchive();await scanDuplicates()}
+  catch(error){status('Falha na verificação: '+(error.message||'erro desconhecido'))}
+  finally{byId('scanMediaArchiveDuplicatesBtn').disabled=false}
+ });
+ byId('saveAndCloseMediaArchiveBtn').addEventListener('click',async()=>{
+  const button=byId('saveAndCloseMediaArchiveBtn');
+  try{
+   button.disabled=true;
+   if(byId('mediaArchiveFiles').files?.length)await uploadSelectedFiles();
+   await loadArchive();
+   status('Biblioteca sincronizada com o Supabase. Salvamento confirmado.');
+   byId('mediaArchiveDialog').close();
+   toast('Arquivo salvo e fechado.');
+  }catch(error){status('Não foi possível concluir o salvamento: '+(error.message||'erro desconhecido'))}
+  finally{button.disabled=false}
  });
  document.querySelectorAll('[data-media-filter]').forEach(button=>button.addEventListener('click',()=>{
-  activeFilter=button.dataset.mediaFilter;document.querySelectorAll('[data-media-filter]').forEach(b=>b.setAttribute('aria-pressed',String(b===button)));renderArchive();
+  activeFilter=button.dataset.mediaFilter;
+  document.querySelectorAll('[data-media-filter]').forEach(other=>other.setAttribute('aria-pressed',String(other===button)));
+  renderArchive();
  }));
 })();
 </script>
