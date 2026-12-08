@@ -733,7 +733,7 @@ main{width:100%;max-width:660px;margin:0 auto;padding:12px 16px 15px}
   for(const endpoint of endpoints){
    const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),5500);
    try{
-    const params=new URLSearchParams({name:query,hidebroken:'true',limit:'30',order:'clickcount',reverse:'true'});
+    const params=new URLSearchParams({name:query,countrycode:'BR',hidebroken:'true',limit:'30',order:'clickcount',reverse:'true'});
     const response=await fetch(endpoint+'?'+params.toString(),{headers:{Accept:'application/json'},cache:'no-store',signal:controller.signal});
     if(!response.ok)continue;
     const rows=await response.json();
