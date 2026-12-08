@@ -380,6 +380,14 @@ main{width:100%;max-width:660px;margin:0 auto;padding:12px 16px 15px}
 .radio-cabinet.is-playing:not(.has-analysis) .eq i{animation:none!important}
 .radio-cabinet.is-playing:not(.has-analysis) .eq i{height:4px!important}
 .cp-eq-led{transition:background-color .06s,box-shadow .06s,opacity .06s}
+
+.continental-panel{margin:10px 0;padding:10px;border:1px solid #d6b15e77;border-radius:12px;background:linear-gradient(145deg,#25231d,#111318);display:grid;gap:8px}
+.continental-panel[hidden]{display:none!important}
+.continental-panel-head{display:grid;gap:4px;text-align:center}
+.continental-panel-head strong{font-size:11px;letter-spacing:.08em;color:#e7c873}
+.continental-panel-head span{font-size:10px;color:#d0c8b6}
+.continental-panel iframe{display:block;width:100%;height:180px;border:0;border-radius:8px;background:#090b0f}
+.continental-panel a{color:#e6c36b;text-align:center;font-size:10px;text-decoration:none}
 </style>
 </head>
 <body>
@@ -455,6 +463,11 @@ main{width:100%;max-width:660px;margin:0 auto;padding:12px 16px 15px}
    <span>AM · FM · SHORT WAVE</span><strong>TOSHIBA STEREO</strong><span>PORTABLE CASSETTE RECORDER</span>
   </div>
  </section>
+ <section id="continentalPanel" class="continental-panel" hidden aria-label="Player ao vivo da Continental FM">
+  <div class="continental-panel-head"><strong>📻 CONTINENTAL FM 98,3 · AO VIVO</strong><span>Toque no botão ▶ dentro do quadro para iniciar o som</span></div>
+  <iframe id="continentalLive" title="Player oficial OndaCast — Rádio Continental FM 98,3" src="about:blank" loading="lazy" allow="autoplay; encrypted-media; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin"></iframe>
+  <a href="https://ondacast.com/station/r-dio-continental-fm" target="_blank" rel="noopener noreferrer">Abrir a Continental FM no OndaCast</a>
+ </section>
  <div class="library-label">Biblioteca de estações</div>
  <div class="controls">
   <select id="station" aria-label="Escolha uma estação">
@@ -501,7 +514,6 @@ main{width:100%;max-width:660px;margin:0 auto;padding:12px 16px 15px}
  </section>
  <small>Esta janela reproduz a estação diretamente. Escolha uma rádio e pressione Reproduzir; o estado também aparece no CinePrime.</small>
    <audio id="stationAudio" preload="none"></audio>
-  <iframe id="continentalLive" title="Continental FM 98,3 ao vivo" allow="autoplay" style="display:none;width:100%;height:92px;border:0;border-radius:8px;margin-top:8px;background:#101318"></iframe>
 </main>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
 <script>
@@ -532,7 +544,7 @@ main{width:100%;max-width:660px;margin:0 auto;padding:12px 16px 15px}
  const stationSearches={radio102:'102.3 FM Porto Alegre',kgbclassic:'KGB Classic',lovenight:'Love Night Porto Alegre'};
  const resolvedStreams={...directStreams};
  const select=$('station'),cabinet=$('radioCabinet'),model=$('radioModel'),pipButton=$('pipButton'),playerPanel=document.querySelector('main');
- const stationAudio=$('stationAudio'),continentalLive=$('continentalLive');
+ const stationAudio=$('stationAudio'),continentalLive=$('continentalLive'),continentalPanel=$('continentalPanel');
 
  const eqHost=$('cpEqLedBars'),eqColumns=[];
  if(eqHost){
@@ -702,7 +714,8 @@ main{width:100%;max-width:660px;margin:0 auto;padding:12px 16px 15px}
  }
  function stopLocalPlayback(){
   try{stationAudio.pause();stationAudio.removeAttribute('src');stationAudio.load()}catch{}
-  if(continentalLive){continentalLive.src='about:blank';continentalLive.style.display='none'}
+  if(continentalLive)continentalLive.src='about:blank';
+  if(continentalPanel)continentalPanel.hidden=true;
   playing=false;visual(false);cabinet.classList.remove('is-loading');
   $('play').textContent='▶ Reproduzir';
  }
@@ -713,7 +726,9 @@ main{width:100%;max-width:660px;margin:0 auto;padding:12px 16px 15px}
   $('visit').style.display=websites[mode]?'inline-block':'none';
   cabinet.classList.remove('is-error');cabinet.classList.add('is-loading');
   if(mode==='continental'){
-   cabinet.classList.remove('is-loading');$('status').textContent='Continental FM 98,3 selecionada. Pressione Reproduzir.';
+   cabinet.classList.remove('is-loading');playing=false;visual(false);
+   $('play').textContent='▶ Abrir player Continental';
+   $('status').textContent='Continental selecionada. O player OndaCast aparecerá abaixo; toque no ▶ dele para ouvir.';
    reportPlayerState($('status').textContent);return;
   }
   if(resolvedStreams[mode]){
@@ -736,11 +751,15 @@ main{width:100%;max-width:660px;margin:0 auto;padding:12px 16px 15px}
  }
  async function playLocalStation(){
   if(mode==='continental'){
-   stopLocalPlayback();
-   continentalLive.src='https://ondacast.com/embed/station/cml3nonw10108dkgeitbc7ff6';
-   continentalLive.style.display='block';playing=true;visual(true);
-   cabinet.classList.remove('is-error','is-loading');$('play').textContent='Ⅱ Pausar';
-   $('status').textContent='Continental FM 98,3 · conectando à transmissão OndaCast…';
+   try{stationAudio.pause()}catch{}
+   playing=false;visual(false);
+   continentalPanel.hidden=false;
+   if(!continentalLive.src||continentalLive.src==='about:blank'||!continentalLive.src.includes('/embed/station/')){
+    continentalLive.src='https://ondacast.com/embed/station/cml3nonw10108dkgeitbc7ff6';
+   }
+   cabinet.classList.remove('is-error','is-loading');
+   $('play').textContent='▶ Player Continental aberto';
+   $('status').textContent='Player OndaCast carregado. Para ouvir, toque no botão ▶ dentro do quadro Continental abaixo.';
    reportPlayerState($('status').textContent);return;
   }
   const stream=resolvedStreams[mode];
