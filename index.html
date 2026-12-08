@@ -1640,9 +1640,16 @@ async function cineRadioTune(mode){
   $('cineMusicPlayer').classList.remove('cine-music-playing');
   cineRadioAudio.pause();cineRadioAudio.removeAttribute('src');cineRadioAudio.load();
   if(mode==='continental'){
-   if(!cineContinentalEmbedStart())throw new Error('Player incorporado da Continental indisponível.');
-   if(token!==cineRadioTuneToken||cineRadioMode!==mode){cineContinentalEmbedStop();return;}
-   cineRadioAudio.pause();$('cineMusicState').textContent='Player OndaCast aberto. Toque no botão ▶ dentro do quadro para ouvir.';$('cineMusicTitle').textContent='Continental FM 98,3 · Porto Alegre';$('cineMusicFilm').textContent='PLAYER EXTERNO · CONTINENTAL';$('cineMusicPlay').textContent='✕';$('cineMusicPlay').setAttribute('aria-label','Fechar player Continental');$('cineMusicOpen').href='https://ondacast.com/station/r-dio-continental-fm';$('cineMusicOpen').textContent='Abrir OndaCast';$('cineMusicOpen').hidden=false;cineRadioBroadcast();return;
+   cineContinentalEmbedStop();
+   if(token!==cineRadioTuneToken||cineRadioMode!==mode)return;
+   cineRadioAudio.pause();
+   $('cineMusicState').textContent='Continental FM 98,3 pronta. Clique em “Abrir player da rádio” para ouvir no Radiosaovivo.';
+   $('cineMusicTitle').textContent='Continental FM 98,3 · Porto Alegre';
+   $('cineMusicFilm').textContent='PLAYER EXTERNO · RADIOSAOVIVO';
+   $('cineMusicPlay').textContent='↗';$('cineMusicPlay').setAttribute('aria-label','Abrir player da Continental');
+   $('cineMusicOpen').href='https://radiosaovivo.net/continental-poa/';
+   $('cineMusicOpen').textContent='Abrir player da rádio';$('cineMusicOpen').hidden=false;
+   cineRadioBroadcast();return;
   }
   const stream=await cineRadioResolve(mode);
   if(token!==cineRadioTuneToken||cineRadioMode!==mode)return;
@@ -1927,17 +1934,11 @@ async function cineMusicPlay(){
 }
 function cineMusicPauseToggle(){
  if(cineRadioMode==='continental'){
-  if(cineContinentalEmbedPaused){
-   cineContinentalEmbedStart();
-   $('cineMusicState').textContent='Player OndaCast aberto. Toque no botão ▶ dentro do quadro para ouvir.';
-   $('cineMusicPlay').textContent='✕';$('cineMusicPlay').setAttribute('aria-label','Fechar player Continental');
-   $('cineMusicOpen').href='https://ondacast.com/station/r-dio-continental-fm';$('cineMusicOpen').textContent='Abrir OndaCast';$('cineMusicOpen').hidden=false;
-  }else{
-   const frame=$('cineContinentalEmbed');if(frame){frame.src='about:blank';frame.classList.remove('is-visible');}
-   cineContinentalEmbedPaused=true;
-   $('cineMusicState').textContent='Player Continental fechado.';
-   $('cineMusicPlay').textContent='▶';$('cineMusicPlay').setAttribute('aria-label','Abrir player Continental');
-  }
+  window.open('https://radiosaovivo.net/continental-poa/','_blank','noopener');
+  $('cineMusicState').textContent='Página da Continental aberta. Pressione ▶ no player do Radiosaovivo.';
+  $('cineMusicOpen').href='https://radiosaovivo.net/continental-poa/';
+  $('cineMusicOpen').textContent='Abrir player da rádio';$('cineMusicOpen').hidden=false;
+  $('cineMusicPlay').textContent='↗';$('cineMusicPlay').setAttribute('aria-label','Abrir player da Continental');
   cineRadioBroadcast();return;
  }
  if(cineRadioMode!=='film'){
