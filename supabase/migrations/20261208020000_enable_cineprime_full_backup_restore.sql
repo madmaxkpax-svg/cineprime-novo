@@ -38,3 +38,13 @@ $$;
 revoke all on function public.cineprime_backup_sync_sequences() from public;
 revoke all on function public.cineprime_backup_sync_sequences() from anon;
 grant execute on function public.cineprime_backup_sync_sequences() to authenticated;
+
+grant select, insert, update on public.cineprime_access_control to authenticated;
+grant update on public.guia_catalogo to authenticated;
+grant update on public.guia_historico_exibicoes to authenticated;
+
+drop policy if exists "CinePrime admin can restore watch history" on public.guia_historico_exibicoes;
+create policy "CinePrime admin can restore watch history"
+  on public.guia_historico_exibicoes for update to authenticated
+  using ((select auth.uid()) = '88d18d5c-eec2-48df-8008-80ae18f4af64'::uuid)
+  with check ((select auth.uid()) = '88d18d5c-eec2-48df-8008-80ae18f4af64'::uuid);
