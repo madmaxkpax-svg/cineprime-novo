@@ -3189,7 +3189,7 @@ window.openDigitalPlayer = openDigitalPlayer;
   if(!folder)throw new Error('Informe o nome da pasta/tema antes de salvar.');
   const contentHash=await hashBlob(blob);
   const {data:already,error:checkError}=await db.from('cineprime_media_archive')
-   .select('id,title,collection_name').eq('owner_id',currentUser.id).eq('content_hash',contentHash).limit(1).maybeSingle();
+   .select('id,title,collection_name').eq('owner_id',currentUser.id).eq('collection_name',folder).eq('content_hash',contentHash).limit(1).maybeSingle();
   if(checkError)throw new Error('Não foi possível conferir imagens repetidas: '+checkError.message);
   if(already)return {duplicate:true,existing:already};
   const ext=mimeExt[blob.type],safeName=(String(title||'imagem').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9_-]+/gi,'-').replace(/^-|-$/g,'').slice(0,70)||'imagem');
@@ -3386,8 +3386,8 @@ window.openDigitalPlayer = openDigitalPlayer;
   visualSettings={...visualSettings,wallpaperUrl:item.publicUrl};
   const saved=await saveSettings();
   if(!saved){visualSettings=previous;applySettings();status('Não foi possível sincronizar o papel de parede com sua conta.');return}
-  await syncSettingsFormIfOpen();
   byId('mediaArchiveDialog').close();
+  await syncSettingsFormIfOpen();
   toast('Papel de parede aplicado a partir da biblioteca.');
  }
  async function addArchivedToCarousel(item){
@@ -3450,8 +3450,9 @@ window.openDigitalPlayer = openDigitalPlayer;
     }
    }
   }
-  await loadCarouselImages();renderThemeBook();await syncSettingsFormIfOpen();
+  await loadCarouselImages();renderThemeBook();
   byId('mediaArchiveDialog').close();
+  await syncSettingsFormIfOpen();
   toast('Tema “'+collectionName+'” aplicado e salvo na sua conta CinePrime.');
   status('Coleção aplicada. Carrossel: '+added+' adicionada(s), '+skipped+' já existente(s)/limite de 20'+(failed?', '+failed+' falha(s)':'')+'.');
  }
