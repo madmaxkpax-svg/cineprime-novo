@@ -727,9 +727,13 @@ main{width:100%;max-width:660px;margin:0 auto;padding:12px 16px 15px}
   cabinet.classList.remove('is-error');cabinet.classList.add('is-loading');
   if(mode==='continental'){
    cabinet.classList.remove('is-loading');playing=false;visual(false);
-   $('play').textContent='▶ Abrir player Continental';
-   $('status').textContent='Continental selecionada. O player OndaCast aparecerá abaixo; toque no ▶ dele para ouvir.';
-   reportPlayerState($('status').textContent);return;
+   continentalPanel.hidden=false;
+   if(!continentalLive.src||continentalLive.src==='about:blank')continentalLive.src='https://ondacast.com/embed/station/cml3nonw10108dkgeitbc7ff6';
+   $('play').textContent='▶ Player Continental aberto';
+   $('status').textContent='Toque no botão ▶ dentro do quadro OndaCast abaixo para iniciar o som.';
+   reportPlayerState($('status').textContent);
+   requestAnimationFrame(()=>continentalPanel.scrollIntoView({behavior:'smooth',block:'nearest'}));
+   return;
   }
   if(resolvedStreams[mode]){
    cabinet.classList.remove('is-loading');$('status').textContent='Sinal disponível. Pressione Reproduzir.';
@@ -759,8 +763,10 @@ main{width:100%;max-width:660px;margin:0 auto;padding:12px 16px 15px}
    }
    cabinet.classList.remove('is-error','is-loading');
    $('play').textContent='▶ Player Continental aberto';
-   $('status').textContent='Player OndaCast carregado. Para ouvir, toque no botão ▶ dentro do quadro Continental abaixo.';
-   reportPlayerState($('status').textContent);return;
+   $('status').textContent='Toque no botão ▶ dentro do quadro OndaCast abaixo para iniciar o som.';
+   reportPlayerState($('status').textContent);
+   requestAnimationFrame(()=>continentalPanel.scrollIntoView({behavior:'smooth',block:'nearest'}));
+   return;
   }
   const stream=resolvedStreams[mode];
   if(!stream){
