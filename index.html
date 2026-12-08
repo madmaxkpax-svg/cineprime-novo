@@ -1465,7 +1465,7 @@ const cineRadioStations={
  antena1poa:{label:'Antena 1 · Porto Alegre',stream:'https://antenaone.crossradio.com.br/stream/1',search:'Antena 1 Porto Alegre'},
  lovetimes:{label:'LOVETIMES · Baladas românticas',stream:'https://c15.radioboss.fm:8152/stream',search:'LOVETIMES Romantic Music'},
  love80:{label:'Love 80 · Românticas e Love Songs',search:'Love 80 Campinas',website:'https://www.love80.com.br/'},
- classica993:{label:'Rádio Clássica 99,3 · Love Songs',search:'Radio Classica 99.3 Foz do Iguacu',website:'https://radioclassicafm.com.br/'},
+ classica993:{label:'Rádio Clássica 99,3 · Love Songs',search:'Radio Classica 99.3 FM',website:'https://radioclassicafm.com.br/'},
  soflashback:{label:'Rádio Só Flashback · Baladas e clássicos 70/80/90',stream:'https://servidor40-5.brlogic.com:8122/live',search:'Radio So Flashback'},
  radioamigos:{label:'Rádio Amigos do Flashback',search:'Radio Amigos do Flashback',website:'https://adoflashback.wixsite.com/'},
  classicpan:{label:'Classic Pan · Grandes sucessos',search:'Classic Pan',website:'https://jovempan.com.br/classic-pan'},
@@ -1560,7 +1560,7 @@ if(cineRadioChannel)cineRadioChannel.addEventListener('message',e=>{
 async function cineRadioDiscoverAlternatives(mode,exclude=[]){
  const station=cineRadioStations[mode];if(!station?.search)return [];
  const query=station.search,blocked=new Set(exclude);
- const tokens=query.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().split(/[^a-z0-9]+/).filter(token=>token.length>2);
+ const tokens=query.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().split(/[^a-z0-9]+/).filter(token=>token.length>1&&!['radio','fm','brasil','porto','alegre','do'].includes(token));
  const endpoints=['https://de1.api.radio-browser.info/json/stations/search','https://at1.api.radio-browser.info/json/stations/search','https://nl1.api.radio-browser.info/json/stations/search'];
  for(const endpoint of endpoints){
   const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),5500);
