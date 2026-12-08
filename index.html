@@ -1548,7 +1548,6 @@ if(cineRadioChannel)cineRadioChannel.addEventListener('message',e=>{
   $('cineMusicFilm').textContent=msg.film||'CINEPRIME · RÁDIO ONLINE';
   $('cineMusicPlay').textContent=msg.playing?'Ⅱ':'▶';
   $('cineMusicPlay').setAttribute('aria-label',msg.playing?'Pausar rádio':'Reproduzir rádio');
-  cineRadioBroadcast();
   return;
  }
  if(msg.type==='state-request'){cineRadioBroadcast();return;}
