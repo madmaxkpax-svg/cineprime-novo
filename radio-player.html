@@ -538,6 +538,7 @@ main{width:100%;max-width:660px;margin:0 auto;padding:12px 16px 15px}
   lovetimes:'https://c15.radioboss.fm:8152/stream',
   '80hits':'https://stm5.painelcast.com:7662/stream',
   saudade:'https://playerservices.streamtheworld.com/api/livestream-redirect/SAUDADE_FMAAC.aac',
+  continental:'http://cast4.audiostream.com.br:8650/mp3',
   fmodia:'https://wz7.servidoresbrasil.com:8274/stream',
   buteco:'https://stream.zeno.fm/6kumndewqbruv',
   sertaneja106:'https://sc4s.cdn.upx.com:8067/stream',
@@ -726,15 +727,6 @@ main{width:100%;max-width:660px;margin:0 auto;padding:12px 16px 15px}
   $('film').textContent='CINEPRIME · RÁDIO ONLINE';
   $('visit').style.display=websites[mode]?'inline-block':'none';
   cabinet.classList.remove('is-error');cabinet.classList.add('is-loading');
-  if(mode==='continental'){
-   cabinet.classList.remove('is-loading');playing=false;visual(false);
-   continentalPanel.hidden=false;
-   $('play').textContent='↗ Abrir player Continental';
-   $('status').textContent='Página da Continental disponível. Clique no botão dourado abaixo para abrir o player da rádio.';
-   reportPlayerState($('status').textContent);
-   requestAnimationFrame(()=>continentalPanel.scrollIntoView({behavior:'smooth',block:'nearest'}));
-   return;
-  }
   if(resolvedStreams[mode]){
    cabinet.classList.remove('is-loading');$('status').textContent='Sinal disponível. Pressione Reproduzir.';
    reportPlayerState($('status').textContent);return;
@@ -754,18 +746,6 @@ main{width:100%;max-width:660px;margin:0 auto;padding:12px 16px 15px}
   });
  }
  async function playLocalStation(){
-  if(mode==='continental'){
-   try{stationAudio.pause()}catch{}
-   playing=false;visual(false);
-   continentalPanel.hidden=false;
-   cabinet.classList.remove('is-error','is-loading');
-   const opened=window.open('https://radiosaovivo.net/continental-poa/','_blank','noopener');
-   $('play').textContent='↗ Abrir player Continental';
-   $('status').textContent=opened?'Página da Continental aberta. Pressione ▶ no player do Radiosaovivo.':'O navegador bloqueou a nova aba. Use o botão dourado abaixo para abrir a rádio.';
-   reportPlayerState($('status').textContent);
-   requestAnimationFrame(()=>continentalPanel.scrollIntoView({behavior:'smooth',block:'nearest'}));
-   return;
-  }
   const stream=resolvedStreams[mode];
   if(!stream){
    $('status').textContent='Aguarde a localização do sinal e pressione Reproduzir novamente.';
@@ -795,13 +775,12 @@ main{width:100%;max-width:660px;margin:0 auto;padding:12px 16px 15px}
  stationAudio.addEventListener('playing',()=>{playing=true;visual(true);cabinet.classList.remove('is-error','is-loading');$('play').textContent='Ⅱ Pausar';$('status').textContent='Ao vivo · '+stations[mode];reportPlayerState($('status').textContent)});
  stationAudio.addEventListener('pause',()=>{if(!stationAudio.src)return;playing=false;visual(false);$('play').textContent='▶ Reproduzir';reportPlayerState('Rádio pausada.')});
  stationAudio.addEventListener('waiting',()=>{cabinet.classList.add('is-loading');$('status').textContent='Carregando transmissão…';reportPlayerState($('status').textContent)});
- stationAudio.addEventListener('error',()=>{if(!stationAudio.src)return;playing=false;visual(false);cabinet.classList.remove('is-loading');cabinet.classList.add('is-error');const code=stationAudio.error?.code;const details={1:'reprodução interrompida',2:'falha de rede ou servidor',3:'falha ao decodificar o áudio',4:'formato não suportado'};$('status').textContent='A rádio não respondeu: '+(details[code]||'erro de transmissão')+'. Tente novamente ou abra o site oficial.';$('play').textContent='▶ Reproduzir';reportPlayerState($('status').textContent)});
+ stationAudio.addEventListener('error',()=>{if(!stationAudio.src)return;playing=false;visual(false);cabinet.classList.remove('is-loading');cabinet.classList.add('is-error');const code=stationAudio.error?.code;const details={1:'reprodução interrompida',2:'falha de rede ou servidor',3:'falha ao decodificar o áudio',4:'formato não suportado'};$('status').textContent='A rádio não respondeu: '+(details[code]||'erro de transmissão')+'. Tente novamente ou use “Abrir rádio”.';$('play').textContent='▶ Reproduzir';$('visit').style.display=websites[mode]?'inline-block':'none';reportPlayerState($('status').textContent)});
  select.addEventListener('change',()=>selectStation(select.value));
  function stepStation(delta){const opts=Array.from(select.options);if(!opts.length)return;const at=Math.max(0,opts.findIndex(o=>o.value===select.value));select.value=opts[(at+delta+opts.length)%opts.length].value;select.dispatchEvent(new Event('change',{bubbles:true}))}
  $('stationPrev').addEventListener('click',()=>stepStation(-1));$('stationNext').addEventListener('click',()=>stepStation(1));
  $('volume').addEventListener('input',()=>setVolume($('volume').value));
  $('play').addEventListener('click',()=>{
-  if(mode==='continental'&&playing){stopLocalPlayback();reportPlayerState('Continental FM 98,3 pausada.');return}
   if(playing&&!stationAudio.paused){stationAudio.pause();playing=false;visual(false);$('play').textContent='▶ Reproduzir';reportPlayerState('Rádio pausada.');return}
   playLocalStation();
  });
@@ -813,7 +792,7 @@ main{width:100%;max-width:660px;margin:0 auto;padding:12px 16px 15px}
   else if(e.data?.type==='radio-player-command'){
    const command=e.data.command;
    if(command==='play')playLocalStation();
-   else if(command==='pause'){if(mode==='continental'){stopLocalPlayback();reportPlayerState('Rádio pausada.')}else stationAudio.pause()}
+   else if(command==='pause'){stationAudio.pause()}
    else if(command==='stop'){stopLocalPlayback();reportPlayerState('Rádio parada.')}
   }
  });}
