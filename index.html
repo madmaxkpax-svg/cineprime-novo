@@ -801,8 +801,8 @@ body.cine-tv .shell>.cinema-intro{
  <div class="guide-note" id="guideMessage" role="status">O catálogo inicial está sendo carregado.</div>
  <div id="guideList" class="guide-list"></div>
 </section>
-<footer class="footer"><span>CINEPRIME · Edição do colecionador</span><span id="footerAccessText">Seus dados ficam salvos na nuvem, na sua conta CinePrime.</span><span><button class="btn mini" id="exportBtn">Exportar backup</button> <button class="btn mini" id="importBtn">Importar backup</button></span></footer>
-<input id="importFile" type="file" accept="application/json,.json" hidden>
+<footer class="footer"><span>CINEPRIME · Edição do colecionador</span><span id="footerAccessText">Seus dados ficam salvos na nuvem, na sua conta CinePrime.</span><span><button class="btn mini primary" id="exportBtn">💾 Backup completo</button> <button class="btn mini" id="importBtn">♻ Restaurar backup</button></span><small id="backupStatus" role="status" aria-live="polite" style="display:block;flex-basis:100%;min-height:18px;color:var(--muted);font-size:11px">Backup geral: dados, imagens e cópia do programa.</small></footer>
+<input id="importFile" type="file" accept=".zip,application/zip,application/json,.json" hidden>
 </div>
 
 <dialog id="settingsDialog">
@@ -3503,5 +3503,238 @@ window.openDigitalPlayer = openDigitalPlayer;
 })();
 </script>
 
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+<script id="cineprimeFullBackupController">
+(function(){
+ const PAGE_SIZE=500;
+ const OWNER_ID='88d18d5c-eec2-48df-8008-80ae18f4af64';
+ const BUCKETS={carousel:'cineprime-carousel',archive:'cineprime-wallpapers'};
+ const TABLES=[
+  {name:'filmes',order:'id',conflict:'id'},
+  {name:'guia_catalogo',order:'id',conflict:'id'},
+  {name:'guia_status_usuario',order:'catalogo_id',conflict:'usuario_id,catalogo_id',filter:'usuario_id',removeId:true},
+  {name:'guia_historico_exibicoes',order:'assistido_em',conflict:'usuario_id,catalogo_id,assistido_em',filter:'usuario_id',removeId:true},
+  {name:'cineprime_preferencias',order:'user_id',conflict:'user_id',filter:'user_id'},
+  {name:'cineprime_configuracoes_visuais',order:'user_id',conflict:'user_id',filter:'user_id'},
+  {name:'cineprime_carousel_images',order:'created_at',conflict:'storage_path',filter:'owner_id',removeId:true},
+  {name:'cineprime_media_archive',order:'created_at',conflict:'storage_path',filter:'owner_id',removeId:true},
+  {name:'cineprime_favorite_songs',order:'created_at',conflict:'owner_id,title,artist',filter:'owner_id',removeId:true},
+  {name:'cineprime_music_tracks',order:'created_at',conflict:'id',filter:'owner_id'},
+  {name:'cineprime_podcast_library',order:'episode_id',conflict:'user_id,episode_id',filter:'user_id'},
+  {name:'cineprime_podcast_settings',order:'user_id',conflict:'user_id',filter:'user_id'},
+  {name:'mtv_love_video_links',order:'song_key',conflict:'song_key',removeId:true},
+  {name:'cineprime_access_control',order:'id',conflict:'id'}
+ ];
+ const byId=id=>document.getElementById(id);
+ let busy=false;
+ function say(message){const el=byId('backupStatus');if(el)el.textContent=message}
+ function setButtons(disabled){['exportBtn','importBtn'].forEach(id=>{const el=byId(id);if(el)el.disabled=disabled})}
+ function requireAdmin(){
+  if(!currentUser||isVisitor)throw new Error('Entre no CinePrime com a conta de administrador para fazer backup ou restauração.');
+  if(currentUser.id!==OWNER_ID)throw new Error('Esta operação está restrita à conta administradora principal do CinePrime.');
+ }
+ function addDownload(blob,fileName){
+  const url=URL.createObjectURL(blob),link=document.createElement('a');
+  link.href=url;link.download=fileName;document.body.appendChild(link);link.click();link.remove();
+  setTimeout(()=>URL.revokeObjectURL(url),3000);
+ }
+ async function fetchAllRows(spec){
+  let all=[],offset=0;
+  while(true){
+   let query=db.from(spec.name).select('*').order(spec.order,{ascending:true}).range(offset,offset+PAGE_SIZE-1);
+   if(spec.filter)query=query.eq(spec.filter,currentUser.id);
+   const {data,error}=await query;
+   if(error)throw new Error('Falha ao ler '+spec.name+': '+error.message);
+   const batch=data||[];
+   all.push(...batch);
+   if(batch.length<PAGE_SIZE)break;
+   offset+=PAGE_SIZE;
+  }
+  return all;
+ }
+ function uniqueMediaReferences(tables){
+  const refs=new Map();
+  (tables.cineprime_carousel_images||[]).forEach(row=>{
+   if(row.storage_path)refs.set(BUCKETS.carousel+'|'+row.storage_path,{bucket:BUCKETS.carousel,path:row.storage_path});
+  });
+  (tables.cineprime_media_archive||[]).forEach(row=>{
+   if(row.storage_path)refs.set(BUCKETS.archive+'|'+row.storage_path,{bucket:BUCKETS.archive,path:row.storage_path});
+  });
+  return Array.from(refs.values());
+ }
+ async function createFullBackup(){
+  requireAdmin();
+  if(!window.JSZip)throw new Error('A ferramenta de compactação não carregou. Atualize a página e tente novamente.');
+  const zip=new window.JSZip(),tables={},counts={},storageFiles=[];
+  const createdAt=new Date().toISOString();
+  for(let i=0;i<TABLES.length;i++){
+   const spec=TABLES[i];
+   say('Lendo banco de dados: '+spec.name+' ('+(i+1)+'/'+TABLES.length+')...');
+   tables[spec.name]=await fetchAllRows(spec);
+   counts[spec.name]=tables[spec.name].length;
+  }
+  const refs=uniqueMediaReferences(tables);
+  for(let i=0;i<refs.length;i++){
+   const ref=refs[i];
+   say('Incluindo imagem/arquivo '+(i+1)+' de '+refs.length+' no backup...');
+   const {data,error}=await db.storage.from(ref.bucket).download(ref.path);
+   if(error||!data)throw new Error('Não foi possível incluir '+ref.path+': '+(error?.message||'arquivo indisponível'));
+   const zipPath='storage/'+ref.bucket+'/'+ref.path;
+   zip.file(zipPath,data);
+   storageFiles.push({bucket:ref.bucket,path:ref.path,zip_path:zipPath,size:data.size||0,content_type:data.type||'application/octet-stream'});
+  }
+  say('Incluindo cópia do programa CinePrime...');
+  let programIncluded=false,programNote='';
+  try{
+   const sourceUrl=new URL(location.pathname,location.origin).href;
+   const response=await fetch(sourceUrl,{cache:'no-store'});
+   if(!response.ok)throw new Error('HTTP '+response.status);
+   const source=await response.text();
+   if(!source.toLowerCase().includes('</html>'))throw new Error('O arquivo retornado não parece ser a página do CinePrime.');
+   zip.file('program/index.html',source);
+   programIncluded=true;
+  }catch(error){programNote='Cópia do programa não incluída: '+(error.message||'falha ao buscar a página atual.');}
+  const backup={
+   app:'CinePrime',format:'cineprime-full-backup',format_version:1,created_at:createdAt,
+   user:{id:currentUser.id,email:currentUser.email||null},
+   tables:tables,storage_files:storageFiles,
+   summary:{table_counts:counts,storage_file_count:storageFiles.length,program_source_included:programIncluded,program_note:programNote},
+   notes:[
+    'O backup contém registros do banco, arquivos de imagem do Arquivo permanente e do carrossel, além de uma cópia da página do programa quando disponível.',
+    'A restauração é feita na mesma conta administradora e mescla os dados: registros com a mesma chave são atualizados e itens que não estão no backup não são apagados.',
+    'Senhas de login do Supabase não são exportadas. O acesso continua vinculado à conta Supabase original.'
+   ]
+  };
+  zip.file('backup-data.json',JSON.stringify(backup));
+  zip.file('LEIA-ME.txt',
+   'CINEPRIME — BACKUP GERAL\n\nData: '+createdAt+'\nConta: '+(currentUser.email||currentUser.id)+'\n\n'+
+   'Conteúdo: dados do catálogo, preferências, guia, histórico, playlists, favoritos, podcasts, MTV, arquivo de imagens e cópias dos arquivos de mídia referenciados no banco.\n'+
+   (programIncluded?'A cópia do programa está em program/index.html.\n':programNote+'\n')+
+   '\nGuarde este ZIP em pelo menos dois locais seguros. Para recuperar, entre no CinePrime com a mesma conta administradora e use “Restaurar backup”.\n'+
+   'A restauração mescla dados e não apaga registros que não constarem no ZIP. Dados com a mesma chave podem voltar à versão da data do backup.\n'
+  );
+  say('Compactando pacote completo...');
+  const blob=await zip.generateAsync({type:'blob',compression:'DEFLATE',compressionOptions:{level:6}},meta=>{
+   say('Compactando backup: '+Math.round(meta.percent)+'%...');
+  });
+  const stamp=createdAt.replace(/[:.]/g,'-').replace('T','_').replace('Z','');
+  addDownload(blob,'CinePrime_Backup_Completo_'+stamp+'.zip');
+  say('Backup concluído: '+TABLES.length+' tabelas, '+refs.length+' arquivos de mídia. Tamanho: '+(blob.size/1024/1024).toFixed(2)+' MB.');
+  toast('Backup geral do CinePrime criado com sucesso.');
+ }
+ async function restoreLegacyJson(file){
+  const data=JSON.parse(await file.text()),incoming=Array.isArray(data)?data:data.films;
+  if(!Array.isArray(incoming))throw new Error('Este arquivo JSON não contém um backup compatível de filmes.');
+  let added=0;
+  for(const film of incoming){
+   if(!film.title)continue;
+   const exists=films.some(item=>norm(item.title)===norm(film.title)&&String(item.year||'')===String(film.year||'')&&item.format===film.format);
+   if(exists)continue;
+   const {error}=await db.from('filmes').insert(filmToRow(film));
+   if(error)throw error;
+   added++;
+  }
+  await loadFilms();
+  say('Backup antigo importado: '+added+' filme(s) novo(s).');
+  toast('Backup antigo de filmes recuperado.');
+ }
+ async function restoreStorageFiles(zip,refs){
+  let restored=0,already=0;
+  for(let i=0;i<refs.length;i++){
+   const ref=refs[i];
+   if(!['cineprime-carousel','cineprime-wallpapers'].includes(ref.bucket))throw new Error('Bucket não permitido no backup: '+ref.bucket);
+   const zipped=zip.file(ref.zip_path);
+   if(!zipped)throw new Error('Arquivo ausente dentro do ZIP: '+ref.zip_path);
+   say('Restaurando mídia '+(i+1)+' de '+refs.length+'...');
+   const blob=await zipped.async('blob');
+   const existing=await db.storage.from(ref.bucket).download(ref.path);
+   if(!existing.error&&existing.data){already++;continue}
+   const {error}=await db.storage.from(ref.bucket).upload(ref.path,blob,{cacheControl:'31536000',contentType:ref.content_type||blob.type||'application/octet-stream',upsert:false});
+   if(error){
+    const retry=await db.storage.from(ref.bucket).download(ref.path);
+    if(!retry.error&&retry.data){already++;continue}
+    throw new Error('Falha ao restaurar mídia '+ref.path+': '+error.message);
+   }
+   restored++;
+  }
+  return {restored,already};
+ }
+ function cleanRowsForRestore(spec,rows){
+  return (rows||[]).map(row=>{
+   const copy={...row};
+   if(spec.removeId)delete copy.id;
+   if(spec.filter)copy[spec.filter]=currentUser.id;
+   return copy;
+  });
+ }
+ async function upsertTable(spec,rows){
+  if(!rows?.length)return 0;
+  const clean=cleanRowsForRestore(spec,rows);
+  let processed=0;
+  for(let start=0;start<clean.length;start+=100){
+   const batch=clean.slice(start,start+100);
+   const {error}=await db.from(spec.name).upsert(batch,{onConflict:spec.conflict});
+   if(error)throw new Error('Falha ao restaurar '+spec.name+' (lote '+(Math.floor(start/100)+1)+'): '+error.message);
+   processed+=batch.length;
+   say('Restaurando '+spec.name+': '+processed+' de '+clean.length+'...');
+  }
+  return processed;
+ }
+ async function restoreFullBackup(file){
+  requireAdmin();
+  if(!window.JSZip)throw new Error('A ferramenta ZIP não carregou. Atualize a página e tente novamente.');
+  const zip=await window.JSZip.loadAsync(file);
+  const backupEntry=zip.file('backup-data.json');
+  if(!backupEntry)throw new Error('O ZIP não contém backup-data.json. Escolha um backup completo do CinePrime.');
+  const backup=JSON.parse(await backupEntry.async('string'));
+  if(backup.app!=='CinePrime'||backup.format!=='cineprime-full-backup'||backup.format_version!==1)throw new Error('Formato ou versão de backup não reconhecido.');
+  if(!backup.user?.id||backup.user.id!==currentUser.id)throw new Error('Este backup pertence a outra conta. Entre na mesma conta administradora que criou o arquivo.');
+  const expected=TABLES.map(item=>item.name),tableNames=Object.keys(backup.tables||{});
+  const missing=expected.filter(name=>!tableNames.includes(name));
+  if(missing.length)throw new Error('O backup está incompleto. Tabelas ausentes: '+missing.join(', '));
+  const total=expected.reduce((sum,name)=>sum+((backup.tables[name]||[]).length),0),mediaCount=(backup.storage_files||[]).length;
+  const confirmed=confirm(
+   'Restaurar o backup de '+new Date(backup.created_at).toLocaleString('pt-BR')+'?\n\n'+
+   total+' registros de banco e '+mediaCount+' arquivos de mídia serão processados.\n\n'+
+   'A restauração mescla o backup com os dados atuais. Registros com a mesma chave serão atualizados; itens atuais que não aparecem no ZIP NÃO serão apagados.\n\n'+
+   'Recomendo gerar um backup novo antes de continuar. Deseja prosseguir?'
+  );
+  if(!confirmed)return;
+  say('Iniciando recuperação do CinePrime...');
+  const mediaResult=await restoreStorageFiles(zip,backup.storage_files||[]);
+  let restoredRows=0;
+  for(const spec of TABLES)restoredRows+=await upsertTable(spec,backup.tables[spec.name]||[]);
+  say('Atualizando sequências do catálogo...');
+  const {error:sequenceError}=await db.rpc('cineprime_backup_sync_sequences');
+  if(sequenceError)throw new Error('Os dados foram restaurados, mas não foi possível atualizar a sequência dos identificadores: '+sequenceError.message);
+  const summary='Recuperação concluída: '+restoredRows+' registros processados; '+mediaResult.restored+' arquivos enviados; '+mediaResult.already+' arquivos já existentes.';
+  say(summary);
+  alert(summary+'\n\nO CinePrime será recarregado para atualizar as telas.');
+  location.reload();
+ }
+ byId('exportBtn').onclick=async()=>{
+  if(busy)return;busy=true;setButtons(true);
+  try{await createFullBackup()}
+  catch(error){console.error('Backup completo CinePrime:',error);say('Backup não concluído: '+(error.message||'erro inesperado'));alert('Não foi possível criar o backup completo.\n\n'+(error.message||'Erro inesperado.'))}
+  finally{busy=false;setButtons(false)}
+ };
+ byId('importBtn').onclick=()=>{
+  if(isVisitor||!currentUser){toast('Entre como administrador para restaurar um backup.');return}
+  byId('importFile').click();
+ };
+ byId('importFile').onchange=async event=>{
+  const file=event.target.files?.[0];if(!file)return;
+  if(busy){event.target.value='';return}
+  busy=true;setButtons(true);
+  try{
+   if(/\.zip$/i.test(file.name)||file.type==='application/zip')await restoreFullBackup(file);
+   else if(/\.json$/i.test(file.name)||file.type==='application/json')await restoreLegacyJson(file);
+   else throw new Error('Formato não reconhecido. Selecione um arquivo ZIP de backup completo.');
+  }catch(error){console.error('Restauração CinePrime:',error);say('Restauração interrompida: '+(error.message||'erro inesperado'));alert('Não foi possível concluir a restauração.\n\n'+(error.message||'Erro inesperado.'))}
+  finally{busy=false;setButtons(false);event.target.value=''}
+ };
+})();
+</script>
 </body></html>
 
