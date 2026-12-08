@@ -814,7 +814,7 @@ body.cine-tv .shell>.cinema-intro{
    <div class="field"><label for="accentChoice">Cor de destaque</label><input id="accentChoice" type="color" value="#d6b15e"></div>
    <div class="field"><label for="backgroundColor">Cor do fundo</label><input id="backgroundColor" type="color" value="#0b0b0d"></div>
    <div class="field full"><label for="wallpaperUrl">Imagem de fundo atrás do título CinePrime (URL da imagem)</label><input id="wallpaperUrl" type="url" placeholder="https://.../imagem.jpg"><div class="help">Você pode trocar a imagem quando quiser. Ex.: uma imagem temática inspirada em O Iluminado, Scarface ou Poltergeist. Use um endereço direto de imagem.</div></div>
-   <div class="field full"><label for="carouselFilmTitle">Filme relacionado ao papel de parede</label><input id="carouselFilmTitle" type="text" maxlength="120" placeholder="Ex.: Rocky Balboa"><div class="help">Este nome identifica a coleção de imagens que aparece na faixa de película abaixo da frase de efeito.</div><button type="button" class="btn" id="manageCarouselBtn" style="margin-top:9px">🎞 Gerenciar imagens do carrossel (até 20)</button> <button type="button" class="btn" id="cineMusicManageFromSettings" style="margin-top:9px">♫ Gerenciar playlist musical</button></div>
+   <div class="field full"><label for="carouselFilmTitle">Filme relacionado ao papel de parede</label><input id="carouselFilmTitle" type="text" maxlength="120" placeholder="Ex.: Rocky Balboa"><div class="help">Este nome identifica a coleção de imagens que aparece na faixa de película abaixo da frase de efeito.</div><button type="button" class="btn" id="manageCarouselBtn" style="margin-top:9px">🎞 Gerenciar imagens do carrossel (até 20)</button> <button type="button" class="btn" id="openMediaArchiveBtn" style="margin-top:9px">📚 Arquivo permanente de imagens</button> <button type="button" class="btn" id="cineMusicManageFromSettings" style="margin-top:9px">♫ Gerenciar playlist musical</button></div>
     <div class="field full"><label for="carouselSpeed">Velocidade do carrossel de imagens</label><select id="carouselSpeed"><option value="slow">Lenta</option><option value="medium">Média</option><option value="fast">Rápida</option></select><div class="help">Ajuste a velocidade da faixa de imagens. A alteração será salva junto com a aparência.</div></div>
 
    <section class="field full cine-theme-book" aria-labelledby="themeBookTitle">
@@ -3085,6 +3085,203 @@ $('importBtn').onclick=()=>{if(isVisitor)return;$('importFile').click()};$('impo
 window.openTrailerPlayer = openTrailerPlayer;
 window.openDigitalPlayer = openDigitalPlayer;
 
+</script>
+
+
+<style id="mediaArchiveStyles">
+#mediaArchiveDialog{width:min(1100px,calc(100vw - 24px));max-width:1100px;max-height:90vh;padding:0;border:1px solid #b99a58;border-radius:18px;background:#101116;color:#f5f1e8;box-shadow:0 24px 80px #000b}
+#mediaArchiveDialog::backdrop{background:#030407d9;backdrop-filter:blur(5px)}
+#mediaArchiveDialog .ma-shell{padding:clamp(14px,3vw,26px);display:grid;gap:16px}
+#mediaArchiveDialog .ma-head,#mediaArchiveDialog .ma-actions,#mediaArchiveDialog .ma-upload,#mediaArchiveDialog .ma-tabs{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+#mediaArchiveDialog .ma-head{justify-content:space-between;border-bottom:1px solid #ffffff22;padding-bottom:12px}
+#mediaArchiveDialog h2{margin:0;color:#e2c37e;font-size:clamp(20px,3vw,27px)}
+#mediaArchiveDialog p{margin:5px 0 0;color:#c9c4b8;font-size:13px;line-height:1.5}
+#mediaArchiveDialog .ma-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+#mediaArchiveDialog .ma-actions button{min-height:46px}
+#mediaArchiveDialog .ma-upload{padding:12px;border:1px solid #ffffff24;border-radius:12px;background:#ffffff08}
+#mediaArchiveDialog input,#mediaArchiveDialog select{min-width:160px;flex:1;background:#17191f;color:#fff;border:1px solid #555;border-radius:8px;padding:10px}
+#mediaArchiveDialog .ma-tabs button{border:1px solid #b99a58;background:#15171d;color:#eee;border-radius:30px;padding:8px 15px;cursor:pointer}
+#mediaArchiveDialog .ma-tabs button[aria-pressed="true"]{background:#b99a58;color:#17130b;font-weight:700}
+#mediaArchiveDialog .ma-status{min-height:20px;color:#e4cb8e;font-size:13px}
+#mediaArchiveDialog .ma-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(175px,1fr));gap:12px;max-height:42vh;overflow:auto;padding:2px}
+#mediaArchiveDialog .ma-card{min-width:0;border:1px solid #ffffff24;border-radius:12px;overflow:hidden;background:#191b22}
+#mediaArchiveDialog .ma-card img{display:block;width:100%;height:130px;object-fit:cover;background:#08090c}
+#mediaArchiveDialog .ma-card-body{padding:9px;display:grid;gap:8px}
+#mediaArchiveDialog .ma-card-title{font-size:13px;font-weight:700;overflow-wrap:anywhere}
+#mediaArchiveDialog .ma-card-meta{font-size:11px;color:#aaa}
+#mediaArchiveDialog .ma-card-actions{display:flex;flex-wrap:wrap;gap:6px}
+#mediaArchiveDialog .ma-card-actions button{font-size:11px;padding:6px 8px}
+@media(max-width:620px){#mediaArchiveDialog .ma-actions{grid-template-columns:1fr}#mediaArchiveDialog .ma-upload{display:grid;grid-template-columns:1fr}#mediaArchiveDialog .ma-upload>*{width:100%}#mediaArchiveDialog .ma-grid{grid-template-columns:repeat(2,minmax(0,1fr));max-height:48vh}#mediaArchiveDialog .ma-card img{height:100px}}
+</style>
+<dialog id="mediaArchiveDialog" aria-labelledby="mediaArchiveTitle">
+ <div class="ma-shell">
+  <div class="ma-head">
+   <div><h2 id="mediaArchiveTitle">📚 Arquivo permanente de imagens</h2><p>Guarde imagens importantes e reutilize-as em qualquer computador onde abrir o CinePrime.</p></div>
+   <button type="button" class="btn mini" id="closeMediaArchiveBtn" aria-label="Fechar arquivo">✕</button>
+  </div>
+  <div class="ma-actions">
+   <button type="button" class="btn primary" id="archiveCurrentWallpaperBtn">🖼 Guardar papel de parede atual</button>
+   <button type="button" class="btn" id="archiveCurrentCarouselBtn">🎞 Guardar imagens do carrossel atual</button>
+  </div>
+  <div class="ma-upload">
+   <select id="mediaArchiveUploadType" aria-label="Categoria da imagem">
+    <option value="wallpaper">Papel de parede</option>
+    <option value="carousel">Imagem do carrossel</option>
+   </select>
+   <input id="mediaArchiveTitleInput" type="text" maxlength="140" placeholder="Nome da imagem (opcional)">
+   <input id="mediaArchiveFiles" type="file" accept="image/jpeg,image/png,image/webp,image/avif" multiple>
+   <button type="button" class="btn primary" id="uploadMediaArchiveBtn">Enviar para o arquivo</button>
+  </div>
+  <div class="ma-status" id="mediaArchiveStatus" role="status" aria-live="polite">As imagens arquivadas ficam guardadas na nuvem.</div>
+  <div class="ma-tabs" aria-label="Filtrar imagens">
+   <button type="button" data-media-filter="all" aria-pressed="true">Todas</button>
+   <button type="button" data-media-filter="wallpaper" aria-pressed="false">Papéis de parede</button>
+   <button type="button" data-media-filter="carousel" aria-pressed="false">Carrossel</button>
+  </div>
+  <div class="ma-grid" id="mediaArchiveGrid"><div class="ma-status">Carregando biblioteca...</div></div>
+ </div>
+</dialog>
+<script id="mediaArchiveController">
+(function(){
+ const ARCHIVE_BUCKET='cineprime-wallpapers';
+ let archiveItems=[],activeFilter='all';
+ const byId=id=>document.getElementById(id);
+ const status=message=>{const el=byId('mediaArchiveStatus');if(el)el.textContent=message};
+ const mimeExt={'image/jpeg':'jpg','image/png':'png','image/webp':'webp','image/avif':'avif'};
+ const esc=value=>String(value??'').replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
+ function publicArchiveUrl(path){return db.storage.from(ARCHIVE_BUCKET).getPublicUrl(path).data.publicUrl}
+ async function archiveBlob(blob,kind,title,sourceUrl){
+  if(!currentUser||isVisitor)throw new Error('Entre como administrador para guardar imagens.');
+  const type=blob?.type||'';
+  if(!mimeExt[type])throw new Error('Formato não aceito. Use JPG, PNG, WEBP ou AVIF.');
+  if(blob.size>8*1024*1024)throw new Error('A imagem ultrapassa o limite de 8 MB.');
+  const ext=mimeExt[type],safeName=(String(title||'imagem').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9_-]+/gi,'-').replace(/^-|-$/g,'').slice(0,70)||'imagem');
+  const path=currentUser.id+'/arquivo/'+kind+'/'+Date.now()+'-'+Math.random().toString(36).slice(2)+'-'+safeName+'.'+ext;
+  const {error:uploadError}=await db.storage.from(ARCHIVE_BUCKET).upload(path,blob,{cacheControl:'31536000',contentType:type,upsert:false});
+  if(uploadError)throw uploadError;
+  const {data,error:insertError}=await db.from('cineprime_media_archive').insert({owner_id:currentUser.id,media_type:kind,title:String(title||'').trim().slice(0,140)||'Imagem sem título',storage_path:path,source_url:sourceUrl||null}).select('id,owner_id,media_type,title,storage_path,source_url,created_at').single();
+  if(insertError){await db.storage.from(ARCHIVE_BUCKET).remove([path]);throw insertError}
+  return {...data,publicUrl:publicArchiveUrl(path)};
+ }
+ async function loadArchive(){
+  if(!currentUser||isVisitor){archiveItems=[];renderArchive();return}
+  const {data,error}=await db.from('cineprime_media_archive').select('id,owner_id,media_type,title,storage_path,source_url,created_at').eq('owner_id',currentUser.id).order('created_at',{ascending:false}).limit(1000);
+  if(error){status('Não foi possível carregar o arquivo: '+error.message);return}
+  archiveItems=(data||[]).map(item=>({...item,publicUrl:publicArchiveUrl(item.storage_path)}));
+  renderArchive();
+ }
+ function addAction(container,label,action,extraClass){
+  const button=document.createElement('button');button.type='button';button.className='btn mini '+(extraClass||'');button.textContent=label;button.addEventListener('click',action);container.appendChild(button);return button;
+ }
+ async function removeArchiveItem(item){
+  if(!confirm('Excluir “'+item.title+'” do arquivo permanente?'))return;
+  status('Removendo imagem...');
+  const {error:storageError}=await db.storage.from(ARCHIVE_BUCKET).remove([item.storage_path]);
+  if(storageError){status('Não foi possível remover o arquivo: '+storageError.message);return}
+  const {error}=await db.from('cineprime_media_archive').delete().eq('id',item.id).eq('owner_id',currentUser.id);
+  if(error){status('O arquivo foi removido, mas o registro não: '+error.message);return}
+  await loadArchive();status('Imagem removida do arquivo.');
+ }
+ function renderArchive(){
+  const grid=byId('mediaArchiveGrid');if(!grid)return;grid.replaceChildren();
+  const rows=archiveItems.filter(item=>activeFilter==='all'||item.media_type===activeFilter);
+  if(!rows.length){const empty=document.createElement('div');empty.className='ma-status';empty.textContent='Nenhuma imagem nesta categoria. Use os botões acima para guardar imagens.';grid.appendChild(empty);return}
+  rows.forEach(item=>{
+   const card=document.createElement('article');card.className='ma-card';
+   const image=document.createElement('img');image.loading='lazy';image.src=item.publicUrl;image.alt=item.title||'Imagem arquivada';
+   const body=document.createElement('div');body.className='ma-card-body';
+   const title=document.createElement('div');title.className='ma-card-title';title.textContent=item.title||'Imagem sem título';
+   const meta=document.createElement('div');meta.className='ma-card-meta';meta.textContent=(item.media_type==='wallpaper'?'Papel de parede':'Carrossel')+' · '+new Date(item.created_at).toLocaleDateString('pt-BR');
+   const actions=document.createElement('div');actions.className='ma-card-actions';
+   addAction(actions,'Usar como fundo',()=>applyArchivedWallpaper(item));
+   addAction(actions,'Enviar ao carrossel',()=>addArchivedToCarousel(item));
+   addAction(actions,'Excluir',()=>removeArchiveItem(item),'danger');
+   body.append(title,meta,actions);card.append(image,body);grid.appendChild(card);
+  });
+ }
+ async function saveCurrentWallpaper(){
+  const url=String(visualSettings.wallpaperUrl||'').trim();
+  if(!url)throw new Error('Não há papel de parede selecionado.');
+  status('Baixando o papel de parede atual para guardar na nuvem...');
+  const response=await fetch(url,{mode:'cors',credentials:'omit'});
+  if(!response.ok)throw new Error('Não foi possível baixar a imagem (HTTP '+response.status+').');
+  const blob=await response.blob();
+  const saved=await archiveBlob(blob,'wallpaper','Papel de parede · '+new Date().toLocaleString('pt-BR'),url);
+  await loadArchive();status('Papel de parede guardado permanentemente na biblioteca.');
+  return saved;
+ }
+ async function saveCurrentCarousel(){
+  if(!String(visualSettings.carouselFilmTitle||'').trim())throw new Error('Selecione primeiro o filme do carrossel nas configurações de aparência.');
+  status('Lendo as imagens do carrossel atual...');
+  await loadCarouselImages();
+  if(!carouselImages.length)throw new Error('O carrossel atual não tem imagens para arquivar.');
+  const items=carouselImages.slice();let saved=0,failed=[];
+  for(let i=0;i<items.length;i++){
+   const item=items[i];
+   try{
+    status('Arquivando imagem '+(i+1)+' de '+items.length+'...');
+    const {data,error}=await db.storage.from(CAROUSEL_BUCKET).download(item.storage_path);
+    if(error||!data)throw error||new Error('Falha ao baixar a imagem do carrossel.');
+    const name=(item.film_title||visualSettings.carouselFilmTitle||'Carrossel')+' · imagem '+(i+1);
+    await archiveBlob(data,'carousel',name,item.source_url||item.publicUrl);saved++;
+   }catch(err){failed.push((i+1)+': '+(err.message||'erro'))}
+  }
+  await loadArchive();
+  status(failed.length?'Foram guardadas '+saved+' imagem(ns); '+failed.length+' falharam. '+failed.join(' | '):saved+' imagem(ns) do carrossel guardadas permanentemente.');
+ }
+ async function uploadSelectedFiles(){
+  const files=[...(byId('mediaArchiveFiles').files||[])];if(!files.length){status('Selecione pelo menos uma imagem.');return}
+  const kind=byId('mediaArchiveUploadType').value,title=byId('mediaArchiveTitleInput').value.trim();let saved=0;
+  for(let i=0;i<files.length;i++){
+   try{await archiveBlob(files[i],kind,title||files[i].name.replace(/\.[^.]+$/,''),null);saved++}
+   catch(err){status('Foram guardadas '+saved+' imagem(ns). '+err.message);await loadArchive();return}
+  }
+  byId('mediaArchiveFiles').value='';byId('mediaArchiveTitleInput').value='';await loadArchive();status(saved+' imagem(ns) enviada(s) ao arquivo permanente.');
+ }
+ async function applyArchivedWallpaper(item){
+  const previous=visualSettings.wallpaperUrl;
+  visualSettings={...visualSettings,wallpaperUrl:item.publicUrl};
+  if(byId('wallpaperUrl'))byId('wallpaperUrl').value=item.publicUrl;
+  const saved=await saveSettings();
+  if(!saved){visualSettings={...visualSettings,wallpaperUrl:previous};if(byId('wallpaperUrl'))byId('wallpaperUrl').value=previous;applySettings();status('Não foi possível sincronizar a nova imagem com sua conta.');return}
+  if(byId('mediaArchiveDialog').open)byId('mediaArchiveDialog').close();
+  toast('Papel de parede restaurado a partir do arquivo.');
+ }
+ async function addArchivedToCarousel(item){
+  const title=String(visualSettings.carouselFilmTitle||'').trim();
+  if(!title){status('Informe e salve o filme relacionado ao carrossel nas configurações de aparência.');return}
+  const key=carouselKey(title);
+  const {count,error:countError}=await db.from('cineprime_carousel_images').select('id',{count:'exact',head:true}).eq('wallpaper_key',key);
+  if(countError)throw countError;
+  if(Number(count||0)>=20){status('O carrossel ativo aceita até 20 imagens por filme. A imagem continua preservada no arquivo.');return}
+  status('Enviando imagem arquivada para o carrossel...');
+  const {data:blob,error:downloadError}=await db.storage.from(ARCHIVE_BUCKET).download(item.storage_path);
+  if(downloadError||!blob){status('Não foi possível ler a imagem arquivada: '+(downloadError?.message||'arquivo indisponível'));return}
+  const ext=mimeExt[blob.type]||'jpg',path=currentUser.id+'/'+key+'/'+Date.now()+'-'+Math.random().toString(36).slice(2)+'.'+ext;
+  const {error:uploadError}=await db.storage.from(CAROUSEL_BUCKET).upload(path,blob,{cacheControl:'31536000',contentType:blob.type,upsert:false});
+  if(uploadError){status('Falha ao enviar para o carrossel: '+uploadError.message);return}
+  const {error:insertError}=await db.from('cineprime_carousel_images').insert({owner_id:currentUser.id,wallpaper_key:key,film_title:title,storage_path:path,source_url:item.source_url||item.publicUrl,position:Number(count||0)});
+  if(insertError){await db.storage.from(CAROUSEL_BUCKET).remove([path]);status('Falha ao registrar no carrossel: '+insertError.message);return}
+  await loadCarouselImages();status('Imagem adicionada ao carrossel de '+title+'.');
+ }
+ byId('openMediaArchiveBtn').addEventListener('click',async()=>{
+  if(!currentUser||isVisitor){toast('Entre como administrador para abrir o arquivo de imagens.');return}
+  byId('mediaArchiveDialog').showModal();await loadArchive();
+ });
+ byId('closeMediaArchiveBtn').addEventListener('click',()=>byId('mediaArchiveDialog').close());
+ byId('archiveCurrentWallpaperBtn').addEventListener('click',async()=>{
+  try{byId('archiveCurrentWallpaperBtn').disabled=true;await saveCurrentWallpaper()}catch(err){status('Não foi possível guardar o papel de parede: '+(err.message||'erro desconhecido'))}finally{byId('archiveCurrentWallpaperBtn').disabled=false}
+ });
+ byId('archiveCurrentCarouselBtn').addEventListener('click',async()=>{
+  try{byId('archiveCurrentCarouselBtn').disabled=true;await saveCurrentCarousel()}catch(err){status('Não foi possível arquivar o carrossel: '+(err.message||'erro desconhecido'))}finally{byId('archiveCurrentCarouselBtn').disabled=false}
+ });
+ byId('uploadMediaArchiveBtn').addEventListener('click',async()=>{
+  try{byId('uploadMediaArchiveBtn').disabled=true;await uploadSelectedFiles()}catch(err){status('Falha no envio: '+(err.message||'erro desconhecido'))}finally{byId('uploadMediaArchiveBtn').disabled=false}
+ });
+ document.querySelectorAll('[data-media-filter]').forEach(button=>button.addEventListener('click',()=>{
+  activeFilter=button.dataset.mediaFilter;document.querySelectorAll('[data-media-filter]').forEach(b=>b.setAttribute('aria-pressed',String(b===button)));renderArchive();
+ }));
+})();
 </script>
 
 </body></html>
