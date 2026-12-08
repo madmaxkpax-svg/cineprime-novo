@@ -568,8 +568,8 @@ main{width:100%;max-width:660px;margin:0 auto;padding:12px 16px 15px}
   eighties:['https://streams.radiobob.de/bob-80srock/mp3-128/streams.radiobob.de/']
  };
  const stationSearches={
-  love80:'Love 80 Campinas',
-  classica993:'Radio Classica 99.3 Foz do Iguacu',
+  love80:'Love 80',
+  classica993:'Radio Classica 99.3 FM',
   radioamigos:'Radio Amigos do Flashback',
   classicpan:'Classic Pan',
   radioanos80:'Radio Anos 80'
@@ -728,7 +728,7 @@ main{width:100%;max-width:660px;margin:0 auto;padding:12px 16px 15px}
  $('saveFavorite').addEventListener('click',()=>{const id=select.value;if(favorites.includes(id))return $('status').textContent='Esta estação já está nos favoritos.';if(favorites.length>=6)return $('status').textContent='Remova um favorito para liberar espaço.';favorites.push(id);save();render();$('status').textContent='Estação salva nos favoritos.'});
  async function discoverStationStreams(modeToResolve,exclude=[]){
   const query=stationSearches[modeToResolve];if(!query)return [];
-  const blocked=new Set(exclude),tokens=String(query).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().split(/[^a-z0-9]+/).filter(x=>x.length>2);
+  const blocked=new Set(exclude),tokens=String(query).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().split(/[^a-z0-9]+/).filter(x=>x.length>1&&!['radio','fm','brasil','porto','alegre','do'].includes(x));
   const endpoints=['https://de1.api.radio-browser.info/json/stations/search','https://at1.api.radio-browser.info/json/stations/search','https://nl1.api.radio-browser.info/json/stations/search'];
   for(const endpoint of endpoints){
    const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),5500);
