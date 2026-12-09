@@ -3188,6 +3188,61 @@ window.openDigitalPlayer = openDigitalPlayer;
 #mediaArchiveDialog .ma-back h3{margin:0;color:#e2c37e;font-size:17px}
 @media(max-width:760px){#mediaArchiveDialog .ma-upload{grid-template-columns:repeat(2,minmax(0,1fr))}#mediaArchiveDialog .ma-upload>*{width:100%}}
 @media(max-width:520px){#mediaArchiveDialog .ma-actions{grid-template-columns:1fr}#mediaArchiveDialog .ma-upload{grid-template-columns:1fr}#mediaArchiveDialog .ma-folder-grid,#mediaArchiveDialog .ma-image-grid{grid-template-columns:repeat(2,minmax(0,1fr));max-height:48vh}#mediaArchiveDialog .ma-folder-preview,#mediaArchiveDialog .ma-folder-preview img{height:90px}#mediaArchiveDialog .ma-card img{height:100px}}
+
+/* Ajuste de altura do player para acomodar controles, status e Hora Certa sem apertar o conteúdo. */
+#cineMusicPlayer{
+  height:148px!important;
+  min-height:148px!important;
+  align-items:center!important;
+  padding-top:9px!important;
+  padding-bottom:9px!important;
+  overflow:visible!important;
+}
+#cineMusicPlayer .cine-music-avatar{
+  height:124px!important;
+  width:70px!important;
+  flex:0 0 70px!important;
+}
+#cineMusicPlayer .cine-music-visual{
+  height:124px!important;
+  width:164px!important;
+  flex:0 0 164px!important;
+}
+#cineMusicPlayer .cine-music-info{
+  align-self:stretch!important;
+  justify-content:center!important;
+  gap:3px!important;
+  overflow:visible!important;
+}
+#cineMusicPlayer .cine-music-controls{
+  flex-wrap:wrap!important;
+  row-gap:5px!important;
+}
+#cineMusicPlayer .cine-music-state{
+  line-height:1.35!important;
+  margin-top:1px!important;
+}
+#cineHoraCerta{margin-top:3px!important}
+@media(max-width:760px){
+  #cineMusicPlayer{
+    height:132px!important;
+    min-height:132px!important;
+    padding:7px!important;
+    gap:7px!important;
+  }
+  #cineMusicPlayer .cine-music-avatar{
+    width:52px!important;
+    flex:0 0 52px!important;
+    height:104px!important;
+  }
+  #cineMusicPlayer .cine-music-visual{
+    height:88px!important;
+    width:116px!important;
+    flex:0 0 116px!important;
+  }
+  #cineMusicPlayer .cine-music-controls{gap:3px!important}
+}
+
 </style>
 <dialog id="mediaArchiveDialog" aria-labelledby="mediaArchiveTitle">
  <div class="ma-shell">
