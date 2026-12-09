@@ -9,23 +9,23 @@
 
   const style = document.createElement('style');
   style.textContent = `
-    #cineHoraCerta{box-sizing:border-box;display:block;width:100%;margin:9px 0 2px;padding:9px 11px;border:1px solid rgba(185,154,88,.28);border-radius:10px;background:linear-gradient(135deg,rgba(35,31,28,.96),rgba(17,17,22,.98));color:#eee8dc;font:12px/1.4 inherit}
-    #cineHoraCerta .hc-top{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
-    #cineHoraCerta .hc-label{color:#bdb3a0;font-size:10px;font-weight:700;letter-spacing:.12em}
-    #cineHoraCerta .hc-clock{font-variant-numeric:tabular-nums;color:#e3c477;font-size:16px;font-weight:800;letter-spacing:.05em}
-    #cineHoraCerta .hc-zone{color:#aaa39a;font-size:10px}
-    #cineHoraCerta .hc-actions{display:flex;gap:6px;flex-wrap:wrap;margin-left:auto}
-    #cineHoraCerta button{border:1px solid rgba(185,154,88,.42);border-radius:7px;background:#242128;color:#f5e8c5;padding:6px 9px;font:inherit;cursor:pointer}
-    #cineHoraCerta button[aria-pressed="true"]{background:#59451d;border-color:#d6b15e}
-    #cineHoraCerta .hc-note{display:block;margin-top:6px;color:#aaa39a;font-size:10px}
-    @media(max-width:520px){#cineHoraCerta .hc-actions{margin-left:0;width:100%}}
+    #cineHoraCerta{box-sizing:border-box;display:flex!important;align-items:center;justify-content:space-between;gap:7px;width:100%;max-width:100%;min-width:0;margin:4px 0 0;padding:4px 6px;border:1px solid rgba(185,154,88,.25);border-radius:8px;background:rgba(17,17,22,.72);color:#eee8dc;font:11px/1.2 inherit;overflow:hidden}
+    #cineHoraCerta .hc-top{display:flex;align-items:center;gap:6px;min-width:0;flex:1 1 auto;white-space:nowrap}
+    #cineHoraCerta .hc-label{color:#bdb3a0;font-size:9px;font-weight:700;letter-spacing:.08em;white-space:nowrap}
+    #cineHoraCerta .hc-clock{font-variant-numeric:tabular-nums;color:#e3c477;font-size:14px;font-weight:800;letter-spacing:.03em;white-space:nowrap}
+    #cineHoraCerta .hc-zone{color:#aaa39a;font-size:9px;white-space:nowrap}
+    #cineHoraCerta .hc-actions{display:flex;align-items:center;justify-content:flex-end;gap:5px;flex:0 0 auto;white-space:nowrap}
+    #cineHoraCerta button{box-sizing:border-box!important;display:inline-flex!important;align-items:center!important;justify-content:center!important;width:auto!important;min-width:0!important;max-width:none!important;height:23px!important;padding:0 7px!important;margin:0!important;border:1px solid rgba(185,154,88,.42)!important;border-radius:6px!important;background:#242128!important;color:#f5e8c5!important;font:10px/1 inherit!important;white-space:nowrap!important;word-break:normal!important;cursor:pointer}
+    #cineHoraCerta button[aria-pressed="true"]{background:#59451d!important;border-color:#d6b15e!important}
+    #cineHoraCerta .hc-note{display:none!important}
+    @media(max-width:560px){#cineHoraCerta{gap:4px;padding:3px 4px}#cineHoraCerta .hc-label,#cineHoraCerta .hc-zone{display:none}#cineHoraCerta .hc-clock{font-size:12px}#cineHoraCerta button{padding:0 5px!important;font-size:9px!important}}
   `;
   document.head.appendChild(style);
 
   const panel = document.createElement('div');
   panel.id = 'cineHoraCerta';
   panel.setAttribute('aria-label', 'Hora Certa, horário de Brasília');
-  panel.innerHTML = '<div class="hc-top"><span class="hc-label">HORA CERTA</span><span class="hc-clock" id="cineHoraClock">--:--:--</span><span class="hc-zone">HORÁRIO DE BRASÍLIA</span><span class="hc-actions"><button type="button" id="cineHoraTest">▶ Ouvir hora</button><button type="button" id="cineHoraAuto" aria-pressed="false">Automático: desligado</button></span></div><span class="hc-note" id="cineHoraNote">Anúncio de voz disponível nesta estação. Como a 1.FM não informa os silêncios entre faixas, a fala pode coincidir com o início da música.</span>';
+  panel.innerHTML = '<div class="hc-top"><span class="hc-label">HORA CERTA</span><span class="hc-clock" id="cineHoraClock">--:--:--</span><span class="hc-zone">BRASÍLIA</span></div><span class="hc-actions"><button type="button" id="cineHoraTest">▶ Ouvir</button><button type="button" id="cineHoraAuto" aria-pressed="false">Auto: OFF</button></span><span class="hc-note" id="cineHoraNote">A 1.FM não informa os silêncios entre faixas; o anúncio pode coincidir com a música.</span>';
   stateNode.insertAdjacentElement('afterend', panel);
 
   const clock = document.getElementById('cineHoraClock');
@@ -95,7 +95,7 @@
 
   function renderAuto() {
     autoButton.setAttribute('aria-pressed', String(autoEnabled));
-    autoButton.textContent = autoEnabled ? 'Automático: ligado' : 'Automático: desligado';
+    autoButton.textContent = autoEnabled ? 'Auto: ON' : 'Auto: OFF';
     try { localStorage.setItem(storageKey, autoEnabled ? '1' : '0'); } catch (_) {}
   }
   renderAuto();
