@@ -185,6 +185,33 @@ footer{border-top:1px solid var(--line);margin-top:32px;padding-top:14px;color:v
 @keyframes mtvLoveBumperIn{from{opacity:0;transform:scale(1.04)}to{opacity:1;transform:scale(1)}}
 @media(prefers-reduced-motion:reduce){.mtv-love-bumper,.mtv-love-bumper:before{animation:none}}
 </style>
+<style id="mtv-nostalgia-2026">
+/* Tratamento nostálgico: madeira, plástico envelhecido, fósforo quente e película CRT. */
+#mtvClips{border-color:#a47a42;background:linear-gradient(145deg,#241a14,#100f12 58%,#18151a);box-shadow:inset 0 1px 0 #f1d49a1c,0 18px 55px #0009}
+#mtvClips .mtv-head h3{color:#f4d89f;text-shadow:0 2px 10px #d08b2c22}
+#mtvClips .mtv-controls .btn{border-color:#715735;background:linear-gradient(145deg,#292019,#121115);color:#ead9b7}
+#mtvClips .mtv-controls .btn.active{background:linear-gradient(135deg,#e3bf72,#9f6e2d);color:#21170b;border-color:#f1d69b}
+.mtv-tv-shell{border-color:#9a805e!important;background:linear-gradient(145deg,#d2c2a0 0%,#8c7a5b 9%,#3e3428 22%,#171615 53%,#55442e 91%,#2b241c 100%)!important;box-shadow:0 25px 52px #000c,inset 0 2px 3px #fff8,inset 0 -8px 14px #000c!important}
+.mtv-tv-shell:before{border-color:#e6d2aa33!important}
+.mtv-tv-display{border-color:#927e60!important;background:linear-gradient(145deg,#5a4a35,#251e18 42%,#0a0a0b 78%,#6a5331)!important}
+.mtv-tv-bezel{border-color:#9a896c!important;background:linear-gradient(145deg,#15100c,#51412e 14%,#151311 44%,#050607)!important}
+.mtv-tv-glass{border-radius:12px!important;box-shadow:inset 0 0 30px #000,0 0 0 1px #e2c99555,0 0 18px #d5a64a15!important}
+.mtv-tv-radio{border-color:#8f7955!important;background:linear-gradient(145deg,#5b4930 0%,#211a14 22%,#0d0d0e 72%,#4a3824 100%)!important}
+.mtv-tv-tuner{border-color:#8a744e!important;background:linear-gradient(180deg,#243b3c,#152a2b 48%,#0b191b)!important}
+.mtv-tv-bottomline strong{color:#f0d39b!important;letter-spacing:.32em!important}
+.mtv-tv-stand:before{border-color:#806543!important;background:linear-gradient(180deg,#635039,#211910)!important}
+.mtv-love-library{border-color:#a88247;background:radial-gradient(ellipse at 15% 0%,#47301d 0,#211a18 34%,#101116 78%);box-shadow:inset 0 1px 0 #f4dca522,0 12px 32px #0007}
+.mtv-love-library-head h3{font-family:Georgia,serif;letter-spacing:.035em;text-shadow:0 2px 10px #d1a65a22}
+.mtv-love-group h4{color:#e4bd71}
+.mtv-love-track{border-color:#564738;background:linear-gradient(110deg,#292019,#121115);font-family:Georgia,serif}
+.mtv-love-track:hover,.mtv-love-track.is-playing{border-color:#e0b86c;background:linear-gradient(110deg,#47311d,#1a1715)}
+.mtv-love-track-number{border-color:#a98245;color:#f0d08a;background:#211910}
+.mtv-love-now-playing{border-color:#ad854b;background:linear-gradient(110deg,#201811,#312319 52%,#151217)}
+.mtv-love-now-kicker{color:#e6bf72}
+.mtv-love-bumper strong{font-family:Georgia,serif;letter-spacing:.02em}
+.mtv-love-note{color:#c5b9a7}
+@media(prefers-reduced-motion:reduce){#mtvClips *{scroll-behavior:auto}.mtv-love-bumper:before{animation:none!important}}
+</style>
 </head>
 <body><main class="wrap">
 <header><div class="brand"><div class="logo">▶</div><div><h1>CINEPRIME TV</h1><div class="sub">24 HORAS · CLÁSSICOS DA TV E DO CINEMA</div></div></div><a class="back" href="./index.html#collectionView">← Voltar ao CinePrime</a></header>
@@ -196,7 +223,7 @@ footer{border-top:1px solid var(--line);margin-top:32px;padding-top:14px;color:v
 </nav>
 <section class="hero"><div class="eyebrow">CINEPRIME MUSIC TELEVISION</div><h2>MTV — a trilha sonora de uma geração.</h2><p>Clipes, especiais e programas que marcaram época. Escolha uma faixa da programação e assista dentro do CinePrime.</p></section>
 <section class="mtv-section mtv-featured" id="mtvClips">
-  <div class="mtv-head"><div><div class="eyebrow">CINEPRIME MUSIC TELEVISION</div><h3>MTV · CLÁSSICOS E HITS</h3><p>O canal musical ganha a tela principal do CinePrime.</p></div><span class="pill">DESTAQUE PRINCIPAL</span></div>
+  <div class="mtv-head"><div><div class="eyebrow">CINEPRIME MUSIC TELEVISION · SINTONIA RETRÔ</div><h3>MTV · CLÁSSICOS, ROCK &amp; CINEMA</h3><p>Videoclipes marcantes, especiais de Queen e Bon Jovi e trilhas que fizeram história no cinema.</p></div><span class="pill">DESTAQUE PRINCIPAL</span></div>
   <div class="mtv-controls" role="group" aria-label="Programação MTV">
     <button class="btn active" type="button" data-mode="80s" data-label="MTV 80s">MTV 80s</button>
     <button class="btn" type="button" data-mode="90s" data-label="MTV 90s">MTV 90s</button>
@@ -205,6 +232,9 @@ footer{border-top:1px solid var(--line);margin-top:32px;padding-top:14px;color:v
     <button class="btn" type="button" data-mode="unplugged" data-label="MTV Unplugged">MTV Unplugged</button>
     <button class="btn" type="button" data-mode="luau" data-label="Luau MTV">Luau MTV · episódio completo</button>
     <button class="btn" type="button" data-mode="love" data-label="MTV LOVE SONGS">♥ MTV LOVE SONGS</button>
+    <button class="btn" type="button" data-mode="love-queen" data-label="Especial Queen">♛ QUEEN</button>
+    <button class="btn" type="button" data-mode="love-bonjovi" data-label="Especial Bon Jovi">BON JOVI</button>
+    <button class="btn" type="button" data-mode="love-cinema" data-label="Trilhas de Cinema">🎬 TRILHAS DE CINEMA</button>
   </div>
 
   <div class="mtv-cast-panel" aria-label="Transmitir a programação MTV">
@@ -214,7 +244,7 @@ footer{border-top:1px solid var(--line);margin-top:32px;padding-top:14px;color:v
 
   <section id="mtvLoveLibrary" class="mtv-love-library" aria-label="Biblioteca MTV Love Songs" hidden>
     <div class="mtv-love-library-head">
-      <div><div class="eyebrow">CANAL CONTÍNUO · 24 HORAS</div><h3>♥ MTV LOVE SONGS</h3><p>Acervo contínuo de baladas românticas: clássicos internacionais, soft rock, pop/R&B e música brasileira.</p></div>
+      <div><div class="eyebrow">CANAL CONTÍNUO · PROGRAMAÇÃO CINEPRIME</div><h3>♥ MTV LOVE SONGS &amp; ESPECIAIS</h3><p>Baladas, rock de arena e trilhas inesquecíveis. Escolha Queen, Bon Jovi ou Cinema para entrar em uma sequência temática.</p></div>
       <span class="mtv-love-count" id="mtvLoveCount">Carregando programação e vídeos salvos...</span>
     </div>
     <div class="mtv-love-cloud" id="mtvLoveCloudState">Os clipes associados ficam salvos na nuvem do CinePrime e podem ser usados em outros dispositivos.</div>
@@ -258,7 +288,7 @@ footer{border-top:1px solid var(--line);margin-top:32px;padding-top:14px;color:v
       <div class="mtv-tv-display">
         <div class="mtv-tv-bezel">
           <div class="mtv-tv-glass">
-            <div id="mtvFrameHost" class="mtv-frame-host"><iframe id="mtvFrame" class="mtv-frame" title="MTV Clips e especiais musicais" src="https://wantmymtv.org/player.html?channel=80s" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>
+            <div id="mtvFrameHost" class="mtv-frame-host"><iframe id="mtvFrame" class="mtv-frame" title="MTV Rewind 80s — arquivo independente de videoclipes" src="https://wantmymtv.org/player.html?channel=80s" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>
             <div class="mtv-tv-scanlines" aria-hidden="true"></div><div id="mtvLoveBumper" class="mtv-love-bumper" aria-live="polite" hidden><span id="mtvLoveBumperKicker" class="mtv-love-bumper-kicker">CINEPRIME APRESENTA</span><strong>MTV LOVE SONGS</strong><span id="mtvLoveBumperCopy" class="mtv-love-bumper-copy">A PROGRAMAÇÃO VAI COMEÇAR</span><i class="mtv-love-bumper-mark" aria-hidden="true"></i></div>
           </div>
         </div>
@@ -294,13 +324,13 @@ footer{border-top:1px solid var(--line);margin-top:32px;padding-top:14px;color:v
   </div>
   <div class="mtv-tv-stand" aria-hidden="true"><span></span><span></span></div>
 </div>
-  <div class="mtv-foot"><span>Videoclipes: <strong>MTV Rewind</strong> · acervo independente. Especial Luau: <strong>canal oficial MTV Brasil</strong>.</span><span id="mtvStatus">No ar: MTV 80s</span></div>
+  <div class="mtv-foot"><span>Grade por década: <strong>MTV Rewind</strong> · arquivo independente, não oficial. Luau: <strong>MTV Brasil</strong>.</span><span id="mtvStatus">No ar: MTV Rewind 80s</span></div>
   <div class="mtv-programs">
     <article class="mtv-program"><span>ESPECIAL MUSICAL</span><strong>Luau MTV</strong><p>Programa completo publicado pela MTV Brasil: Marcelo Falcão e L7nnon.</p><button class="btn primary" type="button" data-mode="luau" data-label="Luau MTV">Assistir no player</button></article>
     <article class="mtv-program"><span>ACERVO NOSTÁLGICO</span><strong>MTV al dente</strong><p>Quadro clássico identificado no acervo histórico MTV Brasil. A reprodução depende da disponibilidade do vídeo original.</p><a class="btn" href="https://wantmymtv.org/channels/mtvbrasil/" target="_blank" rel="noopener">Consultar acervo</a></article>
     <article class="mtv-program"><span>SELEÇÃO MUSICAL</span><strong>Top Hits · MTV Clássicos</strong><p>Faixas e videoclipes de diferentes décadas em sequência, no clima dos antigos programas de paradas.</p><button class="btn" type="button" data-mode="90s" data-label="Top Hits · MTV 90s">Abrir seleção</button></article>
   </div>
-  <div class="notice">A TV 24 horas e os canais de desenhos/séries ficam temporariamente fora desta página. A MTV Rewind é um projeto independente de fãs, não um canal oficial da MTV. O especial Luau é incorporado diretamente do canal verificado da MTV Brasil. Nem todo conteúdo histórico tem autorização de incorporação ou permanece disponível.</div>
+  <div class="notice"><strong>Sobre a programação:</strong> MTV Rewind é um arquivo independente com canais musicais contínuos por década, não uma transmissão oficial da MTV. O canal externo depende da disponibilidade do serviço. Os especiais Queen, Bon Jovi e Trilhas de Cinema usam videoclipes incorporados dos canais oficiais dos artistas/gravadoras; alguns vídeos podem ter restrição regional ou de incorporação. O especial Luau é incorporado do canal MTV Brasil.</div>
 </section>
 <footer>CinePrime TV 24 Horas · Primeira versão do layout e catálogo de programação.</footer>
 </main>
@@ -313,7 +343,7 @@ function setMtvCastStatus(message){const node=document.getElementById('mtvCastSt
 function getMtvCastProgram(){
  const active=document.querySelector('[data-mode].active');
  const mode=active?.dataset.mode||'80s';
- const song=mode==='love'?mtvLoveSongs[mtvLoveCurrent>=0?mtvLoveCurrent:0]:null;
+ const song=mode.startsWith('love')?mtvLoveSongs[mtvLoveCurrent>=0?mtvLoveCurrent:0]:null;
  return {type:'play-program',mode:mode,videoId:song?.id||null,title:song?.title||active?.dataset.label||'MTV',artist:song?.artist||''};
 }
 function sendMtvCastProgram(){
@@ -455,6 +485,29 @@ const mtvLoveAdditionalSingles=[
  ['Australian Crawl',"Reckless (Don't Be So...)"],
 ].map(([artist,title])=>({title,artist,id:null,group:'Internacionais'}));
 mtvLoveSongs.push(...mtvLoveExtraSongs,...mtvLoveAdditionalSingles);
+
+// Biblioteca especial de videoclipes oficiais: Queen, Bon Jovi e trilhas de cinema.
+// Os IDs abaixo foram identificados em canais oficiais dos artistas/gravadoras.
+mtvLoveSongs.push(
+ {title:'Bohemian Rhapsody',artist:'Queen',id:'fJ9rUzIMcZQ',group:'Queen'},
+ {title:"Don't Stop Me Now",artist:'Queen',id:'HgzGwKwLmgM',group:'Queen'},
+ {title:'I Want To Break Free',artist:'Queen',id:'f4Mc-NYPHaQ',group:'Queen'},
+ {title:'We Will Rock You',artist:'Queen',id:'ipDEXJHEfTI',group:'Queen'},
+ {title:'We Are The Champions',artist:'Queen',id:'04854XqcfCY',group:'Queen'},
+ {title:'Under Pressure',artist:'Queen',id:'a01QQZyl-_I',group:'Queen'},
+ {title:'Somebody To Love',artist:'Queen',id:'kijpcUv-b8M',group:'Queen'},
+ {title:'Love Of My Life',artist:'Queen',id:'sUJkCXE4sAA',group:'Queen'},
+ {title:"Livin' On A Prayer",artist:'Bon Jovi',id:'lDK9QqIzhwk',group:'Bon Jovi'},
+ {title:'You Give Love A Bad Name',artist:'Bon Jovi',id:'KrZHPOeOxQQ',group:'Bon Jovi'},
+ {title:"It's My Life",artist:'Bon Jovi',id:'vx2u5uUu3DE',group:'Bon Jovi'},
+ {title:'Bed Of Roses',artist:'Bon Jovi',id:'NvR60Wg9R7Q',group:'Bon Jovi'},
+ {title:'Blaze Of Glory',artist:'Bon Jovi',id:'MfmYCM4CS8o',group:'Bon Jovi'},
+ {title:'Always',artist:'Bon Jovi',id:'9BMwcO6_hyA',group:'Bon Jovi'},
+ {title:'Danger Zone',artist:'Kenny Loggins',id:'siwpn14IE7E',group:'Trilhas de Cinema'},
+ {title:'The Power Of Love',artist:'Huey Lewis & The News',id:'wBl2QGAIx1s',group:'Trilhas de Cinema'},
+ {title:'Take My Breath Away',artist:'Berlin',id:'Bx51eegLTY8',group:'Trilhas de Cinema'},
+ {title:'Eye Of The Tiger',artist:'Survivor',id:'btPJPFnesV4',group:'Trilhas de Cinema'}
+);
 // Clipes adicionais identificados em canais oficiais de artistas/gravadoras.
 const mtvLoveVerifiedVideoIds={
  'christopher cross|sailing':'9PnXcP8ZI7M',
@@ -643,9 +696,9 @@ async function saveMtvLoveVideoLink(index,button){
   alert('Não foi possível salvar o clipe na nuvem: '+(error.message||'erro de conexão'));
  }finally{if(button){button.disabled=false;button.textContent=oldText||'VINCULAR';}}
 }
-function getMtvLovePlayableIndices(){return mtvLoveSongs.map((song,index)=>song.id?index:-1).filter(index=>index>=0);}
+function getMtvLovePlayableIndices(){return mtvLoveSongs.map((song,index)=>song.id&&(!mtvLoveGroupFilter||song.group===mtvLoveGroupFilter)?index:-1).filter(index=>index>=0);}
 
-let mtvLoveCurrent=-1,mtvLovePlayer=null,mtvLoveActive=false,mtvLoveYTApiPromise=null,mtvLoveSkipped=new Set(),mtvLovePlaying=false;
+let mtvLoveCurrent=-1,mtvLovePlayer=null,mtvLoveActive=false,mtvLoveYTApiPromise=null,mtvLoveSkipped=new Set(),mtvLovePlaying=false,mtvLoveGroupFilter='';
 let mtvLoveBumperTimer=null,mtvLoveBumperIndex=0,mtvLoveSinceBumper=0;
 /* Vinhetas originais CinePrime com referências visuais às eras MTV 80s, 90s e 2000s. */
 const mtvLoveBumperPhrases={
@@ -712,11 +765,11 @@ function showMtvLoveTrack(index){
 function renderMtvLoveSongs(filter=''){
  const list=document.getElementById('mtvLoveSongsList'),count=document.getElementById('mtvLoveCount');
  const query=filter.trim().toLocaleLowerCase('pt-BR');
- const filtered=mtvLoveSongs.map((song,index)=>({...song,index})).filter(song=>(song.title+' '+song.artist).toLocaleLowerCase('pt-BR').includes(query));
- count.textContent=filtered.length+' de '+mtvLoveSongs.length+' músicas · '+getMtvLovePlayableIndices().length+' no player · '+(mtvLoveSongs.length-getMtvLovePlayableIndices().length)+' opções no YouTube';
+ const filtered=mtvLoveSongs.map((song,index)=>({...song,index})).filter(song=>(!mtvLoveGroupFilter||song.group===mtvLoveGroupFilter)&&(song.title+' '+song.artist).toLocaleLowerCase('pt-BR').includes(query));
+ count.textContent=filtered.length+' faixas nesta seleção · '+getMtvLovePlayableIndices().length+' clipes no player';
  const summary=document.getElementById('mtvLoveSummary');
  if(summary){const linked=getMtvLovePlayableIndices().length;summary.textContent=mtvLoveSongs.length+' músicas cadastradas · '+linked+' com vídeo associado · '+(mtvLoveSongs.length-linked)+' aguardando vínculo';}
- const groups=[...new Set(mtvLoveSongs.map(song=>song.group||'Outras'))];
+ const groups=[...new Set(filtered.map(song=>song.group||'Outras'))];
  list.innerHTML=groups.map(group=>{
   const items=filtered.filter(song=>(song.group||'Outras')===group);if(!items.length)return '';
   return '<section class="mtv-love-group"><h4>'+escapeMtvText(group)+'</h4><div class="mtv-love-track-grid">'+items.map(song=>'<div class="mtv-love-track-row"><button class="mtv-love-track'+(song.index===mtvLoveCurrent?' is-playing':'')+(song.id?'':' mtv-love-track--search')+'" type="button" data-love-song="'+song.index+'" aria-pressed="'+(song.index===mtvLoveCurrent?'true':'false')+'"><span class="mtv-love-track-number">'+String(song.index+1).padStart(Math.max(3,String(mtvLoveSongs.length).length),'0')+'</span><span class="mtv-love-track-copy"><strong>'+escapeMtvText(song.title)+'</strong><small>'+escapeMtvText(song.artist)+'</small></span><span class="mtv-love-track-play">'+(song.id?(song.index===mtvLoveCurrent?'● NO AR':'▶ TOCAR'):'↗ BUSCAR')+'</span></button><button class="mtv-love-link" type="button" data-love-link="'+song.index+'" title="Associar ou trocar o vídeo desta música">'+(song.id?'TROCAR':'＋ VINCULAR')+'</button></div>').join('')+'</div></section>';
@@ -804,29 +857,40 @@ function mountMtvNormalPlayer(src,title='MTV Clips e especiais musicais'){
 let mtvModeRequest=0;
 async function setMtvMode(mode,label){
  const request=++mtvModeRequest;
- mtvLoveLibrary.hidden=mode!=='love';
- if(mode==='love'){
+ const loveModes={'love':'','love-queen':'Queen','love-bonjovi':'Bon Jovi','love-cinema':'Trilhas de Cinema'};
+ const isLoveMode=Object.prototype.hasOwnProperty.call(loveModes,mode);
+ mtvLoveLibrary.hidden=!isLoveMode;
+ if(isLoveMode){
+  mtvLoveGroupFilter=loveModes[mode];
   setMtvLoveState('CARREGANDO VÍDEOS SALVOS NA NUVEM');
   await loadMtvLoveVideoLinks();
   if(request!==mtvModeRequest)return;
   renderMtvLoveSongs(document.getElementById('mtvLoveSearch').value);
-  if(!mtvLovePlayer)startMtvLoveChannel(mtvLoveCurrent>=0?mtvLoveCurrent:0);
-  else if(!mtvLovePlaying){mtvLovePlayer.playVideo();setMtvLoveState('NO AR · RETOMANDO PROGRAMAÇÃO');}
+  const playable=getMtvLovePlayableIndices();
+  if(!playable.length){setMtvLoveState('NENHUM CLIPE DISPONÍVEL NESTA SELEÇÃO');}
+  else{
+   const first=playable.includes(mtvLoveCurrent)?mtvLoveCurrent:playable[0];
+   if(!mtvLovePlayer)startMtvLoveChannel(first);
+   else playMtvLoveSong(first);
+  }
  }else if(mode==='luau'){
   mountMtvNormalPlayer('https://www.youtube-nocookie.com/embed/oPVxqABuPpU?autoplay=1&rel=0&modestbranding=1','Luau MTV');
  }else{
   mountMtvNormalPlayer('https://wantmymtv.org/player.html?channel='+encodeURIComponent(mode));
  }
  document.querySelectorAll('[data-mode]').forEach(b=>b.classList.toggle('active',b.dataset.mode===mode));
- if(mode!=='love'){
+ if(!isLoveMode){
   document.getElementById('mtvStatus').textContent='No ar: '+label;
   showMtvLoveBumper(null,'transition');
+ }else{
+  const groupLabel=mtvLoveGroupFilter||'Todas as faixas';
+  document.getElementById('mtvStatus').textContent='No ar: MTV CinePrime · '+groupLabel;
  }
  if(mtvCastSession)sendMtvCastProgram();
 }
 document.querySelectorAll('[data-mode]').forEach(btn=>btn.addEventListener('click',()=>{void setMtvMode(btn.dataset.mode,btn.dataset.label);}));
 document.getElementById('mtvLoveSearch').addEventListener('input',event=>renderMtvLoveSongs(event.target.value));
-document.getElementById('mtvLoveStart').addEventListener('click',()=>startMtvLoveChannel(mtvLoveCurrent>=0?mtvLoveCurrent:0));
+document.getElementById('mtvLoveStart').addEventListener('click',()=>{const playable=getMtvLovePlayableIndices();if(playable.length)startMtvLoveChannel(playable.includes(mtvLoveCurrent)?mtvLoveCurrent:playable[0]);});
 document.getElementById('mtvLovePrevious').addEventListener('click',()=>{const playable=getMtvLovePlayableIndices(),position=playable.indexOf(mtvLoveCurrent);if(playable.length)playMtvLoveSong(playable[(position-1+playable.length)%playable.length]);});
 document.getElementById('mtvLoveNext').addEventListener('click',()=>playNextMtvLoveSong());
 document.getElementById('mtvLoveStop').addEventListener('click',endMtvLoveBroadcast);
