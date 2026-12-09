@@ -37,7 +37,7 @@ button,input,select{font:inherit}button{cursor:pointer}.wrap{max-width:1180px;ma
 </form></aside>
 </section>
 <section id="channels" class="layout hidden">
-<div class="panel"><h2>Canais e seleções</h2><div id="channelList" class="list"><div class="empty">Carregando canais…</div></div></div>
+<div class="panel"><h2>Canais ativos e seleções MTV</h2><div id="channelList" class="list"><div class="empty">Carregando canais…</div></div></div>
 <aside class="panel form-panel"><h2 id="channelFormTitle">Adicionar canal MTV</h2><form id="channelForm">
 <input type="hidden" id="channelId">
 <div class="field"><label for="channelName">Nome exibido</label><input id="channelName" required maxlength="90" placeholder="Ex.: MTV 80s"></div>
@@ -46,11 +46,11 @@ button,input,select{font:inherit}button{cursor:pointer}.wrap{max-width:1180px;ma
 <div class="field"><label for="channelType">Tipo</label><select id="channelType"><option value="embed">Player incorporado</option><option value="youtube">Vídeo / canal do YouTube</option></select></div>
 <div class="two"><div class="field"><label for="channelOrder">Ordem</label><input id="channelOrder" type="number" value="10"></div><div class="field"><label>Visibilidade</label><label class="check"><input id="channelActive" type="checkbox" checked> Ativo</label></div></div>
 <div class="form-actions"><button class="btn primary" type="submit" id="channelSave">Salvar canal</button><button class="btn" type="button" data-reset="channels">Limpar</button></div>
-<p class="hint">Cadastre apenas fontes que você tem autorização para incorporar. Alguns sites bloqueiam reprodução em iframe; o painel não consegue remover essas restrições.</p>
+<p class="hint">Os cinco canais principais já aparecem aqui e podem ser editados. Também é possível adicionar canais próprios. Cadastre apenas fontes que você tem autorização para incorporar. Alguns sites bloqueiam reprodução em iframe; o painel não consegue remover essas restrições.</p>
 </form></aside>
 </section>
 <section id="tracks" class="layout hidden">
-<div class="panel"><h2>Playlist MTV Love Songs / Classics</h2><div id="trackList" class="list"><div class="empty">Carregando músicas…</div></div></div>
+<div class="panel"><h2>Faixas adicionais cadastradas pelo painel</h2><div id="trackList" class="list"><div class="empty">Carregando músicas…</div></div></div>
 <aside class="panel form-panel"><h2 id="trackFormTitle">Adicionar música</h2><form id="trackForm">
 <input type="hidden" id="trackId">
 <div class="field"><label for="trackTitle">Nome da música</label><input id="trackTitle" required maxlength="140" placeholder="Ex.: Always"></div>
@@ -59,7 +59,7 @@ button,input,select{font:inherit}button{cursor:pointer}.wrap{max-width:1180px;ma
 <div class="two"><div class="field"><label for="trackCategory">Categoria</label><input id="trackCategory" value="Clássicos" maxlength="60"></div><div class="field"><label for="trackOrder">Ordem</label><input id="trackOrder" type="number" value="10"></div></div>
 <label class="check"><input id="trackActive" type="checkbox" checked> Ativo na programação</label>
 <div class="form-actions"><button class="btn primary" type="submit" id="trackSave">Salvar música</button><button class="btn" type="button" data-reset="tracks">Limpar</button></div>
-<p class="hint">O link deve apontar para um vídeo individual do YouTube. Vídeos removidos, privados ou com incorporação bloqueada podem não tocar.</p>
+<p class="hint">As faixas adicionadas aqui entram na programação MTV Love Songs. O link deve apontar para um vídeo individual do YouTube. Vídeos removidos, privados ou com incorporação bloqueada podem não tocar.</p>
 </form></aside>
 </section>
 <footer>As permissões são validadas no banco de dados. Somente a conta administradora autorizada pode gravar alterações.</footer>
