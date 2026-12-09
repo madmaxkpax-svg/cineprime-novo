@@ -485,6 +485,8 @@ const mtvLoveAdditionalSingles=[
  ['Australian Crawl',"Reckless (Don't Be So...)"],
 ].map(([artist,title])=>({title,artist,id:null,group:'Internacionais'}));
 mtvLoveSongs.push(...mtvLoveExtraSongs,...mtvLoveAdditionalSingles);
+mtvLoveSongs.filter(song=>song.artist==='Queen').forEach(song=>song.group='Queen');
+mtvLoveSongs.filter(song=>song.artist==='Bon Jovi').forEach(song=>song.group='Bon Jovi');
 
 // Biblioteca especial de videoclipes oficiais: Queen, Bon Jovi e trilhas de cinema.
 // Os IDs abaixo foram identificados em canais oficiais dos artistas/gravadoras.
@@ -495,14 +497,13 @@ mtvLoveSongs.push(
  {title:'We Will Rock You',artist:'Queen',id:'ipDEXJHEfTI',group:'Queen'},
  {title:'We Are The Champions',artist:'Queen',id:'04854XqcfCY',group:'Queen'},
  {title:'Under Pressure',artist:'Queen',id:'a01QQZyl-_I',group:'Queen'},
- {title:'Somebody To Love',artist:'Queen',id:'kijpcUv-b8M',group:'Queen'},
- {title:'Love Of My Life',artist:'Queen',id:'sUJkCXE4sAA',group:'Queen'},
+ {title:'Killer Queen',artist:'Queen',id:'2ZBtPf7FOoM',group:'Queen'},
  {title:"Livin' On A Prayer",artist:'Bon Jovi',id:'lDK9QqIzhwk',group:'Bon Jovi'},
  {title:'You Give Love A Bad Name',artist:'Bon Jovi',id:'KrZHPOeOxQQ',group:'Bon Jovi'},
  {title:"It's My Life",artist:'Bon Jovi',id:'vx2u5uUu3DE',group:'Bon Jovi'},
  {title:'Bed Of Roses',artist:'Bon Jovi',id:'NvR60Wg9R7Q',group:'Bon Jovi'},
  {title:'Blaze Of Glory',artist:'Bon Jovi',id:'MfmYCM4CS8o',group:'Bon Jovi'},
- {title:'Always',artist:'Bon Jovi',id:'9BMwcO6_hyA',group:'Bon Jovi'},
+ {title:'Wanted Dead Or Alive',artist:'Bon Jovi',id:'SRvCvsRp5ho',group:'Bon Jovi'},
  {title:'Danger Zone',artist:'Kenny Loggins',id:'siwpn14IE7E',group:'Trilhas de Cinema'},
  {title:'The Power Of Love',artist:'Huey Lewis & The News',id:'wBl2QGAIx1s',group:'Trilhas de Cinema'},
  {title:'Take My Breath Away',artist:'Berlin',id:'Bx51eegLTY8',group:'Trilhas de Cinema'},
