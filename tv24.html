@@ -718,7 +718,8 @@ function refreshMtvLoveNowPlaying(stateText){
  const number=document.getElementById('mtvLoveNowNumber'),state=document.getElementById('mtvLoveNowState');
  if(title)title.textContent=song?song.title:'Programação ainda não iniciada';
  if(artist)artist.textContent=song?song.artist:'Escolha uma faixa para começar a transmissão.';
- if(number)number.textContent=song?(String(mtvLoveCurrent+1).padStart(3,'0')+' / '+String(mtvLoveSongs.length).padStart(3,'0')):('— / '+String(mtvLoveSongs.length).padStart(3,'0'));
+ const playlist=getMtvLovePlayableIndices(),position=playlist.indexOf(mtvLoveCurrent),total=playlist.length;
+ if(number)number.textContent=song?(String(position>=0?position+1:1).padStart(3,'0')+' / '+String(total).padStart(3,'0')):('— / '+String(total).padStart(3,'0'));
  const label=String(stateText||(mtvLovePlaying?'NO AR · REPRODUZINDO':mtvLoveActive?'PREPARANDO':'AGUARDANDO')).toLocaleUpperCase('pt-BR');
  if(state)state.textContent=mtvLovePlaying?'TOCANDO AGORA':label.includes('PAUS')?'PAUSADO':label.includes('PENDENTE')||label.includes('SEM VÍDEO')?'VÍDEO PENDENTE':label.includes('ERRO')?'VERIFICAR VÍDEO':label.includes('TRANSIÇÃO')?'VINHETA DE TRANSIÇÃO':label.includes('ABERTURA')?'VINHETA DE ABERTURA':label.includes('ENCERR')?'ENCERRADO':label.includes('CARREG')?'CARREGANDO':label.includes('AUTOPLAY')?'CLIQUE EM CONTINUAR':label.includes('AGUARD')?'AGUARDANDO':'FAIXA SELECIONADA';
  panel.dataset.state=mtvLovePlaying?'playing':label.includes('PAUS')?'paused':label.includes('PENDENTE')||label.includes('SEM VÍDEO')?'pending':!song?'idle':'ready';
@@ -758,7 +759,8 @@ function showMtvLoveTrack(index){
   button.classList.toggle('is-playing',active);button.setAttribute('aria-pressed',active?'true':'false');
   const label=button.querySelector('.mtv-love-track-play'),track=mtvLoveSongs[Number(button.dataset.loveSong)];if(label)label.textContent=active?(mtvLovePlaying?'● NO AR':'◉ SELECIONADA'):(track?.id?'▶ TOCAR':'▶ VER VÍDEO');
  });
- document.getElementById('mtvStatus').textContent='MTV LOVE SONGS · '+song.title+' — '+song.artist+' · '+String(index+1).padStart(3,'0')+'/'+mtvLoveSongs.length;
+ const playlist=getMtvLovePlayableIndices(),position=playlist.indexOf(index);
+ document.getElementById('mtvStatus').textContent='MTV CINEPRIME · '+song.title+' — '+song.artist+' · '+String(position>=0?position+1:1).padStart(3,'0')+'/'+String(playlist.length).padStart(3,'0');
  refreshMtvLoveNowPlaying(mtvLovePlaying?'NO AR · REPRODUZINDO':'FAIXA SELECIONADA');
  refreshMtvLoveButtons();
  if(mtvCastSession)sendMtvCastProgram();
@@ -769,7 +771,7 @@ function renderMtvLoveSongs(filter=''){
  const filtered=mtvLoveSongs.map((song,index)=>({...song,index})).filter(song=>(!mtvLoveGroupFilter||song.group===mtvLoveGroupFilter)&&(song.title+' '+song.artist).toLocaleLowerCase('pt-BR').includes(query));
  count.textContent=filtered.length+' faixas nesta seleção · '+getMtvLovePlayableIndices().length+' clipes no player';
  const summary=document.getElementById('mtvLoveSummary');
- if(summary){const linked=getMtvLovePlayableIndices().length;summary.textContent=mtvLoveSongs.length+' músicas cadastradas · '+linked+' com vídeo associado · '+(mtvLoveSongs.length-linked)+' aguardando vínculo';}
+ if(summary){const linked=getMtvLovePlayableIndices().length;summary.textContent=filtered.length+' faixas nesta seleção · '+linked+' clipes disponíveis · '+Math.max(0,filtered.length-linked)+' aguardando vínculo';}
  const groups=[...new Set(filtered.map(song=>song.group||'Outras'))];
  list.innerHTML=groups.map(group=>{
   const items=filtered.filter(song=>(song.group||'Outras')===group);if(!items.length)return '';
