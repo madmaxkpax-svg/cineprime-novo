@@ -47,18 +47,13 @@
   const stationButtons = new Map();
   const categoryButtons = new Map();
   let activeCategory = 'decades';
+  let syncChannel = null;
+  try { syncChannel = new BroadcastChannel('cineprime-radio-sync-v1'); } catch (_) {}
 
   function sendStation(mode) {
     // A página principal continua responsável pelo áudio, recuperação e sincronização.
-    try {
-      const channel = new BroadcastChannel('cineprime-radio-sync-v1');
-      channel.postMessage({ type: 'select', mode });
-      channel.close();
-    } catch (_) {
-      const station = stationButtons.get(mode);
-      const openLink = document.getElementById('cineMusicOpen');
-      if (openLink && station?.website) window.open(station.website, '_blank', 'noopener');
-    }
+    if (syncChannel) syncChannel.postMessage({ type: 'select', mode });
+    else if (typeof window.cineRadioTune === 'function') window.cineRadioTune(mode);
   }
 
   function setActiveMode(mode) {
@@ -123,13 +118,12 @@
   chooseCategory(activeCategory);
 
   // Estado recebido do player principal mantém a estação ativa destacada.
-  try {
-    const channel = new BroadcastChannel('cineprime-radio-sync-v1');
-    channel.addEventListener('message', event => {
+  if (syncChannel) {
+    syncChannel.addEventListener('message', event => {
       const message = event.data || {};
       if (message.type === 'state' && message.mode) setActiveMode(message.mode);
     });
-  } catch (_) {}
+  }
 
   const style = document.createElement('style');
   style.textContent = `
