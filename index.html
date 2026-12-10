@@ -92,7 +92,6 @@ body.theme-blue .film,body.theme-blue .stat,body.theme-burgundy .film,body.theme
   .topbar .btn{font-size:12px;padding:9px 10px}
 }
 
-
 .cinema-quote{position:relative;z-index:5;left:auto;right:auto;top:auto;bottom:auto;flex:0 0 auto;align-self:stretch;width:100%;margin:auto 0 0;padding:10px 18px;color:var(--cine-quote-color,#fff);font-family:var(--cine-quote-font,Georgia,serif);font-size:var(--cine-quote-size,clamp(16px,2.1vw,24px));font-weight:600;line-height:1.4;text-shadow:0 2px 8px #000b;overflow:hidden;white-space:nowrap;border-top:1px solid #d6b15e80;border-bottom:0;background:linear-gradient(90deg,#08090bd9,#121318c9 50%,#08090bd9);backdrop-filter:blur(4px);mask-image:linear-gradient(90deg,transparent 0,#000 2%,#000 98%,transparent 100%)}
 .cinema-quote[hidden]{display:none}.cinema-quote__track{display:flex;width:max-content;align-items:center;gap:4rem;white-space:nowrap;will-change:transform;animation:cineQuoteScroll var(--cine-quote-duration,34s) linear infinite}.cinema-quote__item{display:block;flex:0 0 auto;white-space:nowrap;padding:.12em 0}.cinema-quote:hover .cinema-quote__track{animation-play-state:paused}@keyframes cineQuoteScroll{from{transform:translateX(0)}to{transform:translateX(calc(-50% - 2rem))}}
 
@@ -168,7 +167,6 @@ body.theme-blue .film,body.theme-blue .stat,body.theme-burgundy .film,body.theme
   .genre-gallery-grid .film{width:100%;max-width:360px;justify-self:center}
 }
 
-
 .stats.stats-below{position:relative;margin:22px 0 26px;gap:14px}
 .stats.stats-below .stat{background:rgba(18,20,27,var(--cine-stat-opacity,.38));backdrop-filter:blur(5px);border-color:#ffffff35;box-shadow:0 8px 24px #0003}
 @media(max-width:760px){.stats.stats-below{margin:18px 0 22px;gap:8px}}
@@ -219,7 +217,6 @@ body.cine-leds-on .film:hover::before{box-shadow:0 0 7px var(--led-color),0 0 18
 .searchlight-overlay__glow--left{left:2.8%}.searchlight-overlay__glow--right{right:2.8%}
 @media(max-width:640px){.searchlight-overlay__fixture{width:6%;height:7%;background-size:455% 100%}.searchlight-overlay__beam{width:64%;height:52%;bottom:5%}}
 
-
 /* Acesso visitante: interface estritamente somente leitura. */
 body.cine-visitor #adminSealsBtn,
 body.cine-visitor #settingsBtn,
@@ -265,7 +262,6 @@ body.cine-tv .toolbar{gap:12px}
 body.cine-tv .shell{max-width:1800px;padding:24px 4vw 48px}
 body.cine-tv :focus-visible{outline:3px solid #f2c75c!important;outline-offset:5px!important;box-shadow:0 0 0 4px #f2c75c44!important}
 @media(max-width:1100px){body.cine-tv .genre-gallery-grid{grid-template-columns:repeat(4,minmax(0,1fr))!important}}
-
 
 /* Botão PLAY para filmes digitais com link do YouTube cadastrado. */
 .youtube-watch{display:flex;align-items:center;justify-content:center;gap:7px;width:100%;margin-top:10px;padding:10px 12px;border:1px solid #ff5a5f;border-radius:9px;background:linear-gradient(135deg,#e62117,#a9100a);color:#fff;text-decoration:none;font-size:12px;font-weight:850;letter-spacing:.08em;box-shadow:0 3px 12px #0005;}
@@ -364,14 +360,12 @@ body.cine-tv .youtube-watch{min-height:48px;font-size:14px;}
 .resource-music{border-color:#4e8d78;background:#142b25;color:#d8fff0}
 body.cine-tv .resource-link{min-height:48px;font-size:14px}
 
-
 /* Editor interativo do papel de parede: prévia e arraste */
 .wallpaper-editor-preview{position:relative;min-height:220px;width:100%;border:1px solid var(--cine-accent,#b99a58);border-radius:12px;overflow:hidden;background-color:#111216;background-repeat:no-repeat;touch-action:pan-y;cursor:grab;user-select:none;isolation:isolate}
 .wallpaper-editor-preview:after{content:"Arraste a imagem para ajustar · role para aproximar";position:absolute;left:10px;right:10px;bottom:10px;padding:8px 10px;border-radius:8px;background:#08090bd9;color:#fff;text-align:center;font-size:12px;pointer-events:none;text-shadow:0 1px 3px #000}
 .wallpaper-editor-preview.is-dragging{cursor:grabbing}
 .wallpaper-editor-preview .preview-label{position:absolute;top:10px;left:10px;padding:6px 9px;border-radius:7px;background:#08090bd9;color:#fff;font-size:11px;font-weight:700;pointer-events:none}
 @media(max-width:640px){.wallpaper-editor-preview{min-height:180px}}
-
 
 .cinema-intro{--cine-depth-x:0;--cine-depth-y:0;position:relative;isolation:isolate}
 .cineprime-depth-foreground{display:none}.cineprime-depth-canvas{position:absolute;z-index:1;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none;opacity:.98;filter:drop-shadow(0 16px 24px #0009);transform:translate3d(calc(var(--cine-depth-x)*-18px),calc(var(--cine-depth-y)*-14px),0) scale(1.045);transition:transform .15s ease-out}
@@ -386,7 +380,6 @@ body.cine-tv .resource-link{min-height:48px;font-size:14px}
 @media(prefers-reduced-motion:reduce){.cineprime-depth-foreground{transition:none}.cineprime-depth-canvas{transform:none!important}.cinema-intro.cineprime-depth-enabled{transition:none}}
 .cinema-intro{margin-bottom:0!important}
 .cine-main-tabs{margin:0 0 18px!important}
-
 
 #cineMusicPlayer{position:fixed!important;z-index:9999!important;top:16px!important;right:16px!important;left:auto!important;transform:none!important;width:var(--cine-music-width,320px);min-width:280px;max-width:calc(100vw - 24px);margin:0;display:flex;align-items:center;gap:6px;padding:6px 8px;border:1px solid #d6b15e88;border-radius:12px;background:linear-gradient(135deg,#111318ed,#08090bea);box-shadow:0 8px 26px #0009;backdrop-filter:blur(9px);color:#f5f0e7}
 #cineMusicPlayer .cine-music-avatar{width:36px;height:40px}
@@ -450,7 +443,6 @@ body.cine-tv .resource-link{min-height:48px;font-size:14px}
  #cineMusicPlayer button{width:22px!important;height:21px!important;font-size:9px!important}
 }
 
-
 /* Player integrado ao cabeçalho: fica no topo do layout, sem flutuar sobre a página. */
 .topbar{display:flex!important;flex-wrap:wrap!important;align-items:center!important}
 #cineMusicPlayer{position:relative!important;inset:auto!important;order:-1!important;flex:0 0 100%!important;width:100%!important;max-width:100%!important;min-width:0!important;height:108px!important;margin:0 0 12px!important;transform:none!important}
@@ -458,7 +450,6 @@ body.cine-tv .resource-link{min-height:48px;font-size:14px}
  .topbar{flex-direction:column!important;align-items:stretch!important}
  #cineMusicPlayer{position:relative!important;left:auto!important;right:auto!important;top:auto!important;bottom:auto!important;width:100%!important;max-width:100%!important;flex:0 0 auto!important;height:92px!important;margin:0 0 10px!important}
 }
-
 
 /* Identidade e administração reorganizadas sob o player. */
 #cineMusicPlayer .cine-music-slogan{margin-top:2px;color:#d6b15e;font-size:9px;letter-spacing:.16em;text-transform:uppercase;white-space:nowrap;opacity:.9}
@@ -475,7 +466,6 @@ body.cine-tv .resource-link{min-height:48px;font-size:14px}
  #cineMusicPlayer{height:92px!important}
  #cineMusicPlayer .cine-music-slogan{font-size:7px;letter-spacing:.1em}
 }
-
 
 /* Layout final do cabeçalho: player em cima; marca e controles na linha seguinte. */
 #cineMusicPlayer[hidden]{display:none!important}
@@ -499,7 +489,6 @@ body.cine-tv .resource-link{min-height:48px;font-size:14px}
  .topbar-actions{flex:1 1 100%!important}
 }
 
-
 /* Refinamento do topo: slogan central no espaço livre do player e wallpaper em destaque. */
 #cineMusicPlayer{position:relative!important;min-height:108px!important;height:108px!important;overflow:hidden!important}
 #cineMusicPlayer .cine-music-slogan{position:absolute!important;left:50%!important;top:50%!important;transform:translate(-50%,-50%)!important;display:block!important;margin:0!important;color:#d6b15e!important;font-size:clamp(11px,1.15vw,16px)!important;font-weight:600!important;letter-spacing:.2em!important;line-height:1.4!important;text-align:center!important;white-space:nowrap!important;text-shadow:0 2px 8px #000!important;pointer-events:none!important;z-index:2!important}
@@ -516,7 +505,6 @@ body.cine-tv .resource-link{min-height:48px;font-size:14px}
  .cinema-intro .hero{min-height:180px!important;padding-top:38px!important;padding-bottom:38px!important}
 }
 
-
 /* Marca CinePrime no centro do player, conforme referência visual. */
 #cineMusicPlayer .cine-music-slogan{display:none!important}
 #cineMusicPlayer .cine-music-brand{position:absolute!important;left:50%!important;top:50%!important;transform:translate(-50%,-50%)!important;display:flex!important;align-items:center!important;justify-content:center!important;gap:12px!important;white-space:nowrap!important;z-index:2!important;pointer-events:none!important}
@@ -530,7 +518,6 @@ body.cine-tv .resource-link{min-height:48px;font-size:14px}
  #cineMusicPlayer .cine-music-brand h1{font-size:clamp(12px,3vw,19px)!important}
 }
 
-
 /* Correção de interação do cabeçalho: controles acima das camadas visuais. */
 .cinema-intro>.topbar{position:relative!important;z-index:40!important;isolation:isolate!important}
 .topbar-actions{position:relative!important;z-index:50!important;display:flex!important;pointer-events:auto!important}
@@ -539,17 +526,12 @@ body.cine-tv .resource-link{min-height:48px;font-size:14px}
 #settingsBtn::before{content:none!important}
 #settingsBtn{font-size:21px!important}
 
-
 /* Player compacto: rádio integrada e imagem enviada pelo usuário. */
 #cineMusicPlayer .cine-music-avatar{width:70px!important;height:94px!important;flex:0 0 70px!important;object-fit:cover!important;object-position:center!important;border-radius:12px!important}
 #cineMusicPlayer .cine-radio-btn{width:auto!important;min-width:0!important;height:25px!important;padding:0 7px!important;font-size:9px!important;white-space:nowrap!important;border-color:#d6b15e77!important}
 #cineMusicPlayer .cine-radio-btn.is-active{background:#d6b15e!important;color:#17130b!important;border-color:#d6b15e!important;font-weight:800!important}
 #cineRadioAudio{display:none!important}
 @media(max-width:760px){#cineMusicPlayer .cine-music-avatar{width:52px!important;height:72px!important;flex:0 0 52px!important}}
-
-
-
-
 
 /* TV portátil sobre o catálogo; mini TV musical preservada. */
 .trailer-player-head button{cursor:pointer;touch-action:manipulation}
@@ -585,8 +567,6 @@ body.cine-tv .resource-link{min-height:48px;font-size:14px}
 @media(max-width:560px){
  .trailer-player-dialog{resize:none!important;min-width:0!important}
 }
-
-
 
 </style>
 
@@ -924,8 +904,6 @@ body.cine-tv .shell>.cinema-intro{
   <div class="formactions"><button type="button" class="btn" id="placementCancelBottom" onclick="document.getElementById('filmPlacementDialog').close()">Cancelar</button><button type="button" class="btn primary" id="placementConfirm">Posicionar filme</button></div>
  </div>
 </dialog>
-
-
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2">
 /* Ajusta automaticamente o layout da TV flutuante quando o usuário redimensiona a janela. */
@@ -1382,7 +1360,6 @@ function setAuthView(signedIn){
  $('resetVisitorPasswordBtn').hidden=!(signedIn&&!!currentUser&&!isVisitor);
 }
 
-
 /* Estações online integradas ao mesmo mini-player. */
 let cineRadioMode='film',cineRadioResolved={};
 const cineRadioAudio=$('cineRadioAudio');
@@ -1796,7 +1773,6 @@ function cineRadioStartMetadataPolling(mode){
 cineRadioAudio.addEventListener('play',()=>{if(cineRadioMode!=='film'){cineRadioSetMediaSession($('cineMusicTitle').textContent,'1.FM Movie Soundtracks Hits','');$('cineMusicPlay').textContent='Ⅱ';}});
 cineRadioAudio.addEventListener('pause',()=>{if(cineRadioMode!=='film'){if('mediaSession' in navigator)try{navigator.mediaSession.playbackState='paused'}catch{}$('cineMusicPlay').textContent='▶';}});
 
-
 /* Playlist musical por papel de parede — links YouTube cadastrados pelo administrador. */
 let cineMusicTracks=[],cineMusicIndex=0,cineMusicPlayer=null,cineMusicApiPromise=null,cineMusicCurrentKey='';
 // O player permanece no fluxo do cabeçalho cinematográfico, centralizado abaixo da área principal; não sobrepõe os botões de navegação.
@@ -2155,7 +2131,6 @@ if(searchlightOverlay){
  };
  requestAnimationFrame(animateLights);
 }
-
 
 function render(){
  rebuildCatalogNumberMap();
@@ -2814,7 +2789,6 @@ window.openDigitalPlayer = openDigitalPlayer;
 
 </script>
 
-
 <style id="mediaArchiveStyles">
 #mediaArchiveDialog{width:min(1160px,calc(100vw - 24px));max-width:1160px;max-height:92vh;padding:0;border:1px solid #b99a58;border-radius:18px;background:#101116;color:#f5f1e8;box-shadow:0 24px 80px #000b}
 #mediaArchiveDialog::backdrop{background:#030407d9;backdrop-filter:blur(5px)}
@@ -3285,8 +3259,6 @@ window.openDigitalPlayer = openDigitalPlayer;
 })();
 </script>
 
-
-
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
 <script id="cineprimeFullBackupController">
 (function(){
@@ -3529,10 +3501,7 @@ window.openDigitalPlayer = openDigitalPlayer;
 })();
 </script>
 
-
-
 <script src="./hora-certa.js"></script>
 <script src="./radio-layout.js"></script>
-<script src="./cineprime-record.js?v=20261210-recordfix"></script>
 </body></html>
 
