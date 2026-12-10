@@ -27,7 +27,7 @@ input,select{width:100%;min-width:0;padding:11px 12px;background:#0e0e11;border:
 <header><div class="brand"><div class="mark">▶</div><div><h1>CINEPRIME TRAILERS</h1><div class="sub">Lançamentos · Clássicos · Grandes prévias</div></div></div><div class="muted" id="account"></div></header>
 <nav aria-label="Navegação principal do CinePrime">
 <a class="cine-nav-link" href="./index.html"><span class="dot">CP</span> Minha coleção</a>
-<a class="cine-nav-link" href="./index.html#guideView"><span class="dot">GUIA</span> Guia de filmes</a>
+
 <a class="cine-nav-link" href="./podcasts.html"><span class="dot">♫</span> Podcasts</a>
 <a class="cine-nav-link" href="./tv24.html"><span class="dot">TV</span> TV 24 Horas</a>
 <a class="cine-nav-link" href="./radio-player.html"><span class="dot">▣</span> Rádio</a>
@@ -89,7 +89,7 @@ function parseId(raw){
  }catch(_){return null;}
 }
 const watch=id=>'https://www.youtube.com/watch?v='+id,embed=id=>'https://www.youtube-nocookie.com/embed/'+encodeURIComponent(id)+'?autoplay=1&rel=0&playsinline=1';
-async function tmdb(body){const {data,error}=await db.functions.invoke('tmdb-guide',{body});if(error){let msg=error.message;try{const r=error.context;if(r?.clone){const j=await r.clone().json();if(j.error)msg=j.error;}}catch(_){}throw new Error(msg||'Falha no TMDB');}if(data?.error)throw new Error(data.error);return data||{};}
+async function tmdb(body){const {data,error}=await db.functions.invoke('cineprime-catalog',{body});if(error){let msg=error.message;try{const r=error.context;if(r?.clone){const j=await r.clone().json();if(j.error)msg=j.error;}}catch(_){}throw new Error(msg||'Falha no TMDB');}if(data?.error)throw new Error(data.error);return data||{};}
 async function load(){const {data,error}=await db.from('cineprime_trailers').select('*').eq('owner_id',user.id).order('created_at',{ascending:false}).limit(1000);if(error)throw error;rows=data||[];render();}
 function status(id,msg){$(id).textContent=msg||'';}
 function renderAutoResults(items){

@@ -372,7 +372,7 @@ body.cine-tv .resource-link{min-height:48px;font-size:14px}
 .wallpaper-editor-preview .preview-label{position:absolute;top:10px;left:10px;padding:6px 9px;border-radius:7px;background:#08090bd9;color:#fff;font-size:11px;font-weight:700;pointer-events:none}
 @media(max-width:640px){.wallpaper-editor-preview{min-height:180px}}
 
-/* Guia cinematográfico: lista editorial compacta. */
+
 .cinema-intro{--cine-depth-x:0;--cine-depth-y:0;position:relative;isolation:isolate}
 .cineprime-depth-foreground{display:none}.cineprime-depth-canvas{position:absolute;z-index:1;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none;opacity:.98;filter:drop-shadow(0 16px 24px #0009);transform:translate3d(calc(var(--cine-depth-x)*-18px),calc(var(--cine-depth-y)*-14px),0) scale(1.045);transition:transform .15s ease-out}
 .cineprime-depth-foreground.is-active{opacity:1}
@@ -386,44 +386,6 @@ body.cine-tv .resource-link{min-height:48px;font-size:14px}
 @media(prefers-reduced-motion:reduce){.cineprime-depth-foreground{transition:none}.cineprime-depth-canvas{transform:none!important}.cinema-intro.cineprime-depth-enabled{transition:none}}
 .cinema-intro{margin-bottom:0!important}
 .cine-main-tabs{margin:0 0 18px!important}
-.guide-heading{display:flex;justify-content:space-between;align-items:end;gap:20px;margin:28px 0 20px;flex-wrap:wrap}
-.guide-heading h2{font-size:clamp(24px,3vw,34px);margin:7px 0}
-.guide-heading p{color:var(--muted);margin:0;max-width:650px;line-height:1.5}
-.guide-counts{display:flex;gap:8px;flex-wrap:wrap}
-.guide-counts span{font-size:11px;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:7px 10px}
-
-.guide-external-search{margin:18px 0 20px;padding:16px;border:1px solid #8f713566;border-radius:14px;background:linear-gradient(135deg,#211d15,#121216 72%)}
-.guide-external-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px}
-.guide-external-head h3{margin:0 0 5px;font-size:17px;color:var(--gold)}
-.guide-external-head p{margin:0;color:var(--muted);font-size:12px;line-height:1.45}
-.guide-external-source{font-size:10px;letter-spacing:.12em;color:#d8bd7a;border:1px solid #8f713566;border-radius:999px;padding:6px 9px;white-space:nowrap}
-.guide-external-form{display:grid;grid-template-columns:minmax(180px,1fr) 170px auto;gap:9px}
-.guide-external-results{display:grid;gap:8px;margin-top:10px}
-.guide-external-result{display:grid;grid-template-columns:54px minmax(0,1fr) auto;gap:11px;align-items:center;padding:9px;border:1px solid var(--line);border-radius:10px;background:#0c0c0f}
-.guide-external-result img{width:54px;height:78px;object-fit:cover;border-radius:5px;background:#222}
-.guide-external-result h4{margin:0 0 4px;font-size:14px}
-.guide-external-result p{margin:0;color:var(--muted);font-size:11px;line-height:1.4}
-.guide-external-result .btn{font-size:11px;white-space:nowrap}
-.guide-external-result .btn:disabled{opacity:.55;cursor:default}
-@media(max-width:650px){.guide-external-form{grid-template-columns:1fr 1fr}.guide-external-form input{grid-column:1/-1}.guide-external-form button{grid-column:1/-1}.guide-external-head{align-items:flex-start;flex-direction:column}.guide-external-result{grid-template-columns:48px minmax(0,1fr)}.guide-external-result img{width:48px;height:70px}.guide-external-result .btn{grid-column:2;justify-self:start}}
-
-.guide-toolbar{display:grid;grid-template-columns:minmax(200px,2fr) repeat(4,minmax(130px,1fr));gap:9px;margin:18px 0}
-.guide-note{font-size:12px;color:var(--muted);margin:8px 0 12px}
-.guide-list{border-top:1px solid var(--line)}
-.guide-import-bar{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:14px 0 8px}
-.guide-import-bar .guide-note{margin:0}
-.guide-row{display:grid;grid-template-columns:48px minmax(0,1fr) minmax(225px,auto);gap:12px;align-items:center;padding:11px 2px;border-bottom:1px solid var(--line)}
-.guide-poster{width:48px;height:68px;object-fit:cover;border-radius:5px;background:#222}
-.guide-poster-empty{display:grid;place-items:center;color:#b99a58;font-size:24px}
-.guide-info{min-width:0}.guide-info h3{font-size:15px;margin:0 0 4px}.guide-collection-badge{display:inline-flex;align-items:center;gap:5px;margin:0 0 7px;padding:5px 8px;border:1px solid #d6b15e88;border-radius:999px;background:linear-gradient(110deg,#493719,#272013);color:#ffe3a0;font-size:10px;font-weight:900;letter-spacing:.055em;text-transform:uppercase}.guide-collection-badge small{font-size:9px;font-weight:700;color:#f7e8c5;opacity:.9}.guide-not-owned{display:inline-flex;margin:0 0 7px;padding:4px 8px;border:1px solid var(--line);border-radius:999px;color:var(--muted);font-size:10px}
-.guide-meta{font-size:11px;color:var(--muted);margin-bottom:6px}
-.guide-synopsis{font-size:13px;line-height:1.45;color:var(--text);opacity:.9}
-.guide-actions{display:flex;flex-wrap:wrap;gap:6px;justify-content:flex-end}
-.guide-actions button{font-size:10px;padding:7px 9px;white-space:nowrap}
-.guide-actions button[aria-pressed="true"]{border-color:var(--gold);background:#3a2f19;color:#f2d88f}
-.guide-empty{padding:35px 14px;text-align:center;color:var(--muted);border:1px dashed var(--line);border-radius:12px}
-@media(max-width:850px){.guide-toolbar{grid-template-columns:repeat(2,minmax(0,1fr))}.guide-toolbar input{grid-column:1/-1}.guide-row{grid-template-columns:54px minmax(0,1fr)}.guide-poster{width:46px;height:66px}.guide-actions{grid-column:2;justify-content:flex-start}}
-@media(max-width:480px){.guide-toolbar{grid-template-columns:1fr 1fr}.guide-row{gap:10px}.guide-synopsis{font-size:12px}.guide-actions button{flex:1}}
 
 
 #cineMusicPlayer{position:fixed!important;z-index:9999!important;top:16px!important;right:16px!important;left:auto!important;transform:none!important;width:var(--cine-music-width,320px);min-width:280px;max-width:calc(100vw - 24px);margin:0;display:flex;align-items:center;gap:6px;padding:6px 8px;border:1px solid #d6b15e88;border-radius:12px;background:linear-gradient(135deg,#111318ed,#08090bea);box-shadow:0 8px 26px #0009;backdrop-filter:blur(9px);color:#f5f0e7}
@@ -586,14 +548,7 @@ body.cine-tv .resource-link{min-height:48px;font-size:14px}
 @media(max-width:760px){#cineMusicPlayer .cine-music-avatar{width:52px!important;height:72px!important;flex:0 0 52px!important}}
 
 
-/* Histórico de exibições no próprio card do Guia. */
-.guide-history-button{border-color:#b99a5877!important;color:#f2d88f!important}
-.guide-history-entries{display:grid;gap:7px;margin-top:9px}
-.guide-history-entry{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 10px;border:1px solid var(--line);border-radius:9px;background:#101013}
-.guide-history-entry span{font-size:13px}
-.guide-history-dialog .modalbody{grid-template-columns:1fr!important}
-.guide-history-dialog .modalfoot{align-items:center}
-@media(max-width:850px){.guide-history-button{flex-basis:100%}}
+
 
 
 /* TV portátil sobre o catálogo; mini TV musical preservada. */
@@ -603,8 +558,7 @@ body.cine-tv .resource-link{min-height:48px;font-size:14px}
 .trailer-player-dialog[open] .trailer-tv-body,.trailer-player-dialog.tv-interface-active .trailer-tv-body{display:grid!important}
 .trailer-player-dialog[open] .trailer-player-head,.trailer-player-dialog.tv-interface-active .trailer-player-head{display:flex!important}
 .trailer-player-dialog[open] .trailer-player-foot,.trailer-player-dialog.tv-interface-active .trailer-player-foot{display:flex!important}
-@media(max-width:560px){.trailer-player-dialog[open],.trailer-player-dialog.tv-interface-active{left:8px!important;top:50%!important;transform:translateY(-50%)!important;width:calc(100vw - 16px)!important;max-width:none!important}}
-.guide-collection-badge{display:flex;align-items:center;gap:8px;background:linear-gradient(110deg,#26040a,#50101b);border:1px solid #a86a31;border-radius:9px;padding:5px 9px;width:max-content;max-width:100%;color:#f6d48b;box-shadow:inset 0 0 12px #d62b3925}.cp-acervo-mark{display:inline-flex;align-items:center;gap:5px;flex:none;color:#ffe0a0}.cp-seal-icon{width:28px;height:34px;filter:drop-shadow(0 1px 2px #0008)}.cp-acervo-mark strong{display:block;font:800 10px/1.1 Georgia,serif;letter-spacing:.13em}.cp-acervo-mark small{display:block;font:700 7px/1.2 Arial,sans-serif;letter-spacing:.15em;color:#f3c66e}.cp-collection-copy{font-size:9px;letter-spacing:.08em;font-weight:800}.cp-collection-copy small{display:block;margin-top:3px;font-size:10px;letter-spacing:0;font-weight:500;color:#e6cda0}.film-acervo-stamp{position:absolute;z-index:4;top:9px;right:8px;display:flex;align-items:center;gap:3px;padding:3px 5px 3px 3px;border:1px solid #d8a74d;border-radius:7px;background:linear-gradient(135deg,#39040b,#780b1c 65%,#31040a);color:#ffe6a4;font:900 8px/1 Arial,sans-serif;letter-spacing:.08em;text-shadow:0 1px 2px #000;box-shadow:0 2px 8px #0009}.film-acervo-stamp svg{width:20px;height:24px;display:block;filter:drop-shadow(0 1px 1px #0008)}
+@media(max-width:560px){.trailer-player-dialog[open],.trailer-player-dialog.tv-interface-active{left:8px!important;top:50%!important;transform:translateY(-50%)!important;width:calc(100vw - 16px)!important;max-width:none!important}}.cp-acervo-mark{display:inline-flex;align-items:center;gap:5px;flex:none;color:#ffe0a0}.cp-seal-icon{width:28px;height:34px;filter:drop-shadow(0 1px 2px #0008)}.cp-acervo-mark strong{display:block;font:800 10px/1.1 Georgia,serif;letter-spacing:.13em}.cp-acervo-mark small{display:block;font:700 7px/1.2 Arial,sans-serif;letter-spacing:.15em;color:#f3c66e}.cp-collection-copy{font-size:9px;letter-spacing:.08em;font-weight:800}.cp-collection-copy small{display:block;margin-top:3px;font-size:10px;letter-spacing:0;font-weight:500;color:#e6cda0}.film-acervo-stamp{position:absolute;z-index:4;top:9px;right:8px;display:flex;align-items:center;gap:3px;padding:3px 5px 3px 3px;border:1px solid #d8a74d;border-radius:7px;background:linear-gradient(135deg,#39040b,#780b1c 65%,#31040a);color:#ffe6a4;font:900 8px/1 Arial,sans-serif;letter-spacing:.08em;text-shadow:0 1px 2px #000;box-shadow:0 2px 8px #0009}.film-acervo-stamp svg{width:20px;height:24px;display:block;filter:drop-shadow(0 1px 1px #0008)}
 
 /* CinePrime · PiP redimensionável v1 */
 .trailer-player-dialog{
@@ -743,7 +697,7 @@ body.cine-tv .shell>.cinema-intro{
 
 <nav aria-label="Navegação principal do CinePrime" style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:13px 0 18px;margin:0 0 12px;border-bottom:1px solid #ffffff18">
 <a id="collectionTab" class="cine-nav-link active" aria-current="page" href="#collectionView" style="display:inline-flex;align-items:center;gap:9px;min-height:46px;padding:6px 14px 6px 7px;border:1px solid #b99a5855;border-radius:999px;background:linear-gradient(145deg,#1b1b20,#101013);color:#f4f0e8;text-decoration:none;font-size:12px;font-weight:800;letter-spacing:.03em"><span style="width:32px;height:32px;flex:0 0 32px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 35% 28%,#f5d56f,#d27b1b 62%,#8f3e12);border:1px solid #ffe08b;color:#17110b;font-size:14px;font-weight:1000">CP</span> Minha coleção</a>
-<a id="guideTab" class="cine-nav-link" href="#guideView" style="display:inline-flex;align-items:center;gap:9px;min-height:46px;padding:6px 14px 6px 7px;border:1px solid #b99a5855;border-radius:999px;background:linear-gradient(145deg,#1b1b20,#101013);color:#f4f0e8;text-decoration:none;font-size:12px;font-weight:800;letter-spacing:.03em"><span style="width:32px;height:32px;flex:0 0 32px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 35% 28%,#f5d56f,#d27b1b 62%,#8f3e12);border:1px solid #ffe08b;color:#17110b;font-size:14px;font-weight:1000">GUIA</span> Guia de filmes</a>
+
 <a id="podcastsTab" class="cine-nav-link" href="./podcasts.html" style="display:inline-flex;align-items:center;gap:9px;min-height:46px;padding:6px 14px 6px 7px;border:1px solid #b99a5855;border-radius:999px;background:linear-gradient(145deg,#1b1b20,#101013);color:#f4f0e8;text-decoration:none;font-size:12px;font-weight:800;letter-spacing:.03em"><span style="width:32px;height:32px;flex:0 0 32px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 35% 28%,#f5d56f,#d27b1b 62%,#8f3e12);border:1px solid #ffe08b;color:#17110b;font-size:14px;font-weight:1000">♫</span> Podcasts</a>
 <a id="mtvTab" class="cine-nav-link" href="./tv24.html" style="display:inline-flex;align-items:center;gap:9px;min-height:46px;padding:6px 14px 6px 7px;border:1px solid #b99a5855;border-radius:999px;background:linear-gradient(145deg,#1b1b20,#101013);color:#f4f0e8;text-decoration:none;font-size:12px;font-weight:800;letter-spacing:.03em"><span style="width:32px;height:32px;flex:0 0 32px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 35% 28%,#f5d56f,#d27b1b 62%,#8f3e12);border:1px solid #ffe08b;color:#17110b;font-size:10px;font-weight:1000">MTV</span> MTV</a>
 <a id="radioTab" class="cine-nav-link" href="./radio-player.html" style="display:inline-flex;align-items:center;gap:9px;min-height:46px;padding:6px 14px 6px 7px;border:1px solid #b99a5855;border-radius:999px;background:linear-gradient(145deg,#1b1b20,#101013);color:#f4f0e8;text-decoration:none;font-size:12px;font-weight:800;letter-spacing:.03em"><span style="width:32px;height:32px;flex:0 0 32px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 35% 28%,#f5d56f,#d27b1b 62%,#8f3e12);border:1px solid #ffe08b;color:#17110b;font-size:14px;font-weight:1000">▣</span> Rádio</a>
@@ -777,34 +731,7 @@ body.cine-tv .shell>.cinema-intro{
 <div class="sectionhead"><h3 id="listTitle">Minha coleção</h3><span id="resultCount">0 títulos</span></div>
 <section class="grid" id="grid"></section>
 </div><!-- /collectionView -->
-<section id="guideView" hidden>
- <div class="guide-heading">
-  <div><div class="eyebrow">GUIA CINEMATOGRÁFICO</div><h2>Filmes e séries para descobrir</h2><p>Consulte o catálogo e marque o que já assistiu, o que quer assistir e o que está acompanhando.</p></div>
-  <div class="guide-counts"><span id="guideTotal">0 títulos</span><span id="guideWatched">0 assistidos</span><span id="guideWant">0 quero assistir</span><span id="guideWatching">0 assistindo</span><span id="guideNotWatched">0 não assistidos</span></div>
- </div>
- <div class="guide-toolbar">
-  <input id="guideSearch" type="search" placeholder="Digite o nome do filme ou série..." aria-label="Buscar título no guia"><select id="guideSearchMode" aria-label="Modo de pesquisa"><option value="contains">Pesquisa geral</option><option value="exact">Título exato</option></select><button type="button" id="guideSearchClear" class="btn" aria-label="Limpar pesquisa">Limpar</button>
-  <select id="guideType" aria-label="Tipo de conteúdo"><option value="Todos">Filmes e séries</option><option value="Filme">Somente filmes</option><option value="Série">Somente séries</option></select>
-  <select id="guideEra" aria-label="Filtrar por década"><option value="all">Todas as décadas</option></select>
-  <select id="guideGenre"><option value="">Todos os gêneros</option></select>
-  <select id="guideCollectionFilter" aria-label="Filtrar pela minha coleção"><option value="all">Coleção: todos</option><option value="owned">Tenho na coleção</option><option value="missing">Ainda não tenho</option></select>
-  <select id="guideStatus"><option value="Todos">Todas as situações</option><option value="nao_classificado">Não classificados</option><option value="quero_assistir">Quero assistir</option><option value="assistindo">Assistindo</option><option value="ja_assisti">Já assisti</option><option value="nao_assisti">Não assisti</option><option value="nao_tenho_interesse">Retirados da minha lista</option></select>
-  <select id="guideSort"><option value="recent">Mais recentes primeiro</option><option value="old">Mais antigos primeiro</option><option value="title">Título A–Z</option></select>
- </div>
- <section class="guide-external-search" aria-labelledby="guideExternalTitle">
-  <div class="guide-external-head"><div><h3 id="guideExternalTitle">Buscar fora do Guia</h3><p>Pesquise diretamente no TMDB, incluindo filmes e séries que ainda não estão cadastrados.</p></div><span class="guide-external-source">CATÁLOGO EXTERNO · TMDB</span></div>
-  <form id="guideExternalForm" class="guide-external-form">
-   <input id="guideExternalQuery" type="search" placeholder="Ex.: Spartacus, O Mágico de Oz..." aria-label="Título para pesquisar no TMDB" required>
-   <select id="guideExternalType" aria-label="Tipo de conteúdo"><option value="all">Filmes e séries</option><option value="movie">Somente filmes</option><option value="series">Somente séries</option></select>
-   <button class="btn primary" id="guideExternalSearchBtn" type="submit">Buscar no TMDB</button>
-  </form>
-  <div id="guideExternalStatus" class="guide-note" role="status" aria-live="polite">A pesquisa externa não altera sua coleção. Você escolhe quais títulos deseja adicionar ao Guia.</div>
-  <div id="guideExternalResults" class="guide-external-results"></div>
- </section>
- <div class="guide-import-bar"><button type="button" class="btn primary" id="guideImport20Btn">Importar mais 1.500 títulos</button><span class="guide-note" id="guideImport20Status" role="status" aria-live="polite">Importação automática em lotes, misturando filmes e séries, sem duplicar registros existentes.</span></div>
- <div class="guide-note" id="guideMessage" role="status">O catálogo inicial está sendo carregado.</div>
- <div id="guideList" class="guide-list"></div>
-</section>
+
 <footer class="footer"><span>CINEPRIME · Edição do colecionador</span><span id="footerAccessText">Seus dados ficam salvos na nuvem, na sua conta CinePrime.</span><span><button class="btn mini primary" id="exportBtn">💾 Backup completo</button> <button class="btn mini" id="importBtn">♻ Restaurar backup</button></span><small id="backupStatus" role="status" aria-live="polite" style="display:block;flex-basis:100%;min-height:18px;color:var(--muted);font-size:11px">Backup geral: dados, imagens e cópia do programa.</small></footer>
 <input id="importFile" type="file" accept=".zip,application/zip,application/json,.json" hidden>
 </div>
@@ -998,19 +925,7 @@ body.cine-tv .shell>.cinema-intro{
  </div>
 </dialog>
 
-<dialog id="guideWatchHistoryDialog" class="guide-history-dialog">
- <div class="modalhead"><h3>📅 Datas em que assisti</h3><button type="button" class="btn" id="guideHistoryClose" aria-label="Fechar">✕</button></div>
- <form id="guideWatchHistoryForm">
-  <div class="modalbody" style="grid-template-columns:1fr">
-   <input type="hidden" id="guideHistoryCatalogId">
-   <div><strong id="guideHistoryTitle"></strong><p class="help">Registre cada vez que assistir a este título. As datas ficam salvas na sua conta.</p></div>
-   <div class="field"><label for="guideHistoryDate">Data em que assistiu</label><input type="date" id="guideHistoryDate" required></div>
-   <div id="guideHistoryMessage" class="help" role="status" aria-live="polite"></div>
-   <div><strong>Histórico de exibições</strong><div id="guideHistoryEntries" class="guide-history-entries"></div></div>
-  </div>
-  <div class="modalfoot"><span class="help">Você pode registrar várias datas para o mesmo filme.</span><button type="submit" class="btn primary" id="guideHistorySave">Registrar data</button></div>
- </form>
-</dialog>
+
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2">
 /* Ajusta automaticamente o layout da TV flutuante quando o usuário redimensiona a janela. */
@@ -1057,7 +972,7 @@ $('loginForm').addEventListener('submit',async e=>{
   $('authMessage').textContent='';await loadVisualSettings();await loadStartupModules();
   // Após autenticar, respeita a página solicitada pela navegação global.
   if(navigateToRequestedPage())return;
-  if(location.hash==='#guideView')showGuideSection('guide');else showGuideSection('collection');
+  
   toast('Login realizado.');
  }catch(err){$('authMessage').textContent='Não foi possível entrar. Confira o e-mail e a senha. '+(err.message||'');}
  finally{$('loginButton').disabled=false}
@@ -1378,7 +1293,7 @@ async function loadFilms(){
  }
  // Abrir o catálogo diretamente na ordem personalizada, usando a preferência carregada da nuvem.
  $('sort').value='custom';
- render();if(guideLoaded)renderGuide()
+ render();
 }
 async function saveCustomOrder(){
  if(!currentUser){toast('Entre na conta para salvar sua ordem personalizada.');return false}
@@ -2078,7 +1993,7 @@ async function refreshSession(){
    await loadVisualSettings();
    await loadStartupModules();
    if(navigateToRequestedPage())return;
-   if(location.hash==='#guideView')showGuideSection('guide');else showGuideSection('collection');
+   
   }catch(error){
    console.error('Falha ao inicializar a coleção após recuperar a sessão:',error);
    toast('Não foi possível carregar os filmes: '+(error.message||'verifique a conexão.'));
@@ -2241,252 +2156,6 @@ if(searchlightOverlay){
  requestAnimationFrame(animateLights);
 }
 
-
-/* Guia CinePrime: catálogo compartilhado e classificação privada por usuário. */
-let guideCatalog=[],guideCatalogTotal=0,guideStatuses=new Map(),guideWatchHistory=new Map(),guideLoaded=false,guideRealtimeChannel=null,guideRefreshTimer=null,guideRefreshBusy=false;
-const guideStatusLabels={quero_assistir:'Quero assistir',assistindo:'Assistindo',ja_assisti:'Já assisti',nao_assisti:'Não assisti',nao_tenho_interesse:'Retirar da minha lista'};
-async function loadGuide(){
- const [{count:exactCount,error:countError}]=await Promise.all([
-  db.from('guia_catalogo').select('id',{count:'exact',head:true})
- ]);
- if(countError)throw countError;
- const total=Number(exactCount||0),pageSize=1000,allRows=[];
- for(let from=0;from<total;from+=pageSize){
-  const {data,error}=await db.from('guia_catalogo').select('*').order('ano_inicio',{ascending:false}).order('id',{ascending:false}).range(from,Math.min(from+pageSize-1,total-1));
-  if(error)throw error;
-  allRows.push(...(data||[]));
- }
- guideCatalog=allRows;guideCatalogTotal=total;guideStatuses=new Map();
- guideWatchHistory=new Map();
- if(currentUser){
-  const [{data:mine,error:statusError},{data:history,error:historyError}]=await Promise.all([
-   db.from('guia_status_usuario').select('*').eq('usuario_id',currentUser.id),
-   db.from('guia_historico_exibicoes').select('id,catalogo_id,assistido_em').eq('usuario_id',currentUser.id).order('assistido_em',{ascending:false})
-  ]);
-  if(statusError)throw statusError;if(historyError)throw historyError;
-  (mine||[]).forEach(row=>guideStatuses.set(Number(row.catalogo_id),row));
-  (history||[]).forEach(row=>{const id=Number(row.catalogo_id);if(!guideWatchHistory.has(id))guideWatchHistory.set(id,[]);guideWatchHistory.get(id).push(row);});
- }
- guideLoaded=true;renderGuide();startGuideLiveUpdates();
-}
-async function refreshGuideLive(){
- if(guideRefreshBusy||!currentUser||!guideLoaded)return;
- guideRefreshBusy=true;
- try{await loadGuide()}catch(error){console.warn('Atualização em tempo real do Guia:',error)}
- finally{guideRefreshBusy=false}
-}
-function startGuideLiveUpdates(){
- if(!currentUser||!guideLoaded)return;
- if(!guideRealtimeChannel){
-  guideRealtimeChannel=db.channel('cineprime-guia-live')
-   .on('postgres_changes',{event:'*',schema:'public',table:'guia_catalogo'},()=>refreshGuideLive())
-   .on('postgres_changes',{event:'*',schema:'public',table:'guia_status_usuario',filter:'usuario_id=eq.'+currentUser.id},()=>refreshGuideLive())
-   .subscribe();
- }
- // Sem polling integral: as mudanças são recebidas pelo canal Realtime acima.
- // Isso evita baixar novamente todo o catálogo a cada 12 segundos.
-}
-function guideState(id){return guideStatuses.get(Number(id))||null}
-function guideCollectionMatches(item){
- if(item.tipo!=='Filme')return [];
- const titleKeys=[item.titulo,item.titulo_original].filter(Boolean).map(norm);
- const guideYear=Number(item.ano_inicio)||0;
- return films.filter(f=>{
-  const filmTitle=norm(f.title);
-  if(!titleKeys.includes(filmTitle))return false;
-  const filmYear=Number(f.year)||0;
-  return !guideYear||!filmYear||guideYear===filmYear;
- });
-}
-function guideCollectionLabel(matches){
- const formats=[...new Set(matches.map(f=>f.format||'Mídia').filter(Boolean))];
- const digital=matches.some(f=>!!(f.linkFilmeDigital||f.youtubeUrl));
- if(digital&&!formats.includes('Digital'))formats.push('Digital');
- return formats.join(' + ')||'Coleção';
-}
-function renderGuide(){
- if(!$('guideList'))return;
- const oldGenre=$('guideGenre').value,oldEra=$('guideEra').value;
- const decades=[...new Set(guideCatalog.map(x=>Number(x.ano_inicio)).filter(y=>Number.isFinite(y)&&y>0).map(y=>Math.floor(y/10)*10))].sort((a,b)=>a-b);
- $('guideEra').innerHTML='<option value="all">Todas as décadas</option>'+decades.map(d=>'<option value="'+d+'">Década de '+d+'</option>').join('')+'<option value="unknown">Ano não informado</option>';
- $('guideEra').value=oldEra==='all'||oldEra==='unknown'||decades.includes(Number(oldEra))?oldEra:'all';
- const genres=[...new Set(guideCatalog.flatMap(x=>x.generos||[]))].sort((a,b)=>a.localeCompare(b,'pt-BR'));
- $('guideGenre').innerHTML='<option value="">Todos os gêneros</option>'+genres.map(g=>'<option value="'+escAttr(g)+'">'+esc(g)+'</option>').join('');
- $('guideGenre').value=genres.includes(oldGenre)?oldGenre:'';
- const q=norm($('guideSearch').value),searchMode=$('guideSearchMode').value,type=$('guideType').value,era=$('guideEra').value,genre=$('guideGenre').value,status=$('guideStatus').value,sort=$('guideSort').value,collectionFilter=$('guideCollectionFilter')?.value||'all';
- let rows=guideCatalog.filter(x=>{
-  const year=Number(x.ano_inicio)||0;
-  const period=era==='all'?true:era==='unknown'?!year:Math.floor(year/10)*10===Number(era);
-  const owned=guideCollectionMatches(x).length>0;return (type==='Todos'||x.tipo===type)&&period&&(!genre||(x.generos||[]).includes(genre))&&(collectionFilter==='all'||(x.tipo==='Filme'&&(collectionFilter==='owned'?owned:!owned)))&&(!q||(searchMode==='exact'?norm(x.titulo)===q:norm([x.titulo,x.titulo_original,x.ano_inicio,(x.generos||[]).join(' '),x.sinopse].join(' ')).includes(q)));
- });
- const counts={ja_assisti:0,quero_assistir:0,assistindo:0,nao_assisti:0};guideStatuses.forEach(s=>{if(counts[s.status]!==undefined)counts[s.status]++});
- $('guideTotal').textContent=guideCatalogTotal.toLocaleString('pt-BR')+' títulos no catálogo';$('guideWatched').textContent=counts.ja_assisti+' assistidos';$('guideWant').textContent=counts.quero_assistir+' quero assistir';$('guideWatching').textContent=counts.assistindo+' assistindo';$('guideNotWatched').textContent=counts.nao_assisti+' não assistidos';
- if(status==='Todos')rows=rows.filter(x=>guideState(x.id)?.status!=='nao_tenho_interesse');else rows=rows.filter(x=>status==='nao_classificado'?!guideState(x.id):guideState(x.id)?.status===status);
- if(sort==='title')rows.sort((a,b)=>a.titulo.localeCompare(b.titulo,'pt-BR'));
- else if(sort==='old')rows.sort((a,b)=>(Number(a.ano_inicio)||9999)-(Number(b.ano_inicio)||9999));
- else rows.sort((a,b)=>(Number(b.ano_inicio)||0)-(Number(a.ano_inicio)||0));
- $('guideMessage').textContent=currentUser?'Sua classificação é salva na sua conta e não altera sua coleção física ou digital.':'Entre na sua conta para salvar sua classificação pessoal.';
- $('guideList').innerHTML=rows.length?rows.map(item=>{
-  const state=guideState(item.id),active=state?.status||'',year=item.ano_fim&&item.ano_fim!==item.ano_inicio?item.ano_inicio+'–'+item.ano_fim:(item.ano_inicio||'Ano não informado'),ownedMatches=guideCollectionMatches(item),collectionBadge=item.tipo!=='Filme'?'':ownedMatches.length?'<div class="guide-collection-badge"><span class="cp-acervo-mark"><svg class="cp-seal-icon" viewBox="0 0 44 52" aria-hidden="true"><path d="M12 2h20l-2 12 7 30-15-8L7 44l7-30z" fill="#a90019" stroke="#f0b84c" stroke-width="1.3"/><circle cx="22" cy="22" r="16" fill="#7d0012" stroke="#f5c65c" stroke-width="2.2"/><circle cx="22" cy="22" r="12.5" fill="none" stroke="#d9952e" stroke-width="1"/><path d="M15 24l4 4 10-12" fill="none" stroke="#ffe4a1" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span><strong>ACERVO CP</strong></span></span><span class="cp-collection-copy">FAZ PARTE DA MINHA COLEÇÃO <small>'+esc(guideCollectionLabel(ownedMatches))+'</small></span></div>':'<div class="guide-not-owned">Ainda não está na minha coleção</div>';
-  const cover=item.poster_url?'<img class="guide-poster" loading="lazy" src="'+escAttr(item.poster_url)+'" alt="Pôster de '+escAttr(item.titulo)+'">':'<div class="guide-poster guide-poster-empty">✦</div>';
-  const progress=item.tipo==='Série'&&active==='assistindo'&&(state?.temporada_atual||state?.episodio_atual)?'<div class="guide-meta">Temporada '+(state.temporada_atual||'—')+' · Episódio '+(state.episodio_atual||'—')+'</div>':'';
-  const buttons=['quero_assistir','assistindo','ja_assisti','nao_assisti','nao_tenho_interesse'].map(s=>'<button type="button" class="btn" data-guide-id="'+item.id+'" data-guide-status="'+s+'" aria-pressed="'+(active===s)+'" '+(!currentUser||isVisitor?'disabled':'')+'>'+guideStatusLabels[s]+'</button>').join('');
-  const history=guideWatchHistory.get(Number(item.id))||[],lastDate=history[0]?.assistido_em||state?.assistido_em||'';
-  const historyLabel=history.length?history.length+' '+(history.length===1?'exibição registrada':'exibições registradas')+(lastDate?' · última: '+formatGuideDate(lastDate):''):'Registrar data em que assistiu';
-  const historyButton='<button type="button" class="btn guide-history-button" data-guide-history="'+item.id+'" '+(!currentUser||isVisitor?'disabled':'')+' title="Registrar e consultar datas em que assistiu">📅 '+esc(historyLabel)+'</button>';
-  return '<article class="guide-row">'+cover+'<div class="guide-info">'+collectionBadge+'<h3>'+esc(item.titulo)+'</h3><div class="guide-meta">'+esc(item.tipo)+' · '+esc(year)+' · '+esc((item.generos||[]).join(' / ')||'Gênero não informado')+'</div><div class="guide-synopsis">'+esc(item.sinopse||'Sinopse ainda não cadastrada.')+'</div>'+progress+'</div><div class="guide-actions">'+buttons+historyButton+'</div></article>';
- }).join(''):'<div class="guide-empty">Nenhum título encontrado com esses filtros.</div>';
- $('guideList').querySelectorAll('[data-guide-id]').forEach(button=>button.addEventListener('click',()=>updateGuideStatus(Number(button.dataset.guideId),button.dataset.guideStatus)));
- $('guideList').querySelectorAll('[data-guide-history]').forEach(button=>button.addEventListener('click',()=>openGuideHistory(Number(button.dataset.guideHistory))));
-}
-
-function formatGuideDate(value){
- if(!value)return 'Data não informada';
- const [year,month,day]=String(value).slice(0,10).split('-').map(Number);
- return new Date(year,month-1,day).toLocaleDateString('pt-BR');
-}
-function openGuideHistory(catalogId){
- if(!currentUser||isVisitor){toast('Entre na sua conta para registrar as datas.');return;}
- const item=guideCatalog.find(row=>Number(row.id)===Number(catalogId));if(!item)return;
- $('guideHistoryCatalogId').value=String(catalogId);$('guideHistoryTitle').textContent=item.titulo;
- const today=new Date(),todayLocal=[today.getFullYear(),String(today.getMonth()+1).padStart(2,'0'),String(today.getDate()).padStart(2,'0')].join('-');
- $('guideHistoryDate').value=todayLocal;$('guideHistoryDate').max=todayLocal;
- $('guideHistoryMessage').textContent='Escolha o dia em que assistiu. Você pode registrar mais de uma exibição.';
- renderGuideHistoryEntries(catalogId);$('guideWatchHistoryDialog').showModal();
-}
-function renderGuideHistoryEntries(catalogId){
- const entries=guideWatchHistory.get(Number(catalogId))||[];
- $('guideHistoryEntries').innerHTML=entries.length?entries.map(entry=>'<div class="guide-history-entry"><span>📽 '+formatGuideDate(entry.assistido_em)+'</span><button type="button" class="btn mini" data-guide-history-delete="'+entry.id+'">Remover</button></div>').join(''):'<div class="guide-note">Nenhuma data registrada para este título.</div>';
- $('guideHistoryEntries').querySelectorAll('[data-guide-history-delete]').forEach(button=>button.addEventListener('click',()=>deleteGuideWatchDate(Number(catalogId),Number(button.dataset.guideHistoryDelete),button)));
-}
-async function saveGuideWatchDate(event){
- event.preventDefault();if(!currentUser||isVisitor)return;
- const catalogId=Number($('guideHistoryCatalogId').value),date=$('guideHistoryDate').value;
- if(!catalogId||!date){$('guideHistoryMessage').textContent='Selecione uma data válida.';return;}
- if(date>$('guideHistoryDate').max){$('guideHistoryMessage').textContent='A data não pode ser futura.';return;}
- const button=$('guideHistorySave');button.disabled=true;button.textContent='Salvando...';
- try{
-  const {data,error}=await db.from('guia_historico_exibicoes').insert({usuario_id:currentUser.id,catalogo_id:catalogId,assistido_em:date}).select('id,catalogo_id,assistido_em').single();
-  if(error){if(error.code==='23505')throw new Error('Essa data já está registrada para este filme.');throw error;}
-  const {data:statusData,error:statusError}=await db.from('guia_status_usuario').upsert({usuario_id:currentUser.id,catalogo_id:catalogId,status:'ja_assisti',assistido_em:date,atualizado_em:new Date().toISOString()},{onConflict:'usuario_id,catalogo_id'}).select().single();
-  if(statusError)console.warn('Data salva, mas a classificação não foi atualizada:',statusError);
-  const list=guideWatchHistory.get(catalogId)||[];list.push(data);list.sort((a,b)=>String(b.assistido_em).localeCompare(String(a.assistido_em)));guideWatchHistory.set(catalogId,list);
-  if(statusData)guideStatuses.set(catalogId,statusData);
-  renderGuideHistoryEntries(catalogId);renderGuide();$('guideHistoryMessage').textContent='Data registrada com sucesso.';toast('Data de exibição salva na nuvem.');
- }catch(error){$('guideHistoryMessage').textContent='Não foi possível salvar: '+(error.message||'erro desconhecido');}
- finally{button.disabled=false;button.textContent='Registrar data';}
-}
-async function deleteGuideWatchDate(catalogId,entryId,button){
- if(!currentUser||isVisitor)return;
- if(!confirm('Remover esta data do histórico?'))return;
- button.disabled=true;
- const {error}=await db.from('guia_historico_exibicoes').delete().eq('id',entryId).eq('usuario_id',currentUser.id);
- if(error){button.disabled=false;toast('Não foi possível remover: '+error.message);return;}
- const list=(guideWatchHistory.get(catalogId)||[]).filter(row=>Number(row.id)!==entryId);guideWatchHistory.set(catalogId,list);
- const latest=list[0]?.assistido_em||null;
- const {data,error:statusError}=await db.from('guia_status_usuario').update({assistido_em:latest,atualizado_em:new Date().toISOString()}).eq('usuario_id',currentUser.id).eq('catalogo_id',catalogId).select().maybeSingle();
- if(statusError)console.warn('Histórico removido; não foi possível atualizar a data resumida:',statusError);
- if(data)guideStatuses.set(catalogId,data);
- renderGuideHistoryEntries(catalogId);renderGuide();toast('Data removida do histórico.');
-}
-$('guideWatchHistoryForm').addEventListener('submit',saveGuideWatchDate);
-$('guideHistoryClose').addEventListener('click',()=>$('guideWatchHistoryDialog').close());
-
-async function updateGuideStatus(catalogId,status){
- if(!currentUser||isVisitor){toast('Entre na sua conta para classificar os títulos.');return}
- const item=guideCatalog.find(x=>Number(x.id)===catalogId),previous=guideState(catalogId);
- const payload={usuario_id:currentUser.id,catalogo_id:catalogId,status,atualizado_em:new Date().toISOString()};
- if(item?.tipo==='Série'&&status==='assistindo'){
-  const season=prompt('Temporada atual (opcional):',String(previous?.temporada_atual||''));if(season===null)return;
-  const episode=prompt('Episódio atual (opcional):',String(previous?.episodio_atual||''));if(episode===null)return;
-  payload.temporada_atual=season.trim()?Math.max(0,Number(season)||0):null;
-  payload.episodio_atual=episode.trim()?Math.max(0,Number(episode)||0):null;
- }
- const {data,error}=await db.from('guia_status_usuario').upsert(payload,{onConflict:'usuario_id,catalogo_id'}).select().single();
- if(error){toast('Não foi possível salvar: '+error.message);return}
- guideStatuses.set(catalogId,data);renderGuide();toast('Classificação salva na nuvem.');
-}
-function showGuideSection(section){
- $('collectionView').hidden=section!=='collection';$('guideView').hidden=section!=='guide';
- $('collectionTab').classList.toggle('active',section==='collection');$('guideTab').classList.toggle('active',section==='guide');
- if(section==='guide'&&!guideLoaded)loadGuide().catch(err=>{$('guideMessage').textContent='Não foi possível carregar o guia: '+err.message});
- if(section==='guide'&&guideLoaded)renderGuide();
-}
-$('collectionTab').addEventListener('click',()=>showGuideSection('collection'));
-$('guideTab').addEventListener('click',()=>showGuideSection('guide'));
-window.addEventListener('hashchange',()=>{if(location.hash==='#guideView')showGuideSection('guide');else if(location.hash==='#collectionView'||!location.hash)showGuideSection('collection')});
-async function importGuideTwenty(){
- const button=$('guideImport20Btn'),status=$('guideImport20Status');
- if(!currentUser||isVisitor){toast('Entre na sua conta para adicionar títulos ao guia.');return;}
- await loadGuide();const target=1500;let totalAdded=0,page=1,rounds=0,stopped=false;
- button.disabled=true;button.textContent='Importando catálogo...';if(target===0){status.textContent='Nenhum novo lote solicitado.';button.disabled=false;button.textContent='Importar mais 1.500 títulos';return;}
- try{
-  while(totalAdded<target&&rounds<90&&!stopped){
-   rounds++;status.textContent='Importando lote '+rounds+' · '+totalAdded+' de 1.500 títulos adicionados. Não feche esta página.';
-   const {data,error}=await db.functions.invoke('tmdb-guide',{body:{action:'batch20',page}});
-   if(error){let detail=error.message||'Falha ao chamar a função';try{const response=error.context;if(response?.clone){const payload=await response.clone().json();if(payload?.error)detail=payload.error;}}catch{}throw new Error(detail);}if(data?.error)throw new Error(data.error);
-   const added=Number(data?.inserted||0);totalAdded+=added;
-   page=Number(data?.next_page)>page?Number(data.next_page):page+1;
-   if(data?.exhausted||added===0)stopped=true;
-   await loadGuide();status.textContent='Importados '+totalAdded.toLocaleString('pt-BR')+' novos títulos · catálogo atualizado: '+guideCatalogTotal.toLocaleString('pt-BR')+' neste lote.';
-  }
-  await loadGuide();
-  status.textContent='Processo concluído: '+totalAdded.toLocaleString('pt-BR')+' novos títulos adicionados. O catálogo agora tem '+guideCatalogTotal.toLocaleString('pt-BR')+' títulos no total.'+(totalAdded<target?' A busca parou quando não encontrou mais títulos novos.':'');
-  toast(totalAdded+' títulos adicionados ao Guia Cinematográfico.');
- }catch(error){
-  await loadGuide().catch(()=>{});
-  status.textContent='Importação interrompida após '+totalAdded+' títulos. Detalhe técnico: '+(error?.message||'erro desconhecido')+'. Os títulos já gravados foram preservados; corrija a configuração indicada e tente novamente.';
-  toast('Importação interrompida. Os títulos já salvos foram preservados.');
- }finally{button.disabled=false;button.textContent='Importar mais 1.500 títulos';}
-}
-
-let guideExternalResults=[];
-function renderGuideExternalResults(){
- const host=$('guideExternalResults');if(!host)return;
- if(!guideExternalResults.length){host.innerHTML='';return;}
- host.innerHTML=guideExternalResults.map((item,index)=>{
-  const exists=guideCatalog.some(row=>row.fonte==='TMDB'&&String(row.fonte_id)===String(item.fonte_id));
-  const poster=item.poster_url?'<img loading="lazy" src="'+escAttr(item.poster_url)+'" alt="Pôster de '+escAttr(item.titulo)+'">':'<div class="guide-poster guide-poster-empty">✦</div>';
-  const year=item.ano_inicio||'Ano não informado';
-  return '<article class="guide-external-result">'+poster+'<div><h4>'+esc(item.titulo)+'</h4><p>'+esc(item.tipo)+' · '+esc(String(year))+' · '+esc((item.generos||[]).join(' / ')||'Gênero não informado')+'</p><p>'+esc(item.sinopse||'Sinopse não disponível.')+'</p></div><button type="button" class="btn '+(exists?'':'primary')+'" data-external-add="'+index+'" '+(exists||!currentUser||isVisitor?'disabled':'')+'>'+(exists?'Já está no Guia':(!currentUser||isVisitor?'Entre para adicionar':'Adicionar ao Guia'))+'</button></article>';
- }).join('');
- host.querySelectorAll('[data-external-add]').forEach(button=>button.addEventListener('click',()=>addExternalGuideTitle(Number(button.dataset.externalAdd),button)));
-}
-async function searchGuideExternal(event){
- event.preventDefault();
- const query=$('guideExternalQuery').value.trim(),status=$('guideExternalStatus'),button=$('guideExternalSearchBtn');
- if(!query){status.textContent='Digite o nome de um filme ou série.';return;}
- button.disabled=true;button.textContent='Pesquisando...';status.textContent='Consultando o catálogo externo do TMDB...';$('guideExternalResults').innerHTML='';
- try{
-  const {data,error}=await db.functions.invoke('tmdb-guide',{body:{action:'search',query,type:$('guideExternalType').value,page:1}});
-  if(error){let detail=error.message||'Falha ao consultar o TMDB';try{const response=error.context;if(response?.clone){const payload=await response.clone().json();if(payload?.error)detail=payload.error;}}catch{}throw new Error(detail);}
-  if(data?.error)throw new Error(data.error);
-  guideExternalResults=Array.isArray(data?.results)?data.results:[];
-  renderGuideExternalResults();
-  status.textContent=guideExternalResults.length?guideExternalResults.length+' resultado(s) encontrados. Confira o ano e o tipo antes de adicionar.':'Nenhum resultado encontrado. Tente o título original ou outra grafia.';
- }catch(error){status.textContent='Não foi possível pesquisar: '+(error?.message||'erro desconhecido')+'.';}
- finally{button.disabled=false;button.textContent='Buscar no TMDB';}
-}
-async function addExternalGuideTitle(index,button){
- const item=guideExternalResults[index];if(!item)return;
- if(!currentUser||isVisitor){toast('Entre na sua conta para adicionar títulos ao Guia.');return;}
- const duplicate=guideCatalog.find(row=>row.fonte==='TMDB'&&String(row.fonte_id)===String(item.fonte_id));
- if(duplicate){button.disabled=true;button.textContent='Já está no Guia';return;}
- button.disabled=true;button.textContent='Adicionando...';
- try{
-  const {data,error}=await db.from('guia_catalogo').insert(item).select().single();
-  if(error){
-   if(error.code==='23505'){await loadGuide();button.textContent='Já está no Guia';toast('Este título já estava cadastrado.');return;}
-   throw error;
-  }
-  guideCatalog.push(data);guideCatalogTotal++;renderGuide();renderGuideExternalResults();toast('“'+item.titulo+'” adicionado ao Guia Cinematográfico.');
- }catch(error){button.disabled=false;button.textContent='Adicionar ao Guia';toast('Não foi possível adicionar: '+(error?.message||'erro desconhecido'));}
-}
-$('guideExternalForm').addEventListener('submit',searchGuideExternal);
-
-$('guideImport20Btn').addEventListener('click',importGuideTwenty);
-['guideSearch','guideType','guideEra','guideGenre','guideStatus','guideSort','guideSearchMode','guideCollectionFilter'].forEach(id=>$(id).addEventListener(id==='guideSearch'?'input':'change',renderGuide));
-$('guideSearchClear').addEventListener('click',()=>{$('guideSearch').value='';$('guideSearchMode').value='contains';renderGuide();$('guideSearch').focus();});
 
 function render(){
  rebuildCatalogNumberMap();
@@ -3626,9 +3295,6 @@ window.openDigitalPlayer = openDigitalPlayer;
  const BUCKETS={carousel:'cineprime-carousel',archive:'cineprime-wallpapers',covers:'cineprime-capas'};
  const TABLES=[
   {name:'filmes',order:'id',conflict:'id'},
-  {name:'guia_catalogo',order:'id',conflict:'id'},
-  {name:'guia_status_usuario',order:'catalogo_id',conflict:'usuario_id,catalogo_id',filter:'usuario_id',removeId:true},
-  {name:'guia_historico_exibicoes',order:'assistido_em',conflict:'usuario_id,catalogo_id,assistido_em',filter:'usuario_id',removeId:true},
   {name:'cineprime_preferencias',order:'user_id',conflict:'user_id',filter:'user_id'},
   {name:'cineprime_configuracoes_visuais',order:'user_id',conflict:'user_id',filter:'user_id'},
   {name:'cineprime_carousel_images',order:'created_at',conflict:'storage_path',filter:'owner_id',removeId:true},
@@ -3734,7 +3400,7 @@ window.openDigitalPlayer = openDigitalPlayer;
   zip.file('backup-data.json',JSON.stringify(backup));
   zip.file('LEIA-ME.txt',
    'CINEPRIME — BACKUP GERAL\n\nData: '+createdAt+'\nConta: '+(currentUser.email||currentUser.id)+'\n\n'+
-   'Conteúdo: dados do catálogo, preferências, guia, histórico, playlists, favoritos, podcasts, MTV, arquivo de imagens e cópias dos arquivos de mídia referenciados no banco.\n'+
+   'Conteúdo: dados do catálogo, preferências, histórico, playlists, favoritos, podcasts, MTV, arquivo de imagens e cópias dos arquivos de mídia referenciados no banco.\n'+
    (programIncluded?'A cópia do programa está em program/index.html.\n':programNote+'\n')+
    '\nGuarde este ZIP em pelo menos dois locais seguros. Para recuperar, entre no CinePrime com a mesma conta administradora e use “Restaurar backup”.\n'+
    'A restauração mescla dados e não apaga registros que não constarem no ZIP. Dados com a mesma chave podem voltar à versão da data do backup.\n'
