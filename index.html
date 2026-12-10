@@ -1037,6 +1037,7 @@ body.cine-tv .shell>.cinema-intro{
 const SUPABASE_URL='https://ajfqoixqewykognhzgls.supabase.co';
 const SUPABASE_PUBLISHABLE_KEY='sb_publishable_ouAeLEXS702j-jK8GMGMNg_58w1-DFo';
 const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY,{auth:{storage:window.localStorage,storageKey:'sb-ajfqoixqewykognhzgls-auth-token',persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});
+window.CinePrimeAuth.attach(db);
 // Estado do carrossel inicializado antes de qualquer callback de autenticação ou renderização.
 var CAROUSEL_BUCKET='cineprime-carousel';
 var carouselImages=[],carouselManagerFilmKey='';
@@ -2068,28 +2069,7 @@ async function loadStartupModules(){
  if(failed.length)toast('Falha no carregamento: '+failed.join(' | '));
 }
 async function refreshSession(){
- // Aguarda o Supabase hidratar a sessão persistida antes de mostrar a tela de login.
- const storageKey='sb-ajfqoixqewykognhzgls-auth-token';
- let session=null,lastError=null;
- for(let attempt=0;attempt<10;attempt++){
-  try{
-   const {data,error}=await db.auth.getSession();
-   if(error)lastError=error;
-   if(data?.session?.user){session=data.session;break}
-   // Recupera explicitamente a sessão compartilhada com Podcasts/TV, se a hidratação inicial atrasar.
-   const raw=window.localStorage.getItem(storageKey);
-   if(raw){
-    const parsed=JSON.parse(raw);
-    const saved=parsed?.currentSession||parsed;
-    if(saved?.access_token&&saved?.refresh_token){
-     const restored=await db.auth.setSession({access_token:saved.access_token,refresh_token:saved.refresh_token});
-     if(!restored.error&&restored.data?.session?.user){session=restored.data.session;break}
-     if(restored.error)lastError=restored.error;
-    }
-   }
-  }catch(err){lastError=err;console.warn('Tentativa de recuperar sessão do CinePrime:',err)}
-  if(!session)await new Promise(resolve=>setTimeout(resolve,300));
- }
+ const session=await window.CinePrimeAuth.getSession(db,{retries:12,delayMs:250});
  currentUser=session?.user||null;
  isVisitor=false;
  if(!passwordRecoveryMode)setAuthView(!!currentUser);
@@ -2099,15 +2079,15 @@ async function refreshSession(){
    await loadStartupModules();
    if(navigateToRequestedPage())return;
    if(location.hash==='#guideView')showGuideSection('guide');else showGuideSection('collection');
-  }catch(e){
-   console.error(e);
-   toast('Não foi possível carregar os filmes: '+(e.message||'verifique as políticas de acesso.'));
+  }catch(error){
+   console.error('Falha ao inicializar a coleção após recuperar a sessão:',error);
+   toast('Não foi possível carregar os filmes: '+(error.message||'verifique a conexão.'));
   }
  }else{
-  if(lastError)console.warn('Sessão do CinePrime não recuperada após as tentativas:',lastError);
   if(!passwordRecoveryMode)setAuthView(false);
  }
 }
+
 function setupPasswordEye(inputId,buttonId){
  const input=$(inputId),button=$(buttonId);
  button.addEventListener('click',()=>{

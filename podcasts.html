@@ -80,6 +80,7 @@ body.player-silver .ibest-head{background:linear-gradient(90deg,#394754,#82919d,
 const SUPABASE_URL='https://ajfqoixqewykognhzgls.supabase.co';
 const SUPABASE_KEY='sb_publishable_ouAeLEXS702j-jK8GMGMNg_58w1-DFo';
 const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY,{auth:{storage:window.localStorage,storageKey:'sb-ajfqoixqewykognhzgls-auth-token',persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});
+window.CinePrimeAuth.attach(db);
 const $=id=>document.getElementById(id);
 let user=null,episodes=[],saved=new Map(),podcastFilter='all',current=null,saveTimer=null,visibleEpisodeLimit=80,searchTimer=null;
 const normalizeSearchText=value=>String(value||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLocaleLowerCase('pt-BR').replace(/[^a-z0-9]+/g,' ').trim();

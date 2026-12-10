@@ -36,7 +36,7 @@ input,select{width:100%;min-width:0;padding:11px 12px;background:#0e0e11;border:
 <section class="hero"><div class="eyebrow">CinePrime apresenta</div><h2>Uma central de trailers para sua coleção.</h2><p>Pesquise no TMDB, escolha o vídeo que deseja guardar, monte seu TOP 20 pessoal e organize um TOP 10 para cada ano de lançamento. Seus títulos ficam sincronizados na sua conta e podem ser alterados ou excluídos.</p></section>
 <section class="panel">
  <div class="head"><h3>Busca cega automática de trailers</h3><span class="muted">Não precisa informar o nome do filme</span></div>
- <p class="muted" style="margin:0 0 12px">O CinePrime percorre o catálogo do TMDB, procura vídeos do YouTube e apresenta somente os títulos que têm trailer ou teaser disponível. Nada é salvo sem a sua escolha.</p>
+ <p class="muted" style="margin:0 0 12px">O CinePrime percorre o catálogo do TMDB, procura vídeos do YouTube e apresenta somente os títulos que têm trailer ou teaser disponível. Nada é salvo sem a sua escolha. Use “Excluir” para retirar um resultado; se já estiver salvo, ele também será removido da biblioteca e dos rankings.</p>
  <form id="autoSearchForm" class="auto-search-grid">
   <select id="autoMode" aria-label="Categoria da busca">
    <option value="recent">Lançamentos recentes</option>
@@ -76,6 +76,7 @@ input,select{width:100%;min-width:0;padding:11px 12px;background:#0e0e11;border:
 'use strict';
 const SUPABASE_URL='https://ajfqoixqewykognhzgls.supabase.co',SUPABASE_KEY='sb_publishable_ouAeLEXS702j-jK8GMGMNg_58w1-DFo';
 const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY,{auth:{storage:localStorage,storageKey:window.CinePrimeAuth.storageKey,persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});
+window.CinePrimeAuth.attach(db);
 const $=id=>document.getElementById(id),esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const labels={lancamento:'Lançamento',classico:'Clássico',outros:'Outros'};
 let user=null,rows=[],found=[],filter='todos';
@@ -92,12 +93,28 @@ async function load(){const {data,error}=await db.from('cineprime_trailers').sel
 function status(id,msg){$(id).textContent=msg||'';}
 function renderAutoResults(items){
  const host=$('autoResults');
- if(!items.length){host.innerHTML='<div class="empty">Não encontrei trailers disponíveis nos títulos consultados. Tente outra categoria ou ano.</div>';return;}
- host.innerHTML=items.map((x,i)=>{
-  const video=x._videos[0],duplicate=rows.some(r=>r.trailer_youtube_id===video.key);
-  const poster=x.poster_url?'<img class="poster" loading="lazy" src="'+esc(x.poster_url)+'" alt="">' : '<div class="poster empty">▶</div>';
-  return '<article class="result">'+poster+'<div><h4>'+esc(x.titulo)+'</h4><p>'+esc(x.tipo)+' · '+esc(x.ano_inicio||'Ano não informado')+'</p><p>'+esc(video.name||'Trailer')+' · '+(video.official?'Canal oficial':'Vídeo disponível')+' · '+esc(video.language||'idioma não informado')+'</p><button class="btn primary" data-act="save-found" data-i="'+i+'" data-v="0" '+(duplicate?'disabled data-saved="true"':'')+'>'+(duplicate?'Já está salvo':'＋ Adicionar à biblioteca')+'</button></div></article>';
- }).join("");
+ if(!items.length){
+  host.innerHTML='<div class="empty">Nenhum resultado restante nesta busca. Você pode iniciar outra pesquisa a qualquer momento.</div>';
+  return;
+ }
+ host.innerHTML=items.map((item,index)=>{
+  const video=item._videos[0];
+  const saved=rows.find(row=>row.trailer_youtube_id===video.key);
+  const poster=item.poster_url
+   ? '<img class="poster" loading="lazy" src="'+esc(item.poster_url)+'" alt="">'
+   : '<div class="poster empty">▶</div>';
+  const addButton=saved
+   ? '<button class="btn" type="button" disabled>Já está salvo</button>'
+   : '<button class="btn primary" type="button" data-act="save-found" data-i="'+index+'" data-v="0">＋ Adicionar</button>';
+  const deleteLabel=saved?'Excluir da biblioteca':'Excluir da busca';
+  return '<article class="result">'+poster+
+   '<div><h4>'+esc(item.titulo)+'</h4>'+
+   '<p>'+esc(item.tipo)+' · '+esc(item.ano_inicio||'Ano não informado')+'</p>'+
+   '<p>'+esc(video.name||'Trailer')+' · '+(video.official?'Canal oficial':'Vídeo disponível')+' · '+esc(video.language||'idioma não informado')+'</p>'+
+   '<div class="result-actions">'+addButton+
+   '<button class="btn danger" type="button" data-act="delete-auto" data-i="'+index+'" title="'+deleteLabel+'">Excluir</button>'+
+   '</div></div></article>';
+ }).join('');
 }
 function updateAutoYear(){
  const isYear=$('autoMode').value==='year',field=$('autoYear');
@@ -178,7 +195,25 @@ async function move(id,kind,dir){const r=rows.find(x=>x.id===id);if(!r)return;co
 function card(r){const cover=r.backdrop_url||r.poster_url||'';return '<article class="media"><div class="thumb">'+(cover?'<img loading="lazy" src="'+esc(cover)+'" alt="">':'')+'<button aria-label="Reproduzir" data-act="play" data-id="'+r.id+'">▶</button></div><div class="body"><span class="pill">'+esc(labels[r.section]||'Outros')+'</span><h4>'+esc(r.title)+'</h4><div class="meta">'+esc(r.release_year||'Ano não informado')+' · '+(r.media_type==='tv'?'Série':'Filme')+(r.trailer_official?' · Oficial':'')+'</div><select data-act="category" data-id="'+r.id+'"><option value="lancamento" '+(r.section==='lancamento'?'selected':'')+'>Lançamento</option><option value="classico" '+(r.section==='classico'?'selected':'')+'>Clássico</option><option value="outros" '+(r.section==='outros'?'selected':'')+'>Outros</option></select><div class="actions"><button class="btn" data-act="top20" data-id="'+r.id+'">'+(r.top20_position!=null?'Retirar TOP 20':'＋ TOP 20')+'</button><button class="btn" data-act="annual" data-id="'+r.id+'">'+(r.year_top10_position!=null?'Retirar TOP 10':'＋ TOP 10')+'</button><button class="btn danger" data-act="delete" data-id="'+r.id+'">Excluir</button></div></div></article>';}
 function rankRow(r,kind,n){return '<div class="rank-row"><div class="rank">'+n+'</div>'+(r.poster_url?'<img src="'+esc(r.poster_url)+'" alt="">':'<div></div>')+'<div><strong>'+esc(r.title)+'</strong><small>'+esc(r.release_year||'Ano não informado')+' · '+esc(r.trailer_title||'Trailer')+'</small></div><div class="rank-actions"><button class="btn" data-act="up" data-kind="'+kind+'" data-id="'+r.id+'">↑</button><button class="btn" data-act="down" data-kind="'+kind+'" data-id="'+r.id+'">↓</button><button class="btn danger" data-act="remove-rank" data-kind="'+kind+'" data-id="'+r.id+'">Retirar</button></div></div>';}
 function render(){const visible=filter==='todos'?rows:rows.filter(r=>r.section===filter);$('count').textContent=rows.length+' trailers salvos';$('library').innerHTML=visible.length?visible.map(card).join(''):'<div class="empty">Nenhum trailer nesta categoria. Pesquise um título acima para adicionar.</div>';const t=top20();$('top20').innerHTML=t.length?t.map((r,i)=>rankRow(r,'top20',i+1)).join(''):'<div class="empty">Seu TOP 20 está vazio. Escolha os trailers na biblioteca. Limite de 20.</div>';const ys=[...new Set(rows.filter(r=>r.year_top10_position!=null&&r.release_year).map(r=>Number(r.release_year)))].sort((a,b)=>b-a);$('annual').innerHTML=ys.length?ys.map(y=>'<section class="year-group"><h4>TOP 10 · '+y+'</h4><div class="rank-list">'+annual(y).map((r,i)=>rankRow(r,'annual',i+1)).join('')+'</div></section>').join(''):'<div class="empty">Selecione trailers na biblioteca para montar o TOP 10 de cada ano de lançamento.</div>';}
-async function action(btn){const a=btn.dataset.act,id=Number(btn.dataset.id);if(a==='videos'){await showVideos(Number(btn.dataset.i),btn);return;}if(a==='save-found'){await saveFound(Number(btn.dataset.i),Number(btn.dataset.v),btn);return;}if(a==='play'){const r=rows.find(x=>x.id===id);if(r){$('playerTitle').textContent=r.title+' · '+(r.trailer_title||'Trailer');$('frame').src=embed(r.trailer_youtube_id);$('player').classList.add('open');}return;}if(a==='top20'||a==='annual'){await rankToggle(id,a);render();return;}if(a==='up'||a==='down'){await move(id,btn.dataset.kind,a==='up'?-1:1);render();return;}if(a==='remove-rank'){const r=rows.find(x=>x.id===id);if(!r)return;const k=btn.dataset.kind,f=k==='top20'?'top20_position':'year_top10_position';await update(id,{[f]:null});await normalize(k,r.release_year);render();return;}if(a==='delete'){const r=rows.find(x=>x.id===id);if(!r||!confirm('Excluir “'+r.title+'” da biblioteca?'))return;const {error}=await db.from('cineprime_trailers').delete().eq('id',id).eq('owner_id',user.id);if(error)throw error;rows=rows.filter(x=>x.id!==id);await normalize('top20');const years=[...new Set(rows.filter(x=>x.year_top10_position!=null).map(x=>x.release_year))];for(const y of years)await normalize('annual',y);render();return;}}
+async function action(btn){const a=btn.dataset.act,id=Number(btn.dataset.id);if(a==='videos'){await showVideos(Number(btn.dataset.i),btn);return;}if(a==='save-found'){await saveFound(Number(btn.dataset.i),Number(btn.dataset.v),btn);return;}if(a==='delete-auto'){
+ const index=Number(btn.dataset.i),item=found[index];
+ if(!item)return;
+ const video=item._videos?.[0],saved=rows.find(row=>row.trailer_youtube_id===video?.key);
+ if(saved){
+  if(!confirm('Excluir “'+saved.title+'” da biblioteca e retirar dos rankings?'))return;
+  const {error}=await db.from('cineprime_trailers').delete().eq('id',saved.id).eq('owner_id',user.id);
+  if(error)throw error;
+  rows=rows.filter(row=>Number(row.id)!==Number(saved.id));
+  await normalize('top20');
+  const years=[...new Set(rows.filter(row=>row.year_top10_position!=null).map(row=>row.release_year))];
+  for(const year of years)await normalize('annual',year);
+  render();
+ }
+ found.splice(index,1);
+ renderAutoResults(found);
+ status('autoStatus',saved?'Trailer excluído da biblioteca e dos rankings.':'Resultado retirado desta busca.');
+ return;
+}if(a==='play'){const r=rows.find(x=>x.id===id);if(r){$('playerTitle').textContent=r.title+' · '+(r.trailer_title||'Trailer');$('frame').src=embed(r.trailer_youtube_id);$('player').classList.add('open');}return;}if(a==='top20'||a==='annual'){await rankToggle(id,a);render();return;}if(a==='up'||a==='down'){await move(id,btn.dataset.kind,a==='up'?-1:1);render();return;}if(a==='remove-rank'){const r=rows.find(x=>x.id===id);if(!r)return;const k=btn.dataset.kind,f=k==='top20'?'top20_position':'year_top10_position';await update(id,{[f]:null});await normalize(k,r.release_year);render();return;}if(a==='delete'){const r=rows.find(x=>x.id===id);if(!r||!confirm('Excluir “'+r.title+'” da biblioteca?'))return;const {error}=await db.from('cineprime_trailers').delete().eq('id',id).eq('owner_id',user.id);if(error)throw error;rows=rows.filter(x=>x.id!==id);await normalize('top20');const years=[...new Set(rows.filter(x=>x.year_top10_position!=null).map(x=>x.release_year))];for(const y of years)await normalize('annual',y);render();return;}}
 document.addEventListener('click',async e=>{const b=e.target.closest('button[data-act]');if(!b)return;b.disabled=true;try{await action(b);}catch(err){alert('Não foi possível concluir: '+err.message);}finally{if(b.isConnected&&b.dataset.saved!=='true')b.disabled=false;}});
 document.addEventListener('change',async e=>{const s=e.target.closest('select[data-act="category"]');if(!s)return;try{await update(Number(s.dataset.id),{section:s.value});render();}catch(err){alert(err.message);}});
 $('searchForm').addEventListener('submit',search);$('manualForm').addEventListener('submit',manual);

@@ -354,6 +354,7 @@ document.getElementById('mtvCastButton')?.addEventListener('click',()=>{
 const MTV_SUPABASE_URL="https://ajfqoixqewykognhzgls.supabase.co";
 const MTV_SUPABASE_PUBLISHABLE_KEY="sb_publishable_ouAeLEXS702j-jK8GMGMNg_58w1-DFo";
 const mtvDb=window.supabase.createClient(MTV_SUPABASE_URL,MTV_SUPABASE_PUBLISHABLE_KEY,{auth:{storage:window.localStorage,storageKey:"sb-ajfqoixqewykognhzgls-auth-token",persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});
+window.CinePrimeAuth.attach(mtvDb);
 let mtvLoveCurrentUser=null,mtvLoveLinksLoaded=false,mtvLoveLinksPromise=null;
 let mtvFrame=document.getElementById('mtvFrame');
 const mtvFrameHost=document.getElementById('mtvFrameHost');

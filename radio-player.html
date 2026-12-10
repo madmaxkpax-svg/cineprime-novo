@@ -667,6 +667,7 @@ main{width:100%;max-width:660px;margin:0 auto;padding:12px 16px 15px}
  const SUPABASE_URL='https://ajfqoixqewykognhzgls.supabase.co';
  const SUPABASE_KEY='sb_publishable_ouAeLEXS702j-jK8GMGMNg_58w1-DFo';
  const songDb=window.supabase?.createClient(SUPABASE_URL,SUPABASE_KEY,{auth:{storage:window.localStorage,storageKey:'sb-ajfqoixqewykognhzgls-auth-token',persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});
+ if(songDb)window.CinePrimeAuth.attach(songDb);
  async function loadFavoriteSongs(){
   const host=$('favoriteSongsList');if(!songDb){host.textContent='Serviço de nuvem indisponível.';return}
   const session=await window.CinePrimeAuth.getSession(songDb);
