@@ -193,6 +193,7 @@ footer{border-top:1px solid var(--line);margin-top:32px;padding-top:14px;color:v
 <a class="cine-nav-link" href="./index.html#guideView" style="display:inline-flex;align-items:center;gap:9px;min-height:46px;padding:6px 14px 6px 7px;border:1px solid #b99a5855;border-radius:999px;background:linear-gradient(145deg,#1b1b20,#101013);color:#f4f0e8;text-decoration:none;font-size:12px;font-weight:800;letter-spacing:.03em"><span style="width:32px;height:32px;flex:0 0 32px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 35% 28%,#f5d56f,#d27b1b 62%,#8f3e12);border:1px solid #ffe08b;color:#17110b;font-size:9px;font-weight:1000">GUIA</span> Guia de filmes</a>
 <a class="cine-nav-link" href="./podcasts.html" style="display:inline-flex;align-items:center;gap:9px;min-height:46px;padding:6px 14px 6px 7px;border:1px solid #b99a5855;border-radius:999px;background:linear-gradient(145deg,#1b1b20,#101013);color:#f4f0e8;text-decoration:none;font-size:12px;font-weight:800;letter-spacing:.03em"><span style="width:32px;height:32px;flex:0 0 32px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 35% 28%,#f5d56f,#d27b1b 62%,#8f3e12);border:1px solid #ffe08b;color:#17110b;font-size:15px;font-weight:1000">♫</span> Podcasts</a>
 <a class="cine-nav-link active" aria-current="page" href="./tv24.html" style="display:inline-flex;align-items:center;gap:9px;min-height:46px;padding:6px 14px 6px 7px;border:1px solid #b99a5855;border-radius:999px;background:linear-gradient(145deg,#1b1b20,#101013);color:#f4f0e8;text-decoration:none;font-size:12px;font-weight:800;letter-spacing:.03em"><span style="width:32px;height:32px;flex:0 0 32px;border-radius:44% 56% 50% 48%;display:grid;place-items:center;background:radial-gradient(circle at 35% 28%,#f5d56f,#d27b1b 62%,#8f3e12);border:1px solid #ffe08b;color:#17110b;font-size:10px;font-weight:1000">MTV</span> MTV</a>
+<a class="cine-nav-link" href="./trailers.html" style="display:inline-flex;align-items:center;gap:9px;min-height:46px;padding:6px 14px 6px 7px;border:1px solid #b99a5855;border-radius:999px;background:linear-gradient(145deg,#1b1b20,#101013);color:#f4f0e8;text-decoration:none;font-size:12px;font-weight:800;letter-spacing:.03em"><span style="width:32px;height:32px;flex:0 0 32px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 35% 28%,#f5d56f,#d27b1b 62%,#8f3e12);border:1px solid #ffe08b;color:#17110b;font-size:14px;font-weight:1000">▶</span> Trailers</a>
 </nav>
 <section class="hero"><div class="eyebrow">CINEPRIME MUSIC TELEVISION</div><h2>MTV — a trilha sonora de uma geração.</h2><p>Clipes, especiais e programas que marcaram época. Escolha uma faixa da programação e assista dentro do CinePrime.</p></section>
 <section class="mtv-section mtv-featured" id="mtvClips">
@@ -305,6 +306,7 @@ footer{border-top:1px solid var(--line);margin-top:32px;padding-top:14px;color:v
 <footer>CinePrime TV 24 Horas · Primeira versão do layout e catálogo de programação.</footer>
 </main>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="./cineprime-auth.js"></script>
 <script>
 const MTV_CAST_APP_ID='REPLACE_WITH_CAST_APP_ID';
 const MTV_CAST_NAMESPACE='urn:x-cast:com.cineprime.mtv';
@@ -578,11 +580,11 @@ async function loadMtvLoveVideoLinks(){
  if(mtvLoveLinksPromise)return mtvLoveLinksPromise;
  mtvLoveLinksPromise=(async()=>{
   const [{data:sessionData},{data,error}]=await Promise.all([
-   mtvDb.auth.getSession(),
+   window.CinePrimeAuth.getSession(mtvDb),
    mtvDb.from('mtv_love_video_links').select('song_key,video_id,video_url,video_title')
   ]);
   if(error)throw error;
-  mtvLoveCurrentUser=sessionData?.session?.user||null;
+  mtvLoveCurrentUser=sessionData?.user||null;
   const byKey=new Map((data||[]).map(row=>[row.song_key,row]));
   mtvLoveSongs.forEach(song=>{
    const saved=byKey.get(getMtvLoveSongKey(song));
@@ -618,7 +620,7 @@ function parseMtvYouTubeVideoId(raw){
 }
 async function saveMtvLoveVideoLink(index,button){
  const song=mtvLoveSongs[index];if(!song)return;
- const {data:{session}}=await mtvDb.auth.getSession();
+ const session=await window.CinePrimeAuth.getSession(mtvDb);
  if(!session?.user){alert('Para vincular ou trocar um videoclipe, entre primeiro na sua conta do CinePrime e volte a esta página.');return;}
  const raw=prompt('Cole o endereço do videoclipe do YouTube para:\n'+song.title+' — '+song.artist+'\n\nAceita youtube.com/watch, youtu.be, shorts ou o ID de 11 caracteres.');
  if(!raw)return;
