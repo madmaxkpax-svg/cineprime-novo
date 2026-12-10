@@ -2055,7 +2055,7 @@ $('cineMusicManagerClose').addEventListener('click',()=>$('cineMusicManagerDialo
 $('cineMusicAdd').addEventListener('click',cineMusicAddTrack);
 
 async function loadStartupModules(){
- const jobs=[['catálogo',loadFilms],['Guia de Filmes',loadGuide],['carrossel de imagens',loadCarouselImages],['playlist musical',cineMusicLoadPlaylist]];
+ const jobs=[['catálogo',loadFilms],['carrossel de imagens',loadCarouselImages],['playlist musical',cineMusicLoadPlaylist]];
  const results=await Promise.allSettled(jobs.map(([,load])=>load()));
  const failed=[];
  results.forEach((result,index)=>{
