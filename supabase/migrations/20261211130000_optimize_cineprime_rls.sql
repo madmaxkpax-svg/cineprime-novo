@@ -1,5 +1,3 @@
--- Recreate the current CinePrime RLS policies with scalar-subquery auth.uid()
--- so Postgres evaluates the auth expression once per statement.
 drop policy if exists cineprime_config_visuais_insert on public.cineprime_configuracoes_visuais;
 create policy cineprime_config_visuais_insert on public.cineprime_configuracoes_visuais
 for insert to authenticated with check ((select auth.uid()) = user_id);
@@ -14,6 +12,9 @@ for update to authenticated using ((select auth.uid()) = user_id)
 with check ((select auth.uid()) = user_id);
 
 drop policy if exists "Owners manage CinePrime music playlists" on public.cineprime_music_tracks;
+drop policy if exists "Owners insert CinePrime music playlists" on public.cineprime_music_tracks;
+drop policy if exists "Owners update CinePrime music playlists" on public.cineprime_music_tracks;
+drop policy if exists "Owners delete CinePrime music playlists" on public.cineprime_music_tracks;
 create policy "Owners insert CinePrime music playlists" on public.cineprime_music_tracks
 for insert to authenticated with check (owner_id = (select auth.uid()));
 create policy "Owners update CinePrime music playlists" on public.cineprime_music_tracks
@@ -67,6 +68,9 @@ for select to authenticated
 using ((select auth.uid()) = '88d18d5c-eec2-48df-8008-80ae18f4af64'::uuid);
 
 drop policy if exists "CinePrime admin manages MTV channels" on public.cineprime_mtv_channels;
+drop policy if exists "CinePrime admin inserts MTV channels" on public.cineprime_mtv_channels;
+drop policy if exists "CinePrime admin updates MTV channels" on public.cineprime_mtv_channels;
+drop policy if exists "CinePrime admin deletes MTV channels" on public.cineprime_mtv_channels;
 create policy "CinePrime admin inserts MTV channels" on public.cineprime_mtv_channels
 for insert to authenticated
 with check ((select auth.uid()) = '88d18d5c-eec2-48df-8008-80ae18f4af64'::uuid);
@@ -79,6 +83,9 @@ for delete to authenticated
 using ((select auth.uid()) = '88d18d5c-eec2-48df-8008-80ae18f4af64'::uuid);
 
 drop policy if exists "CinePrime admin manages podcast sources" on public.cineprime_podcast_sources;
+drop policy if exists "CinePrime admin inserts podcast sources" on public.cineprime_podcast_sources;
+drop policy if exists "CinePrime admin updates podcast sources" on public.cineprime_podcast_sources;
+drop policy if exists "CinePrime admin deletes podcast sources" on public.cineprime_podcast_sources;
 create policy "CinePrime admin inserts podcast sources" on public.cineprime_podcast_sources
 for insert to authenticated
 with check ((select auth.uid()) = '88d18d5c-eec2-48df-8008-80ae18f4af64'::uuid);
@@ -90,6 +97,4 @@ create policy "CinePrime admin deletes podcast sources" on public.cineprime_podc
 for delete to authenticated
 using ((select auth.uid()) = '88d18d5c-eec2-48df-8008-80ae18f4af64'::uuid);
 
--- The function remains attached to the ensure_rls DDL event trigger;
--- it is no longer directly executable through the exposed Data API.
 revoke execute on function public.rls_auto_enable() from public, anon, authenticated;
