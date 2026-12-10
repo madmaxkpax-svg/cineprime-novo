@@ -4,7 +4,7 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>CinePrime · Podcasts</title>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="./cineprime-auth.js"></script>
+<script src="./cineprime-auth.js?v=20261210-session3"></script>
 <style>
 :root{--accent:#26d9ff;--bg:#070a12;--panel:#101827;--line:#294255;--muted:#9aafc0;--text:#edf8ff}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:14px/1.5 Inter,Arial,sans-serif;min-height:100vh}
@@ -79,7 +79,7 @@ body.player-silver .ibest-head{background:linear-gradient(90deg,#394754,#82919d,
 <script>
 const SUPABASE_URL='https://ajfqoixqewykognhzgls.supabase.co';
 const SUPABASE_KEY='sb_publishable_ouAeLEXS702j-jK8GMGMNg_58w1-DFo';
-const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY,{auth:{storage:window.localStorage,storageKey:'sb-ajfqoixqewykognhzgls-auth-token',persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});
+const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY,{auth:{storage:window.CinePrimeAuth.storage,storageKey:'sb-ajfqoixqewykognhzgls-auth-token',persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});
 window.CinePrimeAuth.attach(db);
 const $=id=>document.getElementById(id);
 let user=null,episodes=[],saved=new Map(),podcastFilter='all',current=null,saveTimer=null,visibleEpisodeLimit=80,searchTimer=null;

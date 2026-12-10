@@ -307,7 +307,7 @@ footer{border-top:1px solid var(--line);margin-top:32px;padding-top:14px;color:v
 <footer>CinePrime TV 24 Horas · Primeira versão do layout e catálogo de programação.</footer>
 </main>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="./cineprime-auth.js"></script>
+<script src="./cineprime-auth.js?v=20261210-session3"></script>
 <script>
 const MTV_CAST_APP_ID='REPLACE_WITH_CAST_APP_ID';
 const MTV_CAST_NAMESPACE='urn:x-cast:com.cineprime.mtv';
@@ -353,7 +353,7 @@ document.getElementById('mtvCastButton')?.addEventListener('click',()=>{
 });
 const MTV_SUPABASE_URL="https://ajfqoixqewykognhzgls.supabase.co";
 const MTV_SUPABASE_PUBLISHABLE_KEY="sb_publishable_ouAeLEXS702j-jK8GMGMNg_58w1-DFo";
-const mtvDb=window.supabase.createClient(MTV_SUPABASE_URL,MTV_SUPABASE_PUBLISHABLE_KEY,{auth:{storage:window.localStorage,storageKey:"sb-ajfqoixqewykognhzgls-auth-token",persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});
+const mtvDb=window.supabase.createClient(MTV_SUPABASE_URL,MTV_SUPABASE_PUBLISHABLE_KEY,{auth:{storage:window.CinePrimeAuth.storage,storageKey:"sb-ajfqoixqewykognhzgls-auth-token",persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});
 window.CinePrimeAuth.attach(mtvDb);
 let mtvLoveCurrentUser=null,mtvLoveLinksLoaded=false,mtvLoveLinksPromise=null;
 let mtvFrame=document.getElementById('mtvFrame');
