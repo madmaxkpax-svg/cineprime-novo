@@ -47,7 +47,7 @@ body.player-silver .ibest-head{background:linear-gradient(90deg,#394754,#82919d,
 <style id="cineprime-glass-nav">.cine-nav-link{position:relative;overflow:hidden;transition:background .2s,border-color .2s,box-shadow .2s;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}.cine-nav-link::after{content:"";position:absolute;inset:0;pointer-events:none;border-radius:inherit;background:linear-gradient(135deg,rgba(255,255,255,.13),transparent 48%)}.cine-nav-link.active,.cine-nav-link[aria-current="page"]{background:linear-gradient(135deg,rgba(28,150,82,.58),rgba(9,76,43,.72))!important;border-color:rgba(106,255,167,.85)!important;color:#effff4!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.32),0 0 0 1px rgba(45,220,115,.22),0 0 18px rgba(36,190,94,.25)}.cine-nav-link.active span,.cine-nav-link[aria-current="page"] span{background:radial-gradient(circle at 35% 25%,#c6ffd8,#35c978 60%,#126638)!important;border-color:#b8ffcf!important;color:#062b16!important}</style></head>
 <body>
 <div class="wrap">
-<header class="top"><div class="brand">CINEPRIME<strong>PODCASTS</strong></div><div class="actions"><button id="back">← Voltar ao CinePrime</button><button id="refresh">⟳ Carregar novos episódios</button><button id="settingsBtn">⚙ Aparência</button></div></header>
+<header class="top"><div class="brand">CINEPRIME<strong>PODCASTS</strong></div><div class="actions"><button id="back">← Voltar ao CinePrime</button><button id="refresh">⟳ Carregar novos episódios</button><a class="btn" href="./media-admin.html" style="text-decoration:none">⚙ Painel de atualização</a><button id="settingsBtn">⚙ Aparência</button></div></header>
 <nav aria-label="Navegação principal do CinePrime" style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:13px 0 18px;margin:0 0 12px;border-bottom:1px solid #ffffff18">
 <a class="cine-nav-link" href="./index.html#collectionView" style="display:inline-flex;align-items:center;gap:9px;min-height:46px;padding:6px 14px 6px 7px;border:1px solid #b99a5855;border-radius:999px;background:linear-gradient(145deg,#1b1b20,#101013);color:#f4f0e8;text-decoration:none;font-size:12px;font-weight:800;letter-spacing:.03em"><span style="width:32px;height:32px;flex:0 0 32px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 35% 28%,#f5d56f,#d27b1b 62%,#8f3e12);border:1px solid #ffe08b;color:#17110b;font-size:9px;font-weight:1000">CP</span> Minha coleção</a>
 <a class="cine-nav-link" href="./index.html#guideView" style="display:inline-flex;align-items:center;gap:9px;min-height:46px;padding:6px 14px 6px 7px;border:1px solid #b99a5855;border-radius:999px;background:linear-gradient(145deg,#1b1b20,#101013);color:#f4f0e8;text-decoration:none;font-size:12px;font-weight:800;letter-spacing:.03em"><span style="width:32px;height:32px;flex:0 0 32px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 35% 28%,#f5d56f,#d27b1b 62%,#8f3e12);border:1px solid #ffe08b;color:#17110b;font-size:9px;font-weight:1000">GUIA</span> Guia de filmes</a>
@@ -56,7 +56,7 @@ body.player-silver .ibest-head{background:linear-gradient(90deg,#394754,#82919d,
 </nav>
 <section class="hero"><h1>Seu arquivo de cinema em áudio</h1><p>RapaduraCast e Cinecast em uma biblioteca pessoal. Continue de onde parou, marque os episódios ouvidos, dê notas e monte seu ranking.</p><div class="stats"><button type="button" class="stat stat-action" id="openAll" title="Ver todos os episódios"><b id="countAll">0</b> episódios <span aria-hidden="true">↗</span></button><button type="button" class="stat stat-action" id="openDone" title="Ver episódios já ouvidos"><b id="countDone">0</b> ouvidos <span aria-hidden="true">↗</span></button><button type="button" class="stat stat-action" id="openInProgress" title="Abrir episódio em andamento"><b id="countListen">0</b> em andamento <span aria-hidden="true">↗</span></button><button type="button" class="stat stat-action" id="openTop" title="Ver episódios mais bem avaliados"><b id="countTop">0</b> no Top <span aria-hidden="true">↗</span></button></div></section>
 <div class="toolbar"><input id="search" placeholder="Buscar episódio, filme ou tema…"><select id="statusFilter"><option value="all">Todos os estados</option><option value="nao_ouvido">Não ouvidos</option><option value="ouvindo">Estou ouvindo</option><option value="ouvido">Já ouvi</option><option value="favorito">Favoritos</option><option value="top">Meu Top (nota 8+)</option></select><select id="sort"><option value="recent">Mais recentes</option><option value="old">Mais antigos</option><option value="rank">Melhor avaliados</option><option value="title">Título A–Z</option></select></div>
-<nav class="tabs"><button class="active" data-podcast="all">Todos</button><button data-podcast="rapaduracast"><img class="podcast-logo" src="https://i.scdn.co/image/ab6765630000ba8a87069e2c43232e374fde56aa" alt=""> RapaduraCast</button><button data-podcast="cinecast"><img class="podcast-logo" src="./assets/cinecast-logo.svg" alt=""> Cinecast</button></nav>
+<nav class="tabs" id="podcastFilters" aria-label="Filtrar por programa"><button class="active" data-podcast="all">Todos</button></nav>
 <div class="layout"><section><div id="episodes" class="episodes"><div class="empty">Carregando a biblioteca de podcasts…</div></div></section>
 <aside class="side">
 <section class="panel"><div class="player-panel-head"><h2>PLAYER DE PODCAST</h2><button id="pipButton" type="button" title="Destacar player em janela flutuante">▣ Destacar</button></div>
@@ -105,19 +105,24 @@ function safeId(podcast,e){
 }
 const FEEDS_ENDPOINT=SUPABASE_URL+'/functions/v1/cineprime-podcast-feeds';
 async function refreshFeeds(){
- $('refresh').disabled=true;$('refresh').textContent='⟳ Atualizando…';$('episodes').innerHTML='<div class="empty">Consultando a biblioteca de episódios…</div>';
+ $('refresh').disabled=true;$('refresh').textContent='⟳ Atualizando…';$('episodes').innerHTML='<div class="empty">Consultando as fontes cadastradas…</div>';
  try{
   const response=await fetch(FEEDS_ENDPOINT,{method:'GET',headers:{apikey:SUPABASE_KEY,Accept:'application/json'},cache:'no-store'});
   if(!response.ok)throw Error('Servidor de podcasts respondeu HTTP '+response.status);
   const data=await response.json();
-  const merged=[...(data.rapaduracast||[]),...(data.cinecast||[])];
-  if(!merged.length)throw Error([data.errors?.rapaduracast,data.errors?.cinecast].filter(Boolean).join(' · ')||'As fontes não retornaram episódios.');
-  const map=new Map(episodes.map(e=>[e.id,e]));
-  for(const e of merged){e.id=safeId(e.podcast,e);e._searchText=normalizeSearchText((String(e.title||'')+' '+String(e.description||'')).replace(/<[^>]*>/g,' ').replace(/&nbsp;|&#160;/gi,' '));map.set(e.id,e)}
-  episodes=[...map.values()];
+  const groups=data.feeds||{};
+  const merged=Object.entries(groups).flatMap(([slug,group])=>(group.episodes||[]).map(e=>({...e,podcast:slug,podcast_name:group.name||slug})));
+  const failedSlugs=Object.keys(data.errors||{}).filter(slug=>groups[slug]);
+  for(const slug of failedSlugs){
+   const cached=episodes.filter(e=>e.podcast===slug);
+   merged.push(...cached);
+  }
+  if(!merged.length)throw Error(Object.values(data.errors||{}).filter(Boolean).join(' · ')||'As fontes não retornaram episódios.');
+  episodes=merged;
+  for(const e of episodes){e.id=safeId(e.podcast,e);e._searchText=normalizeSearchText((String(e.title||'')+' '+String(e.description||'')).replace(/<[^>]*>/g,' ').replace(/&nbsp;|&#160;/gi,' '))}
   await loadOwnedFilms();
   render();
-  const problems=Object.entries(data.errors||{}).filter(([,v])=>v).map(([k,v])=>(k==='rapaduracast'?'RapaduraCast':'Cinecast')+': '+v);
+  const problems=Object.entries(data.errors||{}).filter(([,v])=>v).map(([k,v])=>((groups[k]?.name)||k)+': '+v);
   if(problems.length)$('playProgress').textContent='Aviso de atualização: '+problems.join(' · ');
  }catch(err){
   console.error('Falha ao carregar podcasts:',err);
@@ -149,13 +154,21 @@ function renderStats(){
  $('countDone').textContent=vals.filter(x=>x.status==='ouvido').length;
  $('countListen').textContent=vals.filter(x=>x.status==='ouvindo').length;
  $('countTop').textContent=vals.filter(x=>(x.rating||0)>=8).length;
- const totals={all:episodes.length,rapaduracast:episodes.filter(e=>e.podcast==='rapaduracast').length,cinecast:episodes.filter(e=>e.podcast==='cinecast').length};
- document.querySelectorAll('.tabs [data-podcast]').forEach(btn=>{
-  const key=btn.dataset.podcast;
-  const label=key==='all'?'Todos':key==='rapaduracast'?'RapaduraCast':'Cinecast';
-  const logo=key==='rapaduracast'?'<img class="podcast-logo" src="https://i.scdn.co/image/ab6765630000ba8a87069e2c43232e374fde56aa" alt="">':key==='cinecast'?'<img class="podcast-logo" src="./assets/cinecast-logo.svg" alt="">':'';
-  btn.innerHTML=logo+label+' ('+totals[key]+')';
- });
+ const groups=new Map();
+ for(const episode of episodes){
+  const key=episode.podcast||'outros',entry=groups.get(key)||{name:episode.podcast_name||key,count:0};
+  entry.count++;if(episode.podcast_name)entry.name=episode.podcast_name;groups.set(key,entry);
+ }
+ const nav=$('podcastFilters'),active=podcastFilter;nav.innerHTML='';
+ const all=document.createElement('button');all.className='tab'+(active==='all'?' active':'');all.dataset.podcast='all';all.textContent='Todos ('+episodes.length+')';nav.append(all);
+ for(const [slug,entry] of groups){
+  const btn=document.createElement('button');btn.className='tab'+(active===slug?' active':'');btn.dataset.podcast=slug;
+  if(slug==='rapaduracast'||slug==='cinecast'){
+   const img=document.createElement('img');img.className='podcast-logo';img.alt='';
+   img.src=slug==='rapaduracast'?'https://i.scdn.co/image/ab6765630000ba8a87069e2c43232e374fde56aa':'./assets/cinecast-logo.svg';btn.append(img);
+  }
+  btn.append(document.createTextNode(entry.name+' ('+entry.count+')'));nav.append(btn);
+ }
 }
 function render(){
  const term=normalizeSearchText($('search').value),st=$('statusFilter').value,sort=$('sort').value;
@@ -170,7 +183,7 @@ function render(){
   const card=document.createElement('article');card.className='episode';card.dataset.episodeId=e.id;
   const info=document.createElement('div'),h=document.createElement('h3');h.textContent=e.title;
   const ownedFilm=findOwnedFilmForEpisode(e);if(ownedFilm)h.insertAdjacentHTML('beforeend',acervoStampMarkup(ownedFilm));
-  const meta=document.createElement('div');meta.className='meta';meta.textContent=(e.podcast==='rapaduracast'?'RAPADURACAST':'CINECAST')+(e.date?' · '+new Date(e.date).toLocaleDateString('pt-BR'):' · ARQUIVO');
+  const meta=document.createElement('div');meta.className='meta';meta.textContent=String(e.podcast_name||e.podcast||'PODCAST').toLocaleUpperCase('pt-BR')+(e.date?' · '+new Date(e.date).toLocaleDateString('pt-BR'):' · ARQUIVO');
   const desc=document.createElement('div');desc.className='meta';desc.textContent=(e.description||'').replace(/<[^>]*>/g,' ').replace(/\s+/g,' ').slice(0,180);
   info.append(h,meta,desc);
   const progress=document.createElement('div');progress.className='episode-progress';
@@ -215,7 +228,7 @@ window.addEventListener('pagehide',()=>{void persistProgress(current)});
 
 $('audio').addEventListener('ended',()=>{if(current)saveEpisode(current,{status:'ouvido',position_seconds:0});$('playProgress').textContent='Episódio concluído';$('playerStatus').textContent='● FINALIZADO';$('togglePlayback').textContent='▶'});
 
-document.querySelectorAll('[data-podcast]').forEach(b=>b.onclick=()=>{podcastFilter=b.dataset.podcast;document.querySelectorAll('[data-podcast]').forEach(x=>x.classList.toggle('active',x===b));render()});
+$('podcastFilters').addEventListener('click',e=>{const b=e.target.closest('[data-podcast]');if(!b)return;podcastFilter=b.dataset.podcast;document.querySelectorAll('[data-podcast]').forEach(x=>x.classList.toggle('active',x===b));render()});
 $('search').addEventListener('input',()=>{clearTimeout(searchTimer);visibleEpisodeLimit=80;searchTimer=setTimeout(render,160)});
 ['statusFilter','sort'].forEach(id=>$(id).addEventListener('change',()=>{visibleEpisodeLimit=80;render()}));
 function openStatFilter(filter){
