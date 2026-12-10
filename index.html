@@ -2283,7 +2283,8 @@ function startGuideLiveUpdates(){
    .on('postgres_changes',{event:'*',schema:'public',table:'guia_status_usuario',filter:'usuario_id=eq.'+currentUser.id},()=>refreshGuideLive())
    .subscribe();
  }
- if(!guideRefreshTimer)guideRefreshTimer=setInterval(refreshGuideLive,12000);
+ // Sem polling integral: as mudanças são recebidas pelo canal Realtime acima.
+ // Isso evita baixar novamente todo o catálogo a cada 12 segundos.
 }
 function guideState(id){return guideStatuses.get(Number(id))||null}
 function guideCollectionMatches(item){
