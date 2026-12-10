@@ -181,7 +181,9 @@ async function saveFound(i,j,button){
  button.disabled=true;
  try{
   await add({tmdb_id:Number(String(x.fonte_id).split(':').pop())||null,media_type:x.tipo==='Série'?'tv':'movie',title:x.titulo,original_title:x.titulo_original||null,release_year:Number(x.ano_inicio)||null,section:x._section||$('newSection').value,synopsis:x.sinopse||null,poster_url:x.poster_url||null,backdrop_url:x.backdrop_url||null,trailer_youtube_id:id,trailer_url:watch(id),trailer_title:v.name||'Trailer',trailer_official:!!v.official,source:'TMDB'});
-  status(targetStatus,'Trailer adicionado à biblioteca. Você pode incluí-lo no TOP 20 ou no TOP 10 do ano.');button.textContent='Salvo ✓';button.dataset.saved='true';button.disabled=true;
+  status(targetStatus,'Trailer adicionado à biblioteca. Você pode incluí-lo no TOP 20 ou no TOP 10 do ano.');
+  if(x._auto){renderAutoResults(found);}
+  else{button.textContent='Salvo ✓';button.dataset.saved='true';button.disabled=true;}
  }catch(err){button.disabled=false;status(targetStatus,'Falha ao salvar: '+err.message);}
 }
 async function manual(e){e.preventDefault();const id=parseId($('manualUrl').value);if(!id){status('manualStatus','Informe um link válido do YouTube ou o ID com 11 caracteres.');return;}if(rows.some(r=>r.trailer_youtube_id===id)){status('manualStatus','Este vídeo já está salvo.');return;}try{await add({title:$('manualTitle').value.trim(),release_year:Number($('manualYear').value)||null,section:$('manualSection').value,trailer_youtube_id:id,trailer_url:watch(id),trailer_title:'Trailer adicionado manualmente',trailer_official:false,source:'Manual',media_type:'movie'});$('manualForm').reset();status('manualStatus','Trailer adicionado à biblioteca.');}catch(err){status('manualStatus','Falha ao salvar: '+err.message);}}
