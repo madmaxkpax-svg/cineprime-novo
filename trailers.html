@@ -96,7 +96,7 @@ function renderAutoResults(items){
  host.innerHTML=items.map((x,i)=>{
   const video=x._videos[0],duplicate=rows.some(r=>r.trailer_youtube_id===video.key);
   const poster=x.poster_url?'<img class="poster" loading="lazy" src="'+esc(x.poster_url)+'" alt="">' : '<div class="poster empty">▶</div>';
-  return '<article class="result">'+poster+'<div><h4>'+esc(x.titulo)+'</h4><p>'+esc(x.tipo)+' · '+esc(x.ano_inicio||'Ano não informado')+'</p><p>'+esc(video.name||'Trailer')+' · '+(video.official?'Canal oficial':'Vídeo disponível')+' · '+esc(video.language||'idioma não informado')+'</p><button class="btn primary" data-act="save-found" data-i="'+i+'" data-v="0" '+(duplicate?'disabled data-saved="true"':'')+'><'+(duplicate?'Já está salvo':'＋ Adicionar à biblioteca')+'</button></div></article>';
+  return '<article class="result">'+poster+'<div><h4>'+esc(x.titulo)+'</h4><p>'+esc(x.tipo)+' · '+esc(x.ano_inicio||'Ano não informado')+'</p><p>'+esc(video.name||'Trailer')+' · '+(video.official?'Canal oficial':'Vídeo disponível')+' · '+esc(video.language||'idioma não informado')+'</p><button class="btn primary" data-act="save-found" data-i="'+i+'" data-v="0" '+(duplicate?'disabled data-saved="true"':'')+'>'+(duplicate?'Já está salvo':'＋ Adicionar à biblioteca')+'</button></div></article>';
  }).join("");
 }
 function updateAutoYear(){
