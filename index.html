@@ -633,25 +633,6 @@ body.cine-tv .resource-link{min-height:48px;font-size:14px}
 }
 
 
-/* CinePrime Music ID */
-#cineMusicIdFab{position:fixed;right:22px;bottom:24px;z-index:9998;border:1px solid #e2c477;background:linear-gradient(135deg,#f0d17c,#b88938);color:#17130b;border-radius:999px;padding:13px 18px;font-weight:900;box-shadow:0 8px 28px #0009;letter-spacing:.03em}
-#cineMusicIdFab:hover{filter:brightness(1.1);transform:translateY(-2px)}
-#cineMusicIdDialog{width:min(560px,calc(100% - 24px));max-height:min(86vh,760px);overflow:auto}
-.cmid-wrap{padding:18px 22px 22px;display:grid;gap:14px}
-.cmid-intro{color:var(--muted);font-size:13px;line-height:1.55}
-.cmid-actions{display:grid;grid-template-columns:1fr 1fr;gap:9px}
-.cmid-actions .btn{min-height:48px}
-.cmid-status{border:1px solid var(--line);border-radius:11px;padding:12px;background:#101013;color:#d9c48d;font-size:13px;line-height:1.5;min-height:46px}
-.cmid-result{display:grid;grid-template-columns:64px 1fr;gap:13px;align-items:center;border:1px solid #8f7135;border-radius:13px;padding:13px;background:linear-gradient(135deg,#241e13,#141417)}
-.cmid-disc{width:64px;height:64px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle,#d8bd79 0 8%,#27231a 9% 18%,#9b7737 19% 21%,#151518 22%);font-size:24px}
-.cmid-track-title{font-weight:900;font-size:16px;line-height:1.35}
-.cmid-track-meta{color:#c7bda8;font-size:12px;margin-top:5px}
-.cmid-links{display:flex;gap:8px;flex-wrap:wrap;margin-top:9px}
-.cmid-history{display:grid;gap:7px}
-.cmid-history-item{display:flex;justify-content:space-between;gap:12px;align-items:center;padding:9px 11px;border:1px solid var(--line);border-radius:9px;background:#111114}
-.cmid-history-item strong{font-size:12px;display:block}
-.cmid-history-item small{font-size:11px;color:var(--muted)}
-@media(max-width:480px){#cineMusicIdFab{right:12px;bottom:14px;padding:11px 14px;font-size:12px}.cmid-actions{grid-template-columns:1fr}.cmid-wrap{padding:15px}}
 
 </style>
 
@@ -3646,31 +3627,6 @@ window.openDigitalPlayer = openDigitalPlayer;
 
 
 
-<button id="cineMusicIdFab" type="button" hidden>♫ Music ID</button>
-<dialog id="cineMusicIdDialog">
- <div class="modalhead"><h3>♫ CinePrime Music ID</h3><button type="button" class="btn" id="cineMusicIdClose">Fechar</button></div>
- <div class="cmid-wrap">
-  <div class="cmid-intro">Identifique a música que está tocando. Escolha o microfone para captar o som ambiente ou o áudio da aba do navegador para tentar reconhecer a rádio/MTV reproduzida nesta página. A gravação é temporária e não fica armazenada.</div>
-  <div class="cmid-actions">
-   <button type="button" class="btn primary" id="cineMusicIdMic">🎙 Identificar pelo microfone</button>
-   <button type="button" class="btn" id="cineMusicIdTab">▣ Identificar áudio da aba</button>
-  </div>
-  <div class="cmid-status" id="cineMusicIdStatus" role="status" aria-live="polite">Pronto para identificar. O reconhecimento analisa um trecho de até 12 segundos.</div>
-  <div id="cineMusicIdResult" hidden>
-   <div class="cmid-result">
-    <div class="cmid-disc">♫</div>
-    <div><div class="cmid-track-title" id="cineMusicIdTitle"></div><div class="cmid-track-meta" id="cineMusicIdMeta"></div><div class="cmid-links" id="cineMusicIdLinks"></div></div>
-   </div>
-   <button type="button" class="btn primary" id="cineMusicIdSave" style="width:100%;margin-top:10px">☆ Salvar nos favoritos</button>
-  </div>
-  <div>
-   <div class="sectionhead"><h3>Últimas identificações</h3><span>Sincronizadas na sua conta</span></div>
-   <div class="cmid-history" id="cineMusicIdHistory"><div class="help">Entre na conta para consultar seu histórico.</div></div>
-  </div>
-  <div class="help">O reconhecimento usa o serviço AudD. A avaliação inicial oferece até 300 identificações gratuitas por conta, quando disponível; depois disso há cobrança conforme o plano do fornecedor. <a href="https://audd.io/pricing/" target="_blank" rel="noopener noreferrer">Consultar condições</a>.</div>
- </div>
-</dialog>
-
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
 <script id="cineprimeFullBackupController">
 (function(){
@@ -3916,128 +3872,10 @@ window.openDigitalPlayer = openDigitalPlayer;
 })();
 </script>
 
-<script id="cineprimeMusicIdController">
-(function(){
- const $id=id=>document.getElementById(id);
- const dialog=$id('cineMusicIdDialog'),fab=$id('cineMusicIdFab'),status=$id('cineMusicIdStatus');
- if(!dialog||!fab)return;
- let latestTrack=null,activeRecorder=null,activeStream=null,recordingTimer=null;
- const setStatus=message=>{status.textContent=message};
- const stopCapture=()=>{
-  if(recordingTimer){clearTimeout(recordingTimer);recordingTimer=null}
-  if(activeRecorder&&activeRecorder.state!=='inactive'){try{activeRecorder.stop()}catch(e){}}
-  if(activeStream){activeStream.getTracks().forEach(track=>track.stop());activeStream=null}
-  activeRecorder=null;
- };
- function renderTrack(track){
-  latestTrack=track;
-  $id('cineMusicIdResult').hidden=false;
-  $id('cineMusicIdTitle').textContent=track.title||'Faixa sem título';
-  $id('cineMusicIdMeta').textContent=[track.artist,track.album,track.release_date].filter(Boolean).join(' · ');
-  const links=$id('cineMusicIdLinks');links.replaceChildren();
-  const url=track.song_link||track.spotify?.url||track.apple_music?.url;
-  if(url){const a=document.createElement('a');a.href=url;a.target='_blank';a.rel='noopener noreferrer';a.className='btn mini';a.textContent='Abrir música';links.appendChild(a)}
-  const spotify=track.spotify?.external_urls?.spotify||track.spotify?.url;
-  if(spotify){const a=document.createElement('a');a.href=spotify;a.target='_blank';a.rel='noopener noreferrer';a.className='btn mini';a.textContent='Spotify';links.appendChild(a)}
- }
- async function loadHistory(){
-  const list=$id('cineMusicIdHistory');list.replaceChildren();
-  if(!currentUser||isVisitor){list.textContent='Entre como administrador para consultar e salvar seu histórico.';return}
-  const {data,error}=await db.from('cineprime_favorite_songs').select('id,title,artist,station,youtube_url,created_at').eq('owner_id',currentUser.id).order('created_at',{ascending:false}).limit(8);
-  if(error){list.textContent='Não foi possível carregar o histórico: '+error.message;return}
-  if(!data?.length){list.textContent='Nenhuma música salva ainda.';return}
-  data.forEach(item=>{
-   const row=document.createElement('div');row.className='cmid-history-item';
-   const info=document.createElement('div'),title=document.createElement('strong'),meta=document.createElement('small');
-   title.textContent=item.title;meta.textContent=[item.artist,item.station,new Date(item.created_at).toLocaleDateString('pt-BR')].filter(Boolean).join(' · ');
-   info.append(title,meta);row.append(info);
-   if(item.youtube_url){const a=document.createElement('a');a.href=item.youtube_url;a.target='_blank';a.rel='noopener noreferrer';a.className='btn mini';a.textContent='Abrir';row.append(a)}
-   list.append(row);
-  });
- }
- async function identify(mode){
-  if(activeRecorder&&activeRecorder.state!=='inactive'){setStatus('Já existe uma identificação em andamento.');return}
-  if(!navigator.mediaDevices){setStatus('Este navegador não oferece captura de áudio.');return}
-  if(!window.MediaRecorder){setStatus('Este navegador não oferece gravação de áudio compatível.');return}
-  let stream;
-  try{
-   setStatus(mode==='mic'?'Solicitando permissão para usar o microfone...':'Selecione esta aba e marque “Compartilhar áudio da aba” na janela do navegador...');
-   if(mode==='mic'){
-    stream=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:false,noiseSuppression:false,autoGainControl:false}});
-   }else{
-    stream=await navigator.mediaDevices.getDisplayMedia({video:true,audio:true});
-    if(!stream.getAudioTracks().length){stream.getTracks().forEach(t=>t.stop());throw new Error('O navegador não compartilhou o áudio. Tente novamente e marque a opção de compartilhar áudio da aba.')}
-   }
-   activeStream=stream;
-   const mimeCandidates=['audio/webm;codecs=opus','audio/webm','audio/ogg;codecs=opus'];
-   const mimeType=mimeCandidates.find(type=>MediaRecorder.isTypeSupported(type));
-   const recorder=new MediaRecorder(stream,mimeType?{mimeType}:undefined);
-   activeRecorder=recorder;
-   const chunks=[];
-   recorder.ondataavailable=event=>{if(event.data&&event.data.size)chunks.push(event.data)};
-   recorder.onerror=()=>{stopCapture();setStatus('Falha ao capturar o áudio. Tente novamente.')};
-   recorder.onstop=async()=>{
-    const blob=new Blob(chunks,{type:recorder.mimeType||'audio/webm'});
-    if(activeStream){activeStream.getTracks().forEach(t=>t.stop());activeStream=null}
-    activeRecorder=null;
-    if(blob.size<4000){setStatus('Trecho muito curto ou sem som. Tente novamente.');return}
-    setStatus('Enviando trecho para reconhecimento seguro...');
-    try{
-     const {data:sessionData,error:sessionError}=await db.auth.getSession();
-     if(sessionError||!sessionData?.session?.access_token)throw new Error('Sua sessão expirou. Entre novamente no CinePrime.');
-     const form=new FormData();form.append('audio',blob,'cineprime-capture.webm');
-     const response=await fetch(SUPABASE_URL+'/functions/v1/cineprime-music-id',{
-      method:'POST',
-      headers:{apikey:SUPABASE_PUBLISHABLE_KEY,Authorization:'Bearer '+sessionData.session.access_token},
-      body:form
-     });
-     const result=await response.json();
-     if(!response.ok)throw new Error(result.error||'Serviço de reconhecimento indisponível.');
-     if(!result.match){$id('cineMusicIdResult').hidden=true;setStatus(result.message||'Nenhuma música reconhecida. Tente novamente.');return}
-     renderTrack(result);
-     setStatus('Música identificada com sucesso.');
-    }catch(error){setStatus(error.message||'Não foi possível identificar a música.')}
-   };
-   recorder.start(250);
-   setStatus('Ouvindo... mantenha a música tocando por 12 segundos.');
-   recordingTimer=setTimeout(()=>{recordingTimer=null;if(recorder.state!=='inactive')recorder.stop()},12000);
-  }catch(error){
-   if(stream)stream.getTracks().forEach(t=>t.stop());
-   activeStream=null;activeRecorder=null;
-   setStatus(error.message||'Não foi possível iniciar a captura de áudio.');
-  }
- }
- async function saveFavorite(){
-  if(!latestTrack)return;
-  if(!currentUser||isVisitor){setStatus('Entre como administrador para salvar músicas nos favoritos.');return}
-  const button=$id('cineMusicIdSave');button.disabled=true;
-  try{
-   const {data:existing,error:lookupError}=await db.from('cineprime_favorite_songs').select('id').eq('owner_id',currentUser.id).eq('title',latestTrack.title).eq('artist',latestTrack.artist||'').limit(1);
-   if(lookupError)throw lookupError;
-   if(existing?.length){setStatus('Esta música já está nos seus favoritos.');return}
-   const {error}=await db.from('cineprime_favorite_songs').insert({
-    owner_id:currentUser.id,title:latestTrack.title,artist:latestTrack.artist||'',
-    station:'CinePrime Music ID',youtube_url:latestTrack.song_link||null,
-    source_url:latestTrack.spotify?.url||latestTrack.apple_music?.url||null
-   });
-   if(error)throw error;
-   setStatus('Música salva nos favoritos e sincronizada com sua conta.');
-   await loadHistory();
-  }catch(error){setStatus('Não foi possível salvar: '+(error.message||'erro'))}
-  finally{button.disabled=false}
- }
- fab.addEventListener('click',async()=>{dialog.showModal();await loadHistory()});
- $id('cineMusicIdClose').addEventListener('click',()=>{stopCapture();dialog.close()});
- $id('cineMusicIdMic').addEventListener('click',()=>identify('mic'));
- $id('cineMusicIdTab').addEventListener('click',()=>identify('tab'));
- $id('cineMusicIdSave').addEventListener('click',saveFavorite);
- dialog.addEventListener('close',stopCapture);
- document.addEventListener('visibilitychange',()=>{if(document.hidden&&activeRecorder&&activeRecorder.state!=='inactive'){stopCapture();setStatus('Captura interrompida porque a página ficou em segundo plano.')}})
-})();
-</script>
+
 
 <script src="./hora-certa.js"></script>
 <script src="./radio-layout.js"></script>
-<script src="./cineprime-record.js"></script>
+<script src="./cineprime-record.js?v=20261210-recordfix"></script>
 </body></html>
 
