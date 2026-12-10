@@ -1452,7 +1452,6 @@ function setAuthView(signedIn){
   ['settingsBtn','importListBtn','addTop','adminSealsBtn','ledToggle','autoCoverBtn','autoTrailerBtn','autoMetadataBtn'].forEach(id=>{const el=$(id);if(el)el.hidden=false;});
  }
  $('viewModeBtn').hidden=!(signedIn&&!!currentUser);
- $('cineMusicIdFab')?.toggleAttribute('hidden',!signedIn);
  $('viewModeBtn').textContent=isVisitor?'↩ Voltar ao ADM':'👁 Ver como visitante';
  $('resetVisitorPasswordBtn').hidden=!(signedIn&&!!currentUser&&!isVisitor);
 }
