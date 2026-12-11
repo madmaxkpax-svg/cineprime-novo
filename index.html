@@ -1364,24 +1364,12 @@ let cineRadioMode='film',cineRadioResolved={};
 const cineRadioAudio=$('cineRadioAudio');
 /* Não forçar CORS: várias rádios permitem reprodução direta, mas não liberam leitura via CORS. */
 const cineRadioStations={
- cinema:{label:'1.FM · Movie Soundtracks Hits',stream:'https://stream.rcast.net/1008083',fallback:'https://strm112.1.fm/moviesoundtracks_mobile_mp3',search:'1.FM Movie Soundtracks Hits'},
-
- antena1poa:{label:'Antena 1 · Porto Alegre',stream:'https://antenaone.crossradio.com.br/stream/1',search:'Antena 1 Porto Alegre'},
- lovetimes:{label:'LOVETIMES · Baladas românticas',stream:'https://c15.radioboss.fm:8152/stream',search:'LOVETIMES Romantic Music'},
- love80:{label:'Love 80 · Românticas e Love Songs',search:'Love 80 Campinas'},
- classica993:{label:'Rádio Clássica 99,3 · Love Songs',search:'Radio Classica 99.3 FM'},
- soflashback:{label:'Rádio Só Flashback · Baladas e clássicos 70/80/90',stream:'https://servidor40-5.brlogic.com:8122/live',search:'Radio So Flashback'},
- radioamigos:{label:'Rádio Amigos do Flashback',search:'Radio Amigos do Flashback'},
- classicpan:{label:'Classic Pan · Grandes sucessos',search:'Classic Pan'},
- radioanos80:{label:'Rádio Anos 80',stream:'https://live1.livemus.com.br:27400/stream',search:'Radio Anos 80'},
- radioretro:{label:'Rádio Retrô · Flashback 70/80/90',stream:'https://s1.reliastream.com/proxy/radioret?mp=/stream',search:'Radio Retro Flashback'},
- flashback80:{label:'FlashBack 80',stream:'https://stream.zeno.fm/wned6pd8hv8uv',search:'Radio FlashBack 80'},
- '80hits':{label:'80 Hits Brasil',stream:'https://stm5.painelcast.com:7662/stream',search:'80 Hits Brasil'},
- saudade:{label:'Saudade FM 99,7 · Classic Hits',stream:'https://playerservices.streamtheworld.com/api/livestream-redirect/SAUDADE_FMAAC.aac',search:'Saudade FM 99.7 Santos'},
- continental:{label:'Rádio Continental 98.3 · Porto Alegre',search:'Continental FM 98.3 Porto Alegre'},
- kgbclassic:{label:'Rádio KGB Classic · Flashback 70/80/90',search:'Radio KGB Classic'},
- officeretro:{label:'OfficeRádio Retro · Clássicos 60/70/80/90/2000',search:'Office Radio Retro'}
-};
+  cinema:{label:'1.FM · Movie Soundtracks Hits',stream:'https://stream.rcast.net/650',fallback:'https://strm112.1.fm/moviesoundtracks_mobile_mp3'},
+  loveline:{label:'Rádio Love Line · Baladas românticas 70/80/90',stream:'https://stream.zeno.fm/v2z95fynb8zuv'},
+  '80hits':{label:'80 Hits Brasil',stream:'https://stm5.painelcast.com:7662/stream'},
+  flashback80:{label:'FlashBack 80',stream:'https://stream.zeno.fm/wned6pd8hv8uv'},
+  radioanos80:{label:'Rádio Anos 80',stream:'https://live1.livemus.com.br:27400/stream'}
+ };
 const cineRadioChannel=(()=>{try{return new BroadcastChannel('cineprime-radio-sync-v1')}catch{return null}})();
 
 /* Spectrum real no áudio já existente. A fonte só é conectada após validar CORS
@@ -1461,8 +1449,8 @@ if(cineRadioChannel)cineRadioChannel.addEventListener('message',e=>{
  if(msg.type==='state-request'){cineRadioBroadcast();return;}
  if(msg.type==='led-power'){cineRadioSpectrumEngine.setEnabled(!!msg.on);return;}
  if(msg.type==='select'){if(cineRadioStations[msg.mode])cineRadioTune(msg.mode);return;}
- if(msg.type==='play'){if(cineRadioMode==='film')cineRadioTune('cinema');else if(cineRadioMode==='continental'&&cineContinentalEmbedPaused)cineMusicPauseToggle();else if(cineRadioAudio.paused&&cineRadioMode!=='continental')cineMusicPauseToggle();return;}
- if(msg.type==='pause'){if(cineRadioMode==='continental')cineMusicPauseToggle();else if(cineRadioMode!=='film'&&!cineRadioAudio.paused)cineMusicPauseToggle();else if(cineRadioMode==='film'&&cineMusicPlayer)try{cineMusicPlayer.pauseVideo()}catch{}return;}
+ if(msg.type==='play'){if(cineRadioMode==='film')cineRadioTune('cinema');else if(cineRadioAudio.paused)cineMusicPauseToggle();return;}
+ if(msg.type==='pause'){if(cineRadioMode!=='film'&&!cineRadioAudio.paused)cineMusicPauseToggle();else if(cineRadioMode==='film'&&cineMusicPlayer)try{cineMusicPlayer.pauseVideo()}catch{}return;}
  if(msg.type==='stop'){cineMusicStop();return;}
  if(msg.type==='volume'){if(typeof msg.value==='number'&&Number.isFinite(msg.value))cineRadioAudio.volume=Math.max(0,Math.min(1,msg.value));return;}
 });
@@ -1504,12 +1492,9 @@ async function cineRadioResolve(mode){
 }
 function cineRadioSetActive(mode){
  const cinemaButton=$('cineRadioCinema');if(cinemaButton)cinemaButton.classList.toggle('is-active',mode==='cinema');
- const romanticButton=$('cineRadioRomantic');if(romanticButton)romanticButton.classList.toggle('is-active',mode==='lovetimes');
- const flashbackButton=$('cineRadioFlashback');if(flashbackButton)flashbackButton.classList.toggle('is-active',mode==='soflashback');
+ const romanticButton=$('cineRadioRomantic');if(romanticButton)romanticButton.classList.toggle('is-active',mode==='loveline');
+ const flashbackButton=$('cineRadioFlashback');if(flashbackButton)flashbackButton.classList.toggle('is-active',mode==='80hits');
 }
-let cineContinentalEmbedPaused=false;
-function cineContinentalEmbedStop(){const f=$('cineContinentalEmbed');if(f){f.classList.remove('is-visible');f.src='about:blank';}cineContinentalEmbedPaused=false;}
-function cineContinentalEmbedStart(){const f=$('cineContinentalEmbed');if(!f)return false;f.src='https://ondacast.com/embed/station/cml3nonw10108dkgeitbc7ff6';f.classList.add('is-visible');cineContinentalEmbedPaused=false;return true;}
 let cineRadioTuneToken=0;
 let cineRadioWantsPlayback=false,cineRadioRetryTimer=null,cineRadioRetryAttempts=0,cineRadioLastPlayingAt=0,cineRadioStallTimer=null;
 function cineRadioClearRecoveryTimers(){
@@ -1603,7 +1588,6 @@ async function cineRadioTune(mode){
  $('cineMusicOpen').hidden=true;$('cineMusicPlay').disabled=false;$('cineMusicPlay').textContent='…';
  try{
   if(cineMusicPlayer)try{cineMusicPlayer.stopVideo()}catch(error){console.debug('YouTube já estava parado:',error)}
-  cineContinentalEmbedStop();
   $('cineMusicPlayer').classList.remove('cine-music-playing');
   cineRadioAudio.pause();cineRadioAudio.removeAttribute('src');cineRadioAudio.load();
   const stream=await cineRadioResolve(mode);
