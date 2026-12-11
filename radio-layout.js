@@ -10,26 +10,13 @@
     { id: 'cinema', label: 'Cinema', stations: [
       { id: 'cineRadioCinema', mode: 'cinema', label: '1.FM Soundtracks', title: 'Trilhas sonoras de filmes' }
     ]},
-    { id: 'decades', label: '70s · 80s · 90s', stations: [
-      { mode: '80hits', label: '80 Hits Brasil', title: 'Sucessos dos anos 80' },
-      { mode: 'radioanos80', label: 'Rádio Anos 80', title: 'Clássicos brasileiros e internacionais dos anos 80' },
-      { mode: 'flashback80', label: 'FlashBack 80', title: 'Flashback dos anos 70, 80 e 90' },
-      { mode: 'kgbclassic', label: 'KGB Classic', title: 'Flashback 70s, 80s e 90s' },
-      { mode: 'radioretro', label: 'Rádio Retrô', title: 'Clássicos 70s, 80s e 90s' },
-      { mode: 'officeretro', label: 'Office Retro', title: 'Clássicos dos anos 60 a 2000' }
-    ]},
     { id: 'romantic', label: 'Românticas', stations: [
-      { id: 'cineRadioRomantic', mode: 'lovetimes', label: 'LoveTimes', title: 'Baladas românticas' },
-      { mode: 'antena1poa', label: 'Antena 1 POA', title: 'Antena 1 Porto Alegre' },
-      { mode: 'love80', label: 'Love 80', title: 'Love songs e clássicos românticos' },
-      { mode: 'classica993', label: 'Clássica 99,3', title: 'Rádio Clássica FM — Foz do Iguaçu' },
-      { mode: 'saudade', label: 'Saudade 99,7', title: 'Saudade FM — Santos' },
-      { mode: 'continental', label: 'Continental 98,3', title: 'Rádio Continental — Porto Alegre' }
+      { id: 'cineRadioRomantic', mode: 'loveline', label: 'Love Line', title: 'Baladas românticas dos anos 70, 80 e 90' }
     ]},
-    { id: 'flashback', label: 'Flashback', stations: [
-      { id: 'cineRadioFlashback', mode: 'soflashback', label: 'Só Flashback', title: 'Baladas e clássicos 70/80/90' },
-      { mode: 'radioamigos', label: 'Amigos Flashback', title: 'Rádio Amigos do Flashback' },
-      { mode: 'classicpan', label: 'Classic Pan', title: 'Classic Pan — grandes sucessos' }
+    { id: 'flashback', label: 'Flashback 80s', stations: [
+      { id: 'cineRadioFlashback', mode: '80hits', label: '80 Hits Brasil', title: 'Grandes hits dos anos 80' },
+      { mode: 'flashback80', label: 'FlashBack 80', title: 'Flashback dos anos 70, 80 e 90' },
+      { mode: 'radioanos80', label: 'Rádio Anos 80', title: 'Clássicos nacionais e internacionais dos anos 80' }
     ]}
   ];
 
@@ -47,7 +34,7 @@
 
   const stationButtons = new Map();
   const categoryButtons = new Map();
-  let activeCategory = 'decades';
+  let activeCategory = 'flashback';
   let syncChannel = null;
   try { syncChannel = new BroadcastChannel('cineprime-radio-sync-v1'); } catch (_) {}
 

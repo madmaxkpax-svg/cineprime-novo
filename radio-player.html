@@ -475,41 +475,26 @@ main{width:100%;max-width:660px;margin:0 auto;padding:12px 16px 15px}
   <div class="cp-radio-lower" aria-hidden="true">
    <span>AM · FM · SHORT WAVE</span><strong>TOSHIBA STEREO</strong><span>PORTABLE STEREO CASSETTE</span>
   </div>
- </section>
- <section id="continentalPanel" class="continental-panel" hidden aria-label="Player da Continental FM">
-  <div class="continental-panel-head"><strong>📻 CONTINENTAL FM 98,3 · PORTO ALEGRE</strong><span>O áudio será aberto no player original da emissora/reprodutor parceiro.</span></div>
-  <a class="continental-launch" id="openContinentalStation" href="https://radiosaovivo.net/continental-poa/" target="_blank" rel="noopener noreferrer">▶ Ouvir Continental FM no Radiosaovivo.net</a>
-  <div class="continental-panel-note">Na página que abrir, pressione ▶ no player da rádio. A reprodução pode continuar enquanto você navega no CinePrime.</div>
-  <a class="continental-secondary" href="https://radiosaovivo.net/continental-poa/" target="_blank" rel="noopener noreferrer">Abrir página da estação</a>
- </section>
- <div class="library-label">Biblioteca de estações</div>
+ </section><div class="library-label">Biblioteca de estações</div>
  <div class="controls">
   <select id="station" aria-label="Escolha uma estação">
-   <optgroup label="🎬 Cinema e trilhas sonoras">
-    <option value="cinema">1.FM · Movie Soundtracks Hits</option>
-   </optgroup>
-   <optgroup label="💗 Baladas românticas">
-    <option value="antena1poa">Antena 1 · Porto Alegre</option>
-    <option value="lovetimes">LOVETIMES · Romantic Music Hits</option>
-    <option value="love80">Love 80 · Românticas e Love Songs</option>
-    <option value="classica993">Rádio Clássica 99,3 · Love Songs</option>
-    <option value="soflashback">Rádio Só Flashback · Baladas e clássicos</option>
-   </optgroup>
-   <optgroup label="📻 Flashback e clássicos 70/80/90">
-    <option value="radioamigos">Rádio Amigos do Flashback</option>
-    <option value="classicpan">Classic Pan · Grandes sucessos</option>
-    <option value="radioanos80">Rádio Anos 80</option>
-    <option value="eighties">Radio BOB · 80s Rock</option>
-    <option value="80hits">80 Hits Brasil</option>
-    <option value="saudade">Saudade FM 99,7 · Classic Hits</option>
-   </optgroup>
-  </select>
+    <optgroup label="🎬 Cinema e trilhas sonoras">
+     <option value="cinema">1.FM · Movie Soundtracks Hits</option>
+    </optgroup>
+    <optgroup label="💗 Baladas românticas">
+     <option value="loveline">Rádio Love Line · Românticas 70/80/90</option>
+    </optgroup>
+    <optgroup label="📻 Flashback e grandes hits dos anos 80">
+     <option value="80hits">80 Hits Brasil</option>
+     <option value="flashback80">FlashBack 80</option>
+     <option value="radioanos80">Rádio Anos 80</option>
+    </optgroup>
+   </select>
   <button id="stationPrev" type="button" aria-label="Estação anterior" title="Estação anterior">◀ SEEK</button>
   <button id="stationNext" type="button" aria-label="Próxima estação" title="Próxima estação">SEEK ▶</button>
   <label class="cp-volume-control" for="volume"><span>VOLUME <output id="volumeValue">100%</output></span><input id="volume" type="range" min="0" max="100" step="1" value="100" aria-label="Volume da rádio"></label>
   <button class="primary" id="play">▶ Reproduzir</button>
   <button id="stop">■ Parar</button>
-  <button id="visit" type="button">↗ Abrir rádio</button>
   <button id="repairStation" class="repair-btn" type="button" title="Testar a transmissão atual e procurar outra fonte">🛠 Diagnosticar e reparar</button>
  </div>
  <div id="repairSummary" class="repair-summary" role="status" aria-live="polite">O CinePrime monitorará a transmissão e tentará alternativas quando houver falha.</div>
@@ -537,58 +522,27 @@ main{width:100%;max-width:660px;margin:0 auto;padding:12px 16px 15px}
 (()=>{
  let uiDocument=document;
  const $=id=>uiDocument.getElementById(id);
- let channel=null;try{channel=new BroadcastChannel('cineprime-radio-sync-v1')}catch{}
- const stations={
+ let channel=null;try{channel=new BroadcastChannel('cineprime-radio-sync-v1')}catch{} const stations={
   cinema:'1.FM · Movie Soundtracks Hits',
-  antena1poa:'Antena 1 · Porto Alegre',
-  lovetimes:'LOVETIMES · Romantic Music Hits',
-  love80:'Love 80 · Românticas e Love Songs',
-  classica993:'Rádio Clássica 99,3 · Love Songs',
-  soflashback:'Rádio Só Flashback · Baladas e clássicos',
-  radioamigos:'Rádio Amigos do Flashback',
-  classicpan:'Classic Pan · Grandes sucessos',
-  radioanos80:'Rádio Anos 80',
-  eighties:'Radio BOB · 80s Rock',
+  loveline:'Rádio Love Line · Românticas 70/80/90',
   '80hits':'80 Hits Brasil',
-  saudade:'Saudade FM 99,7 · Classic Hits'
- };
- const websites={
-  antena1poa:'https://antenaone.com.br/',
-  love80:'https://www.love80.com.br/',
-  classica993:'https://radioclassicafm.com.br/',
-  soflashback:'https://www.soflashback.net/',
-  radioamigos:'https://adoflashback.wixsite.com/',
-  classicpan:'https://jovempan.com.br/classic-pan',
-  radioanos80:'https://www.radioanos80.com.br/'
- };
- const directStreams={
-  cinema:'https://stream.rcast.net/1008083',
-  eighties:'https://streams.radiobob.de/bob-80srock/mp3-192/streams.radiobob.de/',
-  antena1poa:'https://antenaone.crossradio.com.br/stream/1',
-  lovetimes:'https://c15.radioboss.fm:8152/stream',
+  flashback80:'FlashBack 80',
+  radioanos80:'Rádio Anos 80'
+ }; const websites={}; const directStreams={
+  cinema:'https://stream.rcast.net/650',
+  loveline:'https://stream.zeno.fm/v2z95fynb8zuv',
   '80hits':'https://stm5.painelcast.com:7662/stream',
-  saudade:'https://playerservices.streamtheworld.com/api/livestream-redirect/SAUDADE_FMAAC.aac',
-  soflashback:'https://servidor40-5.brlogic.com:8122/live'
- };
- const stationAlternates={
-  cinema:['https://strm112.1.fm/moviesoundtracks_mobile_mp3'],
-  eighties:['https://streams.radiobob.de/bob-80srock/mp3-128/streams.radiobob.de/']
- };
- const stationSearches={
-  love80:'Love 80',
-  classica993:'Radio Classica 99.3 FM',
-  radioamigos:'Radio Amigos do Flashback',
-  classicpan:'Classic Pan',
-  radioanos80:'Radio Anos 80'
- };
+  flashback80:'https://stream.zeno.fm/wned6pd8hv8uv',
+  radioanos80:'https://live1.livemus.com.br:27400/stream'
+ }; const stationAlternates={};
  const resolvedStreams={...directStreams},resolvedNames={};
- const WORKING_STREAMS_KEY='cineprime_radio_working_streams_v2';
+ const WORKING_STREAMS_KEY='cineprime_radio_working_streams_v3';
  try{
   const saved=JSON.parse(localStorage.getItem(WORKING_STREAMS_KEY)||'{}');
   Object.entries(saved).forEach(([key,value])=>{if(stations[key]&&typeof value==='string'&&/^https:\/\//i.test(value))resolvedStreams[key]=value});
  }catch(error){console.debug('Fontes verificadas não puderam ser carregadas:',error)}
  const select=$('station'),cabinet=$('radioCabinet'),model=$('radioModel'),pipButton=$('pipButton'),playerPanel=document.querySelector('main');
- const stationAudio=$('stationAudio'),continentalPanel=$('continentalPanel');
+ const stationAudio=$('stationAudio');
 
  const eqHost=$('cpEqLedBars'),eqColumns=[];
  if(eqHost){
@@ -734,41 +688,9 @@ main{width:100%;max-width:660px;margin:0 auto;padding:12px 16px 15px}
  }
  render();
  $('saveFavorite').addEventListener('click',()=>{const id=select.value;if(favorites.includes(id))return $('status').textContent='Esta estação já está nos favoritos.';if(favorites.length>=6)return $('status').textContent='Remova um favorito para liberar espaço.';favorites.push(id);save();render();$('status').textContent='Estação salva nos favoritos.'});
- async function discoverStationStreams(modeToResolve,exclude=[]){
-  const query=stationSearches[modeToResolve];if(!query)return [];
-  const blocked=new Set(exclude),tokens=String(query).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().split(/[^a-z0-9]+/).filter(x=>x.length>1&&!['radio','fm','brasil','porto','alegre','do'].includes(x));
-  const endpoints=['https://de1.api.radio-browser.info/json/stations/search','https://at1.api.radio-browser.info/json/stations/search','https://nl1.api.radio-browser.info/json/stations/search'];
-  for(const endpoint of endpoints){
-   const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),5500);
-   try{
-    const params=new URLSearchParams({name:query,countrycode:'BR',hidebroken:'true',limit:'30',order:'clickcount',reverse:'true'});
-    const response=await fetch(endpoint+'?'+params.toString(),{headers:{Accept:'application/json'},cache:'no-store',signal:controller.signal});
-    if(!response.ok)continue;
-    const rows=await response.json();
-    const candidates=(rows||[]).map(row=>{
-     const normal=String(row.name||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
-     const matched=tokens.filter(token=>normal.includes(token)).length;
-     return {row,matched,clicks:Number(row.clickcount||0)};
-    }).filter(item=>/^https:\/\//i.test(item.row.url_resolved||'')&&!blocked.has(item.row.url_resolved)&&Number(item.row.lastcheckok)===1&&item.matched>=Math.max(1,Math.ceil(tokens.length*.55)))
-      .sort((a,b)=>b.matched-a.matched||b.clicks-a.clicks)
-      .slice(0,5)
-      .map(item=>({url:item.row.url_resolved,name:item.row.name||stations[modeToResolve]}));
-    if(candidates.length)return candidates;
-   }catch(error){console.debug('Busca de alternativa falhou:',endpoint,error)}
-   finally{clearTimeout(timer)}
-  }
-  return [];
- }
+ async function discoverStationStreams(){return [];}
  async function resolveStation(modeToResolve){
-  if(resolvedStreams[modeToResolve])return resolvedStreams[modeToResolve];
-  const query=stationSearches[modeToResolve];if(!query)return directStreams[modeToResolve]||null;
-  const alternatives=await discoverStationStreams(modeToResolve);
-  if(alternatives.length){
-   resolvedStreams[modeToResolve]=alternatives[0].url;
-   resolvedNames[modeToResolve]=alternatives[0].name;
-   return resolvedStreams[modeToResolve];
-  }
-  return directStreams[modeToResolve]||null;
+  return resolvedStreams[modeToResolve]||directStreams[modeToResolve]||null;
  }
  let wantsPlayback=false,repairRunning=false,autoRepairAttempts=0,autoRepairTimer=null,stallTimer=null;
  function setRepairSummary(message,state='info'){
@@ -862,34 +784,22 @@ main{width:100%;max-width:660px;margin:0 auto;padding:12px 16px 15px}
  function stopLocalPlayback(){
   wantsPlayback=false;autoRepairAttempts=0;stopRepairTimers();
   try{stationAudio.pause();stationAudio.removeAttribute('src');stationAudio.load()}catch{}
-  if(continentalPanel)continentalPanel.hidden=true;
+  
   playing=false;visual(false);cabinet.classList.remove('is-loading');
   $('play').textContent='▶ Reproduzir';
- }
- function selectStation(id){
+ } function selectStation(id){
   mode=id;updateStationReadout();stopLocalPlayback();
-  setRepairSummary('Estação selecionada. O sinal será verificado ao iniciar.','info');
+  setRepairSummary('Fonte direta cadastrada. Pressione Reproduzir para testar o sinal.','info');
   $('track').textContent=stations[mode]||'Rádio online';
   $('film').textContent='CINEPRIME · RÁDIO ONLINE';
-  $('visit').style.display=websites[mode]?'inline-block':'none';
-  cabinet.classList.remove('is-error');cabinet.classList.add('is-loading');
+  cabinet.classList.remove('is-error','is-loading');
   if(resolvedStreams[mode]){
-   cabinet.classList.remove('is-loading');$('status').textContent='Sinal disponível. Pressione Reproduzir.';
-   reportPlayerState($('status').textContent);return;
+   $('status').textContent='Transmissão direta disponível. Pressione Reproduzir.';
+  }else{
+   $('status').textContent='Esta estação está sem endereço direto configurado.';
+   cabinet.classList.add('is-error');
   }
-  if(!stationSearches[mode]){
-   cabinet.classList.remove('is-loading');cabinet.classList.add('is-error');
-   $('status').textContent='Esta emissora não tem um endereço direto configurado. Use “Abrir rádio” no site oficial.';
-   reportPlayerState($('status').textContent);return;
-  }
-  $('status').textContent='Localizando transmissão de '+stations[mode]+'…';
-  resolveStation(mode).then(url=>{
-   if(mode!==select.value)return;
-   cabinet.classList.remove('is-loading');
-   if(url){$('status').textContent='Transmissão encontrada. Pressione Reproduzir.';cabinet.classList.remove('is-error')}
-   else{$('status').textContent='Não encontrei um sinal direto agora. Você pode abrir o site oficial.';cabinet.classList.add('is-error')}
-   reportPlayerState($('status').textContent);
-  });
+  reportPlayerState($('status').textContent);
  }
  async function playLocalStation(){
   wantsPlayback=true;autoRepairAttempts=0;stopRepairTimers();
@@ -899,7 +809,7 @@ main{width:100%;max-width:660px;margin:0 auto;padding:12px 16px 15px}
    cabinet.classList.add('is-loading');resolveStation(mode).then(url=>{
     cabinet.classList.remove('is-loading');
     if(url){$('status').textContent='Transmissão encontrada. Pressione Reproduzir novamente.';cabinet.classList.remove('is-error')}
-    else{$('status').textContent='Não foi possível localizar um fluxo direto. Use “Abrir rádio”.';cabinet.classList.add('is-error')}
+    else{$('status').textContent='Não foi possível localizar um fluxo direto. Escolha outra estação da lista.';cabinet.classList.add('is-error')}
     reportPlayerState($('status').textContent);
    });return;
   }
@@ -915,7 +825,7 @@ main{width:100%;max-width:660px;margin:0 auto;padding:12px 16px 15px}
    playing=false;visual(false);cabinet.classList.add('is-error');
    const detail=error?.name==='NotAllowedError'?'O navegador bloqueou a reprodução. Clique novamente em Reproduzir.':error?.name==='NotSupportedError'?'Formato ou transmissão não compatível com este navegador.':(error?.message||'falha ao iniciar o áudio.');
    $('status').textContent='Falha ao reproduzir: '+detail;
-   $('visit').style.display=websites[mode]?'inline-block':'none';
+
    setRepairSummary('Falha detectada. Procurando outra fonte automaticamente…','warn');
    reportPlayerState($('status').textContent);
    scheduleAutoRepair('falha ao iniciar a transmissão');
@@ -943,7 +853,7 @@ main{width:100%;max-width:660px;margin:0 auto;padding:12px 16px 15px}
   playing=false;visual(false);cabinet.classList.remove('is-loading');cabinet.classList.add('is-error');
   const code=stationAudio.error?.code,details={1:'reprodução interrompida',2:'falha de rede ou servidor',3:'falha ao decodificar o áudio',4:'formato não suportado'};
   $('status').textContent='A rádio não respondeu: '+(details[code]||'erro de transmissão')+'.';$('play').textContent='▶ Reproduzir';
-  $('visit').style.display=websites[mode]?'inline-block':'none';
+
   setRepairSummary('Falha detectada. O reparo automático vai procurar outro endereço.','warn');
   reportPlayerState($('status').textContent);scheduleAutoRepair('erro no fluxo de áudio');
  });
@@ -957,7 +867,7 @@ main{width:100%;max-width:660px;margin:0 auto;padding:12px 16px 15px}
  });
  $('repairStation').addEventListener('click',()=>repairCurrentStation({manual:true}));
  $('stop').addEventListener('click',()=>{stopLocalPlayback();reportPlayerState('Rádio parada.')});
- $('visit').addEventListener('click',()=>{if(websites[mode])window.open(websites[mode],'_blank','noopener')});
+
  if(channel){channel.addEventListener('message',e=>{
   if(e.data?.type==='state')sync(e.data);
   else if(e.data?.type==='spectrum')updateEqualizer(e.data.values,e.data.analysis||'idle');
