@@ -1503,8 +1503,9 @@ async function cineRadioResolve(mode){
  throw new Error('Nenhuma transmissão HTTPS disponível foi localizada para '+station.label+'.');
 }
 function cineRadioSetActive(mode){
- $('cineRadioCinema').classList.toggle('is-active',mode==='cinema');
- $('cineRadio80s').classList.toggle('is-active',mode==='eighties');
+ const cinemaButton=$('cineRadioCinema');if(cinemaButton)cinemaButton.classList.toggle('is-active',mode==='cinema');
+ const romanticButton=$('cineRadioRomantic');if(romanticButton)romanticButton.classList.toggle('is-active',mode==='lovetimes');
+ const flashbackButton=$('cineRadioFlashback');if(flashbackButton)flashbackButton.classList.toggle('is-active',mode==='soflashback');
 }
 let cineContinentalEmbedPaused=false;
 function cineContinentalEmbedStop(){const f=$('cineContinentalEmbed');if(f){f.classList.remove('is-visible');f.src='about:blank';}cineContinentalEmbedPaused=false;}
@@ -1630,7 +1631,6 @@ async function cineRadioTune(mode){
  }
 }
 $('cineRadioCinema').addEventListener('click',()=>cineRadioTune('cinema'));
-$('cineRadio80s').addEventListener('click',()=>cineRadioTune('eighties'));
 $('cineRadioRomantic').addEventListener('click',()=>cineRadioTune('lovetimes'));
 $('cineRadioFlashback').addEventListener('click',()=>cineRadioTune('soflashback'));
 $('cineRadioRepair').addEventListener('click',()=>cineRadioRepairCurrent({manual:true}));
