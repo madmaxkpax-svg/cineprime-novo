@@ -1408,7 +1408,10 @@ try{
    const savedStreams=JSON.parse(localStorage.getItem(storageKey)||'{}');
    Object.entries(savedStreams).forEach(([id,url])=>{
     const isLegacy=storageKey!==CINE_RADIO_STREAMS_KEY;
-    if(cineRadioStations[id]&&(!isLegacy||!CINE_RADIO_REFRESH_IDS.has(id))&&typeof url==='string'&&/^https:\/\//i.test(url))
+    const refreshThisStation=storageKey==='cineprime_radio_working_streams_v5'
+     ? ['kgbclassic','somaunderground80s','wonder80'].includes(id)
+     : isLegacy&&CINE_RADIO_REFRESH_IDS.has(id);
+    if(cineRadioStations[id]&&!refreshThisStation&&typeof url==='string'&&/^https:\/\//i.test(url))
      cineRadioResolved[id]={url,name:cineRadioStations[id].label+' · fonte salva'};
    });
   }catch{}
@@ -1512,32 +1515,32 @@ async function cineRadioDiscoverAlternatives(mode,exclude=[]){
  const blocked=new Set(exclude),searchTerms=mode==='kgbclassic'?['KGB Classic','KGB']:[query];
  const endpoints=['https://de1.api.radio-browser.info/json/stations/search','https://at1.api.radio-browser.info/json/stations/search','https://nl1.api.radio-browser.info/json/stations/search'];
  for(const searchTerm of searchTerms){
-  const tokens=String(searchTerm).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().split(/[^a-z0-9]+/).filter(token=>token.length>1&&!['radio','fm','brasil','porto','alegre','do'].includes(token));
-  const checks=await Promise.all(endpoints.map(async endpoint=>{
+  const tokens=String(searchTerm).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase()
+   .split(/[^a-z0-9]+/).filter(token=>token.length>1&&!['radio','fm','brasil','porto','alegre','do'].includes(token));
+  for(const endpoint of endpoints){
    const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),5500);
    try{
     const params=new URLSearchParams({name:searchTerm,hidebroken:'true',limit:'40',order:'clickcount',reverse:'true'});
     const response=await fetch(endpoint+'?'+params.toString(),{headers:{Accept:'application/json'},cache:'no-store',signal:controller.signal});
-    if(!response.ok)return [];
+    if(!response.ok)continue;
     const rows=await response.json();
-    return (rows||[]).map(row=>{
+    const candidates=(rows||[]).map(row=>{
      const normal=String(row.name||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
      const matched=tokens.filter(token=>normal.includes(token)).length;
      return {row,matched,clicks:Number(row.clickcount||0)};
-    }).filter(item=>/^https:\/\//i.test(item.row.url_resolved||'')&&!blocked.has(item.row.url_resolved)&&Number(item.row.lastcheckok)===1
+    }).filter(item=>/^https:\/\//i.test(item.row.url_resolved||'')&&!blocked.has(item.row.url_resolved)
+     &&Number(item.row.lastcheckok)===1
      &&item.matched>=Math.max(1,Math.ceil(tokens.length*.55))
      &&(mode!=='kgbclassic'||/kgb.*classic|classic.*kgb/i.test(String(item.row.name||''))))
      .sort((a,b)=>b.matched-a.matched||b.clicks-a.clicks)
      .slice(0,5).map(item=>({url:item.row.url_resolved,name:item.row.name||station.label}));
-   }catch(error){console.debug('Busca de alternativa de rádio falhou:',endpoint,error);return []}
+    if(candidates.length)return candidates;
+   }catch(error){console.debug('Busca de alternativa de rádio falhou:',endpoint,error)}
    finally{clearTimeout(timer)}
-  }));
-  const found=checks.find(items=>items.length);
-  if(found)return found;
+  }
  }
  return [];
-}
- async function cineRadioResolve(mode){
+} async function cineRadioResolve(mode){
  if(cineRadioResolved[mode])return cineRadioResolved[mode];
  const station=cineRadioStations[mode];if(!station)return null;
  if(station.stream){cineRadioResolved[mode]={url:station.stream,name:station.label};return cineRadioResolved[mode]}
