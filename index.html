@@ -1387,14 +1387,25 @@ const cineRadioStations={
   flashback80:{label:'FlashBack 80',stream:'https://stream.zeno.fm/wned6pd8hv8uv',search:'Radio FlashBack 80'},
   '80hits':{label:'80 Hits Brasil',stream:'https://stm5.painelcast.com:7662/stream',search:'80 Hits Brasil'},
   kgbclassic:{label:'Rádio KGB Classic · Flashback 70/80/90',search:'Radio KGB Classic'},
-  officeretro:{label:'OfficeRádio Retro · Clássicos 60/70/80/90/2000',search:'Office Radio Retro'}
+  officeretro:{label:'OfficeRádio Retro · Clássicos 60/70/80/90/2000',search:'Office Radio Retro'},
+  heart80s:{label:'Heart 80s · Reino Unido',stream:'https://media-ssl.musicradio.com/Heart80sMP3'},
+  heart90s:{label:'Heart 90s · Reino Unido',stream:'https://media-ssl.musicradio.com/Heart90sMP3'},
+  goldradio:{label:'Gold Radio · Clássicos',stream:'https://media-ssl.musicradio.com/GoldMP3'},
+  popstories80s:{label:'80s80s Popstories · Alemanha',stream:'https://streams.80s80s.de/popstories/mp3-128/streams.80s80s.de/'},
+  somaunderground80s:{label:'SomaFM Underground 80s · Estados Unidos',stream:'https://ice5.somafm.com/u80s-128-mp3'},
+  loveradio:{label:'LOVE.radio · Love Songs 70/80/90',stream:'https://loveradio.streamingmedia.it/england'},
+  bonstempos:{label:'Bons Tempos FM · Brasil',stream:'https://server02.ouvir.radio.br:8050/stream?1609720768800'}
  };
-const CINE_RADIO_STREAMS_KEY='cineprime_radio_working_streams_v2';
+const CINE_RADIO_STREAMS_KEY='cineprime_radio_working_streams_v4';
 try{
- const savedStreams=JSON.parse(localStorage.getItem(CINE_RADIO_STREAMS_KEY)||'{}');
- Object.entries(savedStreams).forEach(([id,url])=>{
-  if(cineRadioStations[id]&&typeof url==='string'&&/^https:\/\//i.test(url))
-   cineRadioResolved[id]={url,name:cineRadioStations[id].label+' · fonte salva'};
+ ['cineprime_radio_working_streams_v2','cineprime_radio_working_streams_v3',CINE_RADIO_STREAMS_KEY].forEach(storageKey=>{
+  try{
+   const savedStreams=JSON.parse(localStorage.getItem(storageKey)||'{}');
+   Object.entries(savedStreams).forEach(([id,url])=>{
+    if(cineRadioStations[id]&&typeof url==='string'&&/^https:\/\//i.test(url))
+     cineRadioResolved[id]={url,name:cineRadioStations[id].label+' · fonte salva'};
+   });
+  }catch{}
  });
 }catch(error){console.debug('Fontes de rádio salvas indisponíveis:',error)}
 function cineRadioRememberStream(id,url,name){
@@ -1495,15 +1506,11 @@ async function cineRadioDiscoverAlternatives(mode,exclude=[]){
  const blocked=new Set(exclude);
  const tokens=String(query).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase()
   .split(/[^a-z0-9]+/).filter(token=>token.length>1&&!['radio','fm','brasil','porto','alegre','do'].includes(token));
- const endpoints=[
-  'https://de1.api.radio-browser.info/json/stations/search',
-  'https://at1.api.radio-browser.info/json/stations/search',
-  'https://nl1.api.radio-browser.info/json/stations/search'
- ];
+ const endpoints=['https://de1.api.radio-browser.info/json/stations/search','https://at1.api.radio-browser.info/json/stations/search','https://nl1.api.radio-browser.info/json/stations/search'];
  for(const endpoint of endpoints){
   const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),5500);
   try{
-   const params=new URLSearchParams({name:query,countrycode:'BR',hidebroken:'true',limit:'30',order:'clickcount',reverse:'true'});
+   const params=new URLSearchParams({name:query,hidebroken:'true',limit:'40',order:'clickcount',reverse:'true'});
    const response=await fetch(endpoint+'?'+params.toString(),{headers:{Accept:'application/json'},cache:'no-store',signal:controller.signal});
    if(!response.ok)continue;
    const rows=await response.json();
@@ -1512,8 +1519,8 @@ async function cineRadioDiscoverAlternatives(mode,exclude=[]){
     const matched=tokens.filter(token=>normal.includes(token)).length;
     return {row,matched,clicks:Number(row.clickcount||0)};
    }).filter(item=>/^https:\/\//i.test(item.row.url_resolved||'')&&!blocked.has(item.row.url_resolved)
-      &&Number(item.row.lastcheckok)===1
-      &&item.matched>=Math.max(1,Math.ceil(tokens.length*.55)))
+    &&Number(item.row.lastcheckok)===1
+    &&item.matched>=Math.max(1,Math.ceil(tokens.length*.55)))
     .sort((a,b)=>b.matched-a.matched||b.clicks-a.clicks)
     .slice(0,5)
     .map(item=>({url:item.row.url_resolved,name:item.row.name||station.label}));
