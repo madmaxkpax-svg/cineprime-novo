@@ -568,7 +568,12 @@ body.cine-tv .resource-link{min-height:48px;font-size:14px}
  .trailer-player-dialog{resize:none!important;min-width:0!important}
 }
 
-\n/* Restaura a identidade visual no topo mesmo quando o player musical está oculto. */\n.topbar>.cineprime-top-brand{display:flex!important;align-items:center!important;gap:12px!important;order:1!important;flex:0 0 auto!important;margin:0 8px 0 0!important;color:#d6b15e!important;font-size:clamp(22px,2vw,30px)!important;font-weight:850!important;letter-spacing:.08em!important;text-shadow:0 2px 10px #000!important}\n.topbar>.cineprime-top-brand img{display:block!important;width:48px!important;height:48px!important;object-fit:contain!important;border:1px solid #d6b15e!important;border-radius:10px!important;padding:3px!important;background:#17130b!important}\n@media(max-width:720px){.topbar>.cineprime-top-brand{font-size:20px!important}.topbar>.cineprime-top-brand img{width:38px!important;height:38px!important}}\n</style>
+
+/* Correção definitiva: a marca do CinePrime não pode ser ocultada pelo estilo antigo. */
+header.topbar > div.cineprime-top-brand{display:flex!important;visibility:visible!important;opacity:1!important;position:relative!important;align-items:center!important;gap:12px!important;order:1!important;flex:0 0 auto!important;margin:0 8px 0 0!important;color:#d6b15e!important;font-size:clamp(22px,2vw,30px)!important;font-weight:850!important;letter-spacing:.08em!important;text-shadow:0 2px 10px #000!important;z-index:60!important}
+header.topbar > div.cineprime-top-brand img{display:block!important;visibility:visible!important;width:48px!important;height:48px!important;object-fit:contain!important;border:1px solid #d6b15e!important;border-radius:10px!important;padding:3px!important;background:#17130b!important}
+@media(max-width:720px){header.topbar > div.cineprime-top-brand{font-size:20px!important}header.topbar > div.cineprime-top-brand img{width:38px!important;height:38px!important}}
+</style>
 
 <style>
 
