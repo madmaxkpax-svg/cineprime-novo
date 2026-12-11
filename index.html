@@ -1392,23 +1392,26 @@ const cineRadioStations={
   heart90s:{label:'Heart 90s · Reino Unido',stream:'https://media-ssl.musicradio.com/Heart90sMP3',search:'Heart 90s United Kingdom'},
   goldradio:{label:'Gold Radio · Clássicos',stream:'https://media-ssl.musicradio.com/GoldMP3',search:'Gold Radio United Kingdom classic hits'},
   popstories80s:{label:'80s80s Popstories · Alemanha',stream:'https://streams.80s80s.de/popstories/mp3-128/streams.80s80s.de/',search:'80s80s Popstories Germany'},
-  somaunderground80s:{label:'SomaFM Underground 80s · Estados Unidos',stream:'https://ice5.somafm.com/u80s-128-mp3',fallback:'https://ice4.somafm.com/u80s-128-mp3',search:'SomaFM Underground 80s'},
+  somaunderground80s:{label:'SomaFM Underground 80s · Estados Unidos',stream:'https://ice5.somafm.com/u80s-128-mp3',fallback:'https://ice6.somafm.com/u80s-128-mp3',search:'SomaFM Underground 80s'},
   loveradio:{label:'LOVE.radio · Love Songs 70/80/90',stream:'https://loveradio.streamingmedia.it/england',search:'LOVE.radio Only Love Songs 70s 80s 90s'},
   bonstempos:{label:'Bons Tempos FM · Brasil',stream:'https://server02.ouvir.radio.br:8050/stream?1609720768800',search:'Bons Tempos FM Brazil'},
   m80ballads:{label:'M80 Rádio · Ballads · Portugal',stream:'https://stream-icy.bauermedia.pt/m80ballads.aac',search:'M80 Radio Ballads Portugal'},
   m80pop:{label:'M80 Rádio · Pop · Portugal',stream:'https://stream-icy.bauermedia.pt/m80pop.aac',search:'M80 Radio Pop Portugal'},
-  wonder80:{label:'Wonder 80s · Portugal',stream:'https://80.streeemer.com/listen/80s/radio.mp3',search:'Wonder 80s Portugal'},
+  wonder80:{label:'Wonder 80s · Portugal',stream:'https://80.streeemer.com/listen/80s/radio.mp3',fallback:'https://80.streeemer.com/listen/80s/radio.aac',search:'Wonder 80s Portugal'},
   rdmix708090:{label:'70s 80s 90s RdMix · Canadá',stream:'https://cast1.torontocast.com:1830/stream',search:'70s 80s 90s RdMix Network'}
  };
 const CINE_RADIO_REFRESH_IDS=new Set(['love80','classica993','flashback80','kgbclassic','officeretro','80hits','m80pop','somaunderground80s','wonder80']);
-const CINE_RADIO_STREAMS_KEY='cineprime_radio_working_streams_v5';
+const CINE_RADIO_STREAMS_KEY='cineprime_radio_working_streams_v6';
 try{
- ['cineprime_radio_working_streams_v2','cineprime_radio_working_streams_v3','cineprime_radio_working_streams_v4',CINE_RADIO_STREAMS_KEY].forEach(storageKey=>{
+ ['cineprime_radio_working_streams_v2','cineprime_radio_working_streams_v3','cineprime_radio_working_streams_v4','cineprime_radio_working_streams_v5',CINE_RADIO_STREAMS_KEY].forEach(storageKey=>{
   try{
    const savedStreams=JSON.parse(localStorage.getItem(storageKey)||'{}');
    Object.entries(savedStreams).forEach(([id,url])=>{
     const isLegacy=storageKey!==CINE_RADIO_STREAMS_KEY;
-    if(cineRadioStations[id]&&(!isLegacy||!CINE_RADIO_REFRESH_IDS.has(id))&&typeof url==='string'&&/^https:\/\//i.test(url))
+    const refreshThisStation=storageKey==='cineprime_radio_working_streams_v5'
+     ? ['kgbclassic','somaunderground80s','wonder80'].includes(id)
+     : isLegacy&&CINE_RADIO_REFRESH_IDS.has(id);
+    if(cineRadioStations[id]&&!refreshThisStation&&typeof url==='string'&&/^https:\/\//i.test(url))
      cineRadioResolved[id]={url,name:cineRadioStations[id].label+' · fonte salva'};
    });
   }catch{}
@@ -1509,34 +1512,35 @@ if(cineRadioChannel)cineRadioChannel.addEventListener('message',e=>{
 async function cineRadioDiscoverAlternatives(mode,exclude=[]){
  const station=cineRadioStations[mode],query=station?.search;
  if(!query)return [];
- const blocked=new Set(exclude);
- const tokens=String(query).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase()
-  .split(/[^a-z0-9]+/).filter(token=>token.length>1&&!['radio','fm','brasil','porto','alegre','do'].includes(token));
+ const blocked=new Set(exclude),searchTerms=mode==='kgbclassic'?['KGB Classic','KGB']:[query];
  const endpoints=['https://de1.api.radio-browser.info/json/stations/search','https://at1.api.radio-browser.info/json/stations/search','https://nl1.api.radio-browser.info/json/stations/search'];
- for(const endpoint of endpoints){
-  const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),5500);
-  try{
-   const params=new URLSearchParams({name:query,hidebroken:'true',limit:'40',order:'clickcount',reverse:'true'});
-   const response=await fetch(endpoint+'?'+params.toString(),{headers:{Accept:'application/json'},cache:'no-store',signal:controller.signal});
-   if(!response.ok)continue;
-   const rows=await response.json();
-   const candidates=(rows||[]).map(row=>{
-    const normal=String(row.name||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
-    const matched=tokens.filter(token=>normal.includes(token)).length;
-    return {row,matched,clicks:Number(row.clickcount||0)};
-   }).filter(item=>/^https:\/\//i.test(item.row.url_resolved||'')&&!blocked.has(item.row.url_resolved)
-    &&Number(item.row.lastcheckok)===1
-    &&item.matched>=Math.max(1,Math.ceil(tokens.length*.55)))
-    .sort((a,b)=>b.matched-a.matched||b.clicks-a.clicks)
-    .slice(0,5)
-    .map(item=>({url:item.row.url_resolved,name:item.row.name||station.label}));
-   if(candidates.length)return candidates;
-  }catch(error){console.debug('Busca de alternativa de rádio falhou:',endpoint,error)}
-  finally{clearTimeout(timer)}
+ for(const searchTerm of searchTerms){
+  const tokens=String(searchTerm).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase()
+   .split(/[^a-z0-9]+/).filter(token=>token.length>1&&!['radio','fm','brasil','porto','alegre','do'].includes(token));
+  for(const endpoint of endpoints){
+   const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),5500);
+   try{
+    const params=new URLSearchParams({name:searchTerm,hidebroken:'true',limit:'40',order:'clickcount',reverse:'true'});
+    const response=await fetch(endpoint+'?'+params.toString(),{headers:{Accept:'application/json'},cache:'no-store',signal:controller.signal});
+    if(!response.ok)continue;
+    const rows=await response.json();
+    const candidates=(rows||[]).map(row=>{
+     const normal=String(row.name||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+     const matched=tokens.filter(token=>normal.includes(token)).length;
+     return {row,matched,clicks:Number(row.clickcount||0)};
+    }).filter(item=>/^https:\/\//i.test(item.row.url_resolved||'')&&!blocked.has(item.row.url_resolved)
+     &&Number(item.row.lastcheckok)===1
+     &&item.matched>=Math.max(1,Math.ceil(tokens.length*.55))
+     &&(mode!=='kgbclassic'||/kgb.*classic|classic.*kgb/i.test(String(item.row.name||''))))
+     .sort((a,b)=>b.matched-a.matched||b.clicks-a.clicks)
+     .slice(0,5).map(item=>({url:item.row.url_resolved,name:item.row.name||station.label}));
+    if(candidates.length)return candidates;
+   }catch(error){console.debug('Busca de alternativa de rádio falhou:',endpoint,error)}
+   finally{clearTimeout(timer)}
+  }
  }
  return [];
-}
- async function cineRadioResolve(mode){
+} async function cineRadioResolve(mode){
  if(cineRadioResolved[mode])return cineRadioResolved[mode];
  const station=cineRadioStations[mode];if(!station)return null;
  if(station.stream){cineRadioResolved[mode]={url:station.stream,name:station.label};return cineRadioResolved[mode]}
