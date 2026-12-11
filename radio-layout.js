@@ -11,12 +11,31 @@
       { id: 'cineRadioCinema', mode: 'cinema', label: '1.FM Soundtracks', title: 'Trilhas sonoras de filmes' }
     ]},
     { id: 'romantic', label: 'Românticas', stations: [
-      { id: 'cineRadioRomantic', mode: 'loveline', label: 'Love Line', title: 'Baladas românticas dos anos 70, 80 e 90' }
+      { id: 'cineRadioRomantic', mode: 'lovetimes', label: 'LoveTimes', title: 'Baladas românticas' },
+      { mode: 'antena1poa', label: 'Antena 1 POA', title: 'Clássicos pop e adulto contemporâneo de Porto Alegre' },
+      { mode: 'love80', label: 'Love 80', title: 'Love songs e baladas românticas' },
+      { mode: 'classica993', label: 'Clássica 99,3', title: 'Baladas e clássicos românticos' },
+      { mode: 'saudade', label: 'Saudade 99,7', title: 'Classic hits e flashbacks' },
+      { mode: 'loveradio', label: 'LOVE.radio', title: 'Love songs dos anos 70, 80 e 90' },
+      { mode: 'bonstempos', label: 'Bons Tempos FM', title: 'Nostalgia, pop leve e baladas' }
     ]},
-    { id: 'flashback', label: 'Flashback 80s', stations: [
-      { id: 'cineRadioFlashback', mode: '80hits', label: '80 Hits Brasil', title: 'Grandes hits dos anos 80' },
-      { mode: 'flashback80', label: 'FlashBack 80', title: 'Flashback dos anos 70, 80 e 90' },
-      { mode: 'radioanos80', label: 'Rádio Anos 80', title: 'Clássicos nacionais e internacionais dos anos 80' }
+    { id: 'decades', label: '70s · 80s · 90s', stations: [
+      { id: 'cineRadioFlashback', mode: 'soflashback', label: 'Só Flashback', title: 'Baladas e clássicos 70/80/90' },
+      { mode: 'radioamigos', label: 'Amigos Flashback', title: 'Rádio Amigos do Flashback' },
+      { mode: 'classicpan', label: 'Classic Pan', title: 'Grandes sucessos' },
+      { mode: 'radioanos80', label: 'Rádio Anos 80', title: 'Clássicos nacionais e internacionais dos anos 80' },
+      { mode: 'radioretro', label: 'Rádio Retrô', title: 'Flashback dos anos 70, 80 e 90' },
+      { mode: 'flashback80', label: 'FlashBack 80', title: 'Clássicos e sucessos dos anos 80' },
+      { mode: '80hits', label: '80 Hits Brasil', title: 'Grandes hits dos anos 80' },
+      { mode: 'kgbclassic', label: 'KGB Classic', title: 'Pop, disco, synth-pop, Eurodance e Love Songs 70/80/90' },
+      { mode: 'officeretro', label: 'Office Retro', title: 'Clássicos dos anos 60 a 2000' }
+    ]},
+    { id: 'world', label: 'Internacionais', stations: [
+      { mode: 'heart80s', label: 'Heart 80s', title: 'Pop e grandes sucessos dos anos 80 · Reino Unido' },
+      { mode: 'heart90s', label: 'Heart 90s', title: 'Pop e grandes sucessos dos anos 90 · Reino Unido' },
+      { mode: 'goldradio', label: 'Gold Radio', title: 'Classic hits · Reino Unido' },
+      { mode: 'popstories80s', label: '80s80s Popstories', title: 'Pop e histórias musicais dos anos 80 · Alemanha' },
+      { mode: 'somaunderground80s', label: 'SomaFM Underground 80s', title: 'Synthpop e New Wave do início dos anos 80 · Estados Unidos' }
     ]}
   ];
 
@@ -34,7 +53,7 @@
 
   const stationButtons = new Map();
   const categoryButtons = new Map();
-  let activeCategory = 'flashback';
+  let activeCategory = 'decades';
   let syncChannel = null;
   try { syncChannel = new BroadcastChannel('cineprime-radio-sync-v1'); } catch (_) {}
 
