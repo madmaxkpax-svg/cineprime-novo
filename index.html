@@ -1454,33 +1454,8 @@ if(cineRadioChannel)cineRadioChannel.addEventListener('message',e=>{
  if(msg.type==='stop'){cineMusicStop();return;}
  if(msg.type==='volume'){if(typeof msg.value==='number'&&Number.isFinite(msg.value))cineRadioAudio.volume=Math.max(0,Math.min(1,msg.value));return;}
 });
-async function cineRadioDiscoverAlternatives(mode,exclude=[]){
- const station=cineRadioStations[mode];if(!station?.search)return [];
- const query=station.search,blocked=new Set(exclude);
- const tokens=query.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().split(/[^a-z0-9]+/).filter(token=>token.length>1&&!['radio','fm','brasil','porto','alegre','do'].includes(token));
- const endpoints=['https://de1.api.radio-browser.info/json/stations/search','https://at1.api.radio-browser.info/json/stations/search','https://nl1.api.radio-browser.info/json/stations/search'];
- for(const endpoint of endpoints){
-  const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),5500);
-  try{
-   const params=new URLSearchParams({name:query,countrycode:'BR',hidebroken:'true',limit:'30',order:'clickcount',reverse:'true'});
-   const response=await fetch(endpoint+'?'+params.toString(),{headers:{Accept:'application/json'},cache:'no-store',signal:controller.signal});
-   if(!response.ok)continue;
-   const rows=await response.json();
-   const matches=(rows||[]).map(row=>{
-    const name=String(row.name||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
-    return {row,score:tokens.filter(token=>name.includes(token)).length,clicks:Number(row.clickcount||0)};
-   }).filter(item=>{
-    const url=item.row.url_resolved||'';
-    return /^https:\/\//i.test(url)&&!blocked.has(url)&&Number(item.row.lastcheckok)===1&&item.score>=Math.max(1,Math.ceil(tokens.length*.55));
-   }).sort((a,b)=>b.score-a.score||b.clicks-a.clicks).slice(0,6)
-    .map(item=>({url:item.row.url_resolved,name:item.row.name||station.label}));
-   if(matches.length)return matches;
-  }catch(error){console.debug('Busca de streams alternativos indisponível:',endpoint,error)}
-  finally{clearTimeout(timer)}
- }
- return [];
-}
-async function cineRadioResolve(mode){
+async function cineRadioDiscoverAlternatives(){return [];}
+ async function cineRadioResolve(mode){async function cineRadioResolve(mode){
  if(cineRadioResolved[mode])return cineRadioResolved[mode];
  const station=cineRadioStations[mode];if(!station)return null;
  if(station.stream){cineRadioResolved[mode]={url:station.stream,name:station.label};return cineRadioResolved[mode]}
@@ -1615,8 +1590,8 @@ async function cineRadioTune(mode){
  }
 }
 $('cineRadioCinema').addEventListener('click',()=>cineRadioTune('cinema'));
-$('cineRadioRomantic').addEventListener('click',()=>cineRadioTune('lovetimes'));
-$('cineRadioFlashback').addEventListener('click',()=>cineRadioTune('soflashback'));
+$('cineRadioRomantic').addEventListener('click',()=>cineRadioTune('loveline'));
+$('cineRadioFlashback').addEventListener('click',()=>cineRadioTune('80hits'));
 $('cineRadioRepair').addEventListener('click',()=>cineRadioRepairCurrent({manual:true}));
 
 cineRadioAudio.addEventListener('error',()=>{
@@ -1885,7 +1860,7 @@ function cineMusicPauseToggle(){
  try{const state=cineMusicPlayer.getPlayerState();if(state===YT.PlayerState.PLAYING){cineMusicPlayer.pauseVideo();$('cineMusicState').textContent='Pausado';$('cineMusicPlay').textContent='▶';}else{cineMusicPlayer.playVideo();$('cineMusicState').textContent='Reproduzindo';$('cineMusicPlay').textContent='Ⅱ';}}catch{cineMusicPlay()}
 }
 function cineMusicStop(){
- cineContinentalEmbedStop();
+ 
  cineMusicRequestToken++;cineRadioTuneToken++;cineRadioStopAudio();
  cineRadioStopMetadataPolling();
  if('mediaSession' in navigator)try{navigator.mediaSession.playbackState='none'}catch{}
