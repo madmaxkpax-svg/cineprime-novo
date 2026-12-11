@@ -570,6 +570,7 @@ main{width:100%;max-width:660px;margin:0 auto;padding:12px 16px 15px}
   cinema:'https://stream.rcast.net/1008083',
   antena1poa:'https://antenaone.crossradio.com.br/stream/1',
   lovetimes:'https://c15.radioboss.fm:8152/stream',
+  classica993:'https://ice.fabricahost.com.br/classicafm',
   saudade:'https://playerservices.streamtheworld.com/api/livestream-redirect/SAUDADE_FMAAC.aac',
   soflashback:'https://servidor40-5.brlogic.com:8122/live',
   radioanos80:'https://live1.livemus.com.br:27400/stream',
@@ -592,22 +593,22 @@ main{width:100%;max-width:660px;margin:0 auto;padding:12px 16px 15px}
   cinema:['https://strm112.1.fm/moviesoundtracks_mobile_mp3'],
   heart80s:['https://media-ssl.musicradio.com/Heart80sMP3'],
   heart90s:['https://media-ssl.musicradio.com/Heart90sMP3'],
-  somaunderground80s:['https://ice6.somafm.com/u80s-128-mp3']
+  somaunderground80s:['https://ice4.somafm.com/u80s-128-mp3']
  };
  const stationSearches={
-  love80:'Love 80 Campinas',
+  love80:'Love 80',
   classica993:'Radio Classica 99.3 FM',
   radioamigos:'Radio Amigos do Flashback',
   classicpan:'Classic Pan',
-  kgbclassic:'Radio KGB Classic',
-  officeretro:'Office Radio Retro',
+  kgbclassic:'KGB Classic',
+  officeretro:'Office Radio',
   antena1poa:'Antena 1 Porto Alegre',
   lovetimes:'LOVETIMES Romantic Music',
   saudade:'Saudade FM 99.7 Santos',
   soflashback:'Radio So Flashback',
   radioanos80:'Radio Anos 80',
   radioretro:'Radio Retro Flashback',
-  flashback80:'Radio FlashBack 80',
+  flashback80:'FlashBack 80',
   '80hits':'80 Hits Brasil',
   heart80s:'Heart 80s United Kingdom',
   heart90s:'Heart 90s United Kingdom',
@@ -622,12 +623,16 @@ main{width:100%;max-width:660px;margin:0 auto;padding:12px 16px 15px}
   rdmix708090:'70s 80s 90s RdMix Network'
  };
  const resolvedStreams={...directStreams},resolvedNames={};
- const WORKING_STREAMS_KEY='cineprime_radio_working_streams_v4';
+ const RADIO_REFRESH_IDS=new Set(['love80','classica993','flashback80','kgbclassic','officeretro','80hits','m80pop','somaunderground80s','wonder80']);
+ const WORKING_STREAMS_KEY='cineprime_radio_working_streams_v5';
  try{
-  ['cineprime_radio_working_streams_v2','cineprime_radio_working_streams_v3',WORKING_STREAMS_KEY].forEach(storageKey=>{
+  ['cineprime_radio_working_streams_v2','cineprime_radio_working_streams_v3','cineprime_radio_working_streams_v4',WORKING_STREAMS_KEY].forEach(storageKey=>{
    try{
     const saved=JSON.parse(localStorage.getItem(storageKey)||'{}');
-    Object.entries(saved).forEach(([key,value])=>{if(stations[key]&&typeof value==='string'&&/^https:\/\//i.test(value))resolvedStreams[key]=value});
+    Object.entries(saved).forEach(([key,value])=>{
+     const isLegacy=storageKey!==WORKING_STREAMS_KEY;
+     if(stations[key]&&(!isLegacy||!RADIO_REFRESH_IDS.has(key))&&typeof value==='string'&&/^https:\/\//i.test(value))resolvedStreams[key]=value;
+    });
    }catch{}
   });
  }catch(error){console.debug('Fontes verificadas não puderam ser carregadas:',error)}
