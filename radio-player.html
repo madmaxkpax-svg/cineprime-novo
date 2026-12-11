@@ -535,7 +535,6 @@ main{width:100%;max-width:660px;margin:0 auto;padding:12px 16px 15px}
   flashback80:'https://stream.zeno.fm/wned6pd8hv8uv',
   radioanos80:'https://live1.livemus.com.br:27400/stream'
  }; const stationAlternates={};
- const stationSearches={};
  const resolvedStreams={...directStreams},resolvedNames={};
  const WORKING_STREAMS_KEY='cineprime_radio_working_streams_v3';
  try{
@@ -543,7 +542,7 @@ main{width:100%;max-width:660px;margin:0 auto;padding:12px 16px 15px}
   Object.entries(saved).forEach(([key,value])=>{if(stations[key]&&typeof value==='string'&&/^https:\/\//i.test(value))resolvedStreams[key]=value});
  }catch(error){console.debug('Fontes verificadas não puderam ser carregadas:',error)}
  const select=$('station'),cabinet=$('radioCabinet'),model=$('radioModel'),pipButton=$('pipButton'),playerPanel=document.querySelector('main');
- const stationAudio=$('stationAudio'),continentalPanel=$('continentalPanel');
+ const stationAudio=$('stationAudio');
 
  const eqHost=$('cpEqLedBars'),eqColumns=[];
  if(eqHost){
@@ -693,7 +692,7 @@ main{width:100%;max-width:660px;margin:0 auto;padding:12px 16px 15px}
  async function resolveStation(modeToResolve){
   return resolvedStreams[modeToResolve]||directStreams[modeToResolve]||null;
  }
- let wantsPlayback= let wantsPlayback=false,repairRunning=false,autoRepairAttempts=0,autoRepairTimer=null,stallTimer=null;
+ let wantsPlayback=false,repairRunning=false,autoRepairAttempts=0,autoRepairTimer=null,stallTimer=null;
  function setRepairSummary(message,state='info'){
   const element=$('repairSummary');if(!element)return;
   element.textContent=message;element.dataset.state=state;
@@ -802,7 +801,7 @@ main{width:100%;max-width:660px;margin:0 auto;padding:12px 16px 15px}
   }
   reportPlayerState($('status').textContent);
  }
- async function playLocalStation(){ async function playLocalStation(){
+ async function playLocalStation(){
   wantsPlayback=true;autoRepairAttempts=0;stopRepairTimers();
   const stream=resolvedStreams[mode];
   if(!stream){
