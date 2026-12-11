@@ -478,18 +478,37 @@ main{width:100%;max-width:660px;margin:0 auto;padding:12px 16px 15px}
  </section><div class="library-label">Biblioteca de estações</div>
  <div class="controls">
   <select id="station" aria-label="Escolha uma estação">
-    <optgroup label="🎬 Cinema e trilhas sonoras">
-     <option value="cinema">1.FM · Movie Soundtracks Hits</option>
-    </optgroup>
-    <optgroup label="💗 Baladas românticas">
-     <option value="loveline">Rádio Love Line · Românticas 70/80/90</option>
-    </optgroup>
-    <optgroup label="📻 Flashback e grandes hits dos anos 80">
-     <option value="80hits">80 Hits Brasil</option>
-     <option value="flashback80">FlashBack 80</option>
-     <option value="radioanos80">Rádio Anos 80</option>
-    </optgroup>
-   </select>
+   <optgroup label="🎬 Cinema e trilhas sonoras">
+    <option value="cinema">1.FM · Movie Soundtracks Hits</option>
+   </optgroup>
+   <optgroup label="💗 Românticas e Love Songs">
+    <option value="lovetimes">LOVETIMES</option>
+    <option value="love80">Love 80</option>
+    <option value="classica993">Rádio Clássica 99,3</option>
+    <option value="saudade">Saudade FM 99,7</option>
+    <option value="loveradio">LOVE.radio · Love Songs 70/80/90</option>
+    <option value="bonstempos">Bons Tempos FM</option>
+   </optgroup>
+   <optgroup label="📻 Flashback e clássicos 70/80/90">
+    <option value="antena1poa">Antena 1 · Porto Alegre</option>
+    <option value="soflashback">Rádio Só Flashback</option>
+    <option value="radioamigos">Rádio Amigos do Flashback</option>
+    <option value="classicpan">Classic Pan</option>
+    <option value="radioanos80">Rádio Anos 80</option>
+    <option value="radioretro">Rádio Retrô</option>
+    <option value="flashback80">FlashBack 80</option>
+    <option value="80hits">80 Hits Brasil</option>
+    <option value="kgbclassic">Rádio KGB Classic</option>
+    <option value="officeretro">OfficeRádio Retro</option>
+   </optgroup>
+   <optgroup label="🌎 Flashback internacional">
+    <option value="heart80s">Heart 80s · Reino Unido</option>
+    <option value="heart90s">Heart 90s · Reino Unido</option>
+    <option value="goldradio">Gold Radio · Reino Unido</option>
+    <option value="popstories80s">80s80s Popstories · Alemanha</option>
+    <option value="somaunderground80s">SomaFM Underground 80s · Estados Unidos</option>
+   </optgroup>
+  </select>
   <button id="stationPrev" type="button" aria-label="Estação anterior" title="Estação anterior">◀ SEEK</button>
   <button id="stationNext" type="button" aria-label="Próxima estação" title="Próxima estação">SEEK ▶</button>
   <label class="cp-volume-control" for="volume"><span>VOLUME <output id="volumeValue">100%</output></span><input id="volume" type="range" min="0" max="100" step="1" value="100" aria-label="Volume da rádio"></label>
@@ -524,22 +543,69 @@ main{width:100%;max-width:660px;margin:0 auto;padding:12px 16px 15px}
  const $=id=>uiDocument.getElementById(id);
  let channel=null;try{channel=new BroadcastChannel('cineprime-radio-sync-v1')}catch{} const stations={
   cinema:'1.FM · Movie Soundtracks Hits',
-  loveline:'Rádio Love Line · Românticas 70/80/90',
-  '80hits':'80 Hits Brasil',
+  antena1poa:'Antena 1 · Porto Alegre',
+  lovetimes:'LOVETIMES · Baladas românticas',
+  love80:'Love 80 · Românticas e Love Songs',
+  classica993:'Rádio Clássica 99,3 · Love Songs',
+  saudade:'Saudade FM 99,7 · Classic Hits',
+  soflashback:'Rádio Só Flashback · Baladas e clássicos',
+  radioamigos:'Rádio Amigos do Flashback',
+  classicpan:'Classic Pan · Grandes sucessos',
+  radioanos80:'Rádio Anos 80',
+  radioretro:'Rádio Retrô · Flashback',
   flashback80:'FlashBack 80',
-  radioanos80:'Rádio Anos 80'
- }; const websites={}; const directStreams={
-  cinema:'https://stream.rcast.net/650',
-  loveline:'https://stream.zeno.fm/v2z95fynb8zuv',
-  '80hits':'https://stm5.painelcast.com:7662/stream',
+  '80hits':'80 Hits Brasil',
+  kgbclassic:'Rádio KGB Classic · Flashback',
+  officeretro:'OfficeRádio Retro · Clássicos',
+  heart80s:'Heart 80s · Reino Unido',
+  heart90s:'Heart 90s · Reino Unido',
+  goldradio:'Gold Radio · Reino Unido',
+  popstories80s:'80s80s Popstories · Alemanha',
+  somaunderground80s:'SomaFM Underground 80s · Estados Unidos',
+  loveradio:'LOVE.radio · Love Songs 70/80/90',
+  bonstempos:'Bons Tempos FM · Brasil'
+ };
+ const websites={};
+ const directStreams={
+  cinema:'https://stream.rcast.net/1008083',
+  antena1poa:'https://antenaone.crossradio.com.br/stream/1',
+  lovetimes:'https://c15.radioboss.fm:8152/stream',
+  saudade:'https://playerservices.streamtheworld.com/api/livestream-redirect/SAUDADE_FMAAC.aac',
+  soflashback:'https://servidor40-5.brlogic.com:8122/live',
+  radioanos80:'https://live1.livemus.com.br:27400/stream',
+  radioretro:'https://s1.reliastream.com/proxy/radioret?mp=/stream',
   flashback80:'https://stream.zeno.fm/wned6pd8hv8uv',
-  radioanos80:'https://live1.livemus.com.br:27400/stream'
- }; const stationAlternates={};
+  '80hits':'https://stm5.painelcast.com:7662/stream',
+  heart80s:'https://media-ssl.musicradio.com/Heart80sMP3',
+  heart90s:'https://media-ssl.musicradio.com/Heart90sMP3',
+  goldradio:'https://media-ssl.musicradio.com/GoldMP3',
+  popstories80s:'https://streams.80s80s.de/popstories/mp3-128/streams.80s80s.de/',
+  somaunderground80s:'https://ice5.somafm.com/u80s-128-mp3',
+  loveradio:'https://loveradio.streamingmedia.it/england',
+  bonstempos:'https://server02.ouvir.radio.br:8050/stream?1609720768800'
+ };
+ const stationAlternates={
+  cinema:['https://strm112.1.fm/moviesoundtracks_mobile_mp3'],
+  heart80s:['https://media-ssl.musicradio.com/Heart80sMP3'],
+  heart90s:['https://media-ssl.musicradio.com/Heart90sMP3']
+ };
+ const stationSearches={
+  love80:'Love 80 Campinas',
+  classica993:'Radio Classica 99.3 FM',
+  radioamigos:'Radio Amigos do Flashback',
+  classicpan:'Classic Pan',
+  kgbclassic:'Radio KGB Classic',
+  officeretro:'Office Radio Retro'
+ };
  const resolvedStreams={...directStreams},resolvedNames={};
- const WORKING_STREAMS_KEY='cineprime_radio_working_streams_v3';
+ const WORKING_STREAMS_KEY='cineprime_radio_working_streams_v4';
  try{
-  const saved=JSON.parse(localStorage.getItem(WORKING_STREAMS_KEY)||'{}');
-  Object.entries(saved).forEach(([key,value])=>{if(stations[key]&&typeof value==='string'&&/^https:\/\//i.test(value))resolvedStreams[key]=value});
+  ['cineprime_radio_working_streams_v2','cineprime_radio_working_streams_v3',WORKING_STREAMS_KEY].forEach(storageKey=>{
+   try{
+    const saved=JSON.parse(localStorage.getItem(storageKey)||'{}');
+    Object.entries(saved).forEach(([key,value])=>{if(stations[key]&&typeof value==='string'&&/^https:\/\//i.test(value))resolvedStreams[key]=value});
+   }catch{}
+  });
  }catch(error){console.debug('Fontes verificadas não puderam ser carregadas:',error)}
  const select=$('station'),cabinet=$('radioCabinet'),model=$('radioModel'),pipButton=$('pipButton'),playerPanel=document.querySelector('main');
  const stationAudio=$('stationAudio');
@@ -688,9 +754,39 @@ main{width:100%;max-width:660px;margin:0 auto;padding:12px 16px 15px}
  }
  render();
  $('saveFavorite').addEventListener('click',()=>{const id=select.value;if(favorites.includes(id))return $('status').textContent='Esta estação já está nos favoritos.';if(favorites.length>=6)return $('status').textContent='Remova um favorito para liberar espaço.';favorites.push(id);save();render();$('status').textContent='Estação salva nos favoritos.'});
- async function discoverStationStreams(){return [];}
+ async function discoverStationStreams(modeToResolve,exclude=[]){
+  const query=stationSearches[modeToResolve];if(!query)return [];
+  const blocked=new Set(exclude),tokens=String(query).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().split(/[^a-z0-9]+/).filter(x=>x.length>1&&!['radio','fm','brasil','porto','alegre','do'].includes(x));
+  const endpoints=['https://de1.api.radio-browser.info/json/stations/search','https://at1.api.radio-browser.info/json/stations/search','https://nl1.api.radio-browser.info/json/stations/search'];
+  for(const endpoint of endpoints){
+   const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),5500);
+   try{
+    const params=new URLSearchParams({name:query,hidebroken:'true',limit:'40',order:'clickcount',reverse:'true'});
+    const response=await fetch(endpoint+'?'+params.toString(),{headers:{Accept:'application/json'},cache:'no-store',signal:controller.signal});
+    if(!response.ok)continue;
+    const rows=await response.json();
+    const candidates=(rows||[]).map(row=>{
+     const normal=String(row.name||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+     const matched=tokens.filter(token=>normal.includes(token)).length;
+     return {row,matched,clicks:Number(row.clickcount||0)};
+    }).filter(item=>/^https:\/\//i.test(item.row.url_resolved||'')&&!blocked.has(item.row.url_resolved)&&Number(item.row.lastcheckok)===1&&item.matched>=Math.max(1,Math.ceil(tokens.length*.55)))
+     .sort((a,b)=>b.matched-a.matched||b.clicks-a.clicks)
+     .slice(0,5).map(item=>({url:item.row.url_resolved,name:item.row.name||stations[modeToResolve]}));
+    if(candidates.length)return candidates;
+   }catch(error){console.debug('Busca de alternativa falhou:',endpoint,error)}
+   finally{clearTimeout(timer)}
+  }
+  return [];
+ }
  async function resolveStation(modeToResolve){
-  return resolvedStreams[modeToResolve]||directStreams[modeToResolve]||null;
+  if(resolvedStreams[modeToResolve])return resolvedStreams[modeToResolve];
+  const found=await discoverStationStreams(modeToResolve);
+  if(found.length){
+   const stream=found[0].url;resolvedStreams[modeToResolve]=stream;
+   try{const saved=JSON.parse(localStorage.getItem(WORKING_STREAMS_KEY)||'{}');saved[modeToResolve]=stream;localStorage.setItem(WORKING_STREAMS_KEY,JSON.stringify(saved))}catch{}
+   return stream;
+  }
+  return directStreams[modeToResolve]||null;
  }
  let wantsPlayback=false,repairRunning=false,autoRepairAttempts=0,autoRepairTimer=null,stallTimer=null;
  function setRepairSummary(message,state='info'){
