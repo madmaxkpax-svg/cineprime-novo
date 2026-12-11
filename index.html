@@ -367,17 +367,11 @@ body.cine-tv .resource-link{min-height:48px;font-size:14px}
 .wallpaper-editor-preview .preview-label{position:absolute;top:10px;left:10px;padding:6px 9px;border-radius:7px;background:#08090bd9;color:#fff;font-size:11px;font-weight:700;pointer-events:none}
 @media(max-width:640px){.wallpaper-editor-preview{min-height:180px}}
 
-.cinema-intro{--cine-depth-x:0;--cine-depth-y:0;position:relative;isolation:isolate}
-.cineprime-depth-foreground{display:none}.cineprime-depth-canvas{position:absolute;z-index:1;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none;opacity:.98;filter:drop-shadow(0 16px 24px #0009);transform:translate3d(calc(var(--cine-depth-x)*-18px),calc(var(--cine-depth-y)*-14px),0) scale(1.045);transition:transform .15s ease-out}
-.cineprime-depth-foreground.is-active{opacity:1}
-.cinema-intro>*:not(.cineprime-depth-foreground):not(.cineprime-depth-canvas){position:relative;z-index:2}
 /* Corrige a pilha: os refletores precisam ficar acima do fundo e abaixo do cabeçalho/textos. */
 .cinema-intro>.searchlight-overlay{position:absolute!important;inset:0;z-index:3!important;display:block!important;visibility:visible!important;opacity:1!important;pointer-events:none!important}
 .cinema-intro>.topbar,.cinema-intro>.hero{position:relative!important;z-index:4!important}
 .cinema-intro>.searchlight-overlay .searchlight-overlay__beam{display:block!important;visibility:visible!important;opacity:.78!important}
 .cinema-intro>.searchlight-overlay .searchlight-overlay__fixture{display:block!important;visibility:visible!important;opacity:1!important}
-.cinema-intro.cineprime-depth-enabled{background-position:calc(var(--cine-wallpaper-x,50%) + var(--cine-depth-x)*12px) calc(var(--cine-wallpaper-y,38%) + var(--cine-depth-y)*9px)!important;transition:background-position .15s ease-out}
-@media(prefers-reduced-motion:reduce){.cineprime-depth-foreground{transition:none}.cineprime-depth-canvas{transform:none!important}.cinema-intro.cineprime-depth-enabled{transition:none}}
 .cinema-intro{margin-bottom:0!important}
 .cine-main-tabs{margin:0 0 18px!important}
 
@@ -742,7 +736,7 @@ body.cine-tv .shell>.cinema-intro{
     <div class="help">Use os controles para mudar o tamanho e arrastar a assinatura virtualmente pela área do cabeçalho. A posição é independente do logotipo ROCKY e fica salva na sua conta.</div>
    </div>
    
-   <div class="field full"><label><input id="wallpaper3dEnabled" type="checkbox" style="width:auto;vertical-align:middle;margin-right:8px">Ativar efeito 3D automático no papel de parede</label><div class="help">O CinePrime tentará analisar a imagem escolhida e separar visualmente primeiro plano e fundo. A análise é feita no navegador; imagens sem profundidade clara recebem um efeito suave de paralaxe. Respeita a preferência por movimento reduzido.</div><div id="wallpaperDepthStatus" class="help" role="status" aria-live="polite">A análise de profundidade será iniciada ao aplicar a imagem.</div></div>
+   
    <div class="field full neon-control-panel" style="border:1px solid var(--cine-accent,#d6b15e);border-radius:14px;padding:16px;background:rgba(255,255,255,.045)">
     <h4 style="margin:0 0 12px;color:var(--cine-accent,#d6b15e)">✨ Canhões de luz neon</h4>
     <label for="searchlightIntensity">Transparência / intensidade <strong id="searchlightIntensityValue">85% · Forte</strong></label>
@@ -990,7 +984,7 @@ db.auth.onAuthStateChange((event,session)=>{
 
 const SETTINGS_KEY='cineprimeVisualSettingsV1';
 const DEFAULT_SETTINGS={theme:'cinema',background:'gradient',accent:'#d6b15e',page:'#0b0b0d',columns:'5',wallpaperUrl:'https://ajfqoixqewykognhzgls.supabase.co/functions/v1/cineprime-wallpaper',frameBorderColor:'#b99a58',frameTextColor:'#3b3020',frameBgColor:'#f3eee3',genrePrefix:'',order:[],quoteText:'',quoteFont:"'Cinzel',Georgia,serif",quoteColor:'#ffffff',quoteSize:'24px',wallpaperX:50,wallpaperY:38,wallpaperZoom:100,wallpaperFit:'cover',carouselSpeed:'medium',signatureSize:21,signatureColor:'#d9bd7b',signatureX:4,signatureY:76,statOpacity:48,searchlightIntensity:85,searchlightColorLeft:'#00e5ff',searchlightColorRight:'#ff00cc',searchlightRainbow:false};
-function withoutClockSettings(settings={}){const clean={...settings};'clockEnabled clockMode clockPosition clockSize clockColor clockFormat clockShowSeconds clockShowDate clockSound'.split(' ').forEach(key=>delete clean[key]);return clean;}
+function withoutClockSettings(settings={}){const clean={...settings};'clockEnabled clockMode clockPosition clockSize clockColor clockFormat clockShowSeconds clockShowDate clockSound wallpaper3dEnabled'.split(' ').forEach(key=>delete clean[key]);return clean;}
 function normalizeWallpaperSettings(settings={}){const normalized={...settings};const oldWallpaper='https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?auto=format&fit=crop&w=2000&q=85';if(!String(normalized.wallpaperUrl||'').trim()||normalized.wallpaperUrl===oldWallpaper){normalized.wallpaperUrl=DEFAULT_SETTINGS.wallpaperUrl;normalized.wallpaperFit='cover';normalized.wallpaperZoom=100;}return normalized;}
 function readSettings(){try{return {...DEFAULT_SETTINGS,...normalizeWallpaperSettings(withoutClockSettings(JSON.parse(localStorage.getItem(SETTINGS_KEY)||'{}')))}}catch{return {...DEFAULT_SETTINGS}}}
 let visualSettings=readSettings();
@@ -1008,7 +1002,7 @@ function applySettings(){
  document.documentElement.style.setProperty('--genre-frame-bg',visualSettings.frameBgColor||DEFAULT_SETTINGS.frameBgColor);
  document.documentElement.style.setProperty('--cine-stat-opacity',String(Math.max(0.15,Math.min(0.9,(Number(visualSettings.statOpacity??48))/100))));
  document.documentElement.style.setProperty('--searchlight-left',visualSettings.searchlightColorLeft||'#00e5ff');document.documentElement.style.setProperty('--searchlight-right',visualSettings.searchlightColorRight||'#ff00cc');document.documentElement.classList.toggle('searchlight-rainbow',!!visualSettings.searchlightRainbow);document.documentElement.style.setProperty('--searchlight-opacity',String(Math.max(.1,Math.min(1,Number(visualSettings.searchlightIntensity??85)/100))));
- const signature=document.querySelector('.cineprime-signature');if(signature){signature.style.left=Math.max(0,Math.min(90,Number(visualSettings.signatureX??4)))+'%';signature.style.top=Math.max(0,Math.min(95,Number(visualSettings.signatureY??76)))+'%';signature.style.fontSize=Math.max(12,Math.min(32,Number(visualSettings.signatureSize??21)))+'px';signature.style.color=visualSettings.signatureColor||'#d9bd7b';} const intro=document.querySelector('.cinema-intro'); const topbar=document.querySelector('.topbar'); const u=(visualSettings.wallpaperUrl||'').trim(); const wallpaper=u?`url(\"${u.replace(/[\"\\]/g,'')}\")`:''; if(intro){intro.style.backgroundImage=wallpaper;intro.style.backgroundPosition=`${Number(visualSettings.wallpaperX??50)}% ${Number(visualSettings.wallpaperY??38)}%`;intro.style.setProperty('--cine-wallpaper-x',Number(visualSettings.wallpaperX??50)+'%');intro.style.setProperty('--cine-wallpaper-y',Number(visualSettings.wallpaperY??38)+'%');intro.style.setProperty('background-size',(visualSettings.wallpaperFit||'cover')==='contain'?'contain':(Number(visualSettings.wallpaperZoom||100)===100?'cover':`${Math.max(50,Math.min(220,Number(visualSettings.wallpaperZoom)||100))}% auto`),'important');intro.style.backgroundColor=visualSettings.page||'#111216';} if(topbar)topbar.style.backgroundImage='none';applyCinePrimeDepth(); setCinemaQuote(visualSettings.quoteText||'',visualSettings.quoteFont||DEFAULT_SETTINGS.quoteFont,visualSettings.quoteColor||'#ffffff',visualSettings.quoteSize||'24px');
+ const signature=document.querySelector('.cineprime-signature');if(signature){signature.style.left=Math.max(0,Math.min(90,Number(visualSettings.signatureX??4)))+'%';signature.style.top=Math.max(0,Math.min(95,Number(visualSettings.signatureY??76)))+'%';signature.style.fontSize=Math.max(12,Math.min(32,Number(visualSettings.signatureSize??21)))+'px';signature.style.color=visualSettings.signatureColor||'#d9bd7b';} const intro=document.querySelector('.cinema-intro'); const topbar=document.querySelector('.topbar'); const u=(visualSettings.wallpaperUrl||'').trim(); const wallpaper=u?`url(\"${u.replace(/[\"\\]/g,'')}\")`:''; if(intro){intro.style.backgroundImage=wallpaper;intro.style.backgroundPosition=`${Number(visualSettings.wallpaperX??50)}% ${Number(visualSettings.wallpaperY??38)}%`;intro.style.setProperty('--cine-wallpaper-x',Number(visualSettings.wallpaperX??50)+'%');intro.style.setProperty('--cine-wallpaper-y',Number(visualSettings.wallpaperY??38)+'%');intro.style.setProperty('background-size',(visualSettings.wallpaperFit||'cover')==='contain'?'contain':(Number(visualSettings.wallpaperZoom||100)===100?'cover':`${Math.max(50,Math.min(220,Number(visualSettings.wallpaperZoom)||100))}% auto`),'important');intro.style.backgroundColor=visualSettings.page||'#111216';} if(topbar)topbar.style.backgroundImage='none';setCinemaQuote(visualSettings.quoteText||'',visualSettings.quoteFont||DEFAULT_SETTINGS.quoteFont,visualSettings.quoteColor||'#ffffff',visualSettings.quoteSize||'24px');
 }
 async function saveSettings(){localStorage.setItem(SETTINGS_KEY,JSON.stringify(visualSettings));applySettings();if(currentUser){const {error}=await db.from('cineprime_configuracoes_visuais').upsert({user_id:currentUser.id,configuracoes:visualSettings,updated_at:new Date().toISOString()},{onConflict:'user_id'});if(error){console.warn('Preferências visuais não sincronizadas; configure a tabela no Supabase:',error.message);return false;}return true;}return false}
 async function loadVisualSettings(){if(!currentUser)return;const {data,error}=await db.from('cineprime_configuracoes_visuais').select('configuracoes').eq('user_id',currentUser.id).maybeSingle();if(!error&&data?.configuracoes&&typeof data.configuracoes==='object'){visualSettings={...DEFAULT_SETTINGS,...normalizeWallpaperSettings(withoutClockSettings(data.configuracoes))};localStorage.setItem(SETTINGS_KEY,JSON.stringify(visualSettings));applySettings();}else if(error)console.warn('Preferências visuais da nuvem indisponíveis até configurar a tabela:',error.message)}
@@ -1020,7 +1014,7 @@ async function loadVisualSettings(){if(!currentUser)return;const {data,error}=aw
    theme:$('themeChoice').value,background:$('backgroundChoice').value,accent:$('accentChoice').value,page:$('backgroundColor').value,columns:$('columnsChoice').value,
    wallpaperUrl:$('wallpaperUrl').value.trim(),carouselFilmTitle:$('carouselFilmTitle').value.trim(),carouselSpeed:$('carouselSpeed').value,
    signatureSize:Number($('signatureSize').value),signatureColor:$('signatureColor').value,signatureX:Number($('signatureX').value),signatureY:Number($('signatureY').value),
-   wallpaper3dEnabled:$('wallpaper3dEnabled').checked,searchlightIntensity:Number($('searchlightIntensity').value),searchlightColorLeft:$('searchlightColorLeft').value,
+   searchlightIntensity:Number($('searchlightIntensity').value),searchlightColorLeft:$('searchlightColorLeft').value,
    searchlightColorRight:$('searchlightColorRight').value,searchlightRainbow:!!visualSettings.searchlightRainbow,
    quoteText:$('quoteText').value.slice(0,350),quoteFont:$('quoteFont').value,quoteColor:$('quoteColor').value,quoteSize:$('quoteSize').value,
    wallpaperX:Number($('wallpaperX').value),wallpaperY:Number($('wallpaperY').value),wallpaperZoom:Number($('wallpaperZoom').value),wallpaperFit:$('wallpaperFit').value,
@@ -1124,7 +1118,7 @@ document.querySelectorAll('.neon-preset').forEach(btn=>btn.addEventListener('cli
 function openSettings(){
  $('themeChoice').value=visualSettings.theme;$('backgroundChoice').value=visualSettings.background;
  $('accentChoice').value=visualSettings.accent;$('backgroundColor').value=visualSettings.page;
- $('columnsChoice').value=visualSettings.columns;$('searchlightIntensity').value=visualSettings.searchlightIntensity??85;$('searchlightColorLeft').value=visualSettings.searchlightColorLeft||'#00e5ff';$('searchlightColorRight').value=visualSettings.searchlightColorRight||'#ff00cc';updateNeonPreview();$('wallpaperUrl').value=visualSettings.wallpaperUrl||'';$('carouselFilmTitle').value=visualSettings.carouselFilmTitle||'';$('carouselSpeed').value=visualSettings.carouselSpeed||'medium';$('signatureSize').value=visualSettings.signatureSize??21;$('signatureColor').value=visualSettings.signatureColor||'#d9bd7b';$('signatureX').value=visualSettings.signatureX??4;$('signatureY').value=visualSettings.signatureY??76;updateSignatureControls();$('wallpaper3dEnabled').checked=visualSettings.wallpaper3dEnabled!==false;$('wallpaperFit').value=visualSettings.wallpaperFit||'cover';$('quoteText').value=visualSettings.quoteText||'';$('quoteFont').value=visualSettings.quoteFont||DEFAULT_SETTINGS.quoteFont;$('quoteColor').value=visualSettings.quoteColor||'#ffffff';$('quoteSize').value=visualSettings.quoteSize||'24px';$('wallpaperX').value=visualSettings.wallpaperX??50;$('wallpaperY').value=visualSettings.wallpaperY??38;$('wallpaperZoom').value=visualSettings.wallpaperZoom??100;$('statOpacity').value=visualSettings.statOpacity??48;$('opacityCount').textContent=$('statOpacity').value;$('quoteCount').textContent=$('quoteText').value.length;$('zoomCount').textContent=$('wallpaperZoom').value;$('frameBorderColor').value=visualSettings.frameBorderColor||DEFAULT_SETTINGS.frameBorderColor;$('frameTextColor').value=visualSettings.frameTextColor||DEFAULT_SETTINGS.frameTextColor;$('frameBgColor').value=visualSettings.frameBgColor||DEFAULT_SETTINGS.frameBgColor;$('genrePrefix').value=visualSettings.genrePrefix||'';$('settingsDialog').showModal();updateWallpaperPreview();renderThemeBook();
+ $('columnsChoice').value=visualSettings.columns;$('searchlightIntensity').value=visualSettings.searchlightIntensity??85;$('searchlightColorLeft').value=visualSettings.searchlightColorLeft||'#00e5ff';$('searchlightColorRight').value=visualSettings.searchlightColorRight||'#ff00cc';updateNeonPreview();$('wallpaperUrl').value=visualSettings.wallpaperUrl||'';$('carouselFilmTitle').value=visualSettings.carouselFilmTitle||'';$('carouselSpeed').value=visualSettings.carouselSpeed||'medium';$('signatureSize').value=visualSettings.signatureSize??21;$('signatureColor').value=visualSettings.signatureColor||'#d9bd7b';$('signatureX').value=visualSettings.signatureX??4;$('signatureY').value=visualSettings.signatureY??76;updateSignatureControls();$('wallpaperFit').value=visualSettings.wallpaperFit||'cover';$('quoteText').value=visualSettings.quoteText||'';$('quoteFont').value=visualSettings.quoteFont||DEFAULT_SETTINGS.quoteFont;$('quoteColor').value=visualSettings.quoteColor||'#ffffff';$('quoteSize').value=visualSettings.quoteSize||'24px';$('wallpaperX').value=visualSettings.wallpaperX??50;$('wallpaperY').value=visualSettings.wallpaperY??38;$('wallpaperZoom').value=visualSettings.wallpaperZoom??100;$('statOpacity').value=visualSettings.statOpacity??48;$('opacityCount').textContent=$('statOpacity').value;$('quoteCount').textContent=$('quoteText').value.length;$('zoomCount').textContent=$('wallpaperZoom').value;$('frameBorderColor').value=visualSettings.frameBorderColor||DEFAULT_SETTINGS.frameBorderColor;$('frameTextColor').value=visualSettings.frameTextColor||DEFAULT_SETTINGS.frameTextColor;$('frameBgColor').value=visualSettings.frameBgColor||DEFAULT_SETTINGS.frameBgColor;$('genrePrefix').value=visualSettings.genrePrefix||'';$('settingsDialog').showModal();updateWallpaperPreview();renderThemeBook();
 }
 // Prévia interativa do papel de parede: alterações ficam em rascunho até salvar.
 const wallpaperPreview=$('wallpaperEditorPreview');
@@ -1139,75 +1133,11 @@ function endWallpaperDrag(){wallpaperDrag=null;wallpaperPreview.classList.remove
 wallpaperPreview.addEventListener('pointerup',endWallpaperDrag);wallpaperPreview.addEventListener('pointercancel',endWallpaperDrag);wallpaperPreview.addEventListener('lostpointercapture',endWallpaperDrag);
 wallpaperPreview.addEventListener('wheel',e=>{e.preventDefault();const next=Math.max(100,Math.min(220,Number($('wallpaperZoom').value)+(e.deltaY<0?5:-5)));$('wallpaperZoom').value=String(next);updateWallpaperPreview();},{passive:false});
 $('wallpaperCenterBtn').addEventListener('click',()=>{$('wallpaperX').value='50';$('wallpaperY').value='38';$('wallpaperZoom').value='100';$('wallpaperFit').value='contain';updateWallpaperPreview();});
-// Análise automática de profundidade no navegador (Depth Anything V2).
-let cinePrimeDepthCanvas=null,cineDepthPipelinePromise=null,cineDepthImageUrl='';
-async function getCineDepthPipeline(){
- if(!cineDepthPipelinePromise){
-  cineDepthPipelinePromise=import('https://cdn.jsdelivr.net/npm/@huggingface/transformers@3.7.2').then(m=>m.pipeline('depth-estimation','onnx-community/depth-anything-v2-small',{device:'webgpu'})).catch(()=>import('https://cdn.jsdelivr.net/npm/@huggingface/transformers@3.7.2').then(m=>m.pipeline('depth-estimation','onnx-community/depth-anything-v2-small',{device:'wasm'})));
- }
- return cineDepthPipelinePromise;
-}
-function resetCineDepthCanvas(){if(cinePrimeDepthCanvas){cinePrimeDepthCanvas.remove();cinePrimeDepthCanvas=null;}}
-async function analyzeCinePrimeWallpaper(){
- const intro=document.querySelector('.cinema-intro'),status=$('wallpaperDepthStatus');
- if(!intro||!visualSettings.wallpaper3dEnabled)return;
- const imageUrl=String(visualSettings.wallpaperUrl||'').trim();
- if(!imageUrl){if(status)status.textContent='Escolha uma imagem de papel de parede para analisar.';return;}
- if(cineDepthImageUrl===imageUrl&&cinePrimeDepthCanvas)return;
- if(status)status.textContent='Carregando o modelo de profundidade no navegador. Na primeira vez, o download pode demorar.';
- try{
-  const image=new Image();image.crossOrigin='anonymous';image.src=imageUrl;
-  await new Promise((resolve,reject)=>{image.onload=resolve;image.onerror=()=>reject(new Error('Imagem indisponível para análise ou bloqueada por CORS.'));});
-  const pipe=await getCineDepthPipeline(),result=await pipe(image),depth=result.depth;
-  if(!depth?.data||!depth.width||!depth.height)throw new Error('O modelo não retornou um mapa de profundidade compatível.');
-  const w=image.naturalWidth,h=image.naturalHeight,base=document.createElement('canvas');base.width=w;base.height=h;
-  const bctx=base.getContext('2d',{willReadFrequently:true});bctx.drawImage(image,0,0,w,h);
-  const pixels=bctx.getImageData(0,0,w,h),values=Array.from(depth.data).filter(Number.isFinite).sort((a,b)=>a-b);
-  const threshold=values[Math.floor(values.length*.62)]??0,highIsNear=(values[values.length-1]??1)>threshold;
-  const mask=document.createElement('canvas');mask.width=depth.width;mask.height=depth.height;
-  const mctx=mask.getContext('2d'),md=mctx.createImageData(mask.width,mask.height);
-  for(let i=0;i<depth.data.length;i++){const near=highIsNear?depth.data[i]>=threshold:depth.data[i]<=threshold;md.data[i*4]=255;md.data[i*4+1]=255;md.data[i*4+2]=255;md.data[i*4+3]=near?255:0;}
-  mctx.putImageData(md,0,0);
-  const scaled=document.createElement('canvas');scaled.width=w;scaled.height=h;const sx=scaled.getContext('2d');sx.drawImage(mask,0,0,w,h);
-  const alpha=sx.getImageData(0,0,w,h).data;
-  for(let i=0;i<pixels.data.length;i+=4)pixels.data[i+3]=Math.min(pixels.data[i+3],alpha[i+3]);
-  bctx.putImageData(pixels,0,0);
-  resetCineDepthCanvas();cinePrimeDepthCanvas=base;base.className='cineprime-depth-canvas';base.setAttribute('aria-hidden','true');intro.appendChild(base);cineDepthImageUrl=imageUrl;
-  if(status)status.textContent='Imagem analisada: o primeiro plano agora acompanha o movimento em uma camada separada.';
- }catch(error){if(status)status.textContent='Não foi possível separar os planos desta imagem ('+error.message+'). O efeito de paralaxe suave continuará disponível.';console.warn('CinePrime depth analysis:',error);}
-}
-function applyCinePrimeDepth(){
- const intro=document.querySelector('.cinema-intro');if(!intro)return;
- intro.classList.toggle('cineprime-depth-enabled',visualSettings.wallpaper3dEnabled!==false);
- if(visualSettings.wallpaper3dEnabled!==false)analyzeCinePrimeWallpaper();else{resetCineDepthCanvas();cineDepthImageUrl='';}
-}
-(function setupCinePrimeParallax(){
- const intro=document.querySelector('.cinema-intro');if(!intro)return;
- const reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
- let pointerX=0,pointerY=0,raf=0,start=performance.now();
- function paint(now){
-  if(!visualSettings.wallpaper3dEnabled||reduce){intro.style.setProperty('--cine-depth-x','0');intro.style.setProperty('--cine-depth-y','0');raf=0;return;}
-  const t=(now-start)/1000;
-  const driftX=Math.sin(t*.42)*.42,driftY=Math.cos(t*.31)*.32;
-  intro.style.setProperty('--cine-depth-x',String(pointerX+driftX));
-  intro.style.setProperty('--cine-depth-y',String(pointerY+driftY));
-  raf=requestAnimationFrame(paint);
- }
- intro.addEventListener('pointermove',event=>{
-  if(!visualSettings.wallpaper3dEnabled||reduce)return;
-  const rect=intro.getBoundingClientRect();
-  pointerX=((event.clientX-rect.left)/Math.max(1,rect.width)-.5)*.9;
-  pointerY=((event.clientY-rect.top)/Math.max(1,rect.height)-.5)*.9;
-  if(!raf)raf=requestAnimationFrame(paint);
- });
- intro.addEventListener('pointerleave',()=>{pointerX=0;pointerY=0;});
- if(!reduce)raf=requestAnimationFrame(paint);
-})();
 $('settingsBtn').addEventListener('click',openSettings);
 $('closeSettings').onclick=()=>$('settingsDialog').close();
 $('resetSettings').onclick=async()=>{const savedThemes=getSavedThemes();visualSettings={...DEFAULT_SETTINGS,order:[],savedThemes};await saveSettings();openSettings();toast('Configurações padrão restauradas. Seus temas salvos foram preservados.')};
 $('settingsForm').addEventListener('submit',async e=>{
- e.preventDefault();visualSettings={...visualSettings,theme:$('themeChoice').value,background:$('backgroundChoice').value,accent:$('accentChoice').value,page:$('backgroundColor').value,columns:$('columnsChoice').value,wallpaperUrl:$('wallpaperUrl').value.trim(),carouselFilmTitle:$('carouselFilmTitle').value.trim(),carouselSpeed:$('carouselSpeed').value,signatureSize:Number($('signatureSize').value),signatureColor:$('signatureColor').value,signatureX:Number($('signatureX').value),signatureY:Number($('signatureY').value),wallpaper3dEnabled:$('wallpaper3dEnabled').checked,searchlightIntensity:Number($('searchlightIntensity').value),searchlightColorLeft:$('searchlightColorLeft').value,searchlightColorRight:$('searchlightColorRight').value,searchlightRainbow:!!visualSettings.searchlightRainbow,quoteText:$('quoteText').value.slice(0,350),quoteFont:$('quoteFont').value,quoteColor:$('quoteColor').value,quoteSize:$('quoteSize').value,wallpaperX:Number($('wallpaperX').value),wallpaperY:Number($('wallpaperY').value),wallpaperZoom:Number($('wallpaperZoom').value),wallpaperFit:$('wallpaperFit').value,statOpacity:Number($('statOpacity').value),frameBorderColor:$('frameBorderColor').value,frameTextColor:$('frameTextColor').value,frameBgColor:$('frameBgColor').value,genrePrefix:$('genrePrefix').value.trim()};
+ e.preventDefault();visualSettings={...visualSettings,theme:$('themeChoice').value,background:$('backgroundChoice').value,accent:$('accentChoice').value,page:$('backgroundColor').value,columns:$('columnsChoice').value,wallpaperUrl:$('wallpaperUrl').value.trim(),carouselFilmTitle:$('carouselFilmTitle').value.trim(),carouselSpeed:$('carouselSpeed').value,signatureSize:Number($('signatureSize').value),signatureColor:$('signatureColor').value,signatureX:Number($('signatureX').value),signatureY:Number($('signatureY').value),searchlightIntensity:Number($('searchlightIntensity').value),searchlightColorLeft:$('searchlightColorLeft').value,searchlightColorRight:$('searchlightColorRight').value,searchlightRainbow:!!visualSettings.searchlightRainbow,quoteText:$('quoteText').value.slice(0,350),quoteFont:$('quoteFont').value,quoteColor:$('quoteColor').value,quoteSize:$('quoteSize').value,wallpaperX:Number($('wallpaperX').value),wallpaperY:Number($('wallpaperY').value),wallpaperZoom:Number($('wallpaperZoom').value),wallpaperFit:$('wallpaperFit').value,statOpacity:Number($('statOpacity').value),frameBorderColor:$('frameBorderColor').value,frameTextColor:$('frameTextColor').value,frameBgColor:$('frameBgColor').value,genrePrefix:$('genrePrefix').value.trim()};
  const cloudSaved=await saveSettings();await loadCarouselImages();await cineMusicLoadPlaylist();render();$('settingsDialog').close();toast(cloudSaved?'Aparência salva na nuvem.':'Aparência aplicada neste navegador; configure a tabela no Supabase para sincronizar.');
 });
 // Aprimoramento local de imagens com Real-ESRGAN x2 (ONNX Runtime Web).
