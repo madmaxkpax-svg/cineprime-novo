@@ -1455,7 +1455,7 @@ if(cineRadioChannel)cineRadioChannel.addEventListener('message',e=>{
  if(msg.type==='volume'){if(typeof msg.value==='number'&&Number.isFinite(msg.value))cineRadioAudio.volume=Math.max(0,Math.min(1,msg.value));return;}
 });
 async function cineRadioDiscoverAlternatives(){return [];}
- async function cineRadioResolve(mode){async function cineRadioResolve(mode){
+ async function cineRadioResolve(mode){
  if(cineRadioResolved[mode])return cineRadioResolved[mode];
  const station=cineRadioStations[mode];if(!station)return null;
  if(station.stream){cineRadioResolved[mode]={url:station.stream,name:station.label};return cineRadioResolved[mode]}
