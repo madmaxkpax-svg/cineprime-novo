@@ -17,7 +17,7 @@
       { mode: 'classica993', label: 'Clássica 99,3', title: 'Baladas e clássicos românticos' },
       { mode: 'saudade', label: 'Saudade 99,7', title: 'Classic hits e flashbacks' },
       { mode: 'loveradio', label: 'LOVE.radio', title: 'Love songs dos anos 70, 80 e 90' },
-      { mode: 'bonstempos', label: 'Bons Tempos FM', title: 'Nostalgia, pop leve e baladas' }
+      { mode: 'm80ballads', label: 'M80 Ballads', title: 'Baladas românticas dos anos 70, 80 e 90 · Portugal' }
     ]},
     { id: 'decades', label: '70s · 80s · 90s', stations: [
       { id: 'cineRadioFlashback', mode: 'soflashback', label: 'Só Flashback', title: 'Baladas e clássicos 70/80/90' },
@@ -28,14 +28,18 @@
       { mode: 'flashback80', label: 'FlashBack 80', title: 'Clássicos e sucessos dos anos 80' },
       { mode: '80hits', label: '80 Hits Brasil', title: 'Grandes hits dos anos 80' },
       { mode: 'kgbclassic', label: 'KGB Classic', title: 'Pop, disco, synth-pop, Eurodance e Love Songs 70/80/90' },
-      { mode: 'officeretro', label: 'Office Retro', title: 'Clássicos dos anos 60 a 2000' }
+      { mode: 'officeretro', label: 'Office Retro', title: 'Clássicos dos anos 60 a 2000' },
+      { mode: 'bonstempos', label: 'Bons Tempos FM', title: 'Nostalgia, pop leve, rock clássico e baladas' },
+      { mode: 'rdmix708090', label: 'RdMix 70/80/90', title: 'Seleção internacional de sucessos das décadas' }
     ]},
     { id: 'world', label: 'Internacionais', stations: [
       { mode: 'heart80s', label: 'Heart 80s', title: 'Pop e grandes sucessos dos anos 80 · Reino Unido' },
       { mode: 'heart90s', label: 'Heart 90s', title: 'Pop e grandes sucessos dos anos 90 · Reino Unido' },
       { mode: 'goldradio', label: 'Gold Radio', title: 'Classic hits · Reino Unido' },
       { mode: 'popstories80s', label: '80s80s Popstories', title: 'Pop e histórias musicais dos anos 80 · Alemanha' },
-      { mode: 'somaunderground80s', label: 'SomaFM Underground 80s', title: 'Synthpop e New Wave do início dos anos 80 · Estados Unidos' }
+      { mode: 'somaunderground80s', label: 'SomaFM Underground 80s', title: 'Synthpop e New Wave do início dos anos 80 · Estados Unidos' },
+      { mode: 'm80pop', label: 'M80 Pop', title: 'Pop dos anos 70, 80 e 90 · Portugal' },
+      { mode: 'wonder80', label: 'Wonder 80s', title: 'Pop e grandes sucessos oitentistas · Portugal' }
     ]}
   ];
 
