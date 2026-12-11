@@ -689,36 +689,11 @@ main{width:100%;max-width:660px;margin:0 auto;padding:12px 16px 15px}
  }
  render();
  $('saveFavorite').addEventListener('click',()=>{const id=select.value;if(favorites.includes(id))return $('status').textContent='Esta estação já está nos favoritos.';if(favorites.length>=6)return $('status').textContent='Remova um favorito para liberar espaço.';favorites.push(id);save();render();$('status').textContent='Estação salva nos favoritos.'});
- async function discoverStationStreams(modeToResolve,exclude=[]){
-  const query=stationSearches[modeToResolve];if(!query)return [];
-  const blocked=new Set(exclude),tokens=String(query).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().split(/[^a-z0-9]+/).filter(x=>x.length>1&&!['radio','fm','brasil','porto','alegre','do'].includes(x));
-  const endpoints=['https://de1.api.radio-browser.info/json/stations/search','https://at1.api.radio-browser.info/json/stations/search','https://nl1.api.radio-browser.info/json/stations/search'];
-  for(const endpoint of endpoints){
-   const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),5500);
-   try{
-    const params=new URLSearchParams({name:query,countrycode:'BR',hidebroken:'true',limit:'30',order:'clickcount',reverse:'true'});
-    const response=await fetch(endpoint+'?'+params.toString(),{headers:{Accept:'application/json'},cache:'no-store',signal:controller.signal});
-    if(!response.ok)continue;
-    const rows=await response.json();
-    const candidates=(rows||[]).map(row=>{
-     const normal=String(row.name||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
-     const matched=tokens.filter(token=>normal.includes(token)).length;
-     return {row,matched,clicks:Number(row.clickcount||0)};
-    }).filter(item=>/^https:\/\//i.test(item.row.url_resolved||'')&&!blocked.has(item.row.url_resolved)&&Number(item.row.lastcheckok)===1&&item.matched>=Math.max(1,Math.ceil(tokens.length*.55)))
-      .sort((a,b)=>b.matched-a.matched||b.clicks-a.clicks)
-      .slice(0,5)
-      .map(item=>({url:item.row.url_resolved,name:item.row.name||stations[modeToResolve]}));
-    if(candidates.length)return candidates;
-   }catch(error){console.debug('Busca de alternativa falhou:',endpoint,error)}
-   finally{clearTimeout(timer)}
-  }
-  return [];
- } async function resolveStation(modeToResolve){
+ async function discoverStationStreams(){return [];}
+ async function resolveStation(modeToResolve){
   return resolvedStreams[modeToResolve]||directStreams[modeToResolve]||null;
  }
-  return directStreams[modeToResolve]||null;
- }
- let wantsPlayback=false,repairRunning=false,autoRepairAttempts=0,autoRepairTimer=null,stallTimer=null;
+ let wantsPlayback= let wantsPlayback=false,repairRunning=false,autoRepairAttempts=0,autoRepairTimer=null,stallTimer=null;
  function setRepairSummary(message,state='info'){
   const element=$('repairSummary');if(!element)return;
   element.textContent=message;element.dataset.state=state;
@@ -810,7 +785,7 @@ main{width:100%;max-width:660px;margin:0 auto;padding:12px 16px 15px}
  function stopLocalPlayback(){
   wantsPlayback=false;autoRepairAttempts=0;stopRepairTimers();
   try{stationAudio.pause();stationAudio.removeAttribute('src');stationAudio.load()}catch{}
-  if(continentalPanel)continentalPanel.hidden=true;
+  
   playing=false;visual(false);cabinet.classList.remove('is-loading');
   $('play').textContent='▶ Reproduzir';
  } function selectStation(id){
@@ -821,27 +796,13 @@ main{width:100%;max-width:660px;margin:0 auto;padding:12px 16px 15px}
   cabinet.classList.remove('is-error','is-loading');
   if(resolvedStreams[mode]){
    $('status').textContent='Transmissão direta disponível. Pressione Reproduzir.';
-   reportPlayerState($('status').textContent);
   }else{
    $('status').textContent='Esta estação está sem endereço direto configurado.';
-   cabinet.classList.add('is-error');reportPlayerState($('status').textContent);
+   cabinet.classList.add('is-error');
   }
+  reportPlayerState($('status').textContent);
  }
-  if(!stationSearches[mode]){
-   cabinet.classList.remove('is-loading');cabinet.classList.add('is-error');
-   $('status').textContent='Esta emissora não tem um endereço direto configurado. Escolha outra estação da lista.';
-   reportPlayerState($('status').textContent);return;
-  }
-  $('status').textContent='Localizando transmissão de '+stations[mode]+'…';
-  resolveStation(mode).then(url=>{
-   if(mode!==select.value)return;
-   cabinet.classList.remove('is-loading');
-   if(url){$('status').textContent='Transmissão encontrada. Pressione Reproduzir.';cabinet.classList.remove('is-error')}
-   else{$('status').textContent='Não encontrei um sinal direto agora. Você pode abrir o site oficial.';cabinet.classList.add('is-error')}
-   reportPlayerState($('status').textContent);
-  });
- }
- async function playLocalStation(){
+ async function playLocalStation(){ async function playLocalStation(){
   wantsPlayback=true;autoRepairAttempts=0;stopRepairTimers();
   const stream=resolvedStreams[mode];
   if(!stream){
