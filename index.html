@@ -367,17 +367,11 @@ body.cine-tv .resource-link{min-height:48px;font-size:14px}
 .wallpaper-editor-preview .preview-label{position:absolute;top:10px;left:10px;padding:6px 9px;border-radius:7px;background:#08090bd9;color:#fff;font-size:11px;font-weight:700;pointer-events:none}
 @media(max-width:640px){.wallpaper-editor-preview{min-height:180px}}
 
-.cinema-intro{--cine-depth-x:0;--cine-depth-y:0;position:relative;isolation:isolate}
-.cineprime-depth-foreground{display:none}.cineprime-depth-canvas{position:absolute;z-index:1;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none;opacity:.98;filter:drop-shadow(0 16px 24px #0009);transform:translate3d(calc(var(--cine-depth-x)*-18px),calc(var(--cine-depth-y)*-14px),0) scale(1.045);transition:transform .15s ease-out}
-.cineprime-depth-foreground.is-active{opacity:1}
-.cinema-intro>*:not(.cineprime-depth-foreground):not(.cineprime-depth-canvas){position:relative;z-index:2}
 /* Corrige a pilha: os refletores precisam ficar acima do fundo e abaixo do cabeçalho/textos. */
 .cinema-intro>.searchlight-overlay{position:absolute!important;inset:0;z-index:3!important;display:block!important;visibility:visible!important;opacity:1!important;pointer-events:none!important}
 .cinema-intro>.topbar,.cinema-intro>.hero{position:relative!important;z-index:4!important}
 .cinema-intro>.searchlight-overlay .searchlight-overlay__beam{display:block!important;visibility:visible!important;opacity:.78!important}
 .cinema-intro>.searchlight-overlay .searchlight-overlay__fixture{display:block!important;visibility:visible!important;opacity:1!important}
-.cinema-intro.cineprime-depth-enabled{background-position:calc(var(--cine-wallpaper-x,50%) + var(--cine-depth-x)*12px) calc(var(--cine-wallpaper-y,38%) + var(--cine-depth-y)*9px)!important;transition:background-position .15s ease-out}
-@media(prefers-reduced-motion:reduce){.cineprime-depth-foreground{transition:none}.cineprime-depth-canvas{transform:none!important}.cinema-intro.cineprime-depth-enabled{transition:none}}
 .cinema-intro{margin-bottom:0!important}
 .cine-main-tabs{margin:0 0 18px!important}
 
@@ -665,7 +659,7 @@ body.cine-tv .shell>.cinema-intro{
 </div>
 <header class="topbar">
  <aside id="cineMusicPlayer" aria-label="Player musical CinePrime"><img class="cine-music-avatar" src="data:image/webp;base64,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" alt="Cena de Rocky com o personagem segurando o rádio diante de um carro"><div class="cine-music-info"><div class="cine-music-film" id="cineMusicFilm">Trilha sonora do filme</div><div class="cine-music-title" id="cineMusicTitle">Nenhuma música cadastrada</div><div class="cine-music-controls"><button type="button" id="cineMusicPrev" aria-label="Música anterior" title="Anterior">◀</button><button type="button" class="cine-music-toggle" id="cineMusicPlay" aria-label="Reproduzir" title="Reproduzir">▶</button><button type="button" id="cineMusicStop" aria-label="Parar música" title="Parar">■</button><button type="button" id="cineMusicNext" aria-label="Próxima música" title="Próxima">▶|</button><button type="button" class="cine-music-manage" id="cineMusicManage" title="Gerenciar playlist" hidden>Editar</button><button type="button" class="cine-music-size" id="cineMusicSmaller" title="Diminuir player" aria-label="Diminuir player">A−</button><button type="button" class="cine-music-size" id="cineMusicLarger" title="Aumentar player" aria-label="Aumentar player">A+</button><button type="button" class="cine-radio-btn" id="cineRadioCinema" title="Ouvir trilhas sonoras de cinema">Cinema</button><button type="button" class="cine-radio-btn" id="cineRadioRomantic" title="Ouvir baladas românticas">Românticas</button><button type="button" class="cine-radio-btn" id="cineRadioFlashback" title="Ouvir clássicos e flashbacks">Flashback</button><button type="button" class="cine-radio-btn" id="cineRadioRepair" title="Diagnosticar e reparar a estação atual">🛠 Reparar</button></div><div class="cine-music-state" id="cineMusicState" role="status">Desligado</div><a class="cine-music-open" id="cineMusicOpen" href="#" target="_blank" rel="noopener noreferrer" hidden>Abrir no YouTube</a></div><div class="cine-music-brand"><div class="brandmark"><img src="./cineprime-favicon-oficial.ico" alt="Logo CinePrime"></div><h1>CINEPRIME</h1></div><div class="cine-music-visual" id="cineMusicVisual"><img id="cineMusicArtwork" class="cine-music-artwork" alt="Imagem do filme selecionado"><div class="cine-music-video" id="cineMusicYoutube"></div></div><audio id="cineRadioAudio" preload="none"></audio></aside>
-  <div class="topbar-actions"><span id="signedInAs" style="display:none" aria-hidden="true"></span><button class="btn" id="viewModeBtn" type="button" hidden>👁 Ver como visitante</button><button class="btn settings-icon-btn" id="settingsBtn" type="button" aria-label="Configurações" title="Configurações">⚙</button><button class="btn" id="resetVisitorPasswordBtn" type="button" hidden>🔑 Resetar senha visitante</button><button class="btn" id="logoutBtn" type="button">Sair</button><button class="btn" id="importListBtn" type="button">＋ Importar lista</button><button class="btn primary" id="addTop">＋ Adicionar filme</button></div>
+  <div class="topbar-actions"><span id="signedInAs" style="display:none" aria-hidden="true"></span><button class="btn" id="viewModeBtn" type="button" hidden>👁 Ver como visitante</button><button class="btn settings-icon-btn" id="settingsBtn" type="button" aria-label="Aparência e papel de parede" title="Aparência e papel de parede">⚙</button><button class="btn" id="resetVisitorPasswordBtn" type="button" hidden>🔑 Resetar senha visitante</button><button class="btn" id="logoutBtn" type="button">Sair</button><button class="btn" id="importListBtn" type="button">＋ Importar lista</button><button class="btn primary" id="addTop">＋ Adicionar filme</button></div>
 </header>
 <section class="hero"><div><div class="cineprime-signature" aria-label="Assinatura de Marco Montanet">Marco Montanet</div></div></section>
 <div id="cinemaQuote" class="cinema-quote" aria-label="Frase de impacto" hidden><div class="cinema-quote__track"><span class="cinema-quote__item"></span><span class="cinema-quote__item" aria-hidden="true"></span></div></div>
@@ -683,24 +677,86 @@ body.cine-tv .shell>.cinema-intro{
 <a id="radioTab" class="cine-nav-link" href="./radio-player.html" style="display:inline-flex;align-items:center;gap:9px;min-height:46px;padding:6px 14px 6px 7px;border:1px solid #b99a5855;border-radius:999px;background:linear-gradient(145deg,#1b1b20,#101013);color:#f4f0e8;text-decoration:none;font-size:12px;font-weight:800;letter-spacing:.03em"><span style="width:32px;height:32px;flex:0 0 32px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 35% 28%,#f5d56f,#d27b1b 62%,#8f3e12);border:1px solid #ffe08b;color:#17110b;font-size:14px;font-weight:1000">▣</span> Rádio</a>
 </nav>
 <div id="collectionView">
-<div class="toolbar">
- <button class="btn" id="sagaGalleryToggle" type="button" aria-pressed="false">▦ Sagas e Franquias</button>
-  <button class="btn" id="adminSealsBtn" type="button">⚙ Controle ADM · Selos</button>
- 
-  <button class="btn" id="ledToggle" type="button" aria-pressed="false">✦ LEDs OFF</button>
- <button class="btn" id="autoCoverBtn" type="button">✦ Buscar capas automaticamente</button><button class="btn" id="autoTrailerBtn" type="button">▶ Buscar todos os trailers</button><span id="autoTrailerProgress" class="help" role="status" aria-live="polite"></span><button class="btn" id="autoMetadataBtn" type="button">✦ Completar gêneros e frases</button>
+<div class="toolbar collection-toolbar">
+ <button class="btn collection-settings-trigger" id="collectionSettingsBtn" type="button" aria-haspopup="dialog" aria-controls="collectionSettingsDialog" title="Organizar filtros, ferramentas e backup da coleção"><span aria-hidden="true">⚙</span> Configurações da coleção</button>
  <div class="search"><input id="search" placeholder="Buscar título, saga, gênero ou ano..." aria-label="Buscar filmes"></div>
- <select id="genreFilter" aria-label="Filtrar por gênero"><option value="">Todos os gêneros</option></select>
- <select id="sagaFilter" aria-label="Filtrar por franquia"><option value="">Todas as sagas</option></select>
- <select id="decadeFilter" aria-label="Filtrar por década"><option value="">Todas as décadas</option></select>
-
- <select id="sort"><option value="number">Ordenar: número</option><option value="saga">Franquia / saga</option><option value="title">Título A–Z</option><option value="year">Ano crescente</option><option value="newest">Adicionados recentemente</option><option value="custom">Minha ordem personalizada · arraste os filmes</option></select>
 </div>
-<div class="seal-filter-panel" role="group" aria-label="Filtro de etiquetas"><span class="seal-filter-title">VISUALIZAR CAPAS:</span><select id="collectionSealFilter" aria-label="Filtrar capas por etiqueta"><option value="all">Todas as capas</option><option value="tagged">Somente com etiqueta</option><option value="untagged">Somente sem etiqueta</option></select><span class="seal-filter-help">Use “Sinal” na capa para adicionar, alterar ou remover a etiqueta.</span></div>
-<nav class="tabs" aria-label="Formato">
- <button class="tab active" data-format="Todos">Todos os formatos</button><button class="tab" data-format="DVD">DVD</button><button class="tab" data-format="Blu-ray">Blu-ray</button><button class="tab" data-format="Digital">Digital</button><button class="tab" data-format="Versão autorada">Versão autorada</button>
-</nav>
-<section class="stats stats-below">
+<style id="collectionSettingsStyles">
+#collectionSettingsDialog{width:min(940px,calc(100vw - 24px));max-width:940px;max-height:88vh;padding:0;border:1px solid #b99a58;border-radius:16px;background:#101116;color:#f5f1e8;box-shadow:0 24px 80px #000b;overflow:hidden}
+#collectionSettingsDialog::backdrop{background:#030407d9;backdrop-filter:blur(5px)}
+#collectionSettingsDialog .modalhead{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:17px 20px;border-bottom:1px solid #ffffff18;background:linear-gradient(135deg,#1b1c22,#101116)}
+#collectionSettingsDialog .modalhead h3{margin:0;color:#f4e3b8;font-size:19px}
+#collectionSettingsDialog .modalhead p{margin:4px 0 0;color:#a9a5a0;font-size:12px}
+#collectionSettingsDialog .collection-settings-tabs{display:flex;gap:7px;flex-wrap:wrap;padding:12px 18px 0;border-bottom:1px solid #ffffff18;background:#111318}
+#collectionSettingsDialog .collection-settings-tab{border:1px solid #b99a5855;border-bottom:0;border-radius:9px 9px 0 0;padding:10px 15px;background:#1a1c22;color:#d8d0bf;font:700 12px Arial,sans-serif;cursor:pointer}
+#collectionSettingsDialog .collection-settings-tab[aria-selected="true"]{background:#d6b15e;color:#17130b;border-color:#e9cb7b}
+#collectionSettingsDialog .collection-settings-content{padding:16px 18px;max-height:calc(88vh - 154px);overflow:auto}
+#collectionSettingsDialog [data-collection-panel][hidden],#collectionSettingsDialog [hidden]{display:none!important}
+#collectionSettingsDialog .collection-settings-panel{display:grid;gap:12px}
+#collectionSettingsDialog .collection-settings-card{padding:14px;border:1px solid #ffffff1b;border-radius:12px;background:linear-gradient(145deg,#191b21,#121419);display:grid;gap:10px}
+#collectionSettingsDialog .collection-settings-card h4{margin:0;color:#e8cf91;font-size:14px}
+#collectionSettingsDialog .collection-settings-card p{margin:0;color:#aaa6a0;font-size:11px;line-height:1.5}
+#collectionSettingsDialog .collection-settings-controls{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+#collectionSettingsDialog .collection-settings-field{display:grid;gap:5px;min-width:180px;flex:1}
+#collectionSettingsDialog .collection-settings-field label{font-size:11px;font-weight:700;color:#d8d0bf}
+#collectionSettingsDialog select{width:100%;min-height:39px;padding:8px 10px;border:1px solid #ffffff26;border-radius:8px;background:#0d0f13;color:#f5f1e8}
+#collectionSettingsDialog .collection-settings-description{font-size:10px;color:#8f8b86;line-height:1.4}
+#collectionSettingsDialog .collection-settings-footer{display:flex;justify-content:flex-end;padding:10px 18px;border-top:1px solid #ffffff18;background:#111318}
+#collectionSettingsDialog .collection-settings-footer button{min-width:100px}
+#collectionSettingsDialog .seal-filter-panel{margin:0;padding:10px;border-color:#b99a5866;background:#111318}
+#collectionSettingsDialog .seal-filter-help{font-size:10px}
+#collectionSettingsDialog .tabs{margin:0;display:flex;gap:7px;flex-wrap:wrap}
+#collectionSettingsDialog .tabs .tab{margin:0}
+#collectionSettingsDialog #autoTrailerProgress,#collectionSettingsDialog #autoCoverStatus{flex-basis:100%;font-size:11px;line-height:1.45}
+#collectionSettingsDialog .collection-tool-item{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:10px 0;border-top:1px solid #ffffff12}
+#collectionSettingsDialog .collection-tool-item:first-of-type{border-top:0}
+#collectionSettingsDialog .collection-tool-copy{flex:1 1 280px;display:grid;gap:3px}
+#collectionSettingsDialog .collection-tool-copy strong{font-size:12px;color:#e8e2d5}
+#collectionSettingsDialog .collection-tool-copy small{font-size:10px;line-height:1.4;color:#99958e}
+#collectionSettingsBtn{display:inline-flex;align-items:center;gap:8px;border-color:#b99a5888;background:linear-gradient(135deg,#24201a,#121318);color:#f2dfad;font-weight:800}
+#collectionSettingsBtn span{font-size:17px}
+.collection-toolbar{align-items:center}.collection-toolbar .search{flex:1 1 280px;min-width:220px}
+@media(max-width:640px){#collectionSettingsDialog{width:calc(100vw - 14px);max-height:92vh}#collectionSettingsDialog .modalhead{padding:13px}#collectionSettingsDialog .collection-settings-tabs{padding:9px 10px 0;gap:5px}#collectionSettingsDialog .collection-settings-tab{flex:1 1 auto;padding:9px 8px;font-size:11px}#collectionSettingsDialog .collection-settings-content{padding:10px;max-height:calc(92vh - 145px)}#collectionSettingsDialog .collection-settings-card{padding:11px}#collectionSettingsDialog .collection-settings-field{min-width:100%}}
+</style>
+<dialog id="collectionSettingsDialog" aria-labelledby="collectionSettingsTitle">
+ <div class="modalhead"><div><h3 id="collectionSettingsTitle">Configurações da Coleção</h3><p>Organize a visualização, use ferramentas administrativas e gerencie seus backups.</p></div><button type="button" class="btn" id="closeCollectionSettings" aria-label="Fechar configurações">✕</button></div>
+ <div class="collection-settings-tabs" role="tablist" aria-label="Categorias das configurações da coleção">
+  <button type="button" class="collection-settings-tab" id="collectionOrganizationTab" role="tab" aria-selected="true" aria-controls="collectionOrganizationPanel" data-collection-tab="organization">▦ Organização</button>
+  <button type="button" class="collection-settings-tab" id="collectionToolsTabButton" role="tab" aria-selected="false" aria-controls="collectionToolsPanel" data-collection-tab="tools">✦ Ferramentas</button>
+  <button type="button" class="collection-settings-tab" id="collectionBackupTabButton" role="tab" aria-selected="false" aria-controls="collectionBackupPanel" data-collection-tab="backup">♻ Backup</button>
+ </div>
+ <div class="collection-settings-content">
+  <section class="collection-settings-panel" id="collectionOrganizationPanel" role="tabpanel" aria-labelledby="collectionOrganizationTab" data-collection-panel="organization">
+   <div class="collection-settings-card"><h4>Modo de visualização</h4><p>Alterne entre a coleção completa e uma visão agrupada por sagas e franquias.</p><div class="collection-settings-controls"><button class="btn" id="sagaGalleryToggle" type="button" aria-pressed="false">▦ Sagas e Franquias</button></div></div>
+   <div class="collection-settings-card"><h4>Filtros e ordenação</h4><p>Reduza a lista por gênero, franquia ou década e escolha como os filmes aparecem na coleção.</p><div class="collection-settings-controls">
+    <div class="collection-settings-field"><label for="genreFilter">Gênero</label><select id="genreFilter" aria-label="Filtrar por gênero"><option value="">Todos os gêneros</option></select></div>
+    <div class="collection-settings-field"><label for="sagaFilter">Saga ou franquia</label><select id="sagaFilter" aria-label="Filtrar por franquia"><option value="">Todas as sagas</option></select></div>
+    <div class="collection-settings-field"><label for="decadeFilter">Década</label><select id="decadeFilter" aria-label="Filtrar por década"><option value="">Todas as décadas</option></select></div>
+    <div class="collection-settings-field"><label for="sort">Ordenar coleção</label><select id="sort"><option value="number">Número do catálogo</option><option value="saga">Franquia / saga</option><option value="title">Título A–Z</option><option value="year">Ano crescente</option><option value="newest">Adicionados recentemente</option><option value="custom">Ordem personalizada · arrastar filmes</option></select></div>
+   </div></div>
+   <div class="collection-settings-card"><h4>Selos e formatos</h4><p>Filtre capas por etiqueta administrativa e escolha quais formatos deseja visualizar.</p>
+    <div class="seal-filter-panel" role="group" aria-label="Filtro de etiquetas"><span class="seal-filter-title">VISUALIZAR CAPAS:</span><select id="collectionSealFilter" aria-label="Filtrar capas por etiqueta"><option value="all">Todas as capas</option><option value="tagged">Somente com etiqueta</option><option value="untagged">Somente sem etiqueta</option></select><span class="seal-filter-help">Use o botão “Sinal” em cada capa para adicionar, alterar ou remover uma etiqueta.</span></div>
+    <nav class="tabs" aria-label="Formato"><button class="tab active" data-format="Todos">Todos os formatos</button><button class="tab" data-format="DVD">DVD</button><button class="tab" data-format="Blu-ray">Blu-ray</button><button class="tab" data-format="Digital">Digital</button><button class="tab" data-format="Versão autorada">Versão autorada</button></nav>
+   </div>
+  </section>
+  <section class="collection-settings-panel" id="collectionToolsPanel" role="tabpanel" aria-labelledby="collectionToolsTabButton" data-collection-panel="tools" hidden>
+   <div class="collection-settings-card" id="collectionAdminTools"><h4>Ferramentas administrativas</h4><p>Estas ações alteram ou complementam informações da sua coleção. Execute somente quando necessário.</p>
+    <div class="collection-tool-item"><div class="collection-tool-copy"><strong>Controle de selos</strong><small>Gerencie etiquetas como “Contada” e “Manutenção” nas capas dos filmes.</small></div><button class="btn" id="adminSealsBtn" type="button">⚙ Controle ADM · Selos</button></div>
+    <div class="collection-tool-item"><div class="collection-tool-copy"><strong>LEDs decorativos</strong><small>Ligue ou desligue os efeitos luminosos aplicados às capas da coleção.</small></div><button class="btn" id="ledToggle" type="button" aria-pressed="false">✦ LEDs OFF</button></div>
+    <div class="collection-tool-item"><div class="collection-tool-copy"><strong>Buscar capas automaticamente</strong><small>Procura imagens para filmes que ainda não possuem capa cadastrada.</small></div><button class="btn" id="autoCoverBtn" type="button">✦ Buscar capas automaticamente</button></div>
+    <div class="collection-tool-item"><div class="collection-tool-copy"><strong>Buscar trailers oficiais</strong><small>Pesquisa trailers para os filmes sem link cadastrado e preserva os links já existentes.</small></div><button class="btn" id="autoTrailerBtn" type="button">▶ Buscar trailers pendentes</button><span id="autoTrailerProgress" class="help" role="status" aria-live="polite"></span></div>
+    <div class="collection-tool-item"><div class="collection-tool-copy"><strong>Completar gêneros e frases</strong><small>Preenche informações ausentes de gênero e descrição quando houver dados disponíveis.</small></div><button class="btn" id="autoMetadataBtn" type="button">✦ Completar gêneros e frases</button></div>
+   </div>
+  </section>
+  <section class="collection-settings-panel" id="collectionBackupPanel" role="tabpanel" aria-labelledby="collectionBackupTabButton" data-collection-panel="backup" hidden>
+   <div class="collection-settings-card"><h4>Backup e restauração</h4><p>Exporte uma cópia de segurança ou restaure um backup da mesma conta. A restauração mescla os dados: registros com a mesma chave são atualizados, e itens atuais ausentes do arquivo não são apagados.</p>
+    <div class="collection-settings-controls"><button class="btn mini primary" id="exportBtn" type="button">💾 Backup completo</button><button class="btn mini" id="importBtn" type="button">♻ Restaurar backup</button></div>
+    <small id="backupStatus" role="status" aria-live="polite" class="collection-settings-description">Backup geral: dados, imagens e cópia do programa.</small>
+   </div>
+  </section>
+ </div>
+ <div class="collection-settings-footer"><button type="button" class="btn" id="closeCollectionSettingsFooter">Fechar</button></div>
+</dialog><section class="stats stats-below">
  <div class="stat"><div class="num" id="total">0</div><div class="label">Filmes cadastrados</div></div>
  <div class="stat"><div class="num" id="dvds">0</div><div class="label">DVDs</div></div>
  <div class="stat"><div class="num" id="blurays">0</div><div class="label">Blu-rays</div></div>
@@ -711,7 +767,7 @@ body.cine-tv .shell>.cinema-intro{
 <section class="grid" id="grid"></section>
 </div><!-- /collectionView -->
 
-<footer class="footer"><span>CINEPRIME · Edição do colecionador</span><span id="footerAccessText">Seus dados ficam salvos na nuvem, na sua conta CinePrime.</span><span><button class="btn mini primary" id="exportBtn">💾 Backup completo</button> <button class="btn mini" id="importBtn">♻ Restaurar backup</button></span><small id="backupStatus" role="status" aria-live="polite" style="display:block;flex-basis:100%;min-height:18px;color:var(--muted);font-size:11px">Backup geral: dados, imagens e cópia do programa.</small></footer>
+<footer class="footer"><span>CINEPRIME · Edição do colecionador</span><span id="footerAccessText">Seus dados ficam salvos na nuvem, na sua conta CinePrime.</span></footer>
 <input id="importFile" type="file" accept=".zip,application/zip,application/json,.json" hidden>
 </div>
 
@@ -742,7 +798,7 @@ body.cine-tv .shell>.cinema-intro{
     <div class="help">Use os controles para mudar o tamanho e arrastar a assinatura virtualmente pela área do cabeçalho. A posição é independente do logotipo ROCKY e fica salva na sua conta.</div>
    </div>
    
-   <div class="field full"><label><input id="wallpaper3dEnabled" type="checkbox" style="width:auto;vertical-align:middle;margin-right:8px">Ativar efeito 3D automático no papel de parede</label><div class="help">O CinePrime tentará analisar a imagem escolhida e separar visualmente primeiro plano e fundo. A análise é feita no navegador; imagens sem profundidade clara recebem um efeito suave de paralaxe. Respeita a preferência por movimento reduzido.</div><div id="wallpaperDepthStatus" class="help" role="status" aria-live="polite">A análise de profundidade será iniciada ao aplicar a imagem.</div></div>
+   
    <div class="field full neon-control-panel" style="border:1px solid var(--cine-accent,#d6b15e);border-radius:14px;padding:16px;background:rgba(255,255,255,.045)">
     <h4 style="margin:0 0 12px;color:var(--cine-accent,#d6b15e)">✨ Canhões de luz neon</h4>
     <label for="searchlightIntensity">Transparência / intensidade <strong id="searchlightIntensityValue">85% · Forte</strong></label>
@@ -990,7 +1046,7 @@ db.auth.onAuthStateChange((event,session)=>{
 
 const SETTINGS_KEY='cineprimeVisualSettingsV1';
 const DEFAULT_SETTINGS={theme:'cinema',background:'gradient',accent:'#d6b15e',page:'#0b0b0d',columns:'5',wallpaperUrl:'https://ajfqoixqewykognhzgls.supabase.co/functions/v1/cineprime-wallpaper',frameBorderColor:'#b99a58',frameTextColor:'#3b3020',frameBgColor:'#f3eee3',genrePrefix:'',order:[],quoteText:'',quoteFont:"'Cinzel',Georgia,serif",quoteColor:'#ffffff',quoteSize:'24px',wallpaperX:50,wallpaperY:38,wallpaperZoom:100,wallpaperFit:'cover',carouselSpeed:'medium',signatureSize:21,signatureColor:'#d9bd7b',signatureX:4,signatureY:76,statOpacity:48,searchlightIntensity:85,searchlightColorLeft:'#00e5ff',searchlightColorRight:'#ff00cc',searchlightRainbow:false};
-function withoutClockSettings(settings={}){const clean={...settings};'clockEnabled clockMode clockPosition clockSize clockColor clockFormat clockShowSeconds clockShowDate clockSound'.split(' ').forEach(key=>delete clean[key]);return clean;}
+function withoutClockSettings(settings={}){const clean={...settings};'clockEnabled clockMode clockPosition clockSize clockColor clockFormat clockShowSeconds clockShowDate clockSound wallpaper3dEnabled'.split(' ').forEach(key=>delete clean[key]);return clean;}
 function normalizeWallpaperSettings(settings={}){const normalized={...settings};const oldWallpaper='https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?auto=format&fit=crop&w=2000&q=85';if(!String(normalized.wallpaperUrl||'').trim()||normalized.wallpaperUrl===oldWallpaper){normalized.wallpaperUrl=DEFAULT_SETTINGS.wallpaperUrl;normalized.wallpaperFit='cover';normalized.wallpaperZoom=100;}return normalized;}
 function readSettings(){try{return {...DEFAULT_SETTINGS,...normalizeWallpaperSettings(withoutClockSettings(JSON.parse(localStorage.getItem(SETTINGS_KEY)||'{}')))}}catch{return {...DEFAULT_SETTINGS}}}
 let visualSettings=readSettings();
@@ -1008,7 +1064,7 @@ function applySettings(){
  document.documentElement.style.setProperty('--genre-frame-bg',visualSettings.frameBgColor||DEFAULT_SETTINGS.frameBgColor);
  document.documentElement.style.setProperty('--cine-stat-opacity',String(Math.max(0.15,Math.min(0.9,(Number(visualSettings.statOpacity??48))/100))));
  document.documentElement.style.setProperty('--searchlight-left',visualSettings.searchlightColorLeft||'#00e5ff');document.documentElement.style.setProperty('--searchlight-right',visualSettings.searchlightColorRight||'#ff00cc');document.documentElement.classList.toggle('searchlight-rainbow',!!visualSettings.searchlightRainbow);document.documentElement.style.setProperty('--searchlight-opacity',String(Math.max(.1,Math.min(1,Number(visualSettings.searchlightIntensity??85)/100))));
- const signature=document.querySelector('.cineprime-signature');if(signature){signature.style.left=Math.max(0,Math.min(90,Number(visualSettings.signatureX??4)))+'%';signature.style.top=Math.max(0,Math.min(95,Number(visualSettings.signatureY??76)))+'%';signature.style.fontSize=Math.max(12,Math.min(32,Number(visualSettings.signatureSize??21)))+'px';signature.style.color=visualSettings.signatureColor||'#d9bd7b';} const intro=document.querySelector('.cinema-intro'); const topbar=document.querySelector('.topbar'); const u=(visualSettings.wallpaperUrl||'').trim(); const wallpaper=u?`url(\"${u.replace(/[\"\\]/g,'')}\")`:''; if(intro){intro.style.backgroundImage=wallpaper;intro.style.backgroundPosition=`${Number(visualSettings.wallpaperX??50)}% ${Number(visualSettings.wallpaperY??38)}%`;intro.style.setProperty('--cine-wallpaper-x',Number(visualSettings.wallpaperX??50)+'%');intro.style.setProperty('--cine-wallpaper-y',Number(visualSettings.wallpaperY??38)+'%');intro.style.setProperty('background-size',(visualSettings.wallpaperFit||'cover')==='contain'?'contain':(Number(visualSettings.wallpaperZoom||100)===100?'cover':`${Math.max(50,Math.min(220,Number(visualSettings.wallpaperZoom)||100))}% auto`),'important');intro.style.backgroundColor=visualSettings.page||'#111216';} if(topbar)topbar.style.backgroundImage='none';applyCinePrimeDepth(); setCinemaQuote(visualSettings.quoteText||'',visualSettings.quoteFont||DEFAULT_SETTINGS.quoteFont,visualSettings.quoteColor||'#ffffff',visualSettings.quoteSize||'24px');
+ const signature=document.querySelector('.cineprime-signature');if(signature){signature.style.left=Math.max(0,Math.min(90,Number(visualSettings.signatureX??4)))+'%';signature.style.top=Math.max(0,Math.min(95,Number(visualSettings.signatureY??76)))+'%';signature.style.fontSize=Math.max(12,Math.min(32,Number(visualSettings.signatureSize??21)))+'px';signature.style.color=visualSettings.signatureColor||'#d9bd7b';} const intro=document.querySelector('.cinema-intro'); const topbar=document.querySelector('.topbar'); const u=(visualSettings.wallpaperUrl||'').trim(); const wallpaper=u?`url(\"${u.replace(/[\"\\]/g,'')}\")`:''; if(intro){intro.style.backgroundImage=wallpaper;intro.style.backgroundPosition=`${Number(visualSettings.wallpaperX??50)}% ${Number(visualSettings.wallpaperY??38)}%`;intro.style.setProperty('background-size',(visualSettings.wallpaperFit||'cover')==='contain'?'contain':(Number(visualSettings.wallpaperZoom||100)===100?'cover':`${Math.max(50,Math.min(220,Number(visualSettings.wallpaperZoom)||100))}% auto`),'important');intro.style.backgroundColor=visualSettings.page||'#111216';} if(topbar)topbar.style.backgroundImage='none';setCinemaQuote(visualSettings.quoteText||'',visualSettings.quoteFont||DEFAULT_SETTINGS.quoteFont,visualSettings.quoteColor||'#ffffff',visualSettings.quoteSize||'24px');
 }
 async function saveSettings(){localStorage.setItem(SETTINGS_KEY,JSON.stringify(visualSettings));applySettings();if(currentUser){const {error}=await db.from('cineprime_configuracoes_visuais').upsert({user_id:currentUser.id,configuracoes:visualSettings,updated_at:new Date().toISOString()},{onConflict:'user_id'});if(error){console.warn('Preferências visuais não sincronizadas; configure a tabela no Supabase:',error.message);return false;}return true;}return false}
 async function loadVisualSettings(){if(!currentUser)return;const {data,error}=await db.from('cineprime_configuracoes_visuais').select('configuracoes').eq('user_id',currentUser.id).maybeSingle();if(!error&&data?.configuracoes&&typeof data.configuracoes==='object'){visualSettings={...DEFAULT_SETTINGS,...normalizeWallpaperSettings(withoutClockSettings(data.configuracoes))};localStorage.setItem(SETTINGS_KEY,JSON.stringify(visualSettings));applySettings();}else if(error)console.warn('Preferências visuais da nuvem indisponíveis até configurar a tabela:',error.message)}
@@ -1020,7 +1076,7 @@ async function loadVisualSettings(){if(!currentUser)return;const {data,error}=aw
    theme:$('themeChoice').value,background:$('backgroundChoice').value,accent:$('accentChoice').value,page:$('backgroundColor').value,columns:$('columnsChoice').value,
    wallpaperUrl:$('wallpaperUrl').value.trim(),carouselFilmTitle:$('carouselFilmTitle').value.trim(),carouselSpeed:$('carouselSpeed').value,
    signatureSize:Number($('signatureSize').value),signatureColor:$('signatureColor').value,signatureX:Number($('signatureX').value),signatureY:Number($('signatureY').value),
-   wallpaper3dEnabled:$('wallpaper3dEnabled').checked,searchlightIntensity:Number($('searchlightIntensity').value),searchlightColorLeft:$('searchlightColorLeft').value,
+   searchlightIntensity:Number($('searchlightIntensity').value),searchlightColorLeft:$('searchlightColorLeft').value,
    searchlightColorRight:$('searchlightColorRight').value,searchlightRainbow:!!visualSettings.searchlightRainbow,
    quoteText:$('quoteText').value.slice(0,350),quoteFont:$('quoteFont').value,quoteColor:$('quoteColor').value,quoteSize:$('quoteSize').value,
    wallpaperX:Number($('wallpaperX').value),wallpaperY:Number($('wallpaperY').value),wallpaperZoom:Number($('wallpaperZoom').value),wallpaperFit:$('wallpaperFit').value,
@@ -1124,7 +1180,7 @@ document.querySelectorAll('.neon-preset').forEach(btn=>btn.addEventListener('cli
 function openSettings(){
  $('themeChoice').value=visualSettings.theme;$('backgroundChoice').value=visualSettings.background;
  $('accentChoice').value=visualSettings.accent;$('backgroundColor').value=visualSettings.page;
- $('columnsChoice').value=visualSettings.columns;$('searchlightIntensity').value=visualSettings.searchlightIntensity??85;$('searchlightColorLeft').value=visualSettings.searchlightColorLeft||'#00e5ff';$('searchlightColorRight').value=visualSettings.searchlightColorRight||'#ff00cc';updateNeonPreview();$('wallpaperUrl').value=visualSettings.wallpaperUrl||'';$('carouselFilmTitle').value=visualSettings.carouselFilmTitle||'';$('carouselSpeed').value=visualSettings.carouselSpeed||'medium';$('signatureSize').value=visualSettings.signatureSize??21;$('signatureColor').value=visualSettings.signatureColor||'#d9bd7b';$('signatureX').value=visualSettings.signatureX??4;$('signatureY').value=visualSettings.signatureY??76;updateSignatureControls();$('wallpaper3dEnabled').checked=visualSettings.wallpaper3dEnabled!==false;$('wallpaperFit').value=visualSettings.wallpaperFit||'cover';$('quoteText').value=visualSettings.quoteText||'';$('quoteFont').value=visualSettings.quoteFont||DEFAULT_SETTINGS.quoteFont;$('quoteColor').value=visualSettings.quoteColor||'#ffffff';$('quoteSize').value=visualSettings.quoteSize||'24px';$('wallpaperX').value=visualSettings.wallpaperX??50;$('wallpaperY').value=visualSettings.wallpaperY??38;$('wallpaperZoom').value=visualSettings.wallpaperZoom??100;$('statOpacity').value=visualSettings.statOpacity??48;$('opacityCount').textContent=$('statOpacity').value;$('quoteCount').textContent=$('quoteText').value.length;$('zoomCount').textContent=$('wallpaperZoom').value;$('frameBorderColor').value=visualSettings.frameBorderColor||DEFAULT_SETTINGS.frameBorderColor;$('frameTextColor').value=visualSettings.frameTextColor||DEFAULT_SETTINGS.frameTextColor;$('frameBgColor').value=visualSettings.frameBgColor||DEFAULT_SETTINGS.frameBgColor;$('genrePrefix').value=visualSettings.genrePrefix||'';$('settingsDialog').showModal();updateWallpaperPreview();renderThemeBook();
+ $('columnsChoice').value=visualSettings.columns;$('searchlightIntensity').value=visualSettings.searchlightIntensity??85;$('searchlightColorLeft').value=visualSettings.searchlightColorLeft||'#00e5ff';$('searchlightColorRight').value=visualSettings.searchlightColorRight||'#ff00cc';updateNeonPreview();$('wallpaperUrl').value=visualSettings.wallpaperUrl||'';$('carouselFilmTitle').value=visualSettings.carouselFilmTitle||'';$('carouselSpeed').value=visualSettings.carouselSpeed||'medium';$('signatureSize').value=visualSettings.signatureSize??21;$('signatureColor').value=visualSettings.signatureColor||'#d9bd7b';$('signatureX').value=visualSettings.signatureX??4;$('signatureY').value=visualSettings.signatureY??76;updateSignatureControls();$('wallpaperFit').value=visualSettings.wallpaperFit||'cover';$('quoteText').value=visualSettings.quoteText||'';$('quoteFont').value=visualSettings.quoteFont||DEFAULT_SETTINGS.quoteFont;$('quoteColor').value=visualSettings.quoteColor||'#ffffff';$('quoteSize').value=visualSettings.quoteSize||'24px';$('wallpaperX').value=visualSettings.wallpaperX??50;$('wallpaperY').value=visualSettings.wallpaperY??38;$('wallpaperZoom').value=visualSettings.wallpaperZoom??100;$('statOpacity').value=visualSettings.statOpacity??48;$('opacityCount').textContent=$('statOpacity').value;$('quoteCount').textContent=$('quoteText').value.length;$('zoomCount').textContent=$('wallpaperZoom').value;$('frameBorderColor').value=visualSettings.frameBorderColor||DEFAULT_SETTINGS.frameBorderColor;$('frameTextColor').value=visualSettings.frameTextColor||DEFAULT_SETTINGS.frameTextColor;$('frameBgColor').value=visualSettings.frameBgColor||DEFAULT_SETTINGS.frameBgColor;$('genrePrefix').value=visualSettings.genrePrefix||'';$('settingsDialog').showModal();updateWallpaperPreview();renderThemeBook();
 }
 // Prévia interativa do papel de parede: alterações ficam em rascunho até salvar.
 const wallpaperPreview=$('wallpaperEditorPreview');
@@ -1139,75 +1195,27 @@ function endWallpaperDrag(){wallpaperDrag=null;wallpaperPreview.classList.remove
 wallpaperPreview.addEventListener('pointerup',endWallpaperDrag);wallpaperPreview.addEventListener('pointercancel',endWallpaperDrag);wallpaperPreview.addEventListener('lostpointercapture',endWallpaperDrag);
 wallpaperPreview.addEventListener('wheel',e=>{e.preventDefault();const next=Math.max(100,Math.min(220,Number($('wallpaperZoom').value)+(e.deltaY<0?5:-5)));$('wallpaperZoom').value=String(next);updateWallpaperPreview();},{passive:false});
 $('wallpaperCenterBtn').addEventListener('click',()=>{$('wallpaperX').value='50';$('wallpaperY').value='38';$('wallpaperZoom').value='100';$('wallpaperFit').value='contain';updateWallpaperPreview();});
-// Análise automática de profundidade no navegador (Depth Anything V2).
-let cinePrimeDepthCanvas=null,cineDepthPipelinePromise=null,cineDepthImageUrl='';
-async function getCineDepthPipeline(){
- if(!cineDepthPipelinePromise){
-  cineDepthPipelinePromise=import('https://cdn.jsdelivr.net/npm/@huggingface/transformers@3.7.2').then(m=>m.pipeline('depth-estimation','onnx-community/depth-anything-v2-small',{device:'webgpu'})).catch(()=>import('https://cdn.jsdelivr.net/npm/@huggingface/transformers@3.7.2').then(m=>m.pipeline('depth-estimation','onnx-community/depth-anything-v2-small',{device:'wasm'})));
- }
- return cineDepthPipelinePromise;
-}
-function resetCineDepthCanvas(){if(cinePrimeDepthCanvas){cinePrimeDepthCanvas.remove();cinePrimeDepthCanvas=null;}}
-async function analyzeCinePrimeWallpaper(){
- const intro=document.querySelector('.cinema-intro'),status=$('wallpaperDepthStatus');
- if(!intro||!visualSettings.wallpaper3dEnabled)return;
- const imageUrl=String(visualSettings.wallpaperUrl||'').trim();
- if(!imageUrl){if(status)status.textContent='Escolha uma imagem de papel de parede para analisar.';return;}
- if(cineDepthImageUrl===imageUrl&&cinePrimeDepthCanvas)return;
- if(status)status.textContent='Carregando o modelo de profundidade no navegador. Na primeira vez, o download pode demorar.';
- try{
-  const image=new Image();image.crossOrigin='anonymous';image.src=imageUrl;
-  await new Promise((resolve,reject)=>{image.onload=resolve;image.onerror=()=>reject(new Error('Imagem indisponível para análise ou bloqueada por CORS.'));});
-  const pipe=await getCineDepthPipeline(),result=await pipe(image),depth=result.depth;
-  if(!depth?.data||!depth.width||!depth.height)throw new Error('O modelo não retornou um mapa de profundidade compatível.');
-  const w=image.naturalWidth,h=image.naturalHeight,base=document.createElement('canvas');base.width=w;base.height=h;
-  const bctx=base.getContext('2d',{willReadFrequently:true});bctx.drawImage(image,0,0,w,h);
-  const pixels=bctx.getImageData(0,0,w,h),values=Array.from(depth.data).filter(Number.isFinite).sort((a,b)=>a-b);
-  const threshold=values[Math.floor(values.length*.62)]??0,highIsNear=(values[values.length-1]??1)>threshold;
-  const mask=document.createElement('canvas');mask.width=depth.width;mask.height=depth.height;
-  const mctx=mask.getContext('2d'),md=mctx.createImageData(mask.width,mask.height);
-  for(let i=0;i<depth.data.length;i++){const near=highIsNear?depth.data[i]>=threshold:depth.data[i]<=threshold;md.data[i*4]=255;md.data[i*4+1]=255;md.data[i*4+2]=255;md.data[i*4+3]=near?255:0;}
-  mctx.putImageData(md,0,0);
-  const scaled=document.createElement('canvas');scaled.width=w;scaled.height=h;const sx=scaled.getContext('2d');sx.drawImage(mask,0,0,w,h);
-  const alpha=sx.getImageData(0,0,w,h).data;
-  for(let i=0;i<pixels.data.length;i+=4)pixels.data[i+3]=Math.min(pixels.data[i+3],alpha[i+3]);
-  bctx.putImageData(pixels,0,0);
-  resetCineDepthCanvas();cinePrimeDepthCanvas=base;base.className='cineprime-depth-canvas';base.setAttribute('aria-hidden','true');intro.appendChild(base);cineDepthImageUrl=imageUrl;
-  if(status)status.textContent='Imagem analisada: o primeiro plano agora acompanha o movimento em uma camada separada.';
- }catch(error){if(status)status.textContent='Não foi possível separar os planos desta imagem ('+error.message+'). O efeito de paralaxe suave continuará disponível.';console.warn('CinePrime depth analysis:',error);}
-}
-function applyCinePrimeDepth(){
- const intro=document.querySelector('.cinema-intro');if(!intro)return;
- intro.classList.toggle('cineprime-depth-enabled',visualSettings.wallpaper3dEnabled!==false);
- if(visualSettings.wallpaper3dEnabled!==false)analyzeCinePrimeWallpaper();else{resetCineDepthCanvas();cineDepthImageUrl='';}
-}
-(function setupCinePrimeParallax(){
- const intro=document.querySelector('.cinema-intro');if(!intro)return;
- const reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
- let pointerX=0,pointerY=0,raf=0,start=performance.now();
- function paint(now){
-  if(!visualSettings.wallpaper3dEnabled||reduce){intro.style.setProperty('--cine-depth-x','0');intro.style.setProperty('--cine-depth-y','0');raf=0;return;}
-  const t=(now-start)/1000;
-  const driftX=Math.sin(t*.42)*.42,driftY=Math.cos(t*.31)*.32;
-  intro.style.setProperty('--cine-depth-x',String(pointerX+driftX));
-  intro.style.setProperty('--cine-depth-y',String(pointerY+driftY));
-  raf=requestAnimationFrame(paint);
- }
- intro.addEventListener('pointermove',event=>{
-  if(!visualSettings.wallpaper3dEnabled||reduce)return;
-  const rect=intro.getBoundingClientRect();
-  pointerX=((event.clientX-rect.left)/Math.max(1,rect.width)-.5)*.9;
-  pointerY=((event.clientY-rect.top)/Math.max(1,rect.height)-.5)*.9;
-  if(!raf)raf=requestAnimationFrame(paint);
- });
- intro.addEventListener('pointerleave',()=>{pointerX=0;pointerY=0;});
- if(!reduce)raf=requestAnimationFrame(paint);
-})();
 $('settingsBtn').addEventListener('click',openSettings);
+function setCollectionSettingsTab(name){
+ const allowed=['organization','tools','backup'];
+ const active=allowed.includes(name)?name:'organization';
+ document.querySelectorAll('#collectionSettingsDialog [data-collection-tab]').forEach(button=>{
+  const selected=button.dataset.collectionTab===active;
+  button.setAttribute('aria-selected',String(selected));
+  button.tabIndex=selected?0:-1;
+ });
+ document.querySelectorAll('#collectionSettingsDialog [data-collection-panel]').forEach(panel=>{
+  panel.hidden=panel.dataset.collectionPanel!==active;
+ });
+}
+document.querySelectorAll('#collectionSettingsDialog [data-collection-tab]').forEach(button=>button.addEventListener('click',()=>setCollectionSettingsTab(button.dataset.collectionTab)));
+$('collectionSettingsBtn').addEventListener('click',()=>{setCollectionSettingsTab('organization');$('collectionSettingsDialog').showModal()});
+['closeCollectionSettings','closeCollectionSettingsFooter'].forEach(id=>$(id).addEventListener('click',()=>$('collectionSettingsDialog').close()));
+
 $('closeSettings').onclick=()=>$('settingsDialog').close();
 $('resetSettings').onclick=async()=>{const savedThemes=getSavedThemes();visualSettings={...DEFAULT_SETTINGS,order:[],savedThemes};await saveSettings();openSettings();toast('Configurações padrão restauradas. Seus temas salvos foram preservados.')};
 $('settingsForm').addEventListener('submit',async e=>{
- e.preventDefault();visualSettings={...visualSettings,theme:$('themeChoice').value,background:$('backgroundChoice').value,accent:$('accentChoice').value,page:$('backgroundColor').value,columns:$('columnsChoice').value,wallpaperUrl:$('wallpaperUrl').value.trim(),carouselFilmTitle:$('carouselFilmTitle').value.trim(),carouselSpeed:$('carouselSpeed').value,signatureSize:Number($('signatureSize').value),signatureColor:$('signatureColor').value,signatureX:Number($('signatureX').value),signatureY:Number($('signatureY').value),wallpaper3dEnabled:$('wallpaper3dEnabled').checked,searchlightIntensity:Number($('searchlightIntensity').value),searchlightColorLeft:$('searchlightColorLeft').value,searchlightColorRight:$('searchlightColorRight').value,searchlightRainbow:!!visualSettings.searchlightRainbow,quoteText:$('quoteText').value.slice(0,350),quoteFont:$('quoteFont').value,quoteColor:$('quoteColor').value,quoteSize:$('quoteSize').value,wallpaperX:Number($('wallpaperX').value),wallpaperY:Number($('wallpaperY').value),wallpaperZoom:Number($('wallpaperZoom').value),wallpaperFit:$('wallpaperFit').value,statOpacity:Number($('statOpacity').value),frameBorderColor:$('frameBorderColor').value,frameTextColor:$('frameTextColor').value,frameBgColor:$('frameBgColor').value,genrePrefix:$('genrePrefix').value.trim()};
+ e.preventDefault();visualSettings={...visualSettings,theme:$('themeChoice').value,background:$('backgroundChoice').value,accent:$('accentChoice').value,page:$('backgroundColor').value,columns:$('columnsChoice').value,wallpaperUrl:$('wallpaperUrl').value.trim(),carouselFilmTitle:$('carouselFilmTitle').value.trim(),carouselSpeed:$('carouselSpeed').value,signatureSize:Number($('signatureSize').value),signatureColor:$('signatureColor').value,signatureX:Number($('signatureX').value),signatureY:Number($('signatureY').value),searchlightIntensity:Number($('searchlightIntensity').value),searchlightColorLeft:$('searchlightColorLeft').value,searchlightColorRight:$('searchlightColorRight').value,searchlightRainbow:!!visualSettings.searchlightRainbow,quoteText:$('quoteText').value.slice(0,350),quoteFont:$('quoteFont').value,quoteColor:$('quoteColor').value,quoteSize:$('quoteSize').value,wallpaperX:Number($('wallpaperX').value),wallpaperY:Number($('wallpaperY').value),wallpaperZoom:Number($('wallpaperZoom').value),wallpaperFit:$('wallpaperFit').value,statOpacity:Number($('statOpacity').value),frameBorderColor:$('frameBorderColor').value,frameTextColor:$('frameTextColor').value,frameBgColor:$('frameBgColor').value,genrePrefix:$('genrePrefix').value.trim()};
  const cloudSaved=await saveSettings();await loadCarouselImages();await cineMusicLoadPlaylist();render();$('settingsDialog').close();toast(cloudSaved?'Aparência salva na nuvem.':'Aparência aplicada neste navegador; configure a tabela no Supabase para sincronizar.');
 });
 // Aprimoramento local de imagens com Real-ESRGAN x2 (ONNX Runtime Web).
@@ -1349,14 +1357,15 @@ function setAuthView(signedIn){
   $('logoutBtn').textContent='Sair';
   $('footerAccessText').textContent=isVisitor?'Modo visitante · catálogo completo em somente leitura.':'Seus dados ficam salvos na nuvem, na sua conta CinePrime.';
   document.body.classList.toggle('cine-visitor',isVisitor);
-  ['settingsBtn','importListBtn','addTop','adminSealsBtn','ledToggle','autoCoverBtn','autoTrailerBtn','autoMetadataBtn'].forEach(id=>{const el=$(id);if(el)el.hidden=isVisitor;});
+  ['settingsBtn','importListBtn','addTop','adminSealsBtn','ledToggle','autoCoverBtn','autoTrailerBtn','autoMetadataBtn','collectionToolsTabButton','collectionAdminTools'].forEach(id=>{const el=$(id);if(el)el.hidden=isVisitor;});
  }else{
   document.body.classList.remove('cine-visitor');
-  ['settingsBtn','importListBtn','addTop','adminSealsBtn','ledToggle','autoCoverBtn','autoTrailerBtn','autoMetadataBtn'].forEach(id=>{const el=$(id);if(el)el.hidden=false;});
+  ['settingsBtn','importListBtn','addTop','adminSealsBtn','ledToggle','autoCoverBtn','autoTrailerBtn','autoMetadataBtn','collectionToolsTabButton','collectionAdminTools'].forEach(id=>{const el=$(id);if(el)el.hidden=false;});
  }
  $('viewModeBtn').hidden=!(signedIn&&!!currentUser);
  $('viewModeBtn').textContent=isVisitor?'↩ Voltar ao ADM':'👁 Ver como visitante';
  $('resetVisitorPasswordBtn').hidden=!(signedIn&&!!currentUser&&!isVisitor);
+ if(signedIn&&isVisitor&&typeof setCollectionSettingsTab==='function')setCollectionSettingsTab('organization');
 }
 
 /* Estações online integradas ao mesmo mini-player. */
