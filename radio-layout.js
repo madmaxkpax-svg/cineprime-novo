@@ -139,6 +139,19 @@
   const style = document.createElement('style');
   style.id = 'cineprime-radio-layout-refined';
   style.textContent = `
+    /* O cabeçalho acompanha a altura real do player e mantém as ações abaixo dele. */
+    .cinema-intro>.topbar{
+      height:auto!important;
+      min-height:0!important;
+      align-content:flex-start!important;
+      row-gap:12px!important;
+      margin-bottom:14px!important;
+    }
+    .cinema-intro>.topbar .topbar-actions{
+      flex:1 1 100%!important;
+      width:100%!important;
+      margin-top:0!important;
+    }
     /* Player mais alto: cria uma faixa superior folgada para categorias e estações. */
     #cineMusicPlayer{
       position:relative!important;
@@ -331,6 +344,11 @@
       #cineMusicPlayer .cine-music-brand h1{font-size:23px!important}
     }
     @media(max-width:760px){
+      .cinema-intro>.topbar{
+        height:auto!important;
+        min-height:0!important;
+        margin-bottom:10px!important;
+      }
       #cineMusicPlayer{
         height:260px!important;
         min-height:260px!important;
