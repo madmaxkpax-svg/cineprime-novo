@@ -1376,23 +1376,23 @@ const cineRadioStations={
   cinema:{label:'1.FM · Movie Soundtracks Hits',stream:'https://stream.rcast.net/1008083',fallback:'https://strm112.1.fm/moviesoundtracks_mobile_mp3',search:'1.FM Movie Soundtracks Hits'},
   antena1poa:{label:'Antena 1 · Porto Alegre',stream:'https://antenaone.crossradio.com.br/stream/1',search:'Antena 1 Porto Alegre'},
   lovetimes:{label:'LOVETIMES · Baladas românticas',stream:'https://c15.radioboss.fm:8152/stream',search:'LOVETIMES Romantic Music'},
-  love80:{label:'Love 80 · Românticas e Love Songs',search:'Love 80 Campinas'},
-  classica993:{label:'Rádio Clássica 99,3 · Love Songs',search:'Radio Classica 99.3 FM'},
+  love80:{label:'Love 80 · Românticas e Love Songs',search:'Love 80'},
+  classica993:{label:'Rádio Clássica 99,3 · Love Songs',stream:'https://ice.fabricahost.com.br/classicafm',search:'Radio Classica 99.3 FM'},
   saudade:{label:'Saudade FM 99,7 · Classic Hits',stream:'https://playerservices.streamtheworld.com/api/livestream-redirect/SAUDADE_FMAAC.aac',search:'Saudade FM 99.7 Santos'},
   soflashback:{label:'Rádio Só Flashback · Baladas e clássicos 70/80/90',stream:'https://servidor40-5.brlogic.com:8122/live',search:'Radio So Flashback'},
   radioamigos:{label:'Rádio Amigos do Flashback',search:'Radio Amigos do Flashback'},
   classicpan:{label:'Classic Pan · Grandes sucessos',search:'Classic Pan'},
   radioanos80:{label:'Rádio Anos 80',stream:'https://live1.livemus.com.br:27400/stream',search:'Radio Anos 80'},
   radioretro:{label:'Rádio Retrô · Flashback 70/80/90',stream:'https://s1.reliastream.com/proxy/radioret?mp=/stream',search:'Radio Retro Flashback'},
-  flashback80:{label:'FlashBack 80',stream:'https://stream.zeno.fm/wned6pd8hv8uv',search:'Radio FlashBack 80'},
+  flashback80:{label:'FlashBack 80',stream:'https://stream.zeno.fm/wned6pd8hv8uv',search:'FlashBack 80'},
   '80hits':{label:'80 Hits Brasil',stream:'https://stm5.painelcast.com:7662/stream',search:'80 Hits Brasil'},
-  kgbclassic:{label:'Rádio KGB Classic · Flashback 70/80/90',search:'Radio KGB Classic'},
-  officeretro:{label:'OfficeRádio Retro · Clássicos 60/70/80/90/2000',search:'Office Radio Retro'},
+  kgbclassic:{label:'Rádio KGB Classic · Flashback 70/80/90',search:'KGB Classic'},
+  officeretro:{label:'OfficeRádio Retro · Clássicos 60/70/80/90/2000',search:'Office Radio'},
   heart80s:{label:'Heart 80s · Reino Unido',stream:'https://media-ssl.musicradio.com/Heart80sMP3',search:'Heart 80s United Kingdom'},
   heart90s:{label:'Heart 90s · Reino Unido',stream:'https://media-ssl.musicradio.com/Heart90sMP3',search:'Heart 90s United Kingdom'},
   goldradio:{label:'Gold Radio · Clássicos',stream:'https://media-ssl.musicradio.com/GoldMP3',search:'Gold Radio United Kingdom classic hits'},
   popstories80s:{label:'80s80s Popstories · Alemanha',stream:'https://streams.80s80s.de/popstories/mp3-128/streams.80s80s.de/',search:'80s80s Popstories Germany'},
-  somaunderground80s:{label:'SomaFM Underground 80s · Estados Unidos',stream:'https://ice5.somafm.com/u80s-128-mp3',fallback:'https://ice6.somafm.com/u80s-128-mp3',search:'SomaFM Underground 80s'},
+  somaunderground80s:{label:'SomaFM Underground 80s · Estados Unidos',stream:'https://ice5.somafm.com/u80s-128-mp3',fallback:'https://ice4.somafm.com/u80s-128-mp3',search:'SomaFM Underground 80s'},
   loveradio:{label:'LOVE.radio · Love Songs 70/80/90',stream:'https://loveradio.streamingmedia.it/england',search:'LOVE.radio Only Love Songs 70s 80s 90s'},
   bonstempos:{label:'Bons Tempos FM · Brasil',stream:'https://server02.ouvir.radio.br:8050/stream?1609720768800',search:'Bons Tempos FM Brazil'},
   m80ballads:{label:'M80 Rádio · Ballads · Portugal',stream:'https://stream-icy.bauermedia.pt/m80ballads.aac',search:'M80 Radio Ballads Portugal'},
@@ -1400,13 +1400,15 @@ const cineRadioStations={
   wonder80:{label:'Wonder 80s · Portugal',stream:'https://80.streeemer.com/listen/80s/radio.mp3',search:'Wonder 80s Portugal'},
   rdmix708090:{label:'70s 80s 90s RdMix · Canadá',stream:'https://cast1.torontocast.com:1830/stream',search:'70s 80s 90s RdMix Network'}
  };
-const CINE_RADIO_STREAMS_KEY='cineprime_radio_working_streams_v4';
+const CINE_RADIO_REFRESH_IDS=new Set(['love80','classica993','flashback80','kgbclassic','officeretro','80hits','m80pop','somaunderground80s','wonder80']);
+const CINE_RADIO_STREAMS_KEY='cineprime_radio_working_streams_v5';
 try{
- ['cineprime_radio_working_streams_v2','cineprime_radio_working_streams_v3',CINE_RADIO_STREAMS_KEY].forEach(storageKey=>{
+ ['cineprime_radio_working_streams_v2','cineprime_radio_working_streams_v3','cineprime_radio_working_streams_v4',CINE_RADIO_STREAMS_KEY].forEach(storageKey=>{
   try{
    const savedStreams=JSON.parse(localStorage.getItem(storageKey)||'{}');
    Object.entries(savedStreams).forEach(([id,url])=>{
-    if(cineRadioStations[id]&&typeof url==='string'&&/^https:\/\//i.test(url))
+    const isLegacy=storageKey!==CINE_RADIO_STREAMS_KEY;
+    if(cineRadioStations[id]&&(!isLegacy||!CINE_RADIO_REFRESH_IDS.has(id))&&typeof url==='string'&&/^https:\/\//i.test(url))
      cineRadioResolved[id]={url,name:cineRadioStations[id].label+' · fonte salva'};
    });
   }catch{}
