@@ -11,10 +11,11 @@
       { id: 'cineRadioCinema', mode: 'cinema', label: '1.FM Soundtracks', title: 'Trilhas sonoras de filmes' }
     ]},
     { id: 'decades', label: '70s · 80s · 90s', stations: [
-      { id: 'cineRadio80s', mode: 'eighties', label: 'BOB 80s Rock', title: 'Radio BOB — rock dos anos 80' },
       { mode: '80hits', label: '80 Hits Brasil', title: 'Sucessos dos anos 80' },
       { mode: 'radioanos80', label: 'Rádio Anos 80', title: 'Clássicos brasileiros e internacionais dos anos 80' },
+      { mode: 'flashback80', label: 'FlashBack 80', title: 'Flashback dos anos 70, 80 e 90' },
       { mode: 'kgbclassic', label: 'KGB Classic', title: 'Flashback 70s, 80s e 90s' },
+      { mode: 'radioretro', label: 'Rádio Retrô', title: 'Clássicos 70s, 80s e 90s' },
       { mode: 'officeretro', label: 'Office Retro', title: 'Clássicos dos anos 60 a 2000' }
     ]},
     { id: 'romantic', label: 'Românticas', stations: [
