@@ -2488,6 +2488,8 @@ function christmasCarouselFallback(){return [
  {id:'xmas-grinch',film_title:'O Grinch (2000)',source_url:'https://d.enstarz.com/en/full/206672/jim-carrey-how-grinch-stole-christmas.jpg'}
 ].map(item=>({...item,publicUrl:item.source_url,fallback:true}));}
 async function loadCarouselImages(){
+ const defaultWallpaper='https://ajfqoixqewykognhzgls.supabase.co/functions/v1/cineprime-wallpaper';
+ if(!String(visualSettings.wallpaperUrl||'').trim()||visualSettings.wallpaperUrl===defaultWallpaper){carouselImages=christmasCarouselFallback();renderFilmstrip();trackCarouselImageFallbacks();cineMusicRenderArtwork();return;}
  const key=carouselKey(visualSettings.carouselFilmTitle||'');
  const columns='id,owner_id,wallpaper_key,film_title,storage_path,source_url,position,created_at';
  let {data,error}=await db.from('cineprime_carousel_images').select(columns)
