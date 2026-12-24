@@ -2488,8 +2488,6 @@ function christmasCarouselFallback(){return [
  {id:'xmas-grinch',film_title:'O Grinch (2000)',source_url:'https://d.enstarz.com/en/full/206672/jim-carrey-how-grinch-stole-christmas.jpg'}
 ].map(item=>({...item,publicUrl:item.source_url,fallback:true}));}
 async function loadCarouselImages(){
- const defaultWallpaper='https://ajfqoixqewykognhzgls.supabase.co/functions/v1/cineprime-wallpaper';
- if(!String(visualSettings.wallpaperUrl||'').trim()||visualSettings.wallpaperUrl===defaultWallpaper){carouselImages=christmasCarouselFallback();renderFilmstrip();trackCarouselImageFallbacks();cineMusicRenderArtwork();return;}
  const key=carouselKey(visualSettings.carouselFilmTitle||'');
  const columns='id,owner_id,wallpaper_key,film_title,storage_path,source_url,position,created_at';
  let {data,error}=await db.from('cineprime_carousel_images').select(columns)
@@ -2541,8 +2539,9 @@ function openCarouselManager(){
 }
 function renderCarouselManager(){
  const list=$('carouselManagerImages');
- $('carouselImageCount').textContent=carouselImages.length+' / 20 imagens';
- list.innerHTML=carouselImages.map((item,index)=>'<div class="bulk-result" style="grid-template-columns:1fr;gap:7px"><img src="'+escAttr(item.publicUrl)+'" alt="" style="width:100%;height:92px;object-fit:cover"><div style="display:flex;justify-content:space-between;align-items:center;gap:6px"><span class="help">Imagem '+(index+1)+'</span>'+(item.fallback?'<span class="help">Imagem padrão do especial de Natal</span>':'<button type="button" class="btn mini danger" data-carousel-delete="'+item.id+'">Remover</button>')+'</div></div>').join('')||'<div class="help">Nenhuma imagem adicionada para este filme.</div>';
+ const savedImages=carouselImages.filter(item=>!item.fallback);
+ $('carouselImageCount').textContent=savedImages.length+' / 20 imagens';
+ list.innerHTML=savedImages.map((item,index)=>'<div class="bulk-result" style="grid-template-columns:1fr;gap:7px"><img src="'+escAttr(item.publicUrl)+'" alt="" style="width:100%;height:92px;object-fit:cover"><div style="display:flex;justify-content:space-between;align-items:center;gap:6px"><span class="help">Imagem '+(index+1)+'</span><button type="button" class="btn mini danger" data-carousel-delete="'+item.id+'">Remover</button></div></div>').join('')||'<div class="help">Nenhuma imagem adicionada para este filme.</div>';
  list.querySelectorAll('[data-carousel-delete]').forEach(btn=>btn.addEventListener('click',()=>deleteCarouselImage(Number(btn.dataset.carouselDelete))));
 }
 async function storeCarouselFile(file,sourceUrl=''){
