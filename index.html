@@ -1875,8 +1875,11 @@ function cineMusicRender(){
  $('cineMusicPlay').disabled=!track;
  $('cineMusicPlay').textContent='▶';$('cineMusicPlay').setAttribute('aria-label','Reproduzir');
 }
-async function cineMusicLoadPlaylist(){
+let cineMusicPlaylistCacheKey='',cineMusicPlaylistCacheAt=0;
+async function cineMusicLoadPlaylist(force=false){
  const title=cineMusicCurrentFilm(),rawKey=String(title||'').trim(),key=norm(title);
+ const cacheKey=rawKey+'|'+(currentUser?.id||'public');
+ if(!force&&cineMusicPlaylistCacheKey===cacheKey&&Date.now()-cineMusicPlaylistCacheAt<45000){cineMusicCurrentKey=rawKey;cineMusicRender();return}
  cineMusicCurrentKey=rawKey;cineMusicTracks=[];cineMusicIndex=0;
  if(!title){cineMusicRender();return}
  const columns='id,film_title,track_title,youtube_url,position';
@@ -1888,7 +1891,7 @@ async function cineMusicLoadPlaylist(){
   data=fallback.data;error=fallback.error;
  }
  if(error){console.warn('Playlist musical indisponível:',error.message);$('cineMusicState').textContent='Não foi possível carregar a playlist.';cineMusicRender();return}
- cineMusicTracks=data||[];cineMusicRender();
+ cineMusicTracks=data||[];cineMusicPlaylistCacheKey=cacheKey;cineMusicPlaylistCacheAt=Date.now();cineMusicRender();
 }
 function cineMusicRenderManager(){
  const list=$('cineMusicManagerList');
@@ -1899,7 +1902,7 @@ function cineMusicRenderManager(){
   if(!confirm('Excluir esta música da playlist?'))return;
   const {error}=await db.from('cineprime_music_tracks').delete().eq('id',btn.dataset.musicDelete).eq('owner_id',currentUser.id);
   if(error){$('cineMusicManagerStatus').textContent='Não foi possível excluir: '+error.message;return}
-  await cineMusicLoadPlaylist();cineMusicRenderManager();$('cineMusicManagerStatus').textContent='Música removida.';
+  await cineMusicLoadPlaylist(true);cineMusicRenderManager();$('cineMusicManagerStatus').textContent='Música removida.';
  }));
 }
 function cineMusicOpenManager(){
@@ -1920,7 +1923,7 @@ async function cineMusicAddTrack(){
  $('cineMusicAdd').disabled=false;
  if(error){$('cineMusicManagerStatus').textContent='Não foi possível salvar: '+error.message;return}
  $('cineMusicTrackName').value='';$('cineMusicTrackUrl').value='';
- await cineMusicLoadPlaylist();cineMusicRenderManager();$('cineMusicManagerStatus').textContent='Música adicionada à programação de '+title+'.';
+ await cineMusicLoadPlaylist(true);cineMusicRenderManager();$('cineMusicManagerStatus').textContent='Música adicionada à programação de '+title+'.';
 }
 function cineMusicLoadApi(){
  if(window.YT?.Player)return Promise.resolve();
