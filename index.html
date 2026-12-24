@@ -990,7 +990,7 @@ window.CinePrimeAuth.attach(db);
 // Estado do carrossel inicializado antes de qualquer callback de autenticação ou renderização.
 var CAROUSEL_BUCKET='cineprime-carousel';
 var WALLPAPER_BUCKET='cineprime-wallpapers';
-var carouselImages=[],carouselManagerFilmKey='';
+var carouselImages=[],carouselManagerFilmKey='',carouselImagesCacheAt=0,carouselImagesCacheKey='';
 let films=[],activeFormat='Todos',editId=null,currentUser=null,customOrder=[],isVisitor=false,bulkCandidates=[],passwordRecoveryMode=false,showSagaGallery=false;
 const $=id=>document.getElementById(id);
 function navigateToRequestedPage(){
@@ -2527,8 +2527,11 @@ function christmasCarouselFallback(){return [
  {id:'xmas-home-alone',film_title:'Esqueceram de Mim (1990)',source_url:'https://img.joj.sk/r1200x/349c5540-0b7a-407e-8b8a-b62d16bbfaca'},
  {id:'xmas-grinch',film_title:'O Grinch (2000)',source_url:'https://d.enstarz.com/en/full/206672/jim-carrey-how-grinch-stole-christmas.jpg'}
 ].map(item=>({...item,publicUrl:item.source_url,fallback:true}));}
-async function loadCarouselImages(){
+async function loadCarouselImages(force=false){
  const key=carouselKey(visualSettings.carouselFilmTitle||'');
+ const cacheKey=key+'|'+(currentUser?.id||'public');
+ if(!force&&carouselImagesCacheKey===cacheKey&&Date.now()-carouselImagesCacheAt<45000){renderFilmstrip();cineMusicRenderArtwork();return}
+ carouselImagesCacheKey=cacheKey;
  const columns='id,owner_id,wallpaper_key,film_title,storage_path,source_url,position,created_at';
  let {data,error}=await db.from('cineprime_carousel_images').select(columns)
   .eq('wallpaper_key',key).order('position',{ascending:true}).order('created_at',{ascending:true});
@@ -2550,10 +2553,11 @@ async function loadCarouselImages(){
  }
  if(error){
   console.error('Não foi possível carregar as imagens do carrossel:',error.message);
-  carouselImages=christmasCarouselFallback();renderFilmstrip();return;
+  carouselImages=christmasCarouselFallback();carouselImagesCacheAt=Date.now();renderFilmstrip();return;
  }
  carouselImages=(data||[]).map(item=>({...item,publicUrl:item.storage_path?carouselPublicUrl(item.storage_path):item.source_url||''}));
  if(!carouselImages.length)carouselImages=christmasCarouselFallback();
+ carouselImagesCacheAt=Date.now();
  console.info('CinePrime: '+carouselImages.length+' imagem(ns) carregadas para o carrossel.');
  renderFilmstrip();
  trackCarouselImageFallbacks();
@@ -2598,7 +2602,7 @@ async function storeCarouselFile(file,sourceUrl=''){
   if(uploadError)throw uploadError;
   const {error:insertError}=await db.from('cineprime_carousel_images').insert({owner_id:currentUser.id,wallpaper_key:carouselManagerFilmKey,film_title:$('carouselManagerFilm').value,storage_path:path,source_url:sourceUrl||null,position:Number(count||0)});
   if(insertError){await db.storage.from(CAROUSEL_BUCKET).remove([path]);throw insertError}
-  await loadCarouselImages();renderCarouselManager();
+  await loadCarouselImages(true);renderCarouselManager();
   $('carouselManagerStatus').textContent='Imagem '+carouselImages.length+' de 20 salva permanentemente na nuvem.';
 }
 async function deleteCarouselImage(id){
@@ -2608,7 +2612,7 @@ async function deleteCarouselImage(id){
  if(error){toast('Não foi possível remover: '+error.message);return}
  const {error:storageError}=await db.storage.from(CAROUSEL_BUCKET).remove([item.storage_path]);
  if(storageError)console.warn('Registro removido, mas o arquivo permaneceu no Storage:',storageError.message);
- await loadCarouselImages();renderCarouselManager();$('carouselManagerStatus').textContent='Imagem removida.';
+ await loadCarouselImages(true);renderCarouselManager();$('carouselManagerStatus').textContent='Imagem removida.';
 }
 async function importCarouselUrl(url){
  if(!url)throw new Error('Informe um endereço de imagem.');
@@ -3245,7 +3249,7 @@ window.openDigitalPlayer = openDigitalPlayer;
    source_url:item.publicUrl,position:Number(count||0)
   });
   if(insertError){await db.storage.from(CAROUSEL_BUCKET).remove([path]);throw insertError}
-  await loadCarouselImages();status('Imagem adicionada ao carrossel de “'+title+'”.');
+  await loadCarouselImages(true);status('Imagem adicionada ao carrossel de “'+title+'”.');
  }
  async function applyCollection(collectionName){
   const items=archiveItems.filter(item=>(String(item.collection_name||'Arquivo geral').trim()||'Arquivo geral')===collectionName);
@@ -3288,7 +3292,7 @@ window.openDigitalPlayer = openDigitalPlayer;
     }
    }
   }
-  await loadCarouselImages();renderThemeBook();
+  await loadCarouselImages(true);renderThemeBook();
   byId('mediaArchiveDialog').close();
   await syncSettingsFormIfOpen();
   toast('Tema “'+collectionName+'” aplicado e salvo na sua conta CinePrime.');
